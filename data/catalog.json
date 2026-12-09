@@ -4758,7 +4758,18 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Quick TCP Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct."
+          "rationale": "Quick TCP Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct.",
+          "prerequisites": "Nmap and an authorized host; privileges affect default TCP scan technique.",
+          "expected_output": "A report for the usual 1,000 TCP ports, with observed port states.",
+          "error_handling": "Filtered means Nmap cannot distinguish open from closed at this vantage point; it is not proof of a closed port.",
+          "alternatives": "For asset inventories, compare with the host's documented listening services.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-port-scanning-basics.html",
+            "https://nmap.org/book/man-port-scanning-techniques.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-nmap-03",
@@ -4780,7 +4791,18 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Full Port Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct."
+          "rationale": "Full Port Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct.",
+          "prerequisites": "Nmap; explicit approval for the complete TCP port range.",
+          "expected_output": "A report covering TCP port numbers 1–65535.",
+          "error_handling": "A filtered result is inconclusive; scan duration can exceed a smaller port-set assessment.",
+          "alternatives": "For a smaller approved assessment, use a documented port subset.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-port-specification.html",
+            "https://nmap.org/book/man-port-scanning-basics.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-nmap-06",
@@ -4802,7 +4824,19 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "⭐ HTB/OSCP Go-To Initial Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct."
+          "rationale": "⭐ HTB/OSCP Go-To Initial Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct.",
+          "prerequisites": "Nmap with its service probes and scripts; explicit approval for script activity and output directory access.",
+          "expected_output": "Port/service observations, script results when applicable, and normal, XML and grepable output files.",
+          "error_handling": "An unidentified version or absent script finding is not proof that a service is safe.",
+          "alternatives": "For non-script inventory work, use the service inventory or service documentation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-version-detection.html",
+            "https://nmap.org/book/man-nse.html",
+            "https://nmap.org/book/man-output.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-nmap-07",
@@ -4846,7 +4880,20 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Targeted Port Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct."
+          "rationale": "Targeted Port Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct.",
+          "prerequisites": "Nmap; approval for the specified TCP services and script activity.",
+          "expected_output": "Reports on the listed ports, service-probe results and named output files.",
+          "error_handling": "Unknown versions and absent script findings require independent confirmation.",
+          "alternatives": "For a non-script inventory, compare the approved service list with host configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-port-specification.html",
+            "https://nmap.org/book/man-version-detection.html",
+            "https://nmap.org/book/man-nse.html",
+            "https://nmap.org/book/man-output.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-nmap-10",
@@ -6082,7 +6129,17 @@
             "ldap-identity",
             "transfer"
           ],
-          "rationale": "openssl: Remote TLS observation with distinct protocol context and diagnostic purpose; local certificate inspection separate."
+          "rationale": "openssl: Remote TLS observation with distinct protocol context and diagnostic purpose; local certificate inspection separate.",
+          "prerequisites": "OpenSSL and an approved SMTP service supporting STARTTLS.",
+          "expected_output": "A brief TLS negotiation summary including protocol and cipher when negotiation succeeds.",
+          "error_handling": "A completed handshake does not prove trust; inspect certificate verification diagnostics and account for non-interactive connection closure.",
+          "alternatives": "Use the mail administrator's approved TLS monitoring or configuration evidence.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.openssl.org/3.5/man1/openssl-s_client/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "P13.E01",
@@ -6102,7 +6159,18 @@
           "families": [
             "certificate-diagnostics"
           ],
-          "rationale": "openssl: Remote TLS observation with distinct protocol context and diagnostic purpose; local certificate inspection separate."
+          "rationale": "openssl: Remote TLS observation with distinct protocol context and diagnostic purpose; local certificate inspection separate.",
+          "prerequisites": "OpenSSL, the authorized HTTPS service address and expected server name.",
+          "expected_output": "A brief TLS negotiation summary for the selected server name.",
+          "error_handling": "Certificate errors can be reported without aborting the handshake; successful negotiation does not establish trusted identity.",
+          "alternatives": "Use a normal certificate-validating HTTPS client to confirm trust.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.openssl.org/3.5/man1/openssl-s_client/",
+            "https://curl.se/docs/manpage.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6157,7 +6225,18 @@
           "families": [
             "transfer"
           ],
-          "rationale": "curl (Linux/Windows): Different client and platform for retrieval; server setup, upload and in-memory execution remain separate."
+          "rationale": "curl (Linux/Windows): Different client and platform for retrieval; server setup, upload and in-memory execution remain separate.",
+          "prerequisites": "curl, an authorized file source and a writable local output path.",
+          "expected_output": "The response body is saved to the specified path; this alone does not establish file authenticity.",
+          "error_handling": "HTTP errors can still produce a saved body and zero exit status; code 23 denotes a local write failure.",
+          "alternatives": "For a managed file transfer, use authenticated scp/SFTP and verify the file separately.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://man.openbsd.org/scp"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-scp-05",
@@ -6242,7 +6321,19 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. Command Format"
+          "rationale": "Independent original identity; no equivalence established. Command Format",
+          "prerequisites": "Nmap installed; select an approved host and permitted scan type.",
+          "expected_output": "This is a syntax template, not an executable command with literal placeholders.",
+          "error_handling": "An invalid option or missing target prevents a meaningful scan.",
+          "alternatives": "Use the Nmap reference guide to identify applicable options.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-port-scanning-basics.html",
+            "https://nmap.org/book/man-port-scanning-techniques.html",
+            "https://nmap.org/book/man-port-specification.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6275,7 +6366,18 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. UDP Scan"
+          "rationale": "Independent original identity; no equivalence established. UDP Scan",
+          "prerequisites": "Nmap; raw-packet scan privileges on supported Unix systems.",
+          "expected_output": "UDP port states, potentially including open|filtered.",
+          "error_handling": "No reply may leave a UDP port ambiguous rather than proving it closed.",
+          "alternatives": "Compare with service configuration and authorized server-side observations.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-port-scanning-techniques.html",
+            "https://nmap.org/book/man-port-scanning-basics.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6308,7 +6410,17 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. Host Discovery"
+          "rationale": "Independent original identity; no equivalence established. Host Discovery",
+          "prerequisites": "Nmap and an approved address range.",
+          "expected_output": "Discovery results listing hosts that respond to discovery probes; no port scan.",
+          "error_handling": "No response does not establish that a host is absent.",
+          "alternatives": "Compare with the organization's known asset inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-host-discovery.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9467,7 +9579,17 @@
           "families": [
             "host-inspection"
           ],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Check Sudo Rights"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Check Sudo Rights",
+          "prerequisites": "sudo installed; an authorized local account subject to its configured policy.",
+          "expected_output": "The account's allowed commands on the current host, or a policy denial.",
+          "error_handling": "Authentication and policy denial are distinct; a listing is not evidence that any command was executed.",
+          "alternatives": "Have an administrator review the applicable sudo policy directly.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man8/sudo.8.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9556,7 +9678,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Capture to File"
+          "rationale": "Independent original identity; no equivalence established. Capture to File",
+          "prerequisites": "tcpdump, permission to capture on the selected interface and write access to the output file.",
+          "expected_output": "A packet capture file; stopping the capture yields packet counters.",
+          "error_handling": "Kernel drops indicate capture loss, so the file may not represent all interface traffic.",
+          "alternatives": "Use an existing approved capture file with tcpdump's offline reading mode.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/the-tcpdump-group/tcpdump/blob/master/tcpdump.1.in",
+            "https://man.openbsd.org/tcpdump"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9585,7 +9718,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Filtered Capture"
+          "rationale": "Independent original identity; no equivalence established. Filtered Capture",
+          "prerequisites": "tcpdump, authorized interface access and write access to the capture path.",
+          "expected_output": "A capture limited to packets matching the specified host and port filter.",
+          "error_handling": "An empty capture means no matching packets were recorded, not necessarily that no traffic existed.",
+          "alternatives": "Review an approved existing capture using a matching display or capture filter.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/the-tcpdump-group/tcpdump/blob/master/tcpdump.1.in",
+            "https://man.openbsd.org/tcpdump"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9644,7 +9788,17 @@
           "families": [
             "certificate-diagnostics"
           ],
-          "rationale": "Independent original identity; no equivalence established. SSH with Private Key"
+          "rationale": "Independent original identity; no equivalence established. SSH with Private Key",
+          "prerequisites": "OpenSSH client, an authorized account and its valid private key; verify the server's host identity.",
+          "expected_output": "An authenticated remote login session if access is accepted.",
+          "error_handling": "Exit 255 denotes an SSH error; inspect the diagnostic and stop on an unexpected host-key change.",
+          "alternatives": "Use the administrator-approved SSH authentication method.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man.openbsd.org/ssh"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10051,7 +10205,19 @@
           "families": [
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Python HTTP Server"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Python HTTP Server",
+          "prerequisites": "Python 3, a non-sensitive lab directory and permission to bind the requested port.",
+          "expected_output": "An HTTP server serving files relative to the current directory; not a production service.",
+          "error_handling": "A bind failure can mean the port is occupied or permission is denied; the bind address does not authenticate clients.",
+          "alternatives": "For authorized authenticated file transfer, use OpenSSH scp/SFTP.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.python.org/3.14/library/http.server.html",
+            "https://man7.org/linux/man-pages/man2/bind.2.html",
+            "https://man.openbsd.org/scp"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10117,7 +10283,13 @@
           "families": [
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. ⭐ PowerShell In-Memory"
+          "rationale": "Independent original identity; no equivalence established. ⭐ PowerShell In-Memory",
+          "warning_flag": "⚠️ Deprecation Note: System.Net.WebClient is obsolete in .NET 6+ (SYSLIB0014); this is not a blanket removal from Windows PowerShell. HttpClient is Microsoft's supported .NET networking replacement.",
+          "enrichment_status": "warning_only",
+          "enrichment_sources": [
+            "https://learn.microsoft.com/en-us/dotnet/core/compatibility/networking/6.0/webrequest-deprecated"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10234,7 +10406,13 @@
           "favorite": true,
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Run WinPEAS"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Run WinPEAS",
+          "warning_flag": "⚠️ Deprecation Note: System.Net.WebClient is obsolete in .NET 6+ (SYSLIB0014); older .NET Framework compatibility differs. Microsoft recommends HttpClient for maintained .NET networking code.",
+          "enrichment_status": "warning_only",
+          "enrichment_sources": [
+            "https://learn.microsoft.com/en-us/dotnet/core/compatibility/networking/6.0/webrequest-deprecated"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10267,7 +10445,14 @@
           "families": [
             "host-inspection"
           ],
-          "rationale": "Independent original identity; no equivalence established. Windows Manual Checks"
+          "rationale": "Independent original identity; no equivalence established. Windows Manual Checks",
+          "warning_flag": "⚠️ Deprecation Note: WMIC is deprecated since Windows 10 21H1; Microsoft documents its removal from current Windows releases. Use supported PowerShell CIM/WMI management for legitimate administrative inventory.",
+          "enrichment_status": "warning_only",
+          "enrichment_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wmic",
+            "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13840,7 +14025,17 @@
           "families": [
             "api-schema-wordlists"
           ],
-          "rationale": "Independent original identity; no equivalence established. jq operation inventory"
+          "rationale": "Independent original identity; no equivalence established. jq operation inventory",
+          "prerequisites": "jq and a locally saved, valid JSON OpenAPI document containing a paths object.",
+          "expected_output": "One method/path pair per matching selected operation; unlisted HTTP methods are omitted.",
+          "error_handling": "Malformed JSON or unexpected paths types cause parsing/filter errors; an empty list is not proof that the API has no routes.",
+          "alternatives": "Inspect the local schema as formatted JSON using jq's identity filter.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://jqlang.org/manual/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15454,7 +15649,17 @@
             "nmap-service-discovery",
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. nmap check"
+          "rationale": "Independent original identity; no equivalence established. nmap check",
+          "prerequisites": "Nmap with its installed NSE script metadata.",
+          "expected_output": "Local script help information, not a service scan or vulnerability result.",
+          "error_handling": "If the script is absent, help output cannot establish that the target is affected.",
+          "alternatives": "Read the relevant installed script documentation without executing it.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-nse.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -16283,7 +16488,17 @@
           "href": "sources.html#P08.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. AWS_PROFILE identity example"
+          "rationale": "Independent original identity; no equivalence established. AWS_PROFILE identity example",
+          "prerequisites": "AWS CLI, a valid user-authorized configured profile and a writable output path.",
+          "expected_output": "Identity details including account, ARN and user identifier in the saved response.",
+          "error_handling": "An identity response does not demonstrate permissions for other AWS operations; a failed request does not establish identity.",
+          "alternatives": "Review the configured account and role through the organization's approved IAM console.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17603,7 +17818,17 @@
           "families": [
             "certificate-diagnostics"
           ],
-          "rationale": "Independent original identity; no equivalence established. openssl certificate inspection"
+          "rationale": "Independent original identity; no equivalence established. openssl certificate inspection",
+          "prerequisites": "OpenSSL and a readable local PEM certificate.",
+          "expected_output": "Subject, issuer and certificate validity dates; no certificate body is printed.",
+          "error_handling": "A missing or unreadable certificate or incorrect input format prevents inspection; displayed dates do not establish trust.",
+          "alternatives": "Use the certificate's full textual inspection for additional fields.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.openssl.org/3.5/man1/openssl-x509/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -19226,5 +19451,13 @@
         }
       ]
     }
-  ]
+  ],
+  "phase5": {
+    "version": 1,
+    "status": "in_progress",
+    "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
+    "reviewed_cards": 19,
+    "warning_only_cards": 3,
+    "total_cards": 388
+  }
 }
