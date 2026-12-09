@@ -5,7 +5,7 @@ const read=p=>readFileSync(p,'utf8'),b=assemble(read);
 assert.equal(Object.keys(b.favoriteValues).length,140);
 for(const f of b.favorites)assert.deepEqual(b.favoriteValues[f.cardId],{cmd:f.cmd,desc:f.desc,label:f.label});
 const root=b.pages.get('index.html');
-assert(root.includes('495</strong> indexed records'));
+assert(root.includes(b.entries.length+'</strong> indexed records'));
 assert.equal((root.match(/class="catalog-group"/g)||[]).length,b.manifest.sections.reduce((a,s)=>a.add(s.category),new Set()).size);
 for(const [path,html] of b.pages)if(path.endsWith('.html'))for(const id of ['starfield','theme-toggle','search-clear','back-to-top','main-content'])assert(html.includes('id="'+id+'"'),path+': '+id);
 assert.equal((root.match(/class="cmd-card"/g)||[]).length,0);

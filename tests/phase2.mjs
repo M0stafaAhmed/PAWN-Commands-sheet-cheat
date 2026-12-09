@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {assemble} from '../site/model.mjs';
 const read=p=>readFileSync(p,'utf8');
 const b=assemble(read),root=b.pages.get('index.html');
-assert.equal(b.entries.length,495);
+assert.equal(b.entries.filter(e=>!e.id.startsWith('CANON-')).length,495);
 assert.equal(b.manifest.sections.filter(s=>s.module).length,34);
 assert.equal(b.pages.size,37);
 assert.equal(b.manifest.sections.reduce((n,s)=>n+s.cards.length,0),141);
