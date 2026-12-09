@@ -1,0 +1,2684 @@
+{
+  "repository": "M0stafaAhmed/Codex-Projects",
+  "source": "Phase 1 integration map; locator-only until Phase 4",
+  "groups": [
+    {
+      "id": "R00",
+      "title": "Session variables and bounded HTTP",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 5,
+      "end": 34,
+      "children": [
+        {
+          "id": "R00.E01",
+          "label": "umask",
+          "start": 9,
+          "end": 9,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E02",
+          "label": "DOMAIN variable",
+          "start": 10,
+          "end": 10,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E03",
+          "label": "BASE variable",
+          "start": 11,
+          "end": 11,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E04",
+          "label": "IP variable",
+          "start": 12,
+          "end": 12,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E05",
+          "label": "OUT variable",
+          "start": 13,
+          "end": 13,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E06",
+          "label": "RPS variable",
+          "start": 14,
+          "end": 14,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E07",
+          "label": "HTTP_BUDGET variable",
+          "start": 15,
+          "end": 15,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E08",
+          "label": "HTTP_PAUSE variable",
+          "start": 16,
+          "end": 16,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E09",
+          "label": "BH_SENT variable",
+          "start": 17,
+          "end": 17,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E10",
+          "label": "mkdir workspace",
+          "start": 18,
+          "end": 18,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E11",
+          "label": "bh_curl compound wrapper",
+          "start": 19,
+          "end": 29,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R00.E12",
+          "label": "wrapper and privacy contract",
+          "start": 32,
+          "end": 33,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "R01",
+      "title": "Passive names",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 35,
+      "end": 43,
+      "children": [
+        {
+          "id": "R01.E01",
+          "label": "subfinder",
+          "start": 39,
+          "end": 39,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R01.E02",
+          "label": "assetfinder",
+          "start": 40,
+          "end": 40,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R01.E03",
+          "label": "cat aggregation",
+          "start": 41,
+          "end": 41,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R02",
+      "title": "Certificate history",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 44,
+      "end": 52,
+      "children": [
+        {
+          "id": "R02.E01",
+          "label": "CT request",
+          "start": 48,
+          "end": 49,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R02.E02",
+          "label": "jq parsing",
+          "start": 50,
+          "end": 50,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R03",
+      "title": "DNS and approved reverse lookup",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 53,
+      "end": 65,
+      "children": [
+        {
+          "id": "R03.E01",
+          "label": "dig lookup",
+          "start": 57,
+          "end": 57,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R03.E02",
+          "label": "dig lookup",
+          "start": 58,
+          "end": 58,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R03.E03",
+          "label": "dig lookup",
+          "start": 59,
+          "end": 59,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R03.E04",
+          "label": "dig lookup",
+          "start": 60,
+          "end": 60,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R03.E05",
+          "label": "hakrevdns",
+          "start": 61,
+          "end": 61,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R03.E06",
+          "label": "alternate tool note",
+          "start": 64,
+          "end": 64,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R04",
+      "title": "Scope filter before active work",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 66,
+      "end": 80,
+      "children": [
+        {
+          "id": "R04.E01",
+          "label": "scope JSON fixture",
+          "start": 70,
+          "end": 70,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R04.E02",
+          "label": "scope_filter.py invocation",
+          "start": 74,
+          "end": 76,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "R04.E03",
+          "label": "human scope gate",
+          "start": 79,
+          "end": 79,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "R05",
+      "title": "HTTP inventory",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 81,
+      "end": 92,
+      "children": [
+        {
+          "id": "R05.E01",
+          "label": "httpx",
+          "start": 85,
+          "end": 86,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R05.E02",
+          "label": "jq",
+          "start": 87,
+          "end": 87,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R05.E03",
+          "label": "output filtering and protocol restrictions",
+          "start": 90,
+          "end": 91,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R06",
+      "title": "Historical URLs",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 93,
+      "end": 104,
+      "children": [
+        {
+          "id": "R06.E01",
+          "label": "waymore",
+          "start": 97,
+          "end": 97,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R06.E02",
+          "label": "printf alternative",
+          "start": 98,
+          "end": 98,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R06.E03",
+          "label": "printf alternative",
+          "start": 99,
+          "end": 99,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R06.E04",
+          "label": "sort",
+          "start": 100,
+          "end": 100,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R06.E05",
+          "label": "provider selection note",
+          "start": 103,
+          "end": 103,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R07",
+      "title": "Scoped crawl",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 105,
+      "end": 116,
+      "children": [
+        {
+          "id": "R07.E01",
+          "label": "gospider",
+          "start": 109,
+          "end": 109,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R07.E02",
+          "label": "CRAWL_SCOPE_RE variable",
+          "start": 110,
+          "end": 110,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R07.E03",
+          "label": "katana",
+          "start": 111,
+          "end": 112,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R07.E04",
+          "label": "crawler review contract",
+          "start": 115,
+          "end": 115,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R08",
+      "title": "Hidden parameters",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 117,
+      "end": 126,
+      "children": [
+        {
+          "id": "R08.E01",
+          "label": "arjun",
+          "start": 121,
+          "end": 121,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R08.E02",
+          "label": "paramspider",
+          "start": 122,
+          "end": 122,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R08.E03",
+          "label": "method and pacing review",
+          "start": 125,
+          "end": 125,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R09",
+      "title": "Local script triage",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 127,
+      "end": 140,
+      "children": [
+        {
+          "id": "R09.E01",
+          "label": "approved script retrieval",
+          "start": 131,
+          "end": 131,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R09.E02",
+          "label": "rg search",
+          "start": 132,
+          "end": 132,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R09.E03",
+          "label": "rg search",
+          "start": 133,
+          "end": 133,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R09.E04",
+          "label": "linkfinder.py",
+          "start": 134,
+          "end": 134,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R09.E05",
+          "label": "SecretFinder.py",
+          "start": 135,
+          "end": 135,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R09.E06",
+          "label": "jsluice",
+          "start": 136,
+          "end": 136,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R09.E07",
+          "label": "remote-fetch alternative note",
+          "start": 139,
+          "end": 139,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R10",
+      "title": "Narrow path/vhost discovery",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 141,
+      "end": 153,
+      "children": [
+        {
+          "id": "R10.E01",
+          "label": "baseline request",
+          "start": 145,
+          "end": 145,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R10.E02",
+          "label": "ffuf path",
+          "start": 146,
+          "end": 147,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R10.E03",
+          "label": "ffuf vhost",
+          "start": 148,
+          "end": 149,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R10.E04",
+          "label": "vhost scope note",
+          "start": 152,
+          "end": 152,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "ffuf gobuster feroxbuster",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R11",
+      "title": "Reviewed scanner selection",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 154,
+      "end": 162,
+      "children": [
+        {
+          "id": "R11.E01",
+          "label": "nuclei list/review",
+          "start": 158,
+          "end": 158,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R11.E02",
+          "label": "nuclei bounded invocation",
+          "start": 159,
+          "end": 160,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R12",
+      "title": "Takeover leads",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 163,
+      "end": 174,
+      "children": [
+        {
+          "id": "R12.E01",
+          "label": "dig",
+          "start": 167,
+          "end": 167,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R12.E02",
+          "label": "HTTP observation",
+          "start": 168,
+          "end": 168,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R12.E03",
+          "label": "subzy",
+          "start": 169,
+          "end": 169,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R12.E04",
+          "label": "subjack",
+          "start": 170,
+          "end": 170,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R12.E05",
+          "label": "claimability caveat",
+          "start": 173,
+          "end": 173,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R13",
+      "title": "Search templates",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 175,
+      "end": 194,
+      "children": [
+        {
+          "id": "R13.E01",
+          "label": "Shodan query 1",
+          "start": 179,
+          "end": 179,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R13.E02",
+          "label": "Shodan query 2",
+          "start": 180,
+          "end": 180,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R13.E03",
+          "label": "Shodan query 3",
+          "start": 181,
+          "end": 181,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R13.E04",
+          "label": "GitHub query 1",
+          "start": 182,
+          "end": 182,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R13.E05",
+          "label": "GitHub query 2",
+          "start": 183,
+          "end": 183,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R13.E06",
+          "label": "Google query 1",
+          "start": 184,
+          "end": 184,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R13.E07",
+          "label": "Google query 2",
+          "start": 185,
+          "end": 185,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R13.E08",
+          "label": "shodan CLI",
+          "start": 189,
+          "end": 189,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R13.E09",
+          "label": "httpx",
+          "start": 190,
+          "end": 190,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R13.E10",
+          "label": "provider alternatives",
+          "start": 193,
+          "end": 193,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R14",
+      "title": "Narrow service discovery",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 195,
+      "end": 202,
+      "children": [
+        {
+          "id": "R14.E01",
+          "label": "nmap selected-service baseline",
+          "start": 199,
+          "end": 200,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "nmap network discovery",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "R15",
+      "title": "Large-range alternative: explicit permission required",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-recon.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "abb284739a49609f92d7ec01ec8c3464a5578d97",
+      "start": 203,
+      "end": 213,
+      "children": [
+        {
+          "id": "R15.E01",
+          "label": "masscan example",
+          "start": 207,
+          "end": 208,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "R15.E02",
+          "label": "primary references (file-level)",
+          "start": 211,
+          "end": 211,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "nmap masscan service discovery",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W01",
+      "title": "Preserve baseline and one-variable control",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 5,
+      "end": 22,
+      "children": [
+        {
+          "id": "W01.E01",
+          "label": "private config example",
+          "start": 9,
+          "end": 10,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W01.E02",
+          "label": "baseline request",
+          "start": 14,
+          "end": 15,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W01.E03",
+          "label": "one-variable request",
+          "start": 16,
+          "end": 17,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W01.E04",
+          "label": "diff",
+          "start": 18,
+          "end": 18,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W01.E05",
+          "label": "state comparison",
+          "start": 21,
+          "end": 21,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "burp curl",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W02",
+      "title": "Controlled IDOR",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 23,
+      "end": 34,
+      "children": [
+        {
+          "id": "W02.E01",
+          "label": "OBJECT variable",
+          "start": 27,
+          "end": 27,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W02.E02",
+          "label": "owner request",
+          "start": 28,
+          "end": 28,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W02.E03",
+          "label": "other-account request",
+          "start": 29,
+          "end": 29,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W02.E04",
+          "label": "third control request",
+          "start": 30,
+          "end": 30,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W02.E05",
+          "label": "revocation/session note",
+          "start": 33,
+          "end": 33,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W03",
+      "title": "Method handling",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 35,
+      "end": 53,
+      "children": [
+        {
+          "id": "W03.E01",
+          "label": "method discovery request",
+          "start": 39,
+          "end": 39,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W03.E02",
+          "label": "method comparison",
+          "start": 40,
+          "end": 40,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W03.E03",
+          "label": "HTTP request fixture",
+          "start": 44,
+          "end": 49,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W03.E04",
+          "label": "persisted state check",
+          "start": 52,
+          "end": 52,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W04",
+      "title": "Duplicate keys, type and encoding controls",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 54,
+      "end": 73,
+      "children": [
+        {
+          "id": "W04.E01",
+          "label": "JSON fixture 1",
+          "start": 58,
+          "end": 58,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W04.E02",
+          "label": "JSON fixture 2",
+          "start": 61,
+          "end": 61,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W04.E03",
+          "label": "JSON fixture 3",
+          "start": 64,
+          "end": 64,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W04.E04",
+          "label": "HTTP form fixture",
+          "start": 67,
+          "end": 71,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W05",
+      "title": "Parameter-local SQL testing",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 74,
+      "end": 84,
+      "children": [
+        {
+          "id": "W05.E01",
+          "label": "parameter-local sqlmap template",
+          "start": 78,
+          "end": 80,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W05.E02",
+          "label": "paired controls",
+          "start": 83,
+          "end": 83,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "sqlmap SQL injection",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W06",
+      "title": "Expression/command boundary probes",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 85,
+      "end": 102,
+      "children": [
+        {
+          "id": "W06.E01",
+          "label": "literal control",
+          "start": 89,
+          "end": 89,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W06.E02",
+          "label": "template expression",
+          "start": 90,
+          "end": 90,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W06.E03",
+          "label": "alternative expression",
+          "start": 91,
+          "end": 91,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W06.E04",
+          "label": "expected result",
+          "start": 92,
+          "end": 92,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W06.E05",
+          "label": "shell-specific proof",
+          "start": 98,
+          "end": 98,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "W06.E06",
+          "label": "source tracing note",
+          "start": 101,
+          "end": 101,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W07",
+      "title": "URL-fetch and callback check",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 103,
+      "end": 113,
+      "children": [
+        {
+          "id": "W07.E01",
+          "label": "CALLBACK variable",
+          "start": 107,
+          "end": 107,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W07.E02",
+          "label": "URL-fetch request",
+          "start": 108,
+          "end": 109,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W07.E03",
+          "label": "callback correlation note",
+          "start": 112,
+          "end": 112,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W08",
+      "title": "GraphQL minimal schema discovery",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 114,
+      "end": 128,
+      "children": [
+        {
+          "id": "W08.E01",
+          "label": "minimal query request",
+          "start": 118,
+          "end": 120,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W08.E02",
+          "label": "schema request",
+          "start": 121,
+          "end": 124,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W08.E03",
+          "label": "controlled resolver comparison",
+          "start": 127,
+          "end": 127,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W09",
+      "title": "OpenAPI capture and local operation inventory",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 129,
+      "end": 140,
+      "children": [
+        {
+          "id": "W09.E01",
+          "label": "schema retrieval",
+          "start": 133,
+          "end": 133,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W09.E02",
+          "label": "jq operation inventory",
+          "start": 134,
+          "end": 134,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W09.E03",
+          "label": "kr example",
+          "start": 135,
+          "end": 135,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "W09.E04",
+          "label": "sj example",
+          "start": 136,
+          "end": 136,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W09.E05",
+          "label": "wordlist method review",
+          "start": 139,
+          "end": 139,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W10",
+      "title": "CORS header triage",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 141,
+      "end": 150,
+      "children": [
+        {
+          "id": "W10.E01",
+          "label": "origin header control",
+          "start": 145,
+          "end": 146,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W10.E02",
+          "label": "preflight comparison",
+          "start": 147,
+          "end": 148,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W11",
+      "title": "Redirect destination",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 151,
+      "end": 158,
+      "children": [
+        {
+          "id": "W11.E01",
+          "label": "redirect request",
+          "start": 155,
+          "end": 156,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W12",
+      "title": "One cache-key comparison",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 159,
+      "end": 170,
+      "children": [
+        {
+          "id": "W12.E01",
+          "label": "CACHE_KEY variable",
+          "start": 163,
+          "end": 163,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W12.E02",
+          "label": "baseline request",
+          "start": 164,
+          "end": 164,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W12.E03",
+          "label": "comparison request",
+          "start": 165,
+          "end": 166,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W12.E04",
+          "label": "impact and cleanup caveat",
+          "start": 169,
+          "end": 169,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W13",
+      "title": "Safe upload fixture",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 171,
+      "end": 181,
+      "children": [
+        {
+          "id": "W13.E01",
+          "label": "inert fixture creation",
+          "start": 175,
+          "end": 175,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W13.E02",
+          "label": "upload request",
+          "start": 176,
+          "end": 177,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W13.E03",
+          "label": "controlled filename/MIME note",
+          "start": 180,
+          "end": 180,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W14",
+      "title": "Path and route normalization comparison",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 182,
+      "end": 191,
+      "children": [
+        {
+          "id": "W14.E01",
+          "label": "baseline route request",
+          "start": 186,
+          "end": 186,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W14.E02",
+          "label": "normalization variant",
+          "start": 187,
+          "end": 187,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W14.E03",
+          "label": "protected-state oracle",
+          "start": 190,
+          "end": 190,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W15",
+      "title": "Response splitting triage",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 192,
+      "end": 199,
+      "children": [
+        {
+          "id": "W15.E01",
+          "label": "response header probe",
+          "start": 196,
+          "end": 197,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "W16",
+      "title": "Bounded race preparation",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 200,
+      "end": 202,
+      "children": [
+        {
+          "id": "W16.E01",
+          "label": "grouped-request procedure and limits",
+          "start": 201,
+          "end": 201,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "burp",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "W17",
+      "title": "JWT local inspection",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 203,
+      "end": 220,
+      "children": [
+        {
+          "id": "W17.E01",
+          "label": "local decoder heredoc",
+          "start": 207,
+          "end": 216,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W17.E02",
+          "label": "verification and privacy caveat",
+          "start": 219,
+          "end": 219,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "W18",
+      "title": "Minimal XSS marker",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-web.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "7c3a541a2355b05d14304e7bd4591e32a1107dfa",
+      "start": 221,
+      "end": 232,
+      "children": [
+        {
+          "id": "W18.E01",
+          "label": "HTML marker",
+          "start": 225,
+          "end": 225,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W18.E02",
+          "label": "context/CSP and blind-marker note",
+          "start": 228,
+          "end": 228,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "W18.E03",
+          "label": "primary references (file-level)",
+          "start": 230,
+          "end": 230,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P01",
+      "title": "WordPress inventory",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 5,
+      "end": 14,
+      "children": [
+        {
+          "id": "P01.E01",
+          "label": "wpscan",
+          "start": 9,
+          "end": 10,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P01.E02",
+          "label": "enumeration and credential caveat",
+          "start": 13,
+          "end": 13,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P02",
+      "title": "Joomla/Drupal scanner entry points",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 15,
+      "end": 24,
+      "children": [
+        {
+          "id": "P02.E01",
+          "label": "droopescan Joomla",
+          "start": 19,
+          "end": 19,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P02.E02",
+          "label": "droopescan Drupal",
+          "start": 20,
+          "end": 20,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P02.E03",
+          "label": "installed help review",
+          "start": 23,
+          "end": 23,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P03",
+      "title": "Product-specific single-request triage",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 25,
+      "end": 45,
+      "children": [
+        {
+          "id": "P03.E01",
+          "label": "Tomcat example",
+          "start": 29,
+          "end": 29,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E02",
+          "label": "Jenkins example",
+          "start": 30,
+          "end": 30,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E03",
+          "label": "Jira example",
+          "start": 31,
+          "end": 31,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E04",
+          "label": "Elasticsearch example",
+          "start": 32,
+          "end": 32,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E05",
+          "label": "Splunk example",
+          "start": 33,
+          "end": 33,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E06",
+          "label": "AEM example",
+          "start": 34,
+          "end": 34,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E07",
+          "label": "Mura example",
+          "start": 35,
+          "end": 35,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E08",
+          "label": "phpBB example",
+          "start": 36,
+          "end": 36,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E09",
+          "label": "PRODUCT_PATH variable",
+          "start": 40,
+          "end": 40,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E10",
+          "label": "one request",
+          "start": 41,
+          "end": 41,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P03.E11",
+          "label": "access comparison",
+          "start": 44,
+          "end": 44,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P04",
+      "title": "IIS diagnostics and short names",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 46,
+      "end": 56,
+      "children": [
+        {
+          "id": "P04.E01",
+          "label": "shortscan help",
+          "start": 50,
+          "end": 50,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P04.E02",
+          "label": "nmap check",
+          "start": 51,
+          "end": 51,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P04.E03",
+          "label": "HTTP observation",
+          "start": 52,
+          "end": 52,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P04.E04",
+          "label": "applicability note",
+          "start": 55,
+          "end": 55,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "nmap IIS shortscan",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P05",
+      "title": "S3 known-object permission",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 57,
+      "end": 66,
+      "children": [
+        {
+          "id": "P05.E01",
+          "label": "BUCKET variable",
+          "start": 61,
+          "end": 61,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P05.E02",
+          "label": "KEY variable",
+          "start": 62,
+          "end": 62,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P05.E03",
+          "label": "head-object example",
+          "start": 63,
+          "end": 64,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P06",
+      "title": "S3 bounded listing and version metadata",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 67,
+      "end": 80,
+      "children": [
+        {
+          "id": "P06.E01",
+          "label": "bounded list",
+          "start": 71,
+          "end": 73,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P06.E02",
+          "label": "list-object-versions",
+          "start": 74,
+          "end": 76,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P06.E03",
+          "label": "version-specific metadata note",
+          "start": 79,
+          "end": 79,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P07",
+      "title": "S3 write permission: separately authorized",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 81,
+      "end": 136,
+      "children": [
+        {
+          "id": "P07.E01",
+          "label": "S3_CLEANUP_MODE",
+          "start": 85,
+          "end": 85,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E02",
+          "label": "PROOF_ID",
+          "start": 86,
+          "end": 86,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E03",
+          "label": "KEY",
+          "start": 87,
+          "end": 87,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E04",
+          "label": "CREATED",
+          "start": 88,
+          "end": 88,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E05",
+          "label": "compound write/receipt/cleanup script",
+          "start": 89,
+          "end": 132,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E06",
+          "label": "AWS write invocation (nested)",
+          "start": 90,
+          "end": 92,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E07",
+          "label": "Python receipt-processing heredoc (nested)",
+          "start": 94,
+          "end": 116,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E08",
+          "label": "IFS/read step (nested)",
+          "start": 117,
+          "end": 117,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E09",
+          "label": "versioned cleanup invocation (nested)",
+          "start": 119,
+          "end": 120,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E10",
+          "label": "conditional unversioned cleanup invocation (nested)",
+          "start": 122,
+          "end": 123,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E11",
+          "label": "diagnostic (nested)",
+          "start": 125,
+          "end": 125,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E12",
+          "label": "diagnostic (nested)",
+          "start": 128,
+          "end": 128,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E13",
+          "label": "diagnostic (nested)",
+          "start": 131,
+          "end": 131,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "P07.E14",
+          "label": "reconciliation contract",
+          "start": 135,
+          "end": 135,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "P08",
+      "title": "User-supplied AWS identity",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 137,
+      "end": 146,
+      "children": [
+        {
+          "id": "P08.E01",
+          "label": "AWS_PROFILE identity example",
+          "start": 141,
+          "end": 142,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P08.E02",
+          "label": "enumerate-iam review note",
+          "start": 145,
+          "end": 145,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P09",
+      "title": "Google Cloud and Firebase known-object reads",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 147,
+      "end": 158,
+      "children": [
+        {
+          "id": "P09.E01",
+          "label": "gcloud object check",
+          "start": 151,
+          "end": 152,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P09.E02",
+          "label": "HTTP object check",
+          "start": 153,
+          "end": 154,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P09.E03",
+          "label": "identity caveat",
+          "start": 157,
+          "end": 157,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P10",
+      "title": "Service-protocol checks",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 159,
+      "end": 169,
+      "children": [
+        {
+          "id": "P10.E01",
+          "label": "showmount",
+          "start": 163,
+          "end": 163,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P10.E02",
+          "label": "rsync",
+          "start": 164,
+          "end": 164,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P10.E03",
+          "label": "openssl",
+          "start": 165,
+          "end": 165,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P10.E04",
+          "label": "protocol and scope note",
+          "start": 168,
+          "end": 168,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "netcat tcpdump impacket socat",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P11",
+      "title": "EXIF and hidden-data review",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 170,
+      "end": 181,
+      "children": [
+        {
+          "id": "P11.E01",
+          "label": "exiftool original",
+          "start": 174,
+          "end": 174,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "P11.E02",
+          "label": "exiftool transformed",
+          "start": 175,
+          "end": 175,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "P11.E03",
+          "label": "diff",
+          "start": 176,
+          "end": 176,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "P11.E04",
+          "label": "steghide",
+          "start": 177,
+          "end": 177,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "P11.E05",
+          "label": "private metadata note",
+          "start": 180,
+          "end": 180,
+          "provenanceClassification": "PUBLIC"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "PUBLIC"
+    },
+    {
+      "id": "P12",
+      "title": "Static application artifacts",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 182,
+      "end": 194,
+      "children": [
+        {
+          "id": "P12.E01",
+          "label": "apktool",
+          "start": 186,
+          "end": 186,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P12.E02",
+          "label": "jadx",
+          "start": 187,
+          "end": 187,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P12.E03",
+          "label": "rg",
+          "start": 188,
+          "end": 188,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P12.E04",
+          "label": "ilspycmd",
+          "start": 189,
+          "end": 189,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P12.E05",
+          "label": "devskim",
+          "start": 190,
+          "end": 190,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "P12.E06",
+          "label": "alternatives and reachability caveat",
+          "start": 193,
+          "end": 193,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "P13",
+      "title": "TLS troubleshooting without global downgrades",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-platform.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "c1b9450827acb39cf85562e9c9bfa1ea3346aa70",
+      "start": 195,
+      "end": 208,
+      "children": [
+        {
+          "id": "P13.E01",
+          "label": "openssl",
+          "start": 199,
+          "end": 199,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "P13.E02",
+          "label": "HTTP diagnostic",
+          "start": 200,
+          "end": 201,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "P13.E03",
+          "label": "trust troubleshooting note",
+          "start": 204,
+          "end": 204,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "P13.E04",
+          "label": "primary references (file-level)",
+          "start": 206,
+          "end": 206,
+          "provenanceClassification": "PUBLIC"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "PUBLIC"
+    },
+    {
+      "id": "T01",
+      "title": "GraphQL fingerprint",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 5,
+      "end": 13,
+      "children": [
+        {
+          "id": "T01.E01",
+          "label": "graphw00f main.py",
+          "start": 9,
+          "end": 9,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T01.E02",
+          "label": "local visualization note",
+          "start": 12,
+          "end": 12,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "T02",
+      "title": "Focused content discovery alternative",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 14,
+      "end": 21,
+      "children": [
+        {
+          "id": "T02.E01",
+          "label": "dirsearch template",
+          "start": 18,
+          "end": 19,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "T03",
+      "title": "Prototype behavior",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 22,
+      "end": 40,
+      "children": [
+        {
+          "id": "T03.E01",
+          "label": "page-fetch example",
+          "start": 26,
+          "end": 26,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T03.E02",
+          "label": "DevTools observation fixture",
+          "start": 32,
+          "end": 36,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T03.E03",
+          "label": "isolated profile note",
+          "start": 39,
+          "end": 39,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "T04",
+      "title": "Dedicated template-injection tool",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 41,
+      "end": 47,
+      "children": [
+        {
+          "id": "T04.E01",
+          "label": "tplmap invocation",
+          "start": 45,
+          "end": 45,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "T05",
+      "title": "Dedicated XSS tool",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 48,
+      "end": 56,
+      "children": [
+        {
+          "id": "T05.E01",
+          "label": "xsstrike.py invocation",
+          "start": 52,
+          "end": 52,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T05.E02",
+          "label": "alternative tool note",
+          "start": 55,
+          "end": 55,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "T06",
+      "title": "Isolated request-desynchronization tool",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 57,
+      "end": 65,
+      "children": [
+        {
+          "id": "T06.E01",
+          "label": "smuggler invocation",
+          "start": 61,
+          "end": 61,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "T06.E02",
+          "label": "correlation and alternative note",
+          "start": 64,
+          "end": 64,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "T07",
+      "title": "Local certificate inspection",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 66,
+      "end": 72,
+      "children": [
+        {
+          "id": "T07.E01",
+          "label": "openssl certificate inspection",
+          "start": 70,
+          "end": 70,
+          "provenanceClassification": "PUBLIC"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "PUBLIC"
+    },
+    {
+      "id": "T08",
+      "title": "Offline JWT secret assessment",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 73,
+      "end": 75,
+      "children": [
+        {
+          "id": "T08.E01",
+          "label": "authorized offline procedure",
+          "start": 74,
+          "end": 74,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "hashcat john JWT",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "T09",
+      "title": "Controlled network authentication",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 76,
+      "end": 85,
+      "children": [
+        {
+          "id": "T09.E01",
+          "label": "hydra template",
+          "start": 80,
+          "end": 81,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "T09.E02",
+          "label": "attempt ceiling/protocol note",
+          "start": 84,
+          "end": 84,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "hydra netexec nxc crackmapexec password authentication hashcat",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "T10",
+      "title": "Framework-assisted module review",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 86,
+      "end": 96,
+      "children": [
+        {
+          "id": "T10.E01",
+          "label": "msfconsole",
+          "start": 90,
+          "end": 90,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T10.E02",
+          "label": "info",
+          "start": 91,
+          "end": 91,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T10.E03",
+          "label": "show",
+          "start": 92,
+          "end": 92,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T10.E04",
+          "label": "module/tool review note",
+          "start": 95,
+          "end": 95,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "metasploit msfconsole",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "T11",
+      "title": "DNS enumeration alternate",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 97,
+      "end": 104,
+      "children": [
+        {
+          "id": "T11.E01",
+          "label": "dnscan help",
+          "start": 101,
+          "end": 101,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T11.E02",
+          "label": "amass example",
+          "start": 102,
+          "end": 102,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "T12",
+      "title": "Approved LDAP read",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 105,
+      "end": 114,
+      "children": [
+        {
+          "id": "T12.E01",
+          "label": "LDAP read",
+          "start": 109,
+          "end": 110,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T12.E02",
+          "label": "TLS/authorized bind note",
+          "start": 113,
+          "end": 113,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "ldapsearch",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "T13",
+      "title": "HTTP content negotiation",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 115,
+      "end": 122,
+      "children": [
+        {
+          "id": "T13.E01",
+          "label": "content negotiation request",
+          "start": 119,
+          "end": 120,
+          "provenanceClassification": "PUBLIC"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "PUBLIC"
+    },
+    {
+      "id": "T14",
+      "title": "Inert XML processing",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 123,
+      "end": 130,
+      "children": [
+        {
+          "id": "T14.E01",
+          "label": "XML document fixture",
+          "start": 127,
+          "end": 128,
+          "provenanceClassification": "PUBLIC"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "PUBLIC"
+    },
+    {
+      "id": "T15",
+      "title": "API wordlist execution",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 131,
+      "end": 140,
+      "children": [
+        {
+          "id": "T15.E01",
+          "label": "kr command 1",
+          "start": 135,
+          "end": 135,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "T15.E02",
+          "label": "kr command 2",
+          "start": 136,
+          "end": 136,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "T15.E03",
+          "label": "withdrawal note",
+          "start": 132,
+          "end": 132,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "T15.E04",
+          "label": "compatibility and external ceiling note",
+          "start": 139,
+          "end": 139,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "T16",
+      "title": "Low-concurrency takeover candidates",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 141,
+      "end": 148,
+      "children": [
+        {
+          "id": "T16.E01",
+          "label": "subzy",
+          "start": 145,
+          "end": 145,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "T16.E02",
+          "label": "subjack",
+          "start": 146,
+          "end": 146,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "T17",
+      "title": "Targeted DNS wordlist",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 149,
+      "end": 155,
+      "children": [
+        {
+          "id": "T17.E01",
+          "label": "dnscan wordlist example",
+          "start": 153,
+          "end": 153,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "T18",
+      "title": "Staging-only resource-boundary observation",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/commands-specialized.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "048bd59835a323581b4668c0441e289a462e5fdc",
+      "start": 156,
+      "end": 167,
+      "children": [
+        {
+          "id": "T18.E01",
+          "label": "bounded resource request",
+          "start": 160,
+          "end": 162,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "T18.E02",
+          "label": "primary references (file-level)",
+          "start": 165,
+          "end": 165,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "B01",
+      "title": "Burp workspace",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/proxy-playbook.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "5977632740a080d2d6d3191a2eb40fe7a2c036d2",
+      "start": 3,
+      "end": 9,
+      "children": [
+        {
+          "id": "B01.E01",
+          "label": "project and profile setup",
+          "start": 4,
+          "end": 4,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B01.E02",
+          "label": "baseline and comparison",
+          "start": 6,
+          "end": 6,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B01.E03",
+          "label": "history/artifact extraction",
+          "start": 8,
+          "end": 8,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "burp proxy",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "B02",
+      "title": "Autorize and access comparison",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/proxy-playbook.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "5977632740a080d2d6d3191a2eb40fe7a2c036d2",
+      "start": 10,
+      "end": 14,
+      "children": [
+        {
+          "id": "B02.E01",
+          "label": "controlled identity configuration",
+          "start": 11,
+          "end": 11,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B02.E02",
+          "label": "manual validation/replay stop",
+          "start": 13,
+          "end": 13,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "burp proxy",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "B03",
+      "title": "JWT Editor and identity flows",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/proxy-playbook.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "5977632740a080d2d6d3191a2eb40fe7a2c036d2",
+      "start": 15,
+      "end": 19,
+      "children": [
+        {
+          "id": "B03.E01",
+          "label": "local decode and comparison",
+          "start": 16,
+          "end": 16,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B03.E02",
+          "label": "controlled key/secret assessment constraints",
+          "start": 18,
+          "end": 18,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "burp JWT",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "B04",
+      "title": "DOM Invader and browser instrumentation",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/proxy-playbook.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "5977632740a080d2d6d3191a2eb40fe7a2c036d2",
+      "start": 20,
+      "end": 24,
+      "children": [
+        {
+          "id": "B04.E01",
+          "label": "DOM instrumentation and control",
+          "start": 21,
+          "end": 21,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B04.E02",
+          "label": "dependency and profile alternatives",
+          "start": 23,
+          "end": 23,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "burp browser",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "B05",
+      "title": "Request smuggling and races",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/proxy-playbook.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "5977632740a080d2d6d3191a2eb40fe7a2c036d2",
+      "start": 25,
+      "end": 29,
+      "children": [
+        {
+          "id": "B05.E01",
+          "label": "connection review",
+          "start": 26,
+          "end": 26,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "B05.E02",
+          "label": "race preparation",
+          "start": 28,
+          "end": 28,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "burp proxy",
+      "provenanceClassification": "HOLD"
+    },
+    {
+      "id": "B06",
+      "title": "Param Miner, Logger++ and Intruder",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/proxy-playbook.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "5977632740a080d2d6d3191a2eb40fe7a2c036d2",
+      "start": 30,
+      "end": 34,
+      "children": [
+        {
+          "id": "B06.E01",
+          "label": "parameter and logging procedure",
+          "start": 31,
+          "end": 31,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B06.E02",
+          "label": "bounded Intruder procedure",
+          "start": 33,
+          "end": 33,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "burp proxy",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "B07",
+      "title": "Browser proof fixtures",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/proxy-playbook.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "5977632740a080d2d6d3191a2eb40fe7a2c036d2",
+      "start": 35,
+      "end": 44,
+      "children": [
+        {
+          "id": "B07.E01",
+          "label": "credentialed cross-origin fixture",
+          "start": 37,
+          "end": 37,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B07.E02",
+          "label": "frame fixture",
+          "start": 38,
+          "end": 38,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B07.E03",
+          "label": "WebSocket fixture",
+          "start": 39,
+          "end": 39,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B07.E04",
+          "label": "fixture behavior",
+          "start": 40,
+          "end": 40,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B07.E05",
+          "label": "origin note",
+          "start": 42,
+          "end": 42,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "B07.E06",
+          "label": "redirect/subresource boundary",
+          "start": 43,
+          "end": 43,
+          "provenanceClassification": "REVIEW"
+        }
+      ],
+      "aliases": "burp browser",
+      "provenanceClassification": "REVIEW"
+    },
+    {
+      "id": "B08",
+      "title": "Notifications and blind callbacks",
+      "file": "cybersecurity/penetration-testing/skills/bug-hunt/references/proxy-playbook.md",
+      "ref": "54d10925901c5178587db828777393d3f2f88d83",
+      "blob": "5977632740a080d2d6d3191a2eb40fe7a2c036d2",
+      "start": 45,
+      "end": 48,
+      "children": [
+        {
+          "id": "B08.E01",
+          "label": "callback/notification procedure",
+          "start": 46,
+          "end": 46,
+          "provenanceClassification": "HOLD"
+        }
+      ],
+      "aliases": "burp callback",
+      "provenanceClassification": "HOLD"
+    }
+  ]
+}

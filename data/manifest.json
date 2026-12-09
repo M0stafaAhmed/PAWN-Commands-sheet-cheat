@@ -1,0 +1,1508 @@
+{
+  "repository": "M0stafaAhmed/PAWN-Commands-sheet-cheat",
+  "ref": "4896a3c404d8bb8a313aea42f3d22cd5dfa37a7a",
+  "blob": "9a44b3a10e8171a1bfc4e4a32afae8aad1ce2f3d",
+  "file": "index.html",
+  "sections": [
+    {
+      "id": "PW-nmap",
+      "anchor": "nmap",
+      "title": "Nmap",
+      "category": "Reconnaissance",
+      "start": 55,
+      "end": 167,
+      "module": "tools/nmap.html",
+      "cards": [
+        {
+          "id": "PW-nmap-01",
+          "label": "Command Format",
+          "start": 68,
+          "end": 70,
+          "favorite": false,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "PW-nmap-02",
+          "label": "Quick TCP Scan",
+          "start": 79,
+          "end": 81,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nmap-03",
+          "label": "Full Port Scan",
+          "start": 83,
+          "end": 85,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nmap-04",
+          "label": "UDP Scan",
+          "start": 87,
+          "end": 89,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nmap-05",
+          "label": "Host Discovery",
+          "start": 91,
+          "end": 93,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nmap-06",
+          "label": "⭐ HTB/OSCP Go-To Initial Scan",
+          "start": 101,
+          "end": 103,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nmap-07",
+          "label": "Fast Full Scan",
+          "start": 105,
+          "end": 107,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nmap-08",
+          "label": "Targeted Port Scan",
+          "start": 109,
+          "end": 111,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nmap-09",
+          "label": "Vuln Scan (Web)",
+          "start": 113,
+          "end": 115,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nmap-10",
+          "label": "Skip Ping (Firewalled Host)",
+          "start": 117,
+          "end": 119,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nmap-11",
+          "label": "SMB Vulnerabilities",
+          "start": 121,
+          "end": 123,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-netcat",
+      "anchor": "netcat",
+      "title": "Netcat (nc)",
+      "category": "Reconnaissance",
+      "start": 170,
+      "end": 214,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-netcat-01",
+          "label": "⭐ Reverse Shell Listener",
+          "start": 183,
+          "end": 185,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-netcat-02",
+          "label": "Reverse Shell (Linux Target)",
+          "start": 187,
+          "end": 189,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-netcat-03",
+          "label": "mkfifo Reverse Shell",
+          "start": 191,
+          "end": 193,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-netcat-04",
+          "label": "Banner Grab / Connect",
+          "start": 195,
+          "end": 197,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-netcat-05",
+          "label": "File Transfer",
+          "start": 204,
+          "end": 209,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-gobuster",
+      "anchor": "gobuster",
+      "title": "Gobuster",
+      "category": "Reconnaissance",
+      "start": 217,
+      "end": 268,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-gobuster-01",
+          "label": "Standard Dir Scan",
+          "start": 230,
+          "end": 232,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-gobuster-02",
+          "label": "⭐ Full Dir Scan + Extensions",
+          "start": 234,
+          "end": 238,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-gobuster-03",
+          "label": "DNS Subdomain Enum",
+          "start": 240,
+          "end": 242,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-gobuster-04",
+          "label": "Virtual Host Enum",
+          "start": 244,
+          "end": 248,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-ffuf",
+      "anchor": "ffuf",
+      "title": "ffuf",
+      "category": "Reconnaissance",
+      "start": 271,
+      "end": 326,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-ffuf-01",
+          "label": "Basic Dir Fuzz",
+          "start": 284,
+          "end": 286,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-ffuf-02",
+          "label": "⭐ Full Web Fuzz",
+          "start": 288,
+          "end": 291,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-ffuf-03",
+          "label": "VHost Fuzzing",
+          "start": 293,
+          "end": 296,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-ffuf-04",
+          "label": "LFI Parameter Fuzz",
+          "start": 298,
+          "end": 301,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-ffuf-05",
+          "label": "POST Body Fuzz (Login)",
+          "start": 303,
+          "end": 306,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-feroxbuster",
+      "anchor": "feroxbuster",
+      "title": "Feroxbuster",
+      "category": "Reconnaissance",
+      "start": 329,
+      "end": 351,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-feroxbuster-01",
+          "label": "Basic Recursive Scan",
+          "start": 340,
+          "end": 342,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-feroxbuster-02",
+          "label": "⭐ Deep Recursive Scan",
+          "start": 344,
+          "end": 348,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-nikto",
+      "anchor": "nikto",
+      "title": "Nikto",
+      "category": "Reconnaissance",
+      "start": 354,
+      "end": 379,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-nikto-01",
+          "label": "Basic Scan",
+          "start": 365,
+          "end": 367,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nikto-02",
+          "label": "Full Nikto Scan",
+          "start": 369,
+          "end": 372,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-nikto-03",
+          "label": "Route Through Burp",
+          "start": 374,
+          "end": 376,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-smbclient",
+      "anchor": "smbclient",
+      "title": "SMB Enumeration",
+      "category": "Enumeration",
+      "start": 382,
+      "end": 450,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-smbclient-01",
+          "label": "⭐ List Shares (Null Session)",
+          "start": 395,
+          "end": 397,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-smbclient-02",
+          "label": "Connect to Share",
+          "start": 399,
+          "end": 401,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-smbclient-03",
+          "label": "Connect with Creds",
+          "start": 403,
+          "end": 405,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-smbclient-04",
+          "label": "Null Session Share Enum",
+          "start": 412,
+          "end": 414,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-smbclient-05",
+          "label": "⭐ Recursive Share List",
+          "start": 416,
+          "end": 418,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-smbclient-06",
+          "label": "⭐ Full Enumeration",
+          "start": 425,
+          "end": 427,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-smbclient-07",
+          "label": "Authenticated Enum",
+          "start": 429,
+          "end": 431,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-smbclient-08",
+          "label": "Null Session RPC",
+          "start": 438,
+          "end": 446,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-ldapsearch",
+      "anchor": "ldapsearch",
+      "title": "LDAP Enumeration",
+      "category": "Enumeration",
+      "start": 453,
+      "end": 484,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-ldapsearch-01",
+          "label": "Anonymous LDAP Dump",
+          "start": 464,
+          "end": 466,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-ldapsearch-02",
+          "label": "⭐ User Enumeration (Auth)",
+          "start": 468,
+          "end": 473,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-ldapsearch-03",
+          "label": "Find Kerberoastable Users",
+          "start": 475,
+          "end": 481,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-snmpwalk",
+      "anchor": "snmpwalk",
+      "title": "SNMP Enumeration",
+      "category": "Enumeration",
+      "start": 487,
+      "end": 511,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-snmpwalk-01",
+          "label": "⭐ Community String Brute",
+          "start": 498,
+          "end": 500,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-snmpwalk-02",
+          "label": "Full MIB Walk",
+          "start": 502,
+          "end": 504,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-snmpwalk-03",
+          "label": "Windows Users via SNMP",
+          "start": 506,
+          "end": 508,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-searchsploit",
+      "anchor": "searchsploit",
+      "title": "Searchsploit",
+      "category": "Reconnaissance",
+      "start": 514,
+      "end": 542,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-searchsploit-01",
+          "label": "Basic Search",
+          "start": 525,
+          "end": 527,
+          "favorite": true,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "PW-searchsploit-02",
+          "label": "Copy Exploit",
+          "start": 529,
+          "end": 531,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-searchsploit-03",
+          "label": "Examine Exploit",
+          "start": 533,
+          "end": 535,
+          "favorite": true,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "PW-searchsploit-04",
+          "label": "Search by CVE",
+          "start": 537,
+          "end": 539,
+          "favorite": true,
+          "provenanceClassification": "PUBLIC"
+        }
+      ]
+    },
+    {
+      "id": "PW-dnsrecon",
+      "anchor": "dnsrecon",
+      "title": "DNS Enumeration",
+      "category": "Reconnaissance",
+      "start": 546,
+      "end": 580,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-dnsrecon-01",
+          "label": "Standard DNS Enum",
+          "start": 557,
+          "end": 559,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-dnsrecon-02",
+          "label": "Zone Transfer Attempt",
+          "start": 561,
+          "end": 563,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-dnsrecon-03",
+          "label": "Subdomain Brute",
+          "start": 565,
+          "end": 567,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-dnsrecon-04",
+          "label": "dig Zone Transfer",
+          "start": 569,
+          "end": 571,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-dnsrecon-05",
+          "label": "Quick DNS Lookups",
+          "start": 573,
+          "end": 577,
+          "favorite": true,
+          "provenanceClassification": "PUBLIC"
+        }
+      ]
+    },
+    {
+      "id": "PW-responder",
+      "anchor": "responder",
+      "title": "Responder",
+      "category": "Enumeration",
+      "start": 583,
+      "end": 610,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-responder-01",
+          "label": "⭐ Start Responder",
+          "start": 595,
+          "end": 597,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-responder-02",
+          "label": "Analyze Mode (Passive)",
+          "start": 599,
+          "end": 601,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-responder-03",
+          "label": "Crack NTLMv2 Hashes",
+          "start": 603,
+          "end": 607,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-crackmapexec",
+      "anchor": "crackmapexec",
+      "title": "NetExec / CrackMapExec",
+      "category": "Active Directory",
+      "start": 613,
+      "end": 680,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-crackmapexec-01",
+          "label": "Subnet SMB Sweep",
+          "start": 627,
+          "end": 629,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-crackmapexec-02",
+          "label": "List Shares",
+          "start": 631,
+          "end": 633,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-crackmapexec-03",
+          "label": "Enumerate Users",
+          "start": 635,
+          "end": 637,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-crackmapexec-04",
+          "label": "Password Policy",
+          "start": 639,
+          "end": 641,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-crackmapexec-05",
+          "label": "⭐ Password Spray",
+          "start": 648,
+          "end": 652,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-crackmapexec-06",
+          "label": "⭐ Pass-The-Hash (Network)",
+          "start": 654,
+          "end": 659,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-crackmapexec-07",
+          "label": "Command Execution",
+          "start": 666,
+          "end": 668,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-crackmapexec-08",
+          "label": "Dump SAM Hashes",
+          "start": 670,
+          "end": 672,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-crackmapexec-09",
+          "label": "Dump NTDS (Domain Admin)",
+          "start": 674,
+          "end": 676,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-bloodhound",
+      "anchor": "bloodhound",
+      "title": "BloodHound",
+      "category": "Active Directory",
+      "start": 683,
+      "end": 723,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-bloodhound-01",
+          "label": "⭐ BloodHound Python (Linux)",
+          "start": 696,
+          "end": 699,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-bloodhound-02",
+          "label": "SharpHound (Windows Target)",
+          "start": 701,
+          "end": 703,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-metasploit",
+      "anchor": "metasploit",
+      "title": "Metasploit Framework",
+      "category": "Exploitation",
+      "start": 726,
+      "end": 813,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-metasploit-01",
+          "label": "⭐ Basic MSF Workflow",
+          "start": 740,
+          "end": 748,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-metasploit-02",
+          "label": "Multi/Handler (Catch Shells)",
+          "start": 750,
+          "end": 756,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-metasploit-03",
+          "label": "Windows EXE Payload",
+          "start": 763,
+          "end": 767,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-metasploit-04",
+          "label": "Linux ELF Payload",
+          "start": 769,
+          "end": 773,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-metasploit-05",
+          "label": "PHP Webshell",
+          "start": 775,
+          "end": 779,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-metasploit-06",
+          "label": "ASPX Shell (IIS)",
+          "start": 781,
+          "end": 785,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-sqlmap",
+      "anchor": "sqlmap",
+      "title": "SQLMap",
+      "category": "Exploitation",
+      "start": 816,
+      "end": 853,
+      "module": "tools/sqlmap.html",
+      "cards": [
+        {
+          "id": "PW-sqlmap-01",
+          "label": "Basic GET Injection",
+          "start": 827,
+          "end": 829,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-sqlmap-02",
+          "label": "⭐ Enumerate Databases",
+          "start": 831,
+          "end": 837,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-sqlmap-03",
+          "label": "Burp Request File",
+          "start": 839,
+          "end": 841,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-sqlmap-04",
+          "label": "OS Shell via SQLi",
+          "start": 843,
+          "end": 845,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-sqlmap-05",
+          "label": "POST Form Injection",
+          "start": 847,
+          "end": 850,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-hydra",
+      "anchor": "hydra",
+      "title": "Hydra",
+      "category": "Exploitation",
+      "start": 856,
+      "end": 887,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-hydra-01",
+          "label": "SSH Brute Force",
+          "start": 867,
+          "end": 869,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-hydra-02",
+          "label": "⭐ HTTP POST Form Brute",
+          "start": 871,
+          "end": 876,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-hydra-03",
+          "label": "SMB Spray",
+          "start": 878,
+          "end": 880,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-hydra-04",
+          "label": "FTP Brute Force",
+          "start": 882,
+          "end": 884,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-hashcat",
+      "anchor": "hashcat",
+      "title": "Hashcat",
+      "category": "Password Attacks",
+      "start": 891,
+      "end": 939,
+      "module": "tools/hashcat.html",
+      "cards": [
+        {
+          "id": "PW-hashcat-01",
+          "label": "Crack NTLM Hashes",
+          "start": 920,
+          "end": 922,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-hashcat-02",
+          "label": "⭐ Crack Kerberoast Hashes",
+          "start": 924,
+          "end": 928,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-hashcat-03",
+          "label": "Crack AS-REP Hashes",
+          "start": 930,
+          "end": 932,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-hashcat-04",
+          "label": "Mask Attack (Brute Force)",
+          "start": 934,
+          "end": 936,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-john",
+      "anchor": "john",
+      "title": "John the Ripper",
+      "category": "Password Attacks",
+      "start": 942,
+      "end": 972,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-john-01",
+          "label": "Wordlist with Auto-Detect",
+          "start": 953,
+          "end": 955,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-john-02",
+          "label": "With Mangling Rules",
+          "start": 957,
+          "end": 959,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-john-03",
+          "label": "⭐ Crack SSH Key Passphrase",
+          "start": 961,
+          "end": 964,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-john-04",
+          "label": "Crack ZIP Password",
+          "start": 966,
+          "end": 969,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-evil-winrm",
+      "anchor": "evil-winrm",
+      "title": "Evil-WinRM",
+      "category": "Windows / AD",
+      "start": 975,
+      "end": 1003,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-evil-winrm-01",
+          "label": "Connect with Password",
+          "start": 986,
+          "end": 988,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-evil-winrm-02",
+          "label": "⭐ Pass-The-Hash",
+          "start": 990,
+          "end": 992,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-evil-winrm-03",
+          "label": "Load Scripts & Executables",
+          "start": 994,
+          "end": 1000,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-impacket",
+      "anchor": "impacket",
+      "title": "Impacket Toolkit",
+      "category": "Windows / AD",
+      "start": 1006,
+      "end": 1065,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-impacket-01",
+          "label": "PsExec Shell",
+          "start": 1019,
+          "end": 1023,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-impacket-02",
+          "label": "WMIExec (Stealthier)",
+          "start": 1025,
+          "end": 1029,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-impacket-03",
+          "label": "⭐ Kerberoasting",
+          "start": 1036,
+          "end": 1041,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-impacket-04",
+          "label": "⭐ AS-REP Roasting",
+          "start": 1043,
+          "end": 1049,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-impacket-05",
+          "label": "⭐ SecretsDump (DCSync)",
+          "start": 1051,
+          "end": 1055,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-impacket-06",
+          "label": "SID/User Enumeration",
+          "start": 1057,
+          "end": 1061,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-chisel",
+      "anchor": "chisel",
+      "title": "Chisel & Ligolo-ng",
+      "category": "Misc",
+      "start": 1068,
+      "end": 1118,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-chisel-01",
+          "label": "⭐ Reverse SOCKS Proxy",
+          "start": 1080,
+          "end": 1086,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-chisel-02",
+          "label": "Forward Specific Port",
+          "start": 1088,
+          "end": 1095,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-chisel-03",
+          "label": "⭐ Ligolo-ng Full Setup",
+          "start": 1101,
+          "end": 1114,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-socat",
+      "anchor": "socat",
+      "title": "Socat",
+      "category": "Misc",
+      "start": 1121,
+      "end": 1148,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-socat-01",
+          "label": "Listener",
+          "start": 1132,
+          "end": 1134,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-socat-02",
+          "label": "⭐ Fully Interactive PTY Listener",
+          "start": 1136,
+          "end": 1141,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-socat-03",
+          "label": "Port Forwarding Relay",
+          "start": 1143,
+          "end": 1145,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-find",
+      "anchor": "find",
+      "title": "Linux Post-Exploitation Essentials",
+      "category": "Linux",
+      "start": 1151,
+      "end": 1214,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-find-01",
+          "label": "⭐ Find SUID Binaries",
+          "start": 1163,
+          "end": 1165,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-find-02",
+          "label": "Find Writable Dirs",
+          "start": 1167,
+          "end": 1169,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-find-03",
+          "label": "Find Sensitive Files",
+          "start": 1171,
+          "end": 1174,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-find-04",
+          "label": "SUID Root Files (Detailed)",
+          "start": 1176,
+          "end": 1178,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-find-05",
+          "label": "Password Hunt in Web Files",
+          "start": 1184,
+          "end": 1187,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-find-06",
+          "label": "System Credential Hunt",
+          "start": 1189,
+          "end": 1191,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-find-07",
+          "label": "List Real Users",
+          "start": 1197,
+          "end": 1199,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-find-08",
+          "label": "Enumerate Cron Jobs",
+          "start": 1201,
+          "end": 1206,
+          "favorite": true,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "PW-find-09",
+          "label": "⭐ Check Sudo Rights",
+          "start": 1208,
+          "end": 1210,
+          "favorite": true,
+          "provenanceClassification": "PUBLIC"
+        }
+      ]
+    },
+    {
+      "id": "PW-burp",
+      "anchor": "burp",
+      "title": "Burp Suite",
+      "category": "Web Testing",
+      "start": 1217,
+      "end": 1256,
+      "module": "tools/burp.html",
+      "cards": []
+    },
+    {
+      "id": "PW-tcpdump",
+      "anchor": "tcpdump",
+      "title": "tcpdump",
+      "category": "Misc",
+      "start": 1259,
+      "end": 1281,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-tcpdump-01",
+          "label": "Capture to File",
+          "start": 1270,
+          "end": 1272,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-tcpdump-02",
+          "label": "Filtered Capture",
+          "start": 1274,
+          "end": 1278,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-ssh",
+      "anchor": "ssh",
+      "title": "SSH",
+      "category": "Linux",
+      "start": 1284,
+      "end": 1315,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-ssh-01",
+          "label": "SSH with Private Key",
+          "start": 1295,
+          "end": 1299,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-ssh-02",
+          "label": "⭐ Local Port Forward",
+          "start": 1301,
+          "end": 1303,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-ssh-03",
+          "label": "Dynamic SOCKS Proxy",
+          "start": 1305,
+          "end": 1308,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-ssh-04",
+          "label": "Reverse Tunnel (Shell Catch)",
+          "start": 1310,
+          "end": 1312,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-whatweb",
+      "anchor": "whatweb",
+      "title": "WhatWeb & Web Fingerprinting",
+      "category": "Reconnaissance",
+      "start": 1318,
+      "end": 1347,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-whatweb-01",
+          "label": "Aggressive Fingerprint",
+          "start": 1329,
+          "end": 1331,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-whatweb-02",
+          "label": "HTTP Headers (Banner Grab)",
+          "start": 1333,
+          "end": 1337,
+          "favorite": true,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "PW-whatweb-03",
+          "label": "Check robots.txt",
+          "start": 1339,
+          "end": 1344,
+          "favorite": true,
+          "provenanceClassification": "PUBLIC"
+        }
+      ]
+    },
+    {
+      "id": "PW-aircrack",
+      "anchor": "aircrack",
+      "title": "Aircrack-ng Suite",
+      "category": "Wireless",
+      "start": 1350,
+      "end": 1372,
+      "module": null,
+      "cards": []
+    },
+    {
+      "id": "PW-cewl",
+      "anchor": "cewl",
+      "title": "CeWL",
+      "category": "Password Attacks",
+      "start": 1376,
+      "end": 1397,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-cewl-01",
+          "label": "⭐ Generate Target Wordlist",
+          "start": 1387,
+          "end": 1389,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-cewl-02",
+          "label": "CeWL + Rules Combo",
+          "start": 1391,
+          "end": 1394,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-scp",
+      "anchor": "scp",
+      "title": "File Transfer Techniques",
+      "category": "Linux",
+      "start": 1400,
+      "end": 1450,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-scp-01",
+          "label": "⭐ Python HTTP Server",
+          "start": 1412,
+          "end": 1416,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-scp-02",
+          "label": "SMB File Server (Windows)",
+          "start": 1418,
+          "end": 1422,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-scp-03",
+          "label": "wget (Linux)",
+          "start": 1428,
+          "end": 1430,
+          "favorite": true,
+          "provenanceClassification": "PUBLIC"
+        },
+        {
+          "id": "PW-scp-04",
+          "label": "curl (Linux/Windows)",
+          "start": 1432,
+          "end": 1436,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-scp-05",
+          "label": "certutil (Windows)",
+          "start": 1438,
+          "end": 1440,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-scp-06",
+          "label": "⭐ PowerShell In-Memory",
+          "start": 1442,
+          "end": 1446,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-privesc",
+      "anchor": "privesc",
+      "title": "Privilege Escalation Cheatsheet",
+      "category": "Post-Exploitation",
+      "start": 1453,
+      "end": 1515,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-privesc-01",
+          "label": "⭐ Run LinPEAS",
+          "start": 1465,
+          "end": 1469,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-privesc-02",
+          "label": "Manual PrivEsc Checklist",
+          "start": 1471,
+          "end": 1479,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        },
+        {
+          "id": "PW-privesc-03",
+          "label": "⭐ Run WinPEAS",
+          "start": 1485,
+          "end": 1490,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-privesc-04",
+          "label": "Windows Manual Checks",
+          "start": 1492,
+          "end": 1500,
+          "favorite": true,
+          "provenanceClassification": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "PW-ad-attacks",
+      "anchor": "ad-attacks",
+      "title": "Active Directory Attack Paths",
+      "category": "Active Directory",
+      "start": 1518,
+      "end": 1561,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-ad-attacks-01",
+          "label": "⭐ NTLM Relay Attack",
+          "start": 1547,
+          "end": 1553,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-ad-attacks-02",
+          "label": "Find Relay Targets",
+          "start": 1555,
+          "end": 1557,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    },
+    {
+      "id": "PW-shells",
+      "anchor": "shells",
+      "title": "Shell Upgrades & One-Liners",
+      "category": "Post-Exploitation",
+      "start": 1564,
+      "end": 1605,
+      "module": null,
+      "cards": [
+        {
+          "id": "PW-shells-01",
+          "label": "Bash Reverse Shell",
+          "start": 1576,
+          "end": 1578,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-shells-02",
+          "label": "⭐ Python3 Reverse Shell (PTY)",
+          "start": 1580,
+          "end": 1582,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-shells-03",
+          "label": "PHP Reverse Shell",
+          "start": 1584,
+          "end": 1586,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        },
+        {
+          "id": "PW-shells-04",
+          "label": "⭐ PowerShell Reverse Shell",
+          "start": 1588,
+          "end": 1590,
+          "favorite": true,
+          "provenanceClassification": "HOLD"
+        }
+      ]
+    }
+  ]
+}

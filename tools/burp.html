@@ -1,0 +1,40 @@
+<section class="tool-section" id="burp" data-category="Web Testing">
+  <div class="section-header">
+    <div class="section-icon">🕸️</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Web Testing</div>
+      <h1 class="section-title">Burp Suite</h1>
+      <div class="section-desc">The industry-standard web application security testing platform. Intercept, modify, replay, and fuzz HTTP/HTTPS traffic.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span><span class="badge badge-cpts">CPTS</span></div>
+    </div>
+  </div>
+  <div class="subsection"><div class="subsection-title">Key Shortcuts & Workflows</div>
+    <div class="table-wrap">
+      <table class="ref-table">
+        <tr><th>Shortcut / Action</th><th>Function</th></tr>
+        <tr><td>Ctrl+R</td><td>Send to Repeater</td></tr>
+        <tr><td>Ctrl+I</td><td>Send to Intruder</td></tr>
+        <tr><td>Ctrl+Shift+R</td><td>Go to Repeater tab</td></tr>
+        <tr><td>Ctrl+Shift+I</td><td>Go to Intruder tab</td></tr>
+        <tr><td>Ctrl+U</td><td>URL encode selection</td></tr>
+        <tr><td>Ctrl+Shift+U</td><td>URL decode selection</td></tr>
+        <tr><td>Ctrl+B</td><td>Base64 encode</td></tr>
+        <tr><td>Ctrl+Shift+B</td><td>Base64 decode</td></tr>
+        <tr><td>Right-click → Engagement tools</td><td>Search, find refs, discover content</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="subsection"><div class="subsection-title">Intruder Attack Types</div>
+    <div class="table-wrap">
+      <table class="ref-table">
+        <tr><th>Attack Type</th><th>Use Case</th></tr>
+        <tr><td>Sniper</td><td>One payload set, one parameter at a time. Best for single-point injection testing.</td></tr>
+        <tr><td>Battering Ram</td><td>Same payload across all marked positions simultaneously. Username=password spraying.</td></tr>
+        <tr><td>Pitchfork</td><td>Multiple payload sets, iterates in parallel. Username list + password list paired.</td></tr>
+        <tr><td>Cluster Bomb</td><td>Multiple payload sets, all combinations. Thorough but very many requests.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="alert alert-tip"><span class="alert-icon">💡</span><span>Always start with <strong>Proxy → HTTP History</strong> to understand the application flow before testing. Enable "Show only in-scope items" after setting scope to reduce noise.</span></div>
+  <div class="alert alert-info"><span class="alert-icon">ℹ️</span><span>Burp Community throttles Intruder. Use <strong>ffuf</strong> or <strong>sqlmap</strong> for high-speed fuzzing. Use Burp for precision testing and manual analysis.</span></div>
+</section>

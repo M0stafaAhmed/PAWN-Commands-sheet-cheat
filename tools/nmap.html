@@ -1,0 +1,113 @@
+<section class="tool-section" id="nmap" data-category="Reconnaissance">
+  <div class="section-header">
+    <div class="section-icon">🗺️</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Reconnaissance & Enumeration</div>
+      <h1 class="section-title">Nmap</h1>
+      <div class="section-desc">Network Mapper — the de-facto standard for host discovery, port scanning, service version detection, and OS fingerprinting.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span><span class="badge badge-cpts">CPTS</span><span class="badge badge-pnpt">PNPT</span></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Syntax</div>
+    <div class="cmd-card">
+      <div class="cmd-card-header"><span class="cmd-label">Command Format</span><div class="cmd-actions"><button class="cmd-btn" onclick="copyCmd(this,'nmap [Scan Type] [Options] &lt;target&gt;')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">nmap [Scan Type] [Options] &lt;target&gt;</div></div>
+    </div>
+  </div>
+
+  <div class="alert alert-tip"><span class="alert-icon">💡</span><span>Start every engagement with <code>-sC -sV -oA</code> for comprehensive output saved to all formats simultaneously.</span></div>
+
+  <div class="subsection">
+    <div class="subsection-title">Basic Scans</div>
+    <div class="card-grid">
+      <div class="cmd-card" data-cmd="nmap 10.10.10.10" data-desc="Default SYN scan on top 1000 ports">
+        <div class="cmd-card-header"><span class="cmd-label">Quick TCP Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap 10.10.10.10</div><div class="cmd-desc">Default SYN scan on top 1000 TCP ports. Requires root privileges for raw packet injection.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="nmap -p- 10.10.10.10" data-desc="Scan all 65535 ports">
+        <div class="cmd-card-header"><span class="cmd-label">Full Port Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap -p- 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap -p- 10.10.10.10</div><div class="cmd-desc">Scans all 65535 TCP ports. Essential for finding non-standard services. Slow — use <code>--min-rate 5000</code> to speed up.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="nmap -sU 10.10.10.10" data-desc="UDP scan top 1000 ports">
+        <div class="cmd-card-header"><span class="cmd-label">UDP Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap -sU 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap -sU 10.10.10.10</div><div class="cmd-desc">UDP scan on top 1000 ports. Slow and unreliable by nature. Use <code>-sU -sV</code> for version detection. Critical for finding SNMP (161), DNS (53), TFTP.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="nmap -sn 10.10.10.0/24" data-desc="Ping sweep / host discovery">
+        <div class="cmd-card-header"><span class="cmd-label">Host Discovery</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap -sn 10.10.10.0/24')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap -sn 10.10.10.0/24</div><div class="cmd-desc">Ping sweep without port scanning. Quickly discovers live hosts in a subnet. Use <code>-sn -PE</code> to force ICMP echo.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Practical Pentesting Commands</div>
+    <div class="card-grid">
+      <div class="cmd-card" data-cmd="nmap -sC -sV -oA initial 10.10.10.10" data-desc="Standard initial scan with scripts and version detection">
+        <div class="cmd-card-header"><span class="cmd-label">⭐ HTB/OSCP Go-To Initial Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap -sC -sV -oA initial 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap -sC -sV -oA initial 10.10.10.10</div><div class="cmd-desc">Default scripts + version detection + all-format output. Creates <code>initial.nmap</code>, <code>initial.gnmap</code>, <code>initial.xml</code>. Most common first scan on any target.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="nmap -p- --min-rate 5000 -sV -sC -oA full 10.10.10.10" data-desc="Full port scan at high speed">
+        <div class="cmd-card-header"><span class="cmd-label">Fast Full Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap -p- --min-rate 5000 -sV -sC -oA full 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap -p- --min-rate 5000 -sV -sC -oA full 10.10.10.10</div><div class="cmd-desc">All ports at 5000 packets/sec minimum. Run after initial scan to catch services on non-standard ports. <code>--min-rate</code> can cause missed ports on unstable networks.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="nmap -sC -sV -p 22,80,443,8080,8443 -oA targeted 10.10.10.10" data-desc="Targeted scan on specific ports">
+        <div class="cmd-card-header"><span class="cmd-label">Targeted Port Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap -sC -sV -p 22,80,443,8080,8443 -oA targeted 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap -sC -sV -p 22,80,443,8080,8443 -oA targeted 10.10.10.10</div><div class="cmd-desc">Run after finding open ports — go deep on specific services. Combine with specific NSE scripts per service.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="nmap -sV --script=vuln -p 80,443 10.10.10.10" data-desc="Vulnerability scripts on web ports">
+        <div class="cmd-card-header"><span class="cmd-label">Vuln Scan (Web)</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap -sV --script=vuln -p 80,443 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap -sV --script=vuln -p 80,443 10.10.10.10</div><div class="cmd-desc">Runs all NSE vulnerability scripts. Noisy — avoid on stealth engagements. Good for lab environments.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="nmap -Pn -sV -sC -oA noping 10.10.10.10" data-desc="Skip host discovery, useful for firewalled hosts">
+        <div class="cmd-card-header"><span class="cmd-label">Skip Ping (Firewalled Host)</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap -Pn -sV -sC -oA noping 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap -Pn -sV -sC -oA noping 10.10.10.10</div><div class="cmd-desc">Treats host as up even if it doesn't respond to ping. Essential for Windows hosts and firewalled machines that block ICMP.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="nmap --script smb-vuln* -p 139,445 10.10.10.10" data-desc="SMB vulnerability scripts">
+        <div class="cmd-card-header"><span class="cmd-label">SMB Vulnerabilities</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nmap --script smb-vuln* -p 139,445 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">nmap --script smb-vuln* -p 139,445 10.10.10.10</div><div class="cmd-desc">Checks for EternalBlue (MS17-010), MS08-067, and other critical SMB vulnerabilities. High value target in AD environments.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Flag Reference</div>
+    <div class="table-wrap">
+      <table class="ref-table">
+        <tr><th>Flag</th><th>Meaning</th><th>Notes</th></tr>
+        <tr><td>-sS</td><td>SYN/Stealth scan (default)</td><td>Requires root. Sends SYN, doesn't complete handshake</td></tr>
+        <tr><td>-sT</td><td>TCP Connect scan</td><td>Full 3-way handshake. Works without root</td></tr>
+        <tr><td>-sU</td><td>UDP scan</td><td>Very slow. Combine with -sV for version</td></tr>
+        <tr><td>-sV</td><td>Version detection</td><td>Probes open ports to determine service/version</td></tr>
+        <tr><td>-sC</td><td>Default NSE scripts</td><td>Equivalent to --script=default</td></tr>
+        <tr><td>-O</td><td>OS detection</td><td>Requires root. May be inaccurate</td></tr>
+        <tr><td>-A</td><td>Aggressive scan</td><td>-sV -sC -O --traceroute combined</td></tr>
+        <tr><td>-p-</td><td>All 65535 ports</td><td>Use with --min-rate to speed up</td></tr>
+        <tr><td>-Pn</td><td>No ping / skip discovery</td><td>Essential for Windows/firewalled hosts</td></tr>
+        <tr><td>-n</td><td>No DNS resolution</td><td>Speeds up scans significantly</td></tr>
+        <tr><td>-T4</td><td>Aggressive timing</td><td>T0=paranoid T5=insane. T4 good for labs</td></tr>
+        <tr><td>--min-rate</td><td>Minimum packet rate</td><td>5000 is a good value for stable networks</td></tr>
+        <tr><td>-oA</td><td>Output all formats</td><td>Creates .nmap .gnmap .xml simultaneously</td></tr>
+        <tr><td>-oN/-oG/-oX</td><td>Normal/Greppable/XML output</td><td>-oG for easy grep parsing</td></tr>
+        <tr><td>--open</td><td>Only show open ports</td><td>Reduces output noise</td></tr>
+        <tr><td>-v/-vv</td><td>Verbose/Very verbose</td><td>Shows results as they come in</td></tr>
+        <tr><td>--script</td><td>NSE script specification</td><td>Use categories: auth,vuln,exploit,discovery</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Standard HTB/OSCP Workflow</div>
+    <div class="table-wrap" style="padding:16px">
+      <div class="workflow">
+        <div class="wf-step"><div class="wf-num">1</div><div class="wf-content"><div class="wf-title">Quick initial scan</div><code class="wf-code">nmap -sC -sV -oA initial 10.10.10.10</code><div class="wf-desc">Get running services fast. Review output while full scan runs.</div></div></div>
+        <div class="wf-step"><div class="wf-num">2</div><div class="wf-content"><div class="wf-title">Full port scan in background</div><code class="wf-code">nmap -p- --min-rate 5000 -oA allports 10.10.10.10 &</code><div class="wf-desc">Find anything on non-standard ports. Run concurrently with other tasks.</div></div></div>
+        <div class="wf-step"><div class="wf-num">3</div><div class="wf-content"><div class="wf-title">Deep scan on found ports</div><code class="wf-code">nmap -sC -sV -p 22,80,8080 -oA targeted 10.10.10.10</code><div class="wf-desc">Run scripts and version detection only on confirmed open ports.</div></div></div>
+        <div class="wf-step"><div class="wf-num">4</div><div class="wf-content"><div class="wf-title">UDP scan (if needed)</div><code class="wf-code">nmap -sU --top-ports 20 -oA udp 10.10.10.10</code><div class="wf-desc">Check for SNMP, TFTP, NFS. Often reveals additional attack surface.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-warn"><span class="alert-icon">⚠️</span><span><strong>Common Mistakes:</strong> Forgetting <code>-Pn</code> on Windows hosts (ICMP blocked by default). Not saving output with <code>-oA</code>. Running <code>-p-</code> without <code>--min-rate</code> causing multi-hour scans. Using <code>-T5</code> on unstable networks causing missed ports.</span></div>
+</section>

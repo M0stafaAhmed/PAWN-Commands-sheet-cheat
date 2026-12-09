@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ROOT}}styles.css">
+</head>
+<body data-root="{{ROOT}}">
+<canvas id="starfield"></canvas>
+
+<header class="header">
+  <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">☰</button>
+  <div class="logo"><div class="logo-icon">⚡</div>Pwn<span>Ref</span></div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="Search commands, flags, tools..." autocomplete="off" spellcheck="false">
+    <span class="search-kbd">⌘K</span>
+  </div>
+  <div class="header-right">
+    <button class="header-btn" onclick="toggleFavPanel()">★ Favorites <span class="fav-count" id="fav-count">0</span></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- FAVORITES PANEL -->
+<div class="fav-panel" id="fav-panel">
+  <div class="fav-panel-header">
+    <div class="fav-panel-title">★ Saved Commands</div>
+    <button class="fav-close" onclick="toggleFavPanel()">✕</button>
+  </div>
+  <div id="fav-list"><div class="fav-empty">No favorites yet.<br>Click ★ on any command to save it.</div></div>
+  <button class="fav-export-btn" onclick="exportFavs()">↓ Export as Text</button>
+  <button class="fav-export-btn" onclick="exportFavBackup()">↓ Backup JSON</button>
+  <label class="fav-export-btn">Import JSON <input type="file" accept="application/json,.json" onchange="importFavBackup(this)"></label>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div id="sidebar-search-count" class="sidebar-search-count" style="display:none"></div>
+    <div id="sidebar-nav"></div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main" id="main-content">
+    <div id="global-results" hidden aria-live="polite"></div>
+    <div id="no-results" class="no-results">
+      <div class="nr-icon">🔍</div>
+      <h3>No results found</h3>
+      <p>Try different keywords or browse the sidebar</p>
+    </div>
+
+<!-- ===== NMAP ===== -->
+{{CONTENT}}
+
+
+  </main><!-- end #main-content -->
+</div><!-- end .layout -->
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:#1e1035;border:1px solid var(--accent-border);border-radius:8px;padding:10px 16px;font-size:13px;color:var(--text);z-index:300;transform:translateY(20px);opacity:0;transition:all .25s;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:300px;backdrop-filter:blur(12px)">
+  <span id="toast-icon">✓</span>
+  <span id="toast-text">Copied!</span>
+</div>
+
+<script src="{{ROOT}}assets/catalog.js"></script>
+<script src="{{ROOT}}assets/navigation.js"></script>
+<script src="{{ROOT}}assets/favorites.js"></script>
+<script src="{{ROOT}}assets/search.js"></script>
+<script src="{{ROOT}}assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* Pure model/build layer, independently testable without DOM or filesystem. */
+export function assemble(read) {
+  const manifest=JSON.parse(read('data/manifest.json')), codex=JSON.parse(read('data/codex-locators.json'));
+  const legacy=read('index.html'), template=read('site/layout.html');
+  const sectionPattern=/<section class="tool-section" id="([^"]+)" data-category="([^"]+)">[\s\S]*?<\/section>/g;
+  const original=[...legacy.matchAll(sectionPattern)];
+  const clean=s=>s.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').trim();
+  const attr=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const entries=[],favorites=[],pages=new Map(),sections=new Map(),nav=[];
+  const copyValues=Object.create(null);
+  // Preserve the original JS string argument without executing source JavaScript.
+  function decodeCopy(raw){
+    const quoted=raw.startsWith('\\"')&&raw.endsWith('\\"');
+    let body=quoted?raw.slice(2,-2):raw.startsWith("'")&&raw.endsWith("'")?raw.slice(1,-1):null;
+    if(body===null)throw Error('Unrecognized original clipboard literal');
+    body=body.replace(/\\([\\'"nrt])/g,(_,c)=>({n:'\n',r:'\r',t:'\t'}[c]??c));
+    return attr(body);
+  }
+  if(original.length!==34||manifest.sections.length!==34)throw Error('section count');
+  const aliases={shells:'reverse shell shells shell upgrade',netcat:'nc',nmap:'nmap',hashcat:'hashcat',john:'john the ripper',sqlmap:'sqlmap',burp:'burp suite',crackmapexec:'netexec nxc crackmapexec',aircrack:'aircrack-ng'};
+  const related={nmap:['R14','R15','P04'],hashcat:['PW-john','T08'],john:['PW-hashcat','T08'],hydra:['PW-crackmapexec','T09'],crackmapexec:['PW-hydra','T09'],sqlmap:['W05'],burp:['B01','B02','B03','B04','B05','B06','B07','B08']};
+  const groupById=new Map(codex.groups.map(g=>[g.id,g]));
+  const sectionById=new Map(manifest.sections.map(s=>[s.id,s]));
+  function relatedHref(id){if(groupById.has(id))return 'sources.html#'+id;const s=sectionById.get(id);if(!s)throw Error('related ID '+id);return s.module?s.module+'#'+s.anchor:'index.html#'+s.anchor;}
+  const rootTitle='PwnRef — Penetration Testing Command Reference';
+  function page(content,root,title){return template.replace('{{CONTENT}}',()=>content).replaceAll('{{ROOT}}',root).replace('{{TITLE}}',()=>esc(title));}
+  let migration;
+  for(let i=0;i<manifest.sections.length;i++){
+    const s=manifest.sections[i],m=original[i];if(m[1]!==s.anchor||s.id!=='PW-'+s.anchor)throw Error('section identity');
+    const canonical=s.module?read(s.module).trimEnd():m[0];
+    if(canonical!==m[0])throw Error('pilot extraction mismatch '+s.id);
+    const starts=[...canonical.matchAll(/<div class="cmd-card"(?=[\s>])/g)];
+    if(starts.length!==s.cards.length)throw Error('card count '+s.id);
+    const route=s.module||'index.html', terms=s.title+' '+s.category+' '+(aliases[s.anchor]||'');
+    entries.push({id:s.id,title:s.title,href:route+'#'+s.anchor,search:terms+' '+clean(canonical),source:{file:manifest.file,start:s.start,end:s.end}});
+    const category=nav.find(x=>x.label===s.category)||(()=>{const x={label:s.category,items:[]};nav.push(x);return x;})();
+    category.items.push({id:s.anchor,label:s.title});
+    for(let j=0;j<starts.length;j++){
+      const item=s.cards[j],start=starts[j].index,end=starts[j+1]?.index??canonical.length,chunk=canonical.slice(start,end),tag=chunk.slice(0,chunk.indexOf('<div class="cmd-card-header">'));
+      if(item.id!==s.id+'-'+String(j+1).padStart(2,'0'))throw Error('stable card ID '+item.id);
+      const key=tag.match(/data-cmd="([^"]*)"/)?.[1], label=clean(chunk.match(/<span class="cmd-label">([\s\S]*?)<\/span>/)?.[1]||'');
+      if(label!==item.label)throw Error('label mismatch '+item.id);
+      const code=clean(chunk.match(/<div class="cmd-code">([\s\S]*?)<\/div>/)?.[1]||''), desc=clean(chunk.match(/<div class="cmd-desc">([\s\S]*?)<\/div>/)?.[1]||'');
+      const rawCopy=chunk.match(/<button class="cmd-btn" onclick="copyCmd\(this,([\s\S]*?)\)">copy<\/button>/)?.[1];
+      if(rawCopy===undefined)throw Error('Clipboard source missing '+item.id);
+      copyValues[item.id]=decodeCopy(rawCopy);
+      const text=terms+' '+label+' '+code+' '+desc+' '+(key?attr(key):'')+' '+copyValues[item.id];
+      entries.push({id:item.id,title:label+' · '+s.title,href:route+'#'+item.id,search:text,source:{file:manifest.file,start:item.start,end:item.end}});
+      if(item.favorite){
+        if(key===undefined)throw Error('missing favorite key '+item.id);
+        const f={cardId:item.id,cmd:attr(key),desc:attr(tag.match(/data-desc="([^"]*)"/)?.[1]||''),label}; favorites.push(f);
+        if(f.cmd.includes('REDACTED_TEST_PASSWORD')){
+          const split=f.cmd.split('REDACTED_TEST_PASSWORD');if(split.length!==2||migration)throw Error('migration shape');
+          migration={label,canonical:f.cmd,prefix:split[0],suffix:split[1],oldLength:12,oldFingerprint:'8c612adb'};
+        }
+      }
+    }
+    let j=0;
+    const identified=canonical.replace(/<div class="cmd-card"(?=[\s>])/g,()=>'<div class="cmd-card" id="'+s.cards[j++].id+'"')
+      .replace(/<button class="cmd-btn" onclick="copyCmd\(this,[\s\S]*?\)">copy<\/button>/g,'<button class="cmd-btn" onclick="copyCard(this)">copy</button>');
+    // Related links are navigational only. Root-relative prefixes are resolved per rendered page.
+    const rel=(related[s.anchor]||[]).map(id=>({id,href:relatedHref(id)}));
+    function renderSection(prefix){
+      const links=rel.length?'<p class="cmd-desc">Related: '+rel.map(x=>'<a href="'+prefix+esc(x.href)+'">'+esc(x.id)+'</a>').join(' · ')+'</p>':'';
+      const jump=s.module&&prefix==='./'?'<p class="cmd-desc"><a href="./'+s.module+'#'+s.anchor+'">Open dedicated section →</a></p>':'';
+      return identified.replace('</section>',()=>jump+links+'</section>');
+    }
+    sections.set(s.anchor,renderSection('./'));
+    if(s.module)pages.set(s.module,page(renderSection('../'),'../',s.title+' — PwnRef'));
+  }
+  const start=original[0].index,end=original.at(-1).index+original.at(-1)[0].length;
+  const contents=legacy.slice(start,end).replace(sectionPattern,(_,id)=>sections.get(id));
+  pages.set('index.html',page(contents,'./',rootTitle));
+  if(codex.groups.length!==73||codex.groups.reduce((n,g)=>n+g.children.length,0)!==247)throw Error('Codex population');
+  let directory='<section class="tool-section" id="source-directory"><h1 class="section-title">Source directory</h1><p>Original source locators. Full Codex content integration is scheduled for Phase 4.</p>';
+  for(const g of codex.groups){
+    const terms=g.id+' '+g.title+' '+g.aliases+' '+g.children.map(c=>c.label).join(' ');
+    const sourceLink=(start,end)=>'https://github.com/'+codex.repository+'/blob/'+g.ref+'/'+g.file+'#L'+start+(end===start?'':'-L'+end);
+    const link=(start,end)=>'<a href="'+esc(sourceLink(start,end))+'">Original source: L'+start+'–'+end+'</a>';
+    entries.push({id:g.id,title:g.title,href:'sources.html#'+g.id,search:terms,source:{file:g.file,start:g.start,end:g.end}});
+    const backlinks=Object.entries(related).filter(([,ids])=>ids.includes(g.id)).map(([id])=>'PW-'+id);
+    directory+='<div id="'+g.id+'"><h2>'+esc(g.id+' — '+g.title)+'</h2><p>'+link(g.start,g.end)+'</p>'+(backlinks.length?'<p>Related: '+backlinks.map(id=>'<a href="./'+esc(relatedHref(id))+'">'+esc(id)+'</a>').join(' · ')+'</p>':'')+'<ul>';
+    for(const c of g.children){
+      entries.push({id:c.id,title:g.title+' · '+c.label,href:'sources.html#'+c.id,search:g.id+' '+g.title+' '+g.aliases+' '+c.id+' '+c.label,source:{file:g.file,start:c.start,end:c.end}});
+      directory+='<li id="'+esc(c.id)+'">'+esc(c.id+' — '+c.label)+' · '+link(c.start,c.end)+'</li>';
+    }directory+='</ul></div>';
+  }
+  directory+='</section>';pages.set('sources.html',page(directory,'./','Source directory — PwnRef'));
+  if(entries.length!==495||new Set(entries.map(x=>x.id)).size!==495||favorites.length!==140||new Set(favorites.map(f=>f.cmd)).size!==140||!migration)throw Error('index or favorite population');
+  for(const s of manifest.sections)if(!pages.get('index.html').includes('id="'+s.anchor+'"')||s.cards.some(c=>!pages.get('index.html').includes('id="'+c.id+'"')))throw Error('root anchor coverage');
+  pages.set('assets/catalog.js','window.PWNREF_DATA='+JSON.stringify({entries,navigation:nav,favoriteMigration:migration,copyValues}).replace(/</g,'\\u003c')+';\n');
+  return {pages,entries,favorites,manifest,codex,migration,copyValues};
+}

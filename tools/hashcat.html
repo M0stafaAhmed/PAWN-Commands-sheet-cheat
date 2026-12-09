@@ -1,0 +1,49 @@
+<section class="tool-section" id="hashcat" data-category="Password Attacks">
+  <div class="section-header">
+    <div class="section-icon">🔐</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Password Attacks</div>
+      <h1 class="section-title">Hashcat</h1>
+      <div class="section-desc">World's fastest CPU/GPU-based password recovery tool. Supports 300+ hash types with a massive rule engine.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span><span class="badge badge-cpts">CPTS</span></div>
+    </div>
+  </div>
+  <div class="subsection">
+    <div class="subsection-title">Common Hash Modes</div>
+    <div class="table-wrap">
+      <table class="ref-table">
+        <tr><th>-m</th><th>Hash Type</th><th>Example Hash</th></tr>
+        <tr><td>0</td><td>MD5</td><td>&lt;SYNTHETIC_MD5_HASH&gt;</td></tr>
+        <tr><td>100</td><td>SHA1</td><td>a94a8fe5ccb19ba61c4c0873d391e987...</td></tr>
+        <tr><td>1000</td><td>NTLM</td><td>&lt;SYNTHETIC_NTLM_HASH&gt;</td></tr>
+        <tr><td>1800</td><td>sha512crypt ($6$)</td><td>$6$salt$hash...</td></tr>
+        <tr><td>3200</td><td>bcrypt ($2*$)</td><td>$2y$10$salt$hash...</td></tr>
+        <tr><td>5600</td><td>NetNTLMv2</td><td>user::domain:challenge:hash...</td></tr>
+        <tr><td>13100</td><td>Kerberoast (TGS-REP)</td><td>$krb5tgs$23$user$realm$...</td></tr>
+        <tr><td>18200</td><td>AS-REP Roast (AS-REP)</td><td>$krb5asrep$23$user@domain...</td></tr>
+        <tr><td>22000</td><td>WPA-PBKDF2-PMKID+EAPOL</td><td>WPA handshake format</td></tr>
+        <tr><td>11600</td><td>7-Zip archive</td><td>$7z$...</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="hashcat -m 1000 ntlm.hash /usr/share/wordlists/rockyou.txt" data-desc="Crack NTLM hash with rockyou">
+      <div class="cmd-card-header"><span class="cmd-label">Crack NTLM Hashes</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'hashcat -m 1000 ntlm.hash /usr/share/wordlists/rockyou.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">hashcat -m 1000 ntlm.hash /usr/share/wordlists/rockyou.txt</div><div class="cmd-desc">Mode 1000 = NTLM. Fastest common attack. NTLM is unsalted so precomputed rainbow tables work too.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="hashcat -m 13100 kerberoast.hash /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best64.rule" data-desc="Crack Kerberoast hashes">
+      <div class="cmd-card-header"><span class="cmd-label">⭐ Crack Kerberoast Hashes</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'hashcat -m 13100 kerberoast.hash /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best64.rule')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">hashcat -m 13100 kerberoast.hash \
+  /usr/share/wordlists/rockyou.txt \
+  -r /usr/share/hashcat/rules/best64.rule</div><div class="cmd-desc">Mode 13100 = Kerberoast. Rules multiply wordlist variations. Try <code>OneRuleToRuleThemAll.rule</code> for maximum coverage.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="hashcat -m 18200 asrep.hash /usr/share/wordlists/rockyou.txt" data-desc="Crack AS-REP Roasting hashes">
+      <div class="cmd-card-header"><span class="cmd-label">Crack AS-REP Hashes</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'hashcat -m 18200 asrep.hash /usr/share/wordlists/rockyou.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">hashcat -m 18200 asrep.hash /usr/share/wordlists/rockyou.txt</div><div class="cmd-desc">Mode 18200 = AS-REP Roast. Users without Kerberos pre-auth enabled. Get hashes with GetNPUsers.py.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="hashcat -m 1000 ntlm.hash -a 3 '?u?l?l?l?d?d?d?d'" data-desc="Mask attack (brute force pattern)">
+      <div class="cmd-card-header"><span class="cmd-label">Mask Attack (Brute Force)</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,\"hashcat -m 1000 ntlm.hash -a 3 '?u?l?l?l?d?d?d?d'\")">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">hashcat -m 1000 ntlm.hash -a 3 '?u?l?l?l?d?d?d?d'</div><div class="cmd-desc"><code>-a 3</code> mask attack. <code>?u</code>=uppercase, <code>?l</code>=lowercase, <code>?d</code>=digit, <code>?s</code>=special. Pattern: <code>Pass1234</code>. Use when you know password structure.</div></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {assemble} from '../site/model.mjs';
+const read=p=>readFileSync(p,'utf8');
+const b=assemble(read),root=b.pages.get('index.html');
+assert.equal(b.entries.length,495);
+assert.deepEqual(b.manifest.sections.filter(s=>s.module).map(s=>[s.anchor,s.cards.length]),[['nmap',11],['sqlmap',5],['hashcat',4],['burp',0]]);
+const query=vm.runInNewContext(read('site/search.js')+'\nfindEntries', {});
+for(const [q,ids] of [['nmap',['PW-nmap','PW-nmap-01','PW-nmap-11','R14','R15','P04']],['hashcat',['PW-hashcat','PW-hashcat-04','T08','T09']],['reverse shell',['PW-shells']],['burp',['PW-burp','B01','B08']]]){
+  const result=query(b.entries,q);for(const id of ids)assert(result.some(e=>e.id===id),q+': '+id);console.log(q+': '+result.length+' matches');
+}
+assert.equal(query(b.entries,'NO_SUCH_FIXTURE_TERM_83917').length,0);
+assert.equal((b.pages.get('tools/burp.html').match(/<table\b/g)||[]).length,2);
+const air=root.match(/<section class="tool-section" id="aircrack"[\s\S]*?<\/section>/)[0];assert.equal((air.match(/<code\b/g)||[]).length,7);
+assert.equal(Object.keys(b.copyValues).length,141);
+assert.equal(b.favorites.length,140);assert.equal(new Set(b.favorites.map(x=>x.cmd)).size,140);
+const payload=b.favorites.map(({cmd,desc,label},i)=>({cmd,desc,label,id:i+1000}));
+const slot=payload.find(f=>f.cmd===b.migration.canonical);
+// A similarly shaped but unrelated local favorite must not be changed.
+slot.cmd=b.migration.prefix+'Fixture1234!'+b.migration.suffix;
+const store=new Map([['pwnref-favs',JSON.stringify(payload)]]);
+const localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+const ctx={window:{PWNREF_DATA:{favoriteMigration:b.migration}},localStorage,document:{getElementById:()=>null,querySelectorAll:()=>[]},showToast:()=>{},Date};
+vm.createContext(ctx);vm.runInContext(read('site/favorites.js'),ctx);
+const loaded=JSON.parse(vm.runInContext('JSON.stringify(favorites)',ctx));assert.equal(loaded.length,140);assert.deepEqual(loaded.map(v=>v.id),payload.map(v=>v.id));assert(loaded.some(v=>v.cmd===slot.cmd));
+assert.equal(JSON.parse(store.get('pwnref-favs')).length,140);
+const first=b.favorites[0],button={closest:()=>({dataset:{cmd:first.cmd,desc:first.desc},querySelector:()=>({textContent:first.label})})};
+ctx.button=button;vm.runInContext('toggleFav(button)',ctx);assert.equal(JSON.parse(store.get('pwnref-favs')).length,139);
+vm.runInContext('toggleFav(button)',ctx);assert.equal(JSON.parse(store.get('pwnref-favs')).length,140);
+const reload={...ctx};vm.createContext(reload);vm.runInContext(read('site/favorites.js'),reload);assert.equal(vm.runInContext('favorites.length',reload),140);
+assert.throws(()=>assemble(p=>p==='tools/nmap.html'?'changed':read(p)),/pilot extraction mismatch/);
+console.log('PASS: identity, queries, structures, local favorites, reload, negative source test');
