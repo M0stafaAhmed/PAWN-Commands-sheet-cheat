@@ -7,7 +7,7 @@ for(const f of b.favorites)assert.deepEqual(b.favoriteValues[f.cardId],{cmd:f.cm
 const root=b.pages.get('index.html');
 assert(root.includes('495</strong> indexed records'));
 assert.equal((root.match(/class="catalog-group"/g)||[]).length,b.manifest.sections.reduce((a,s)=>a.add(s.category),new Set()).size);
-for(const [path,html] of b.pages)if(path.endsWith('.html'))for(const id of ['starfield','theme-toggle','search-clear','back-to-top','main-content'])assert(html.includes('id="'+id+'"'),path+': '+id);
+for(const [path,html] of b.pages)if(path.endsWith('.html'))for(const id of ['starfield','stars-toggle','theme-toggle','search-clear','back-to-top','main-content'])assert(html.includes('id="'+id+'"'),path+': '+id);
 assert.equal((root.match(/class="cmd-card"/g)||[]).length,0);
 assert.equal((root.match(/class="tool-section"/g)||[]).length,0);
 assert.equal((root.match(/data-legacy-route href=/g)||[]).length,175);
@@ -15,7 +15,7 @@ const toolPages=[...b.pages].filter(([p])=>p.startsWith('tools/')).map(([,html])
 assert.equal(toolPages.length,34);
 for(const html of toolPages){assert.equal((html.match(/<section class="tool-section"/g)||[]).length,1);assert(html.includes('class="tool-breadcrumb"'));assert(html.includes('class="tool-pager"'))}
 assert.equal(toolPages.reduce((n,h)=>n+(h.match(/aria-label="Copy command"/g)||[]).length,0),141);
-assert.equal(toolPages.reduce((n,h)=>n+(h.match(/aria-pressed="false"/g)||[]).length,0),140);
+assert.equal(toolPages.reduce((n,h)=>n+(h.match(/class="cmd-btn fav-btn" aria-label="Save command to favorites" aria-pressed="false"/g)||[]).length,0),140);
 assert.equal((b.pages.get('sources.html').match(/<details class="source-group"/g)||[]).length,73);
 assert(read('site/ui.js').includes('const STAR_COUNT = 320'));
 assert(read('site/ui.js').includes('REPEL_RADIUS = 120'));
