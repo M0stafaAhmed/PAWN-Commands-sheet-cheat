@@ -1,9 +1,10 @@
 {
-  "buildCommand": "node tests/phase2.mjs && node build.mjs",
+  "buildCommand": "node tests/phase2.mjs && node tests/phase3.mjs && node tests/phase3-interactions.mjs && node build.mjs",
   "outputDirectory": "dist",
   "git": {
     "deploymentEnabled": {
-      "phase2/modular-architecture": false
+      "phase2/modular-architecture": false,
+      "phase3/interface": false
     }
   }
 }

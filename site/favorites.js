@@ -68,9 +68,10 @@ let favorites = loadFavorites();
 
 function toggleFav(btn) {
   const card = btn.closest('.cmd-card');
-  const cmd = card.dataset.cmd || card.querySelector('.cmd-code')?.textContent?.trim() || '';
-  const desc = card.dataset.desc || card.querySelector('.cmd-desc')?.textContent?.trim() || '';
-  const label = card.querySelector('.cmd-label')?.textContent?.trim() || 'Command';
+  const canonical=window.PWNREF_DATA.favoriteValues?.[card.id];
+  const cmd = canonical?.cmd ?? (card.dataset.cmd || card.querySelector('.cmd-code')?.textContent?.trim() || '');
+  const desc = canonical?.desc ?? (card.dataset.desc || card.querySelector('.cmd-desc')?.textContent?.trim() || '');
+  const label = canonical?.label ?? (card.querySelector('.cmd-label')?.textContent?.trim() || 'Command');
 
   const previousFavorites = [...favorites];
   const existing = favorites.findIndex(f => f.cmd === cmd);
@@ -136,8 +137,11 @@ function deleteFav(idx) {
 function syncFavButtons() {
   document.querySelectorAll('.fav-btn').forEach(btn => {
     const card = btn.closest('.cmd-card');
-    const cmd = card?.dataset.cmd || card?.querySelector('.cmd-code')?.textContent?.trim() || '';
-    btn.classList.toggle('faved', favorites.some(f => f.cmd === cmd));
+    const cmd = window.PWNREF_DATA.favoriteValues?.[card?.id]?.cmd ?? (card?.dataset.cmd || card?.querySelector('.cmd-code')?.textContent?.trim() || '');
+    const saved=favorites.some(f=>f.cmd===cmd);
+    btn.classList.toggle('faved',saved);
+    btn.setAttribute?.('aria-pressed',String(saved));
+    btn.setAttribute?.('aria-label',saved?'Remove command from favorites':'Save command to favorites');
   });
 }
 
@@ -158,11 +162,7 @@ function exportFavs() {
 }
 
 function toggleFavPanel() {
-  const panel = document.getElementById('fav-panel');
-  const overlay = document.getElementById('overlay');
-  const isOpen = panel.classList.toggle('open');
-  overlay.classList.toggle('show', isOpen);
-  if (isOpen) renderFavList();
+  if(document.getElementById('fav-panel').classList.contains('open'))closeAll();else{renderFavList();openPanel('favorites');}
 }
 
 

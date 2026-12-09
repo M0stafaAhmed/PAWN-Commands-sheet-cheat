@@ -8,7 +8,7 @@ export function assemble(read) {
   const attr=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const entries=[],favorites=[],pages=new Map(),sections=new Map(),nav=[];
-  const copyValues=Object.create(null);
+  const copyValues=Object.create(null),favoriteValues=Object.create(null);
   // Preserve the original JS string argument without executing source JavaScript.
   function decodeCopy(raw){
     const quoted=raw.startsWith('\\"')&&raw.endsWith('\\"');
@@ -50,7 +50,7 @@ export function assemble(read) {
       entries.push({id:item.id,title:label+' · '+s.title,href:route+'#'+item.id,search:text,source:{file:manifest.file,start:item.start,end:item.end}});
       if(item.favorite){
         if(key===undefined)throw Error('missing favorite key '+item.id);
-        const f={cardId:item.id,cmd:attr(key),desc:attr(tag.match(/data-desc="([^"]*)"/)?.[1]||''),label}; favorites.push(f);
+        const f={cardId:item.id,cmd:attr(key),desc:attr(tag.match(/data-desc="([^"]*)"/)?.[1]||''),label}; favorites.push(f);favoriteValues[item.id]={cmd:f.cmd,desc:f.desc,label:f.label};
         if(f.cmd.includes('REDACTED_TEST_PASSWORD')){
           const split=f.cmd.split('REDACTED_TEST_PASSWORD');if(split.length!==2||migration)throw Error('migration shape');
           migration={label,canonical:f.cmd,prefix:split[0],suffix:split[1],oldLength:12,oldFingerprint:'8c612adb'};
@@ -59,7 +59,8 @@ export function assemble(read) {
     }
     let j=0;
     const identified=canonical.replace(/<div class="cmd-card"(?=[\s>])/g,()=>'<div class="cmd-card" id="'+s.cards[j++].id+'"')
-      .replace(/<button class="cmd-btn" onclick="copyCmd\(this,[\s\S]*?\)">copy<\/button>/g,'<button class="cmd-btn" onclick="copyCard(this)">copy</button>');
+      .replace(/<button class="cmd-btn" onclick="copyCmd\(this,[\s\S]*?\)">copy<\/button>/g,'<button class="cmd-btn" onclick="copyCard(this)" aria-label="Copy command">copy</button>')
+      .replace(/<button class="cmd-btn fav-btn"/g,'<button class="cmd-btn fav-btn" aria-label="Save command to favorites" aria-pressed="false"');
     // Related links are navigational only. Root-relative prefixes are resolved per rendered page.
     const rel=(related[s.anchor]||[]).map(id=>({id,href:relatedHref(id)}));
     function renderSection(prefix){
@@ -70,7 +71,8 @@ export function assemble(read) {
     sections.set(s.anchor,renderSection('./'));
     if(s.module)pages.set(s.module,page(renderSection('../'),'../',s.title+' — PwnRef'));
   }
-  const contents=home.replace(/\{\{SECTION:([a-z0-9-]+)\}\}/g,(_,id)=>sections.get(id));
+  const catalog='<section class="reference-overview" id="overview" aria-labelledby="overview-title"><div class="overview-kicker"><span class="signal-dot"></span> PERSONAL COMMAND REFERENCE</div><h1 id="overview-title">Find the right command.</h1><p>Search across every indexed entry, or jump directly to a tool. Your saved commands stay in this browser.</p><div class="overview-stats"><span><strong>'+manifest.sections.length+'</strong> tools &amp; sections</span><span><strong>'+favorites.length+'</strong> saveable cards</span><span><strong>'+(entries.length+codex.groups.length+codex.groups.reduce((n,g)=>n+g.children.length,0))+'</strong> indexed records</span></div><div class="catalog-grid">'+nav.map(c=>'<div class="catalog-group"><h2>'+esc(c.label)+'</h2><div>'+c.items.map(item=>'<a href="./'+esc(item.href)+'">'+esc(item.label)+'<span aria-hidden="true">↗</span></a>').join('')+'</div></div>').join('')+'</div><a class="browse-link" href="#nmap">Browse the full reference ↓</a></section>';
+  const contents=catalog+home.replace(/\{\{SECTION:([a-z0-9-]+)\}\}/g,(_,id)=>sections.get(id));
   pages.set('index.html',page(contents,'./',rootTitle));
   if(codex.groups.length!==73||codex.groups.reduce((n,g)=>n+g.children.length,0)!==247)throw Error('Codex population');
   let directory='<section class="tool-section" id="source-directory"><h1 class="section-title">Source directory</h1><p>Original source locators. Full Codex content integration is scheduled for Phase 4.</p>';
@@ -91,6 +93,6 @@ export function assemble(read) {
   for(const s of manifest.sections)if(!pages.get('index.html').includes('id="'+s.anchor+'"')||s.cards.some(c=>!pages.get('index.html').includes('id="'+c.id+'"')))throw Error('root anchor coverage');
   if(pages.size!==36)throw Error('HTML route count');
   for(const entry of entries){const [path,anchor]=entry.href.split('#');if(!pages.has(path)||!pages.get(path).includes('id="'+anchor+'"'))throw Error('Search destination '+entry.id);}
-  pages.set('assets/catalog.js','window.PWNREF_DATA='+JSON.stringify({entries,navigation:nav,favoriteMigration:migration,copyValues}).replace(/</g,'\\u003c')+';\n');
-  return {pages,entries,favorites,manifest,codex,migration,copyValues};
+  pages.set('assets/catalog.js','window.PWNREF_DATA='+JSON.stringify({entries,navigation:nav,favoriteMigration:migration,copyValues,favoriteValues}).replace(/</g,'\\u003c')+';\n');
+  return {pages,entries,favorites,manifest,codex,migration,copyValues,favoriteValues};
 }

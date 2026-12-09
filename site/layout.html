@@ -1,36 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{TITLE}}</title>
+<meta name="color-scheme" content="dark light">
+<script>try{const t=localStorage.getItem('pwnref-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(_){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ROOT}}styles.css">
 </head>
 <body data-root="{{ROOT}}">
-<canvas id="starfield"></canvas>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<a class="skip-link" href="#main-content">Skip to reference</a>
 
 <header class="header">
-  <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">☰</button>
-  <div class="logo"><div class="logo-icon">⚡</div>Pwn<span>Ref</span></div>
+  <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="logo" href="{{ROOT}}index.html" aria-label="PwnRef home"><span class="logo-icon" aria-hidden="true">⚡</span>Pwn<span>Ref</span></a>
   <div class="search-wrap">
-    <span class="search-icon">🔍</span>
-    <input type="text" id="search" placeholder="Search commands, flags, tools..." autocomplete="off" spellcheck="false">
-    <span class="search-kbd">⌘K</span>
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input type="text" id="search" aria-label="Search all PwnRef entries" aria-controls="global-results" placeholder="Search commands, flags, tools..." autocomplete="off" spellcheck="false">
+    <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>×</button><span class="search-kbd" aria-hidden="true">Ctrl K</span>
   </div>
   <div class="header-right">
-    <button class="header-btn" onclick="toggleFavPanel()">★ Favorites <span class="fav-count" id="fav-count">0</span></button>
+    <button class="header-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">☀</button>
+    <button class="header-btn" id="favorites-toggle" aria-controls="fav-panel" aria-expanded="false" aria-label="Favorites" onclick="toggleFavPanel()">★ <span class="fav-label">Favorites</span> <span class="fav-count" id="fav-count">0</span></button>
   </div>
 </header>
 
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
 <!-- FAVORITES PANEL -->
-<div class="fav-panel" id="fav-panel">
+<div class="fav-panel" id="fav-panel" role="dialog" aria-modal="true" aria-labelledby="fav-title" inert>
   <div class="fav-panel-header">
-    <div class="fav-panel-title">★ Saved Commands</div>
-    <button class="fav-close" onclick="toggleFavPanel()">✕</button>
+    <div class="fav-panel-title" id="fav-title">★ Saved Commands</div>
+    <button class="fav-close" aria-label="Close favorites" onclick="toggleFavPanel()">✕</button>
   </div>
   <div id="fav-list"><div class="fav-empty">No favorites yet.<br>Click ★ on any command to save it.</div></div>
   <button class="fav-export-btn" onclick="exportFavs()">↓ Export as Text</button>
@@ -40,14 +44,17 @@
 
 <div class="layout">
   <!-- SIDEBAR -->
-  <nav class="sidebar" id="sidebar">
+  <nav class="sidebar" id="sidebar" aria-label="Reference navigation">
+    <a class="sidebar-home" href="{{ROOT}}index.html">⌂ Reference home</a>
+    <a class="sidebar-home" href="{{ROOT}}sources.html">Index directory</a>
     <div id="sidebar-search-count" class="sidebar-search-count" style="display:none"></div>
     <div id="sidebar-nav"></div>
   </nav>
 
   <!-- MAIN -->
-  <main class="main" id="main-content">
-    <div id="global-results" hidden aria-live="polite"></div>
+  <main class="main" id="main-content" tabindex="-1">
+    <div id="global-results" hidden aria-label="Search results"></div>
+    <p class="sr-only" id="search-status" role="status"></p>
     <div id="no-results" class="no-results">
       <div class="nr-icon">🔍</div>
       <h3>No results found</h3>
@@ -62,7 +69,8 @@
 </div><!-- end .layout -->
 
 <!-- TOAST NOTIFICATION -->
-<div id="toast" style="position:fixed;bottom:24px;right:24px;background:#1e1035;border:1px solid var(--accent-border);border-radius:8px;padding:10px 16px;font-size:13px;color:var(--text);z-index:300;transform:translateY(20px);opacity:0;transition:all .25s;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:300px;backdrop-filter:blur(12px)">
+<button type="button" class="back-to-top" id="back-to-top" hidden aria-label="Back to top" title="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="toast" role="status" class="toast">
   <span id="toast-icon">✓</span>
   <span id="toast-text">Copied!</span>
 </div>
