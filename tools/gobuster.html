@@ -1,0 +1,52 @@
+<section class="tool-section" id="gobuster" data-category="Reconnaissance">
+  <div class="section-header">
+    <div class="section-icon">🕷️</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Reconnaissance & Enumeration</div>
+      <h1 class="section-title">Gobuster</h1>
+      <div class="section-desc">Directory/file brute-forcer and DNS subdomain enumerator written in Go. Fast multi-threaded scanning.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span><span class="badge badge-cpts">CPTS</span></div>
+    </div>
+  </div>
+  <div class="subsection">
+    <div class="subsection-title">Directory Enumeration</div>
+    <div class="card-grid">
+      <div class="cmd-card" data-cmd="gobuster dir -u http://10.10.10.10 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt" data-desc="Standard directory bruteforce">
+        <div class="cmd-card-header"><span class="cmd-label">Standard Dir Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'gobuster dir -u http://10.10.10.10 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">gobuster dir -u http://10.10.10.10 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt</div><div class="cmd-desc">Bread-and-butter directory enumeration. The medium wordlist is a good balance of coverage vs speed.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="gobuster dir -u http://10.10.10.10 -w /usr/share/seclists/Discovery/Web-Content/raft-medium-words.txt -x php,html,txt,bak -t 50 -o gobuster.txt" data-desc="Advanced dir scan with extensions">
+        <div class="cmd-card-header"><span class="cmd-label">⭐ Full Dir Scan + Extensions</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'gobuster dir -u http://10.10.10.10 -w /usr/share/seclists/Discovery/Web-Content/raft-medium-words.txt -x php,html,txt,bak -t 50 -o gobuster.txt')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">gobuster dir -u http://10.10.10.10 \
+  -w /usr/share/seclists/Discovery/Web-Content/raft-medium-words.txt \
+  -x php,html,txt,bak -t 50 -o gobuster.txt</div><div class="cmd-desc">Extension fuzzing is critical — finds <code>config.php.bak</code>, <code>admin.html</code>, backup files. Adjust extensions based on tech stack.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="gobuster dns -d target.htb -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt" data-desc="DNS subdomain enumeration">
+        <div class="cmd-card-header"><span class="cmd-label">DNS Subdomain Enum</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'gobuster dns -d target.htb -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">gobuster dns -d target.htb -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt</div><div class="cmd-desc">Finds subdomains via DNS resolution. Add discovered subdomains to <code>/etc/hosts</code> for virtual host routing.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="gobuster vhost -u http://10.10.10.10 -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt --append-domain -t 50" data-desc="Virtual host enumeration">
+        <div class="cmd-card-header"><span class="cmd-label">Virtual Host Enum</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'gobuster vhost -u http://10.10.10.10 -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt --append-domain -t 50')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">gobuster vhost -u http://10.10.10.10 \
+  -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \
+  --append-domain -t 50</div><div class="cmd-desc">Enumerates virtual hosts by manipulating the Host header. Different from DNS — finds vhosts that share an IP. Essential for multi-tenant web servers.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="ref-table">
+      <tr><th>Flag</th><th>Meaning</th></tr>
+      <tr><td>-u</td><td>Target URL</td></tr>
+      <tr><td>-w</td><td>Wordlist path</td></tr>
+      <tr><td>-x</td><td>File extensions to append</td></tr>
+      <tr><td>-t</td><td>Thread count (default 10)</td></tr>
+      <tr><td>-o</td><td>Output file</td></tr>
+      <tr><td>-s</td><td>Status codes to include (default 200,204,301,302,307,401,403)</td></tr>
+      <tr><td>-b</td><td>Status codes to blacklist</td></tr>
+      <tr><td>-k</td><td>Skip SSL certificate verification</td></tr>
+      <tr><td>--cookies</td><td>Send cookies with requests</td></tr>
+      <tr><td>-H</td><td>Custom HTTP header</td></tr>
+      <tr><td>--proxy</td><td>Route through proxy (e.g. Burp)</td></tr>
+    </table>
+  </div>
+</section>

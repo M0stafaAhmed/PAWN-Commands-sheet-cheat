@@ -1,0 +1,41 @@
+<section class="tool-section" id="bloodhound" data-category="Active Directory">
+  <div class="section-header">
+    <div class="section-icon">🩸</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Active Directory</div>
+      <h1 class="section-title">BloodHound</h1>
+      <div class="section-desc">Graph-based Active Directory attack path analysis. Visualize permission relationships and find privilege escalation paths to Domain Admin.</div>
+      <div class="section-badges"><span class="badge badge-cpts">CPTS</span><span class="badge badge-htb">HTB</span><span class="badge badge-pnpt">PNPT</span></div>
+    </div>
+  </div>
+  <div class="subsection">
+    <div class="subsection-title">Data Collection (SharpHound / BloodHound-Python)</div>
+    <div class="card-grid">
+      <div class="cmd-card" data-cmd="bloodhound-python -u user -p password -d domain.htb -ns 10.10.10.10 -c All" data-desc="Collect all BloodHound data from Linux">
+        <div class="cmd-card-header"><span class="cmd-label">⭐ BloodHound Python (Linux)</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'bloodhound-python -u user -p password -d domain.htb -ns 10.10.10.10 -c All')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">bloodhound-python -u user -p password \
+  -d domain.htb -ns 10.10.10.10 -c All</div><div class="cmd-desc">Collect all data (users, groups, computers, sessions, ACLs, GPOs) from Linux. Creates ZIP files for import into BloodHound UI.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="SharpHound.exe -c All --zipfilename bh_data.zip" data-desc="Collect BloodHound data from Windows target">
+        <div class="cmd-card-header"><span class="cmd-label">SharpHound (Windows Target)</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'SharpHound.exe -c All --zipfilename bh_data.zip')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">SharpHound.exe -c All --zipfilename bh_data.zip</div><div class="cmd-desc">Run on a domain-joined Windows machine for most complete data. Upload ZIP to BloodHound. Detected by EDR — use from LSASS-compromised session.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="subsection">
+    <div class="subsection-title">Key BloodHound Queries</div>
+    <div class="table-wrap" style="padding:16px">
+      <table class="ref-table">
+        <tr><th>Query</th><th>Purpose</th></tr>
+        <tr><td>Find all Domain Admins</td><td>Identify DA members — ultimate targets</td></tr>
+        <tr><td>Find Shortest Paths to Domain Admins</td><td>Most valuable! Shows attack paths</td></tr>
+        <tr><td>Find Principals with DCSync Rights</td><td>Who can dump all hashes?</td></tr>
+        <tr><td>Find AS-REP Roastable Users</td><td>Users without Kerberos pre-auth</td></tr>
+        <tr><td>Find Kerberoastable Users</td><td>Users with SPNs set</td></tr>
+        <tr><td>Find Computers Where DA is Logged In</td><td>Find DA sessions for token impersonation</td></tr>
+        <tr><td>Find Users With Password Never Expires</td><td>Old accounts — likely weak passwords</td></tr>
+        <tr><td>Owned Objects Reachability</td><td>After marking users as owned — what's reachable?</td></tr>
+      </table>
+    </div>
+  </div>
+</section>

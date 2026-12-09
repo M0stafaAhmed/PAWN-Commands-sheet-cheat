@@ -77,8 +77,11 @@ function initScrollSpy() {
    SCROLL TO SECTION
    ============================================================ */
 function scrollToSection(id) {
+  const item = NAV_STRUCTURE.flatMap(category => category.items).find(entry => entry.id === id);
+  const root = document.body.dataset.root || './';
   const el = document.getElementById(id);
-  if (!el) { window.location.href = (document.body.dataset.root || './') + 'index.html#' + encodeURIComponent(id); return; }
+  if (item && (!el || root === './')) { window.location.href = root + item.href; return; }
+  if (!el) return;
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   // Close mobile sidebar
   if (window.innerWidth < 900) {

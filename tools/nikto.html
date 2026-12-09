@@ -1,0 +1,26 @@
+<section class="tool-section" id="nikto" data-category="Reconnaissance">
+  <div class="section-header">
+    <div class="section-icon">🛡️</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Reconnaissance & Enumeration</div>
+      <h1 class="section-title">Nikto</h1>
+      <div class="section-desc">Web server scanner that checks for dangerous files, outdated software, and server misconfiguration.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="nikto -h http://10.10.10.10" data-desc="Basic web server scan">
+      <div class="cmd-card-header"><span class="cmd-label">Basic Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nikto -h http://10.10.10.10')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">nikto -h http://10.10.10.10</div><div class="cmd-desc">Scans for 6700+ potentially dangerous files/CGIs, outdated server software, and configuration issues.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="nikto -h http://10.10.10.10 -p 8080 -o nikto.txt -Format txt -Tuning 9" data-desc="Advanced nikto with tuning">
+      <div class="cmd-card-header"><span class="cmd-label">Full Nikto Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nikto -h http://10.10.10.10 -p 8080 -o nikto.txt -Format txt -Tuning 9')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">nikto -h http://10.10.10.10 -p 8080 \
+  -o nikto.txt -Format txt -Tuning 9</div><div class="cmd-desc">Custom port + save output + Tuning 9 (SQL injection tests). Nikto is noisy — not for stealth. Good for initial recon.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="nikto -h http://10.10.10.10 -useproxy http://127.0.0.1:8080" data-desc="Route through Burp Suite">
+      <div class="cmd-card-header"><span class="cmd-label">Route Through Burp</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'nikto -h http://10.10.10.10 -useproxy http://127.0.0.1:8080')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">nikto -h http://10.10.10.10 -useproxy http://127.0.0.1:8080</div><div class="cmd-desc">Sends all Nikto requests through Burp Suite for logging and inspection. Useful for capturing interesting requests.</div></div>
+    </div>
+  </div>
+</section>

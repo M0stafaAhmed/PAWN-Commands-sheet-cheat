@@ -1,0 +1,25 @@
+<section class="tool-section" id="snmpwalk" data-category="Enumeration">
+  <div class="section-header">
+    <div class="section-icon">📡</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Enumeration</div>
+      <h1 class="section-title">SNMP Enumeration</h1>
+      <div class="section-desc">Simple Network Management Protocol — often misconfigured with default community strings, leaking system info, users, and network topology.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt 10.10.10.10" data-desc="Bruteforce SNMP community strings">
+      <div class="cmd-card-header"><span class="cmd-label">⭐ Community String Brute</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt 10.10.10.10')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt 10.10.10.10</div><div class="cmd-desc">Brute-force community strings. Start here before snmpwalk. Default strings: <code>public</code>, <code>private</code>, <code>manager</code>.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="snmpwalk -c public -v2c 10.10.10.10" data-desc="Walk entire SNMP MIB tree">
+      <div class="cmd-card-header"><span class="cmd-label">Full MIB Walk</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'snmpwalk -c public -v2c 10.10.10.10')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">snmpwalk -c public -v2c 10.10.10.10</div><div class="cmd-desc">Walk the entire MIB tree with community string <code>public</code>. Can reveal: usernames, running processes, installed software, network interfaces, TCP connections.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="snmpwalk -c public -v2c 10.10.10.10 1.3.6.1.4.1.77.1.2.25" data-desc="Enumerate Windows user accounts via SNMP">
+      <div class="cmd-card-header"><span class="cmd-label">Windows Users via SNMP</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'snmpwalk -c public -v2c 10.10.10.10 1.3.6.1.4.1.77.1.2.25')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">snmpwalk -c public -v2c 10.10.10.10 1.3.6.1.4.1.77.1.2.25</div><div class="cmd-desc">Enumerate Windows user accounts. OID <code>1.3.6.1.2.1.25.4.2.1.2</code> = running processes. <code>1.3.6.1.2.1.6.13.1.3</code> = TCP ports.</div></div>
+    </div>
+  </div>
+</section>

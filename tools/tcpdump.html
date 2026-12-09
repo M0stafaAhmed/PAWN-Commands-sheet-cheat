@@ -1,0 +1,23 @@
+<section class="tool-section" id="tcpdump" data-category="Misc">
+  <div class="section-header">
+    <div class="section-icon">📶</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Misc</div>
+      <h1 class="section-title">tcpdump</h1>
+      <div class="section-desc">Command-line packet analyzer for capturing and analyzing network traffic.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="sudo tcpdump -i eth0 -w capture.pcap" data-desc="Capture all traffic on interface">
+      <div class="cmd-card-header"><span class="cmd-label">Capture to File</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'sudo tcpdump -i eth0 -w capture.pcap')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">sudo tcpdump -i eth0 -w capture.pcap</div><div class="cmd-desc">Capture all traffic to PCAP file. Open in Wireshark for analysis. Essential when looking for credentials in cleartext protocols.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="sudo tcpdump -i eth0 'host 10.10.10.10 and port 80' -w http.pcap" data-desc="Filtered capture">
+      <div class="cmd-card-header"><span class="cmd-label">Filtered Capture</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,\"sudo tcpdump -i eth0 'host 10.10.10.10 and port 80' -w http.pcap\")">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">sudo tcpdump -i eth0 'host 10.10.10.10 and port 80' -w http.pcap
+# Read pcap:
+tcpdump -r capture.pcap -A | grep -i 'password\|login'</div><div class="cmd-desc">Filter by host and port. <code>-A</code> prints ASCII. Search for credentials in HTTP cleartext. Critical for internal MITM scenarios.</div></div>
+    </div>
+  </div>
+</section>

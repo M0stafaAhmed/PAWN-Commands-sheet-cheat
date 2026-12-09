@@ -1,0 +1,32 @@
+<section class="tool-section" id="ldapsearch" data-category="Enumeration">
+  <div class="section-header">
+    <div class="section-icon">📂</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Enumeration</div>
+      <h1 class="section-title">LDAP Enumeration</h1>
+      <div class="section-desc">Query Active Directory domain controllers via LDAP (port 389/636) to extract users, groups, GPOs, and other domain objects.</div>
+      <div class="section-badges"><span class="badge badge-cpts">CPTS</span><span class="badge badge-htb">HTB</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="ldapsearch -x -H ldap://10.10.10.10 -b 'DC=domain,DC=htb'" data-desc="Anonymous LDAP dump">
+      <div class="cmd-card-header"><span class="cmd-label">Anonymous LDAP Dump</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,\"ldapsearch -x -H ldap://10.10.10.10 -b 'DC=domain,DC=htb'\")">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">ldapsearch -x -H ldap://10.10.10.10 -b 'DC=domain,DC=htb'</div><div class="cmd-desc"><code>-x</code> simple auth, <code>-H</code> LDAP URI, <code>-b</code> base DN. Anonymous bind may be allowed — dump everything first.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="ldapsearch -x -H ldap://10.10.10.10 -D 'user@domain.htb' -w 'password' -b 'DC=domain,DC=htb' '(objectClass=user)' sAMAccountName mail" data-desc="Enumerate users with credentials">
+      <div class="cmd-card-header"><span class="cmd-label">⭐ User Enumeration (Auth)</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,\"ldapsearch -x -H ldap://10.10.10.10 -D 'user@domain.htb' -w 'password' -b 'DC=domain,DC=htb' '(objectClass=user)' sAMAccountName mail\")">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">ldapsearch -x -H ldap://10.10.10.10 \
+  -D 'user@domain.htb' -w 'password' \
+  -b 'DC=domain,DC=htb' '(objectClass=user)' \
+  sAMAccountName mail</div><div class="cmd-desc">Filter for user objects, return only username and email attributes. Pipe to <code>grep sAMAccountName</code> for clean user list.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="ldapsearch -x -H ldap://10.10.10.10 -D 'user@domain.htb' -w 'password' -b 'DC=domain,DC=htb' '(userAccountControl:1.2.840.113556.1.4.803:=4194304)' sAMAccountName" data-desc="Find users with Kerberoastable SPNs">
+      <div class="cmd-card-header"><span class="cmd-label">Find Kerberoastable Users</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,\"ldapsearch -x -H ldap://10.10.10.10 -D 'user@domain.htb' -w 'password' -b 'DC=domain,DC=htb' '(servicePrincipalName=*)' sAMAccountName servicePrincipalName\")">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">ldapsearch -x -H ldap://10.10.10.10 \
+  -D 'user@domain.htb' -w 'password' \
+  -b 'DC=domain,DC=htb' \
+  '(servicePrincipalName=*)' \
+  sAMAccountName servicePrincipalName</div><div class="cmd-desc">Find accounts with SPNs set — these are Kerberoastable. Alternative to Impacket's GetUserSPNs.py.</div></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+<section class="tool-section" id="john" data-category="Password Attacks">
+  <div class="section-header">
+    <div class="section-icon">🔑</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Password Attacks</div>
+      <h1 class="section-title">John the Ripper</h1>
+      <div class="section-desc">Versatile password cracker with excellent format auto-detection. Especially useful for cracking archive passwords and *2john format converters.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="john hash.txt --wordlist=/usr/share/wordlists/rockyou.txt" data-desc="Crack with wordlist auto-detection">
+      <div class="cmd-card-header"><span class="cmd-label">Wordlist with Auto-Detect</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'john hash.txt --wordlist=/usr/share/wordlists/rockyou.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">john hash.txt --wordlist=/usr/share/wordlists/rockyou.txt</div><div class="cmd-desc">John auto-detects hash format in most cases. Check with <code>john --list=formats | grep -i ntlm</code>.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="john hash.txt --wordlist=rockyou.txt --rules=best64" data-desc="Crack with mangling rules">
+      <div class="cmd-card-header"><span class="cmd-label">With Mangling Rules</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'john hash.txt --wordlist=rockyou.txt --rules=best64')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">john hash.txt --wordlist=rockyou.txt --rules=best64</div><div class="cmd-desc">Apply mangling rules to wordlist. Transforms <code>password</code> → <code>Password!</code>, <code>p@ssword</code>, etc. Much better coverage.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="ssh2john id_rsa > id_rsa.hash\njohn id_rsa.hash --wordlist=rockyou.txt" data-desc="Crack SSH private key passphrase">
+      <div class="cmd-card-header"><span class="cmd-label">⭐ Crack SSH Key Passphrase</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'ssh2john id_rsa > id_rsa.hash\njohn id_rsa.hash --wordlist=rockyou.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">ssh2john id_rsa &gt; id_rsa.hash
+john id_rsa.hash --wordlist=rockyou.txt</div><div class="cmd-desc">Convert encrypted SSH key to John format, then crack. Common in CTFs where you find an SSH key but need the passphrase.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="zip2john archive.zip > zip.hash && john zip.hash --wordlist=rockyou.txt" data-desc="Crack ZIP archive password">
+      <div class="cmd-card-header"><span class="cmd-label">Crack ZIP Password</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'zip2john archive.zip > zip.hash && john zip.hash --wordlist=rockyou.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">zip2john archive.zip > zip.hash
+john zip.hash --wordlist=rockyou.txt</div><div class="cmd-desc">John *2john tools: <code>zip2john</code>, <code>rar2john</code>, <code>keepass2john</code>, <code>pdf2john</code>, <code>gpg2john</code>. View cracked: <code>john --show hash.txt</code>.</div></div>
+    </div>
+  </div>
+</section>

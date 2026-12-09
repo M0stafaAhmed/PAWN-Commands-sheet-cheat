@@ -1,0 +1,23 @@
+<section class="tool-section" id="feroxbuster" data-category="Reconnaissance">
+  <div class="section-header">
+    <div class="section-icon">🦀</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Reconnaissance & Enumeration</div>
+      <h1 class="section-title">Feroxbuster</h1>
+      <div class="section-desc">Fast, recursive content discovery tool written in Rust. Ideal for deep web enumeration with automatic recursion.</div>
+      <div class="section-badges"><span class="badge badge-htb">HTB</span><span class="badge badge-cpts">CPTS</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="feroxbuster -u http://10.10.10.10 -w /usr/share/seclists/Discovery/Web-Content/raft-medium-words.txt" data-desc="Basic feroxbuster scan with recursion">
+      <div class="cmd-card-header"><span class="cmd-label">Basic Recursive Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'feroxbuster -u http://10.10.10.10 -w /usr/share/seclists/Discovery/Web-Content/raft-medium-words.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">feroxbuster -u http://10.10.10.10 -w /usr/share/seclists/Discovery/Web-Content/raft-medium-words.txt</div><div class="cmd-desc">Automatically recurses into discovered directories. More thorough than gobuster for deeply nested paths.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="feroxbuster -u http://10.10.10.10 -w wordlist.txt -x php,txt,html -t 100 -d 3 --filter-status 404,403 -o ferox.txt" data-desc="Advanced feroxbuster with depth and filtering">
+      <div class="cmd-card-header"><span class="cmd-label">⭐ Deep Recursive Scan</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'feroxbuster -u http://10.10.10.10 -w wordlist.txt -x php,txt,html -t 100 -d 3 --filter-status 404,403 -o ferox.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">feroxbuster -u http://10.10.10.10 -w wordlist.txt \
+  -x php,txt,html -t 100 -d 3 \
+  --filter-status 404,403 -o ferox.txt</div><div class="cmd-desc">Depth 3 recursion + extensions + filter noisy codes + save output. Use <code>-d 0</code> for unlimited depth (careful on large sites).</div></div>
+    </div>
+  </div>
+</section>

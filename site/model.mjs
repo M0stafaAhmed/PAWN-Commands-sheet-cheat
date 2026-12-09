@@ -1,9 +1,9 @@
 /* Pure model/build layer, independently testable without DOM or filesystem. */
 export function assemble(read) {
   const manifest=JSON.parse(read('data/manifest.json')), codex=JSON.parse(read('data/codex-locators.json'));
-  const legacy=read('index.html'), template=read('site/layout.html');
+  const home=read('index.html'), template=read('site/layout.html');
   const sectionPattern=/<section class="tool-section" id="([^"]+)" data-category="([^"]+)">[\s\S]*?<\/section>/g;
-  const original=[...legacy.matchAll(sectionPattern)];
+  const slots=[...home.matchAll(/\{\{SECTION:([a-z0-9-]+)\}\}/g)].map(x=>x[1]);
   const clean=s=>s.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').trim();
   const attr=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -17,7 +17,7 @@ export function assemble(read) {
     body=body.replace(/\\([\\'"nrt])/g,(_,c)=>({n:'\n',r:'\r',t:'\t'}[c]??c));
     return attr(body);
   }
-  if(original.length!==34||manifest.sections.length!==34)throw Error('section count');
+  if(slots.length!==34||manifest.sections.length!==34||new Set(slots).size!==34||slots.some((id,i)=>id!==manifest.sections[i].anchor))throw Error('section count/order');
   const aliases={shells:'reverse shell shells shell upgrade',netcat:'nc',nmap:'nmap',hashcat:'hashcat',john:'john the ripper',sqlmap:'sqlmap',burp:'burp suite',crackmapexec:'netexec nxc crackmapexec',aircrack:'aircrack-ng'};
   const related={nmap:['R14','R15','P04'],hashcat:['PW-john','T08'],john:['PW-hashcat','T08'],hydra:['PW-crackmapexec','T09'],crackmapexec:['PW-hydra','T09'],sqlmap:['W05'],burp:['B01','B02','B03','B04','B05','B06','B07','B08']};
   const groupById=new Map(codex.groups.map(g=>[g.id,g]));
@@ -27,15 +27,16 @@ export function assemble(read) {
   function page(content,root,title){return template.replace('{{CONTENT}}',()=>content).replaceAll('{{ROOT}}',root).replace('{{TITLE}}',()=>esc(title));}
   let migration;
   for(let i=0;i<manifest.sections.length;i++){
-    const s=manifest.sections[i],m=original[i];if(m[1]!==s.anchor||s.id!=='PW-'+s.anchor)throw Error('section identity');
-    const canonical=s.module?read(s.module).trimEnd():m[0];
-    if(canonical!==m[0])throw Error('pilot extraction mismatch '+s.id);
+    const s=manifest.sections[i];if(s.id!=='PW-'+s.anchor||s.module!=='tools/'+s.anchor+'.html')throw Error('section identity');
+    const canonical=read(s.module).trimEnd();
+    const match=[...canonical.matchAll(sectionPattern)];
+    if(match.length!==1||match[0][0]!==canonical||match[0][1]!==s.anchor||match[0][2]!==s.category)throw Error('module identity mismatch '+s.id);
     const starts=[...canonical.matchAll(/<div class="cmd-card"(?=[\s>])/g)];
     if(starts.length!==s.cards.length)throw Error('card count '+s.id);
     const route=s.module||'index.html', terms=s.title+' '+s.category+' '+(aliases[s.anchor]||'');
     entries.push({id:s.id,title:s.title,href:route+'#'+s.anchor,search:terms+' '+clean(canonical),source:{file:manifest.file,start:s.start,end:s.end}});
     const category=nav.find(x=>x.label===s.category)||(()=>{const x={label:s.category,items:[]};nav.push(x);return x;})();
-    category.items.push({id:s.anchor,label:s.title});
+    category.items.push({id:s.anchor,label:s.title,href:route+'#'+s.anchor});
     for(let j=0;j<starts.length;j++){
       const item=s.cards[j],start=starts[j].index,end=starts[j+1]?.index??canonical.length,chunk=canonical.slice(start,end),tag=chunk.slice(0,chunk.indexOf('<div class="cmd-card-header">'));
       if(item.id!==s.id+'-'+String(j+1).padStart(2,'0'))throw Error('stable card ID '+item.id);
@@ -69,8 +70,7 @@ export function assemble(read) {
     sections.set(s.anchor,renderSection('./'));
     if(s.module)pages.set(s.module,page(renderSection('../'),'../',s.title+' — PwnRef'));
   }
-  const start=original[0].index,end=original.at(-1).index+original.at(-1)[0].length;
-  const contents=legacy.slice(start,end).replace(sectionPattern,(_,id)=>sections.get(id));
+  const contents=home.replace(/\{\{SECTION:([a-z0-9-]+)\}\}/g,(_,id)=>sections.get(id));
   pages.set('index.html',page(contents,'./',rootTitle));
   if(codex.groups.length!==73||codex.groups.reduce((n,g)=>n+g.children.length,0)!==247)throw Error('Codex population');
   let directory='<section class="tool-section" id="source-directory"><h1 class="section-title">Source directory</h1><p>Original source locators. Full Codex content integration is scheduled for Phase 4.</p>';
@@ -89,6 +89,8 @@ export function assemble(read) {
   directory+='</section>';pages.set('sources.html',page(directory,'./','Source directory — PwnRef'));
   if(entries.length!==495||new Set(entries.map(x=>x.id)).size!==495||favorites.length!==140||new Set(favorites.map(f=>f.cmd)).size!==140||!migration)throw Error('index or favorite population');
   for(const s of manifest.sections)if(!pages.get('index.html').includes('id="'+s.anchor+'"')||s.cards.some(c=>!pages.get('index.html').includes('id="'+c.id+'"')))throw Error('root anchor coverage');
+  if(pages.size!==36)throw Error('HTML route count');
+  for(const entry of entries){const [path,anchor]=entry.href.split('#');if(!pages.has(path)||!pages.get(path).includes('id="'+anchor+'"'))throw Error('Search destination '+entry.id);}
   pages.set('assets/catalog.js','window.PWNREF_DATA='+JSON.stringify({entries,navigation:nav,favoriteMigration:migration,copyValues}).replace(/</g,'\\u003c')+';\n');
   return {pages,entries,favorites,manifest,codex,migration,copyValues};
 }

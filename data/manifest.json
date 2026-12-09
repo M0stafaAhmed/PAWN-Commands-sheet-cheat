@@ -110,7 +110,7 @@
       "category": "Reconnaissance",
       "start": 170,
       "end": 214,
-      "module": null,
+      "module": "tools/netcat.html",
       "cards": [
         {
           "id": "PW-netcat-01",
@@ -161,7 +161,7 @@
       "category": "Reconnaissance",
       "start": 217,
       "end": 268,
-      "module": null,
+      "module": "tools/gobuster.html",
       "cards": [
         {
           "id": "PW-gobuster-01",
@@ -204,7 +204,7 @@
       "category": "Reconnaissance",
       "start": 271,
       "end": 326,
-      "module": null,
+      "module": "tools/ffuf.html",
       "cards": [
         {
           "id": "PW-ffuf-01",
@@ -255,7 +255,7 @@
       "category": "Reconnaissance",
       "start": 329,
       "end": 351,
-      "module": null,
+      "module": "tools/feroxbuster.html",
       "cards": [
         {
           "id": "PW-feroxbuster-01",
@@ -282,7 +282,7 @@
       "category": "Reconnaissance",
       "start": 354,
       "end": 379,
-      "module": null,
+      "module": "tools/nikto.html",
       "cards": [
         {
           "id": "PW-nikto-01",
@@ -317,7 +317,7 @@
       "category": "Enumeration",
       "start": 382,
       "end": 450,
-      "module": null,
+      "module": "tools/smbclient.html",
       "cards": [
         {
           "id": "PW-smbclient-01",
@@ -392,7 +392,7 @@
       "category": "Enumeration",
       "start": 453,
       "end": 484,
-      "module": null,
+      "module": "tools/ldapsearch.html",
       "cards": [
         {
           "id": "PW-ldapsearch-01",
@@ -427,7 +427,7 @@
       "category": "Enumeration",
       "start": 487,
       "end": 511,
-      "module": null,
+      "module": "tools/snmpwalk.html",
       "cards": [
         {
           "id": "PW-snmpwalk-01",
@@ -462,7 +462,7 @@
       "category": "Reconnaissance",
       "start": 514,
       "end": 542,
-      "module": null,
+      "module": "tools/searchsploit.html",
       "cards": [
         {
           "id": "PW-searchsploit-01",
@@ -505,7 +505,7 @@
       "category": "Reconnaissance",
       "start": 546,
       "end": 580,
-      "module": null,
+      "module": "tools/dnsrecon.html",
       "cards": [
         {
           "id": "PW-dnsrecon-01",
@@ -556,7 +556,7 @@
       "category": "Enumeration",
       "start": 583,
       "end": 610,
-      "module": null,
+      "module": "tools/responder.html",
       "cards": [
         {
           "id": "PW-responder-01",
@@ -591,7 +591,7 @@
       "category": "Active Directory",
       "start": 613,
       "end": 680,
-      "module": null,
+      "module": "tools/crackmapexec.html",
       "cards": [
         {
           "id": "PW-crackmapexec-01",
@@ -674,7 +674,7 @@
       "category": "Active Directory",
       "start": 683,
       "end": 723,
-      "module": null,
+      "module": "tools/bloodhound.html",
       "cards": [
         {
           "id": "PW-bloodhound-01",
@@ -701,7 +701,7 @@
       "category": "Exploitation",
       "start": 726,
       "end": 813,
-      "module": null,
+      "module": "tools/metasploit.html",
       "cards": [
         {
           "id": "PW-metasploit-01",
@@ -811,7 +811,7 @@
       "category": "Exploitation",
       "start": 856,
       "end": 887,
-      "module": null,
+      "module": "tools/hydra.html",
       "cards": [
         {
           "id": "PW-hydra-01",
@@ -897,7 +897,7 @@
       "category": "Password Attacks",
       "start": 942,
       "end": 972,
-      "module": null,
+      "module": "tools/john.html",
       "cards": [
         {
           "id": "PW-john-01",
@@ -940,7 +940,7 @@
       "category": "Windows / AD",
       "start": 975,
       "end": 1003,
-      "module": null,
+      "module": "tools/evil-winrm.html",
       "cards": [
         {
           "id": "PW-evil-winrm-01",
@@ -975,7 +975,7 @@
       "category": "Windows / AD",
       "start": 1006,
       "end": 1065,
-      "module": null,
+      "module": "tools/impacket.html",
       "cards": [
         {
           "id": "PW-impacket-01",
@@ -1034,7 +1034,7 @@
       "category": "Misc",
       "start": 1068,
       "end": 1118,
-      "module": null,
+      "module": "tools/chisel.html",
       "cards": [
         {
           "id": "PW-chisel-01",
@@ -1069,7 +1069,7 @@
       "category": "Misc",
       "start": 1121,
       "end": 1148,
-      "module": null,
+      "module": "tools/socat.html",
       "cards": [
         {
           "id": "PW-socat-01",
@@ -1104,7 +1104,7 @@
       "category": "Linux",
       "start": 1151,
       "end": 1214,
-      "module": null,
+      "module": "tools/find.html",
       "cards": [
         {
           "id": "PW-find-01",
@@ -1197,7 +1197,7 @@
       "category": "Misc",
       "start": 1259,
       "end": 1281,
-      "module": null,
+      "module": "tools/tcpdump.html",
       "cards": [
         {
           "id": "PW-tcpdump-01",
@@ -1224,7 +1224,7 @@
       "category": "Linux",
       "start": 1284,
       "end": 1315,
-      "module": null,
+      "module": "tools/ssh.html",
       "cards": [
         {
           "id": "PW-ssh-01",
@@ -1267,7 +1267,7 @@
       "category": "Reconnaissance",
       "start": 1318,
       "end": 1347,
-      "module": null,
+      "module": "tools/whatweb.html",
       "cards": [
         {
           "id": "PW-whatweb-01",
@@ -1302,7 +1302,7 @@
       "category": "Wireless",
       "start": 1350,
       "end": 1372,
-      "module": null,
+      "module": "tools/aircrack.html",
       "cards": []
     },
     {
@@ -1312,7 +1312,7 @@
       "category": "Password Attacks",
       "start": 1376,
       "end": 1397,
-      "module": null,
+      "module": "tools/cewl.html",
       "cards": [
         {
           "id": "PW-cewl-01",
@@ -1339,7 +1339,7 @@
       "category": "Linux",
       "start": 1400,
       "end": 1450,
-      "module": null,
+      "module": "tools/scp.html",
       "cards": [
         {
           "id": "PW-scp-01",
@@ -1398,7 +1398,7 @@
       "category": "Post-Exploitation",
       "start": 1453,
       "end": 1515,
-      "module": null,
+      "module": "tools/privesc.html",
       "cards": [
         {
           "id": "PW-privesc-01",
@@ -1441,7 +1441,7 @@
       "category": "Active Directory",
       "start": 1518,
       "end": 1561,
-      "module": null,
+      "module": "tools/ad-attacks.html",
       "cards": [
         {
           "id": "PW-ad-attacks-01",
@@ -1468,7 +1468,7 @@
       "category": "Post-Exploitation",
       "start": 1564,
       "end": 1605,
-      "module": null,
+      "module": "tools/shells.html",
       "cards": [
         {
           "id": "PW-shells-01",

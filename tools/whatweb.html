@@ -1,0 +1,30 @@
+<section class="tool-section" id="whatweb" data-category="Reconnaissance">
+  <div class="section-header">
+    <div class="section-icon">🔬</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Reconnaissance</div>
+      <h1 class="section-title">WhatWeb & Web Fingerprinting</h1>
+      <div class="section-desc">Identify web technologies, CMS, frameworks, server versions, and security headers using WhatWeb, Wappalyzer, and curl.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="whatweb http://10.10.10.10 -a 3" data-desc="Aggressive web fingerprinting">
+      <div class="cmd-card-header"><span class="cmd-label">Aggressive Fingerprint</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'whatweb http://10.10.10.10 -a 3')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">whatweb http://10.10.10.10 -a 3</div><div class="cmd-desc">Identifies WordPress/Joomla/Drupal versions, jQuery, frameworks, PHP versions. <code>-a 3</code> = aggressive mode. Pipe to <code>grep -i 'wordpress\|joomla'</code>.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="curl -I http://10.10.10.10" data-desc="Check HTTP response headers">
+      <div class="cmd-card-header"><span class="cmd-label">HTTP Headers (Banner Grab)</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'curl -I http://10.10.10.10')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">curl -I http://10.10.10.10
+# Verbose with redirect follow:
+curl -Lv http://10.10.10.10 2>&1 | head -50</div><div class="cmd-desc">Check Server header, X-Powered-By, Set-Cookie, security headers. Version information in headers guides exploit selection.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="curl -s http://10.10.10.10/robots.txt" data-desc="Check robots.txt for hidden paths">
+      <div class="cmd-card-header"><span class="cmd-label">Check robots.txt</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'curl -s http://10.10.10.10/robots.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">curl -s http://10.10.10.10/robots.txt
+# Also check:
+curl -s http://10.10.10.10/sitemap.xml
+curl -s http://10.10.10.10/.well-known/security.txt</div><div class="cmd-desc">robots.txt often reveals hidden admin panels and directories. Always check manually before directory bruteforcing.</div></div>
+    </div>
+  </div>
+</section>

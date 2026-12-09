@@ -1,0 +1,22 @@
+<section class="tool-section" id="cewl" data-category="Password Attacks">
+  <div class="section-header">
+    <div class="section-icon">🕷️</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Password Attacks</div>
+      <h1 class="section-title">CeWL</h1>
+      <div class="section-desc">Custom wordlist generator that spiders a website and extracts words to build target-specific password lists.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="cewl http://10.10.10.10 -d 3 -m 6 -w cewl_wordlist.txt" data-desc="Generate wordlist from website">
+      <div class="cmd-card-header"><span class="cmd-label">⭐ Generate Target Wordlist</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'cewl http://10.10.10.10 -d 3 -m 6 -w cewl_wordlist.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">cewl http://10.10.10.10 -d 3 -m 6 -w cewl_wordlist.txt</div><div class="cmd-desc"><code>-d 3</code> crawl depth, <code>-m 6</code> min word length. Use against company/product websites before spraying AD. Staff names, product terms = likely passwords.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="cewl http://10.10.10.10 -d 2 -m 8 --with-numbers -w cewl.txt && hashcat --stdout cewl.txt -r /usr/share/hashcat/rules/best64.rule > cewl_rules.txt" data-desc="CeWL + hashcat rules combo">
+      <div class="cmd-card-header"><span class="cmd-label">CeWL + Rules Combo</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'cewl http://10.10.10.10 -d 2 -m 8 --with-numbers -w cewl.txt && hashcat --stdout cewl.txt -r /usr/share/hashcat/rules/best64.rule > cewl_rules.txt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">cewl http://10.10.10.10 -d 2 -m 8 --with-numbers -w cewl.txt
+hashcat --stdout cewl.txt -r /usr/share/hashcat/rules/best64.rule > cewl_rules.txt</div><div class="cmd-desc">Generate wordlist then expand with hashcat rules. <code>CompanyName!</code>, <code>CompanyName123</code> etc. Highly effective for targeted spraying.</div></div>
+    </div>
+  </div>
+</section>

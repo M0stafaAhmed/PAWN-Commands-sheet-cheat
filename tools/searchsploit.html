@@ -1,0 +1,29 @@
+<section class="tool-section" id="searchsploit" data-category="Reconnaissance">
+  <div class="section-header">
+    <div class="section-icon">🔎</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Reconnaissance</div>
+      <h1 class="section-title">Searchsploit</h1>
+      <div class="section-desc">Command-line interface to the Exploit-DB archive. Search for public exploits by application name and version.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="searchsploit apache 2.4.49" data-desc="Search for Apache exploits">
+      <div class="cmd-card-header"><span class="cmd-label">Basic Search</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'searchsploit apache 2.4.49')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">searchsploit apache 2.4.49</div><div class="cmd-desc">Search by application name and version. Match output against nmap -sV results for quick vuln identification.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="searchsploit -m exploits/php/webapps/12345.py" data-desc="Copy exploit to current directory">
+      <div class="cmd-card-header"><span class="cmd-label">Copy Exploit</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'searchsploit -m exploits/php/webapps/12345.py')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">searchsploit -m exploits/php/webapps/12345.py</div><div class="cmd-desc">Mirror exploit to current directory. Always review code before running! Check for required modifications (IP, port, path).</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="searchsploit -x exploits/php/webapps/12345.py" data-desc="Examine exploit code">
+      <div class="cmd-card-header"><span class="cmd-label">Examine Exploit</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'searchsploit -x exploits/php/webapps/12345.py')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">searchsploit -x exploits/php/webapps/12345.py</div><div class="cmd-desc">Open exploit in less for quick review. Check headers for usage instructions, required parameters, tested versions.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="searchsploit --cve 2021-44228" data-desc="Search by CVE number">
+      <div class="cmd-card-header"><span class="cmd-label">Search by CVE</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'searchsploit --cve 2021-44228')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">searchsploit --cve 2021-44228</div><div class="cmd-desc">Search by CVE number directly. Good after identifying a specific vulnerability from other enumeration tools.</div></div>
+    </div>
+  </div>
+</section>

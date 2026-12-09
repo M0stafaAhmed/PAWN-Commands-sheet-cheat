@@ -1,0 +1,69 @@
+<section class="tool-section" id="smbclient" data-category="Enumeration">
+  <div class="section-header">
+    <div class="section-icon">🗂️</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Enumeration</div>
+      <h1 class="section-title">SMB Enumeration</h1>
+      <div class="section-desc">Enumerate SMB shares, users, and policies using smbclient, smbmap, enum4linux-ng, and rpcclient.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span><span class="badge badge-cpts">CPTS</span></div>
+    </div>
+  </div>
+
+  <div class="subsection"><div class="subsection-title">smbclient</div>
+    <div class="card-grid">
+      <div class="cmd-card" data-cmd="smbclient -L //10.10.10.10 -N" data-desc="List shares anonymously">
+        <div class="cmd-card-header"><span class="cmd-label">⭐ List Shares (Null Session)</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'smbclient -L //10.10.10.10 -N')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">smbclient -L //10.10.10.10 -N</div><div class="cmd-desc">List available SMB shares with null authentication (<code>-N</code>). First step on any Windows target with port 445 open.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="smbclient //10.10.10.10/share -N" data-desc="Connect to share anonymously">
+        <div class="cmd-card-header"><span class="cmd-label">Connect to Share</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'smbclient //10.10.10.10/share -N')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">smbclient //10.10.10.10/share -N</div><div class="cmd-desc">Connect to a specific share with null auth. Once connected: <code>ls</code>, <code>get filename</code>, <code>recurse ON; prompt OFF; mget *</code></div></div>
+      </div>
+      <div class="cmd-card" data-cmd="smbclient //10.10.10.10/share -U 'domain\user%password'" data-desc="Connect with credentials">
+        <div class="cmd-card-header"><span class="cmd-label">Connect with Creds</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,\"smbclient //10.10.10.10/share -U 'domain\\\\user%password'\")">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">smbclient //10.10.10.10/share -U 'domain\user%password'</div><div class="cmd-desc">Authenticate with domain credentials. Format: <code>DOMAIN\user%password</code> or just <code>user%password</code> for local.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection"><div class="subsection-title">smbmap</div>
+    <div class="card-grid">
+      <div class="cmd-card" data-cmd="smbmap -H 10.10.10.10" data-desc="List shares and permissions">
+        <div class="cmd-card-header"><span class="cmd-label">Null Session Share Enum</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'smbmap -H 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">smbmap -H 10.10.10.10</div><div class="cmd-desc">Shows shares + read/write permissions. Better than smbclient -L for permission visibility.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="smbmap -H 10.10.10.10 -u user -p password -R sharename" data-desc="Recursively list share contents">
+        <div class="cmd-card-header"><span class="cmd-label">⭐ Recursive Share List</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'smbmap -H 10.10.10.10 -u user -p password -R sharename')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">smbmap -H 10.10.10.10 -u user -p password -R sharename</div><div class="cmd-desc">Recursively list all files in a share. Excellent for finding credentials, config files, juicy documents.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection"><div class="subsection-title">enum4linux-ng</div>
+    <div class="card-grid">
+      <div class="cmd-card" data-cmd="enum4linux-ng -A 10.10.10.10" data-desc="Full SMB/AD enumeration">
+        <div class="cmd-card-header"><span class="cmd-label">⭐ Full Enumeration</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'enum4linux-ng -A 10.10.10.10')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">enum4linux-ng -A 10.10.10.10</div><div class="cmd-desc">Complete enumeration: users, shares, groups, password policy, OS info. The <code>-ng</code> version is rewritten in Python, more reliable.</div></div>
+      </div>
+      <div class="cmd-card" data-cmd="enum4linux-ng -u user -p pass -A 10.10.10.10 -oY enum4linux.yaml" data-desc="Authenticated enumeration with output">
+        <div class="cmd-card-header"><span class="cmd-label">Authenticated Enum</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'enum4linux-ng -u user -p pass -A 10.10.10.10 -oY enum4linux.yaml')">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">enum4linux-ng -u user -p pass -A 10.10.10.10 -oY enum4linux.yaml</div><div class="cmd-desc">With credentials, retrieves far more data: full user list, RID cycling, additional shares. Save as YAML for parsing.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection"><div class="subsection-title">rpcclient</div>
+    <div class="card-grid">
+      <div class="cmd-card" data-cmd="rpcclient -U '' -N 10.10.10.10" data-desc="Anonymous RPC connection">
+        <div class="cmd-card-header"><span class="cmd-label">Null Session RPC</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,\"rpcclient -U '' -N 10.10.10.10\")">copy</button></div></div>
+        <div class="cmd-body"><div class="cmd-code">rpcclient -U '' -N 10.10.10.10
+# Then run:
+enumdomusers      # List domain users
+enumdomgroups     # List groups  
+querydominfo      # Domain info
+lookupnames guest # Lookup specific user
+getdompwinfo      # Password policy</div><div class="cmd-desc">Interactive RPC client. Powerful for manual AD enumeration when automated tools fail.</div></div>
+      </div>
+    </div>
+  </div>
+</section>

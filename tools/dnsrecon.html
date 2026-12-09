@@ -1,0 +1,35 @@
+<section class="tool-section" id="dnsrecon" data-category="Reconnaissance">
+  <div class="section-header">
+    <div class="section-icon">🌐</div>
+    <div class="section-title-wrap">
+      <div class="section-cat">Reconnaissance</div>
+      <h1 class="section-title">DNS Enumeration</h1>
+      <div class="section-desc">Enumerate DNS records using dnsrecon, dnsenum, dig, and host to discover subdomains, mail servers, zone transfers, and more.</div>
+      <div class="section-badges"><span class="badge badge-oscp">OSCP</span><span class="badge badge-htb">HTB</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="cmd-card" data-cmd="dnsrecon -d target.htb -t std" data-desc="Standard DNS enumeration">
+      <div class="cmd-card-header"><span class="cmd-label">Standard DNS Enum</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'dnsrecon -d target.htb -t std')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">dnsrecon -d target.htb -t std</div><div class="cmd-desc">Standard enumeration: SOA, NS, A, AAAA, MX, SRV records. Good starting point for any DNS assessment.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="dnsrecon -d target.htb -t axfr" data-desc="Attempt zone transfer">
+      <div class="cmd-card-header"><span class="cmd-label">Zone Transfer Attempt</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'dnsrecon -d target.htb -t axfr')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">dnsrecon -d target.htb -t axfr</div><div class="cmd-desc">Attempt AXFR zone transfer from all NS servers. Misconfigured DNS servers reveal entire zone — gold mine of subdomains and IPs.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="dnsrecon -d target.htb -D /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t brt" data-desc="Subdomain bruteforce">
+      <div class="cmd-card-header"><span class="cmd-label">Subdomain Brute</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'dnsrecon -d target.htb -D /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t brt')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">dnsrecon -d target.htb -D /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t brt</div><div class="cmd-desc">Brute-force subdomains using wordlist. Reveals hidden infrastructure: dev, staging, internal, api subdomains.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="dig axfr @10.10.10.10 target.htb" data-desc="Manual zone transfer with dig">
+      <div class="cmd-card-header"><span class="cmd-label">dig Zone Transfer</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'dig axfr @10.10.10.10 target.htb')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">dig axfr @10.10.10.10 target.htb</div><div class="cmd-desc">Manual AXFR request directly to DNS server. More control than dnsrecon. Works in CTFs where DNS server is the target.</div></div>
+    </div>
+    <div class="cmd-card" data-cmd="host -t mx target.htb\nhost -t ns target.htb\nhost target.htb" data-desc="Quick DNS lookups with host">
+      <div class="cmd-card-header"><span class="cmd-label">Quick DNS Lookups</span><div class="cmd-actions"><button class="cmd-btn fav-btn" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCmd(this,'host -t mx target.htb\nhost -t ns target.htb\nhost target.htb')">copy</button></div></div>
+      <div class="cmd-body"><div class="cmd-code">host -t mx target.htb    # Mail servers
+host -t ns target.htb    # Name servers  
+host target.htb          # A record (IP)</div><div class="cmd-desc">Quick single-record lookups. Faster than dig for simple queries. Good for quick enumeration script integration.</div></div>
+    </div>
+  </div>
+</section>
