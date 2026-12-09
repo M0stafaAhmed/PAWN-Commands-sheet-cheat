@@ -7,7 +7,7 @@ export function assemble(read) {
   const clean=s=>s.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').trim();
   const attr=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const entries=[],favorites=[],pages=new Map(),sections=new Map(),nav=[];
+  const entries=[],favorites=[],pages=new Map(),nav=[];
   const copyValues=Object.create(null),favoriteValues=Object.create(null);
   // Preserve the original JS string argument without executing source JavaScript.
   function decodeCopy(raw){
@@ -63,17 +63,16 @@ export function assemble(read) {
       .replace(/<button class="cmd-btn fav-btn"/g,'<button class="cmd-btn fav-btn" aria-label="Save command to favorites" aria-pressed="false"');
     // Related links are navigational only. Root-relative prefixes are resolved per rendered page.
     const rel=(related[s.anchor]||[]).map(id=>({id,href:relatedHref(id)}));
-    function renderSection(prefix){
-      const links=rel.length?'<p class="cmd-desc">Related: '+rel.map(x=>'<a href="'+prefix+esc(x.href)+'">'+esc(x.id)+'</a>').join(' · ')+'</p>':'';
-      const jump=s.module&&prefix==='./'?'<p class="cmd-desc"><a href="./'+s.module+'#'+s.anchor+'">Open dedicated section →</a></p>':'';
-      return identified.replace('</section>',()=>jump+links+'</section>');
-    }
-    sections.set(s.anchor,renderSection('./'));
-    if(s.module)pages.set(s.module,page(renderSection('../'),'../',s.title+' — PwnRef'));
+    const breadcrumb='<nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Reference home</a><span aria-hidden="true">/</span><span>'+esc(s.category)+'</span><span aria-hidden="true">/</span><span aria-current="page">'+esc(s.title)+'</span></nav>';
+    const jumpList=s.cards.length?'<details class="page-jumps"><summary>On this page · '+s.cards.length+' cards</summary><ul>'+s.cards.map(c=>'<li><a href="#'+esc(c.id)+'">'+esc(c.label)+'</a></li>').join('')+'</ul></details>':'';
+    const links=rel.length?'<nav class="related-links" aria-label="Related entries"><h2>Related entries</h2>'+rel.map(x=>'<a href="../'+esc(x.href)+'">'+esc(groupById.get(x.id)?.title||sectionById.get(x.id)?.title||x.id)+' <span>'+esc(x.id)+'</span></a>').join('')+'</nav>':'';
+    const neighbors=[manifest.sections[i-1],manifest.sections[i+1]];
+    const pager='<nav class="tool-pager" aria-label="Adjacent tools">'+neighbors.map((n,j)=>n?'<a href="../'+esc(n.module)+'#'+esc(n.anchor)+'"><span>'+ (j===0?'Previous tool':'Next tool')+'</span><strong>'+esc(n.title)+'</strong></a>':'<span></span>').join('')+'</nav>';
+    pages.set(s.module,page(breadcrumb+jumpList+identified.replace('</section>',()=>links+'</section>')+pager,'../',s.title+' — PwnRef'));
   }
-  const catalog='<section class="reference-overview" id="overview" aria-labelledby="overview-title"><div class="overview-kicker"><span class="signal-dot"></span> PERSONAL COMMAND REFERENCE</div><h1 id="overview-title">Find the right command.</h1><p>Search across every indexed entry, or jump directly to a tool. Your saved commands stay in this browser.</p><div class="overview-stats"><span><strong>'+manifest.sections.length+'</strong> tools &amp; sections</span><span><strong>'+favorites.length+'</strong> saveable cards</span><span><strong>'+(entries.length+codex.groups.length+codex.groups.reduce((n,g)=>n+g.children.length,0))+'</strong> indexed records</span></div><div class="catalog-grid">'+nav.map(c=>'<div class="catalog-group"><h2>'+esc(c.label)+'</h2><div>'+c.items.map(item=>'<a href="./'+esc(item.href)+'">'+esc(item.label)+'<span aria-hidden="true">↗</span></a>').join('')+'</div></div>').join('')+'</div><a class="browse-link" href="#nmap">Browse the full reference ↓</a></section>';
-  const contents=catalog+home.replace(/\{\{SECTION:([a-z0-9-]+)\}\}/g,(_,id)=>sections.get(id));
-  pages.set('index.html',page(contents,'./',rootTitle));
+  const catalog='<section class="reference-overview" id="overview" aria-labelledby="overview-title"><div class="overview-kicker"><span class="signal-dot"></span> PERSONAL COMMAND REFERENCE</div><h1 id="overview-title">Find the right command.</h1><p>Search every indexed entry from any page, or choose a tool below. Each tool opens its own reference page.</p><div class="overview-stats"><span><strong>'+manifest.sections.length+'</strong> tools &amp; sections</span><span><strong>'+favorites.length+'</strong> saveable cards</span><span><strong>'+(entries.length+codex.groups.length+codex.groups.reduce((n,g)=>n+g.children.length,0))+'</strong> indexed records</span></div><div class="catalog-grid">'+nav.map(c=>'<div class="catalog-group"><h2>'+esc(c.label)+'</h2><div>'+c.items.map(item=>'<a id="'+esc(item.id)+'" data-legacy-route href="./'+esc(item.href)+'">'+esc(item.label)+'<span aria-hidden="true">↗</span></a>').join('')+'</div></div>').join('')+'</div></section>';
+  const legacy='<details class="legacy-bookmarks"><summary>Legacy command bookmarks</summary><p>Existing links to individual cards on the old homepage now open their dedicated tool pages. Use these links if automatic forwarding is unavailable.</p><ul>'+manifest.sections.flatMap(s=>s.cards.map(c=>'<li><a id="'+esc(c.id)+'" data-legacy-route href="./'+esc(s.module)+'#'+esc(c.id)+'">'+esc(s.title+' · '+c.label)+'</a></li>')).join('')+'</ul></details>';
+  pages.set('index.html',page(catalog+legacy,'./',rootTitle));
   if(codex.groups.length!==73||codex.groups.reduce((n,g)=>n+g.children.length,0)!==247)throw Error('Codex population');
   let directory='<section class="tool-section" id="source-directory"><h1 class="section-title">Source directory</h1><p>Original source locators. Full Codex content integration is scheduled for Phase 4.</p>';
   for(const g of codex.groups){
@@ -82,15 +81,18 @@ export function assemble(read) {
     const link=(start,end)=>'<a href="'+esc(sourceLink(start,end))+'">Original source: L'+start+'–'+end+'</a>';
     entries.push({id:g.id,title:g.title,href:'sources.html#'+g.id,search:terms,source:{file:g.file,start:g.start,end:g.end}});
     const backlinks=Object.entries(related).filter(([,ids])=>ids.includes(g.id)).map(([id])=>'PW-'+id);
-    directory+='<div id="'+g.id+'"><h2>'+esc(g.id+' — '+g.title)+'</h2><p>'+link(g.start,g.end)+'</p>'+(backlinks.length?'<p>Related: '+backlinks.map(id=>'<a href="./'+esc(relatedHref(id))+'">'+esc(id)+'</a>').join(' · ')+'</p>':'')+'<ul>';
+    directory+='<details class="source-group" id="'+g.id+'"><summary><strong>'+esc(g.id+' — '+g.title)+'</strong><span>'+g.children.length+' entries</span></summary><p>'+link(g.start,g.end)+'</p>'+(backlinks.length?'<p>Related: '+backlinks.map(id=>'<a href="./'+esc(relatedHref(id))+'">'+esc(id)+'</a>').join(' · ')+'</p>':'')+'<ul>';
     for(const c of g.children){
       entries.push({id:c.id,title:g.title+' · '+c.label,href:'sources.html#'+c.id,search:g.id+' '+g.title+' '+g.aliases+' '+c.id+' '+c.label,source:{file:g.file,start:c.start,end:c.end}});
       directory+='<li id="'+esc(c.id)+'">'+esc(c.id+' — '+c.label)+' · '+link(c.start,c.end)+'</li>';
-    }directory+='</ul></div>';
+    }directory+='</ul></details>';
   }
   directory+='</section>';pages.set('sources.html',page(directory,'./','Source directory — PwnRef'));
   if(entries.length!==495||new Set(entries.map(x=>x.id)).size!==495||favorites.length!==140||new Set(favorites.map(f=>f.cmd)).size!==140||!migration)throw Error('index or favorite population');
   for(const s of manifest.sections)if(!pages.get('index.html').includes('id="'+s.anchor+'"')||s.cards.some(c=>!pages.get('index.html').includes('id="'+c.id+'"')))throw Error('root anchor coverage');
+  const root=pages.get('index.html');
+  if(/class="cmd-card"/.test(root)||/class="tool-section"/.test(root))throw Error('Homepage must be catalog-only');
+  for(const s of manifest.sections){const html=pages.get(s.module);if((html.match(/<section class="tool-section"/g)||[]).length!==1)throw Error('One tool section per page '+s.id);}
   if(pages.size!==36)throw Error('HTML route count');
   for(const entry of entries){const [path,anchor]=entry.href.split('#');if(!pages.has(path)||!pages.get(path).includes('id="'+anchor+'"'))throw Error('Search destination '+entry.id);}
   pages.set('assets/catalog.js','window.PWNREF_DATA='+JSON.stringify({entries,navigation:nav,favoriteMigration:migration,copyValues,favoriteValues}).replace(/</g,'\\u003c')+';\n');

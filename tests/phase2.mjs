@@ -11,8 +11,8 @@ assert.equal(b.manifest.sections.reduce((n,s)=>n+s.cards.length,0),141);
 for(const section of b.manifest.sections){
   const html=b.pages.get(section.module);
   assert(html.includes('id="'+section.anchor+'"'));
-  assert(root.includes('id="'+section.anchor+'"'));
-  for(const card of section.cards){assert(html.includes('id="'+card.id+'"'));assert(root.includes('id="'+card.id+'"'));}
+  assert(root.includes('id="'+section.anchor+'" data-legacy-route href="./'+section.module+'#'+section.anchor+'"'));
+  for(const card of section.cards){assert(html.includes('id="'+card.id+'"'));assert(root.includes('id="'+card.id+'" data-legacy-route href="./'+section.module+'#'+card.id+'"'));}
 }
 for(const e of b.entries){const [path,id]=e.href.split('#');assert(b.pages.get(path).includes('id="'+id+'"'));}
 assert.equal((b.pages.get('tools/aircrack.html').match(/<code\b/g)||[]).length,7);
@@ -23,7 +23,7 @@ for(const [q,ids] of [['nmap',['PW-nmap','PW-nmap-01','PW-nmap-11','R14','R15','
 }
 assert.equal(query(b.entries,'NO_SUCH_FIXTURE_TERM_83917').length,0);
 assert.equal((b.pages.get('tools/burp.html').match(/<table\b/g)||[]).length,2);
-const air=root.match(/<section class="tool-section" id="aircrack"[\s\S]*?<\/section>/)[0];assert.equal((air.match(/<code\b/g)||[]).length,7);
+const air=b.pages.get('tools/aircrack.html');assert.equal((air.match(/<code\b/g)||[]).length,7);
 assert.equal(Object.keys(b.copyValues).length,141);
 assert.equal(b.favorites.length,140);assert.equal(new Set(b.favorites.map(x=>x.cmd)).size,140);
 const payload=b.favorites.map(({cmd,desc,label},i)=>({cmd,desc,label,id:i+1000}));

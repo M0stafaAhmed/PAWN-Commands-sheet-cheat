@@ -240,6 +240,20 @@ function escapeHtml(str) {
 /* ============================================================
    INIT
    ============================================================ */
+// Old root fragment URLs keep working without rendering the monolith.
+function followReferenceFragment(){
+ let id;try{id=decodeURIComponent(window.location.hash.slice(1))}catch(_){return}
+ if(!id)return;
+ const target=document.getElementById(id);
+ if(!target)return;
+ if(target.hasAttribute('data-legacy-route')){
+  const href=target.getAttribute('href');
+  if(/^\.\/tools\/[a-z0-9-]+\.html#[A-Za-z0-9-]+$/.test(href))window.location.replace(href);
+  return;
+ }
+ const group=target.closest('details.source-group');
+ if(group){group.open=true;target.scrollIntoView({block:'start',behavior:'instant'})}
+}
 function initAppearance(){
  const root=document.documentElement,theme=document.getElementById('theme-toggle'),top=document.getElementById('back-to-top');
  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -251,6 +265,7 @@ function initAppearance(){
 }
 document.addEventListener('DOMContentLoaded',()=>{
  buildSidebar();initScrollSpy();initSearch();updateFavCount();syncFavButtons();initPanels();initAppearance();
+ followReferenceFragment();window.addEventListener('hashchange',followReferenceFragment);
  const refreshFavorites=()=>{favorites=loadFavorites();updateFavCount();syncFavButtons();renderFavList()};
  window.addEventListener('storage',e=>{if(e.key==='pwnref-favs'||e.key===null)refreshFavorites()});
  window.addEventListener('pageshow',e=>{if(e.persisted){refreshFavorites();syncPanels()}});

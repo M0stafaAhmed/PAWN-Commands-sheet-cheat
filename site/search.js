@@ -31,6 +31,7 @@ function performSearch(query) {
   sections.forEach(s=>s.classList.toggle('hidden',Boolean(q)));
   const source=document.getElementById('source-directory'); if(source)source.hidden=Boolean(q);
   document.querySelectorAll('.reference-overview,.cat-divider').forEach(el=>el.hidden=Boolean(q));
+  document.querySelectorAll('.legacy-bookmarks,.tool-breadcrumb,.page-jumps,.tool-pager').forEach(el=>el.hidden=Boolean(q));
   document.getElementById('search-clear').hidden=!q;
   document.getElementById('search-status').textContent=q?results.length+' matching entries':'Search cleared';
   output.replaceChildren();output.hidden=!q;none.style.display=q&&!results.length?'block':'none';

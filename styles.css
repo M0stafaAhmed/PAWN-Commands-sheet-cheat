@@ -237,3 +237,21 @@ html{scroll-padding-top:calc(var(--header-h) + 20px)}
 @media(max-width:420px){.fav-label{display:none}.header{padding-inline:8px;gap:5px}.logo{font-size:18px}.header-right{gap:4px}.header-btn{padding-inline:6px}.fav-count{margin-left:1px}.logo-icon{width:24px;height:24px}.cmd-card-header{flex-wrap:wrap}.cmd-actions{margin-left:auto}}
 
 :root[data-theme=dark] .logo-icon{background:linear-gradient(135deg,#8b5cf6,#a855f7)}
+
+/* Catalog-only home and independent reference views. */
+.legacy-bookmarks,.page-jumps{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:0 0 24px;color:var(--text-muted)}
+.legacy-bookmarks summary,.page-jumps summary{cursor:pointer;color:var(--accent-bright);min-height:36px;display:list-item;padding:5px 0}
+.legacy-bookmarks ul,.page-jumps ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 18px;padding-top:10px}
+.legacy-bookmarks li a,.page-jumps li a{display:block;padding:6px 0;overflow-wrap:anywhere}
+.tool-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--text-muted);font-size:13px;margin-bottom:20px}
+.tool-breadcrumb [aria-current]{color:var(--text)}
+.tool-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.tool-pager a,.related-links a{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px 16px;overflow-wrap:anywhere}
+.tool-pager a:last-child{text-align:right}.tool-pager a span,.related-links a span{font-size:12px;color:var(--text-muted)}
+.related-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px;margin-top:24px}
+.related-links h2{grid-column:1/-1;font-size:18px}
+.source-group{padding:12px 16px;margin:10px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+.source-group summary{display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;min-height:38px;color:var(--accent-bright)}
+.source-group summary span{font-size:12px;color:var(--text-muted);flex-shrink:0}.source-group summary::after{content:'+'}.source-group[open] summary::after{content:'−'}
+.source-group>p{margin:8px 0}.source-group ul{padding:0 0 0 14px}
+@media(max-width:520px){.tool-pager{grid-template-columns:1fr}.tool-pager a:last-child{text-align:left}.tool-pager>span:empty{display:none}.source-group summary{flex-wrap:wrap}}

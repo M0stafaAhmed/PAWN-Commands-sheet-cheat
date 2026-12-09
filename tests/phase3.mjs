@@ -8,8 +8,15 @@ const root=b.pages.get('index.html');
 assert(root.includes('495</strong> indexed records'));
 assert.equal((root.match(/class="catalog-group"/g)||[]).length,b.manifest.sections.reduce((a,s)=>a.add(s.category),new Set()).size);
 for(const [path,html] of b.pages)if(path.endsWith('.html'))for(const id of ['starfield','theme-toggle','search-clear','back-to-top','main-content'])assert(html.includes('id="'+id+'"'),path+': '+id);
-assert.equal((root.match(/aria-label="Copy command"/g)||[]).length,141);
-assert.equal((root.match(/aria-pressed="false"/g)||[]).length,140);
+assert.equal((root.match(/class="cmd-card"/g)||[]).length,0);
+assert.equal((root.match(/class="tool-section"/g)||[]).length,0);
+assert.equal((root.match(/data-legacy-route href=/g)||[]).length,175);
+const toolPages=[...b.pages].filter(([p])=>p.startsWith('tools/')).map(([,html])=>html);
+assert.equal(toolPages.length,34);
+for(const html of toolPages){assert.equal((html.match(/<section class="tool-section"/g)||[]).length,1);assert(html.includes('class="tool-breadcrumb"'));assert(html.includes('class="tool-pager"'))}
+assert.equal(toolPages.reduce((n,h)=>n+(h.match(/aria-label="Copy command"/g)||[]).length,0),141);
+assert.equal(toolPages.reduce((n,h)=>n+(h.match(/aria-pressed="false"/g)||[]).length,0),140);
+assert.equal((b.pages.get('sources.html').match(/<details class="source-group"/g)||[]).length,73);
 assert(read('site/ui.js').includes('const STAR_COUNT = 320'));
 assert(read('site/ui.js').includes('REPEL_RADIUS = 120'));
 assert(read('site/ui.js').includes('prefers-reduced-motion'));
@@ -27,3 +34,13 @@ for(const t of tokenSets){
  }
 }
 console.log('PASS Phase 3: '+pairs+' token contrast pairs, minimum '+min.toFixed(2)+':1');
+
+const ui=read('site/ui.js'),fragment=ui.slice(ui.indexOf('function followReferenceFragment()'),ui.indexOf('function initAppearance()'));
+let dest=null,scrolls=0,group={open:false},target={hasAttribute:()=>true,getAttribute:()=> './tools/nmap.html#PW-nmap-02'};
+const win={location:{hash:'#PW-nmap-02',replace:v=>dest=v}},doc={getElementById:id=>target};
+const follow=new Function('window','document',fragment+'\nreturn followReferenceFragment;')(win,doc);
+follow();assert.equal(dest,'./tools/nmap.html#PW-nmap-02');
+dest=null;target={hasAttribute:()=>true,getAttribute:()=> 'https://example.test/'};follow();assert.equal(dest,null);
+target={hasAttribute:()=>false,closest:()=>group,scrollIntoView:()=>scrolls++};win.location.hash='#R14.E01';follow();assert(group.open);assert.equal(scrolls,1);
+win.location.hash='#%invalid';follow();assert.equal(scrolls,1);
+console.log('PASS: legacy bookmark forwarding, rejected external forwarding, source group reveal and malformed hash handling');
