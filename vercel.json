@@ -5,7 +5,8 @@
     "deploymentEnabled": {
       "phase2/modular-architecture": false,
       "phase3/interface": false,
-      "phase4/integration": false
+      "phase4/integration": false,
+      "phase5/expansion": false
     }
   }
 }
