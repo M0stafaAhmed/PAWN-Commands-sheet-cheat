@@ -7,7 +7,7 @@ for(const f of b.favorites)assert.deepEqual(b.favoriteValues[f.cardId],{cmd:f.cm
 const root=b.pages.get('index.html');
 assert(root.includes('495</strong> indexed records'));
 assert.equal((root.match(/class="catalog-group"/g)||[]).length,b.manifest.sections.reduce((a,s)=>a.add(s.category),new Set()).size);
-for(const [path,html] of b.pages)if(path.endsWith('.html'))for(const id of ['starfield','stars-toggle','theme-toggle','search-clear','back-to-top','main-content'])assert(html.includes('id="'+id+'"'),path+': '+id);
+for(const [path,html] of b.pages)if(path.endsWith('.html'))for(const id of ['starfield','theme-toggle','search-clear','back-to-top','main-content'])assert(html.includes('id="'+id+'"'),path+': '+id);
 assert.equal((root.match(/class="cmd-card"/g)||[]).length,0);
 assert.equal((root.match(/class="tool-section"/g)||[]).length,0);
 assert.equal((root.match(/data-legacy-route href=/g)||[]).length,175);
@@ -44,3 +44,7 @@ dest=null;target={hasAttribute:()=>true,getAttribute:()=> 'https://example.test/
 target={hasAttribute:()=>false,closest:()=>group,scrollIntoView:()=>scrolls++};win.location.hash='#R14.E01';follow();assert(group.open);assert.equal(scrolls,1);
 win.location.hash='#%invalid';follow();assert.equal(scrolls,1);
 console.log('PASS: legacy bookmark forwarding, rejected external forwarding, source group reveal and malformed hash handling');
+
+for(const [path,html] of b.pages)if(path.endsWith('.html'))assert(!html.includes('id="stars-toggle"'),path+': obsolete control');
+assert(!read('site/ui.js').includes('pwnref-stars'));
+console.log('PASS: no animation preference or control');

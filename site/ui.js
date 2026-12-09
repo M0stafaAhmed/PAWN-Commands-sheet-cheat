@@ -7,12 +7,7 @@
   const canvas = document.getElementById('starfield');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');if(!ctx)return;
-  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let frame=0, preference='auto';
-  try { const saved=localStorage.getItem('pwnref-stars'); if(saved==='on'||saved==='off')preference=saved; } catch (_) {}
-  const control=document.getElementById('stars-toggle');
-  const enabled=()=>preference==='on'||(preference==='auto'&&!motion.matches);
-  function syncControl(){if(!control)return;const active=enabled();control.setAttribute('aria-pressed',String(active));control.textContent=active?'✦ Stars: interactive':'✦ Stars: static';control.title=active?'Pause background animation':'Enable background animation';}
+  let frame=0;
 
   let W, H, stars = [], mouse = { x: -9999, y: -9999 };
   const STAR_COUNT = 320;
@@ -51,7 +46,7 @@
   function draw() {
     frame=0;
     ctx.clearRect(0, 0, W, H);
-    const still=!enabled()||document.hidden;
+    const still=document.hidden;
 
     stars.forEach(s => {
       if(!still){
@@ -101,8 +96,6 @@
 
   function refresh(){if(frame)cancelAnimationFrame(frame);frame=0;draw()}
   window.addEventListener('resize',()=>{resize();initStars();refresh()});
-  motion.addEventListener?.('change',()=>{syncControl();refresh()});
-  control?.addEventListener('click',()=>{preference=enabled()?'off':'on';try{localStorage.setItem('pwnref-stars',preference)}catch(_){}syncControl();refresh()});
   document.addEventListener('visibilitychange',refresh);
   document.addEventListener('pwnref-theme-change',refresh);
   function move(e){if(e.pointerType==='touch')return;mouse.x=e.clientX;mouse.y=e.clientY}
@@ -112,7 +105,6 @@
   window.addEventListener('mousemove',move,{capture:true,passive:true});
   document.addEventListener('mouseleave',clear);
   window.addEventListener('blur',clear);
-  syncControl();
   resize();
   initStars();
   draw();
