@@ -115,13 +115,14 @@
    COPY COMMAND
    ============================================================ */
 function copyCard(btn) {
-  const id=btn.closest('.cmd-card')?.id;
+  const card=btn.closest('.cmd-card');
+  const id=card?.dataset?.cardId||card?.id;
   const value=window.PWNREF_DATA.copyValues[id];
   if(typeof value!=='string'){showToast('⚠','Command unavailable');return;}
-  copyCmd(btn,value);
+  copyCmd(btn,value,Boolean(window.PWNREF_DATA.favoriteValues?.[id]?.cardId));
 }
-function copyCmd(btn, text) {
-  const decoded = text
+function copyCmd(btn, text, literal=false) {
+  const decoded = literal?text:text
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&')
@@ -253,12 +254,17 @@ function followReferenceFragment(){
  if(!id)return;
  const target=document.getElementById(id);
  if(!target)return;
+ if(target.hasAttribute('data-legacy-source')){
+  const href=target.getAttribute('href');
+  if(/^\.\/tools\/[a-z0-9-]+\.html#[A-Za-z0-9.-]+$/.test(href))window.location.replace(href);
+  return;
+ }
  if(target.hasAttribute('data-legacy-route')){
   const href=target.getAttribute('href');
   if(/^\.\/tools\/[a-z0-9-]+\.html#[A-Za-z0-9-]+$/.test(href))window.location.replace(href);
   return;
  }
- const group=target.closest('details.source-group');
+ const group=target.closest('details.source-group,details.canonical-links');
  if(group){group.open=true;target.scrollIntoView({block:'start',behavior:'instant'})}
 }
 function initAppearance(){

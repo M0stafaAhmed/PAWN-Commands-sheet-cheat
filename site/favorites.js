@@ -13,9 +13,10 @@ function normalizeFavorites(items) {
       let h=2166136261; for(let i=0;i<span.length;i++)h=Math.imul(h^span.charCodeAt(i),16777619)>>>0;
       if(h.toString(16).padStart(8,'0')===migration.oldFingerprint)cmd=migration.canonical;
     }
-    return { cmd, desc: typeof item.desc === 'string' ? item.desc : '', label, id: Number.isFinite(item.id) ? item.id : null };
+    return { cmd, desc: typeof item.desc === 'string' ? item.desc : '', label, id: Number.isFinite(item.id) ? item.id : null, ...(/^[RWPTB]\d\d\.E\d\d$/.test(item.cardId||'')?{cardId:item.cardId}:{}) };
   });
 }
+function favoriteMatch(a,b){return a.cardId||b.cardId?Boolean(a.cardId&&a.cardId===b.cardId):a.cmd===b.cmd;}
 function exportFavBackup() {
   const blob = new Blob([JSON.stringify(favorites, null, 2) + '\n'], {type:'application/json'});
   const url=URL.createObjectURL(blob), a=document.createElement('a');
@@ -27,7 +28,7 @@ async function importFavBackup(input) {
     const parsed=JSON.parse(await file.text());
     if (!Array.isArray(parsed) || parsed.some(v=>!v || typeof v.cmd!=='string')) throw Error('Invalid favorites backup');
     const incoming=normalizeFavorites(parsed), previous=[...favorites];
-    for (const item of incoming) if (!favorites.some(f=>f.cmd===item.cmd)) favorites.push(item);
+    for (const item of incoming) if (!favorites.some(f=>favoriteMatch(f,item))) favorites.push(item);
     if (!saveFavorites()) { favorites=previous; return; }
     updateFavCount(); renderFavList(); syncFavButtons(); showToast('✓','Favorites imported');
   } catch (_) { showToast('⚠','Invalid favorites backup'); }
@@ -68,19 +69,20 @@ let favorites = loadFavorites();
 
 function toggleFav(btn) {
   const card = btn.closest('.cmd-card');
-  const canonical=window.PWNREF_DATA.favoriteValues?.[card.id];
+  const canonical=window.PWNREF_DATA.favoriteValues?.[card.dataset?.cardId||card.id];
   const cmd = canonical?.cmd ?? (card.dataset.cmd || card.querySelector('.cmd-code')?.textContent?.trim() || '');
   const desc = canonical?.desc ?? (card.dataset.desc || card.querySelector('.cmd-desc')?.textContent?.trim() || '');
   const label = canonical?.label ?? (card.querySelector('.cmd-label')?.textContent?.trim() || 'Command');
 
   const previousFavorites = [...favorites];
-  const existing = favorites.findIndex(f => f.cmd === cmd);
+  const cardId=canonical?.cardId;
+  const existing = favorites.findIndex(f => favoriteMatch(f,{cmd,cardId}));
   const message = existing >= 0 ? 'Removed from favorites' : 'Added to favorites';
 
   if (existing >= 0) {
     favorites.splice(existing, 1);
   } else {
-    favorites.push({ cmd, desc, label, id: Date.now() });
+    favorites.push({ cmd, desc, label, id: Date.now(), ...(cardId?{cardId}:{}) });
   }
 
   if (!saveFavorites()) {
@@ -137,8 +139,9 @@ function deleteFav(idx) {
 function syncFavButtons() {
   document.querySelectorAll('.fav-btn').forEach(btn => {
     const card = btn.closest('.cmd-card');
-    const cmd = window.PWNREF_DATA.favoriteValues?.[card?.id]?.cmd ?? (card?.dataset.cmd || card?.querySelector('.cmd-code')?.textContent?.trim() || '');
-    const saved=favorites.some(f=>f.cmd===cmd);
+    const meta=window.PWNREF_DATA.favoriteValues?.[card?.dataset?.cardId||card?.id];
+    const cmd=meta?.cmd ?? (card?.dataset.cmd || card?.querySelector('.cmd-code')?.textContent?.trim() || '');
+    const saved=favorites.some(f=>favoriteMatch(f,{cmd,cardId:meta?.cardId}));
     btn.classList.toggle('faved',saved);
     btn.setAttribute?.('aria-pressed',String(saved));
     btn.setAttribute?.('aria-label',saved?'Remove command from favorites':'Save command to favorites');

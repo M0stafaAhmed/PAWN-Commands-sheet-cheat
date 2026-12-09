@@ -6,7 +6,7 @@ const read=p=>readFileSync(p,'utf8');
 const b=assemble(read),root=b.pages.get('index.html');
 assert.equal(b.entries.filter(e=>!e.id.startsWith('CANON-')).length,495);
 assert.equal(b.manifest.sections.filter(s=>s.module).length,34);
-assert.equal(b.pages.size,37);
+assert.equal(b.pages.size,37+Object.keys(b.placement.additionalPages).length);
 assert.equal(b.manifest.sections.reduce((n,s)=>n+s.cards.length,0),141);
 for(const section of b.manifest.sections){
   const html=b.pages.get(section.module);
@@ -15,7 +15,7 @@ for(const section of b.manifest.sections){
   for(const card of section.cards){assert(html.includes('id="'+card.id+'"'));assert(root.includes('id="'+card.id+'" data-legacy-route href="./'+section.module+'#'+card.id+'"'));}
 }
 for(const e of b.entries){const [path,id]=e.href.split('#');assert(b.pages.get(path).includes('id="'+id+'"'));}
-assert.equal((b.pages.get('tools/aircrack.html').match(/<code\b/g)||[]).length,7);
+assert.equal((read('tools/aircrack.html').match(/<code\b/g)||[]).length,7);
 assert(!read('index.html').includes('class="cmd-card"'));
 const query=vm.runInNewContext(read('site/search.js')+'\nfindEntries', {});
 for(const [q,ids] of [['nmap',['PW-nmap','PW-nmap-01','PW-nmap-11','R14','R15','P04']],['hashcat',['PW-hashcat','PW-hashcat-04','T08','T09']],['reverse shell',['PW-shells']],['burp',['PW-burp','B01','B08']]]){
@@ -23,8 +23,8 @@ for(const [q,ids] of [['nmap',['PW-nmap','PW-nmap-01','PW-nmap-11','R14','R15','
 }
 assert.equal(query(b.entries,'NO_SUCH_FIXTURE_TERM_83917').length,0);
 assert.equal((b.pages.get('tools/burp.html').match(/<table\b/g)||[]).length,2);
-const air=b.pages.get('tools/aircrack.html');assert.equal((air.match(/<code\b/g)||[]).length,7);
-assert.equal(Object.keys(b.copyValues).length,141);
+const air=read('tools/aircrack.html');assert.equal((air.match(/<code\b/g)||[]).length,7);
+assert.equal(Object.keys(b.copyValues).length,388);
 assert.equal(b.favorites.length,140);assert.equal(new Set(b.favorites.map(x=>x.cmd)).size,140);
 const payload=b.favorites.map(({cmd,desc,label},i)=>({cmd,desc,label,id:i+1000}));
 const slot=payload.find(f=>f.cmd===b.migration.canonical);

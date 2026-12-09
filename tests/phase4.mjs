@@ -24,6 +24,8 @@ assert.equal(b.favorites.length,140);assert.equal(variants.filter(v=>v.kind==='c
 assert.deepEqual(b.favorites.map(v=>v.cardId),a.manifest.sections.flatMap(s=>s.cards.filter(c=>c.favorite).map(c=>c.id)));
 assert(!b.pages.get('index.html').includes('class="cmd-card"'));
 assert.equal((b.pages.get('index.html').match(/data-legacy-route href=/g)||[]).length,175);
-assert.equal((b.pages.get('sources.html').match(/class="source-group file-snapshot"/g)||[]).length,5);
+assert(!b.pages.get('sources.html').includes('class="wf-code"'));
+assert.equal(Object.keys(b.importedCards).length,247);
+assert.equal(Object.keys(b.cardHtml).length,388);
 const bad=JSON.parse(read('data/catalog.json'));bad.canonicalEntries[0].variants.push(bad.canonicalEntries[0].variants[0]);assert.throws(()=>assemble(p=>p==='data/catalog.json'?JSON.stringify(bad):read(p)),/Variant identity/);
 console.log('PASS Phase 4: five original source snapshots, 495 unique variants, 18 families, '+a.canonicalEntries.length+' canonicals, 140 stable favorite mappings, routes and duplicate negative control');

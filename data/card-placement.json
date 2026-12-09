@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "groups": {
+    "R00": "recon-workspace",
+    "R01": "dnsrecon",
+    "R02": "dnsrecon",
+    "R03": "dnsrecon",
+    "R04": "recon-workspace",
+    "R05": "whatweb",
+    "R06": "url-discovery",
+    "R07": "url-discovery",
+    "R08": "url-discovery",
+    "R09": "artifact-review",
+    "R10": "ffuf",
+    "R11": "scanner-review",
+    "R12": "provider-resources",
+    "R13": "recon-providers",
+    "R14": "nmap",
+    "R15": "nmap",
+    "W01": "burp",
+    "W02": "access-control",
+    "W03": "http-request-review",
+    "W04": "http-request-review",
+    "W05": "sqlmap",
+    "W06": "injection-review",
+    "W07": "url-fetch-review",
+    "W08": "api-schema",
+    "W09": "api-schema",
+    "W10": "http-request-review",
+    "W11": "http-request-review",
+    "W12": "http-request-review",
+    "W13": "upload-review",
+    "W14": "http-request-review",
+    "W15": "http-request-review",
+    "W16": "burp",
+    "W17": "jwt-review",
+    "W18": "browser-review",
+    "P01": "platform-review",
+    "P02": "platform-review",
+    "P03": "platform-review",
+    "P04": "platform-review",
+    "P05": "cloud-object-review",
+    "P06": "cloud-object-review",
+    "P07": "cloud-object-review",
+    "P08": "cloud-identity",
+    "P09": "cloud-object-review",
+    "P10": "service-protocols",
+    "P11": "artifact-review",
+    "P12": "artifact-review",
+    "P13": "tls-review",
+    "T01": "api-schema",
+    "T02": "ffuf",
+    "T03": "browser-review",
+    "T04": "injection-review",
+    "T05": "browser-review",
+    "T06": "burp",
+    "T07": "tls-review",
+    "T08": "jwt-review",
+    "T09": "hydra",
+    "T10": "metasploit",
+    "T11": "dnsrecon",
+    "T12": "ldapsearch",
+    "T13": "http-request-review",
+    "T14": "xml-review",
+    "T15": "api-schema",
+    "T16": "provider-resources",
+    "T17": "dnsrecon",
+    "T18": "resource-boundary",
+    "B01": "burp",
+    "B02": "burp",
+    "B03": "burp",
+    "B04": "burp",
+    "B05": "burp",
+    "B06": "burp",
+    "B07": "burp",
+    "B08": "burp"
+  },
+  "additionalPages": {
+    "recon-workspace": [
+      "Recon workspace",
+      "Reconnaissance"
+    ],
+    "url-discovery": [
+      "URLs, crawling & parameters",
+      "Reconnaissance"
+    ],
+    "artifact-review": [
+      "Artifact & static application review",
+      "Artifact analysis"
+    ],
+    "scanner-review": [
+      "Scanner & template review",
+      "Reconnaissance"
+    ],
+    "provider-resources": [
+      "Provider resource review",
+      "Reconnaissance"
+    ],
+    "recon-providers": [
+      "Search & intelligence providers",
+      "Reconnaissance"
+    ],
+    "access-control": [
+      "Access control review",
+      "Web Testing"
+    ],
+    "http-request-review": [
+      "HTTP request & response review",
+      "Web Testing"
+    ],
+    "injection-review": [
+      "Expression & template review",
+      "Web Testing"
+    ],
+    "url-fetch-review": [
+      "URL-fetch review",
+      "Web Testing"
+    ],
+    "api-schema": [
+      "API schema & wordlist review",
+      "Web Testing"
+    ],
+    "upload-review": [
+      "Upload review",
+      "Web Testing"
+    ],
+    "jwt-review": [
+      "JWT & verifier review",
+      "Web Testing"
+    ],
+    "browser-review": [
+      "Browser & client-side review",
+      "Web Testing"
+    ],
+    "platform-review": [
+      "Platform inventory & diagnostics",
+      "Platform review"
+    ],
+    "cloud-object-review": [
+      "Cloud object review",
+      "Platform review"
+    ],
+    "cloud-identity": [
+      "Cloud identity review",
+      "Platform review"
+    ],
+    "service-protocols": [
+      "Service protocol review",
+      "Reconnaissance"
+    ],
+    "tls-review": [
+      "TLS & certificate diagnostics",
+      "Reconnaissance"
+    ],
+    "xml-review": [
+      "XML processing review",
+      "Web Testing"
+    ],
+    "resource-boundary": [
+      "Resource boundary review",
+      "Web Testing"
+    ]
+  },
+  "reason": "Presentation only; the canonical catalog remains immutable. Primary pages organize whole source groups; shared canonical IDs retain cross-page variant links."
+}

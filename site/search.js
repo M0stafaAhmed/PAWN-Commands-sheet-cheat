@@ -39,7 +39,9 @@ function performSearch(query) {
   if(!q)return;
   const heading=document.createElement('h2');heading.textContent=results.length+' matching entries';heading.className='results-heading';output.append(heading);
   const list=document.createElement('ul');list.className='result-list';
-  for(const entry of results){
+  const cards=window.PWNREF_DATA.cardHtml;
+  const cardResults=cards?results.filter(e=>Object.hasOwn(cards,e.id)):[];
+  for(const entry of results.filter(e=>!cards||!Object.hasOwn(cards,e.id))){
     const li=document.createElement('li'), link=document.createElement('a');
     link.href=root+entry.href;const title=document.createElement('strong');title.textContent=entry.title;
     const id=document.createElement('span');id.className='result-id';id.textContent=entry.id;
@@ -47,5 +49,11 @@ function performSearch(query) {
     link.append(title,id,arrow);
     link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const input=document.getElementById('search');if(input)input.value='';performSearch('')});li.append(link);list.append(li);
   }
-  output.append(list);
+  if(cardResults.length){
+    const grid=document.createElement('div');grid.className='card-grid search-card-grid';
+    // Only build-generated templates; original source strings are escaped by the model.
+    grid.innerHTML=cardResults.map(e=>cards[e.id].replace(/<div class="cmd-card" id="([^"]+)"(?: data-card-id="[^"]+")?/,(_,id)=>'<div class="cmd-card" id="search-'+id+'" data-card-id="'+id+'"').replace(/href="\.\.\//g,'href="'+root)).join('');
+    output.append(grid);syncFavButtons();
+  }
+  if(list.children.length)output.append(list);
 }

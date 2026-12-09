@@ -274,3 +274,6 @@ html,body{min-width:0}
 #starfield{pointer-events:none}
 @media(max-width:900px){.main{width:100%;margin-left:0}}
 @media(max-width:420px){.reference-overview{padding:16px}.reference-overview h1{font-size:clamp(24px,7.2vw,30px)}.overview-stats{gap:10px 16px}}
+
+/* Unified reference cards: only spacing and provenance; reuse existing card components. */
+.integrated-group{margin-top:28px;min-width:0;scroll-margin-top:calc(var(--header-h) + 12px)}.integrated-group h2{font-size:20px;line-height:1.4;color:var(--text);margin-bottom:6px}.integrated-group .card-grid{margin-top:12px}.integrated-heading{margin-top:32px}.group-context{margin:8px 0 12px}.card-provenance{display:block;margin-top:8px;font-size:12px;overflow-wrap:anywhere}.canonical-reference{padding:12px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}.canonical-reference p{margin-top:4px}.search-card-grid{margin:16px 0}.cmd-card[data-content-kind] .cmd-code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}

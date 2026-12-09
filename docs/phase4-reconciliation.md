@@ -219,3 +219,7 @@ The 18 families are the Phase 1 overlap review, not an exhaustive taxonomy. 171 
 ## Architecture decision
 
 Use the existing static source-directory route and escaped literal text; keep current pages, helpers and layout. The old input manifests are immutable source oracles. The active catalog holds their data, exact Codex file snapshots and canonical associations; original PwnRef HTML remains source content. No executable adapter or backend added. External helpers remain documented dependencies. No forced folder placement or new architecture required for a reference-only import.
+
+## Presentation correction
+
+The owner rejected raw-Markdown source browsing as integration. All grouping decisions and underlying catalog data remain unchanged. `data/card-placement.json` defines a primary tool/topic page for each source group; direct shared canonical relationships receive visible related card mirrors on other existing tool pages. T10 is on Metasploit; R14 on Nmap; W05 on SQLMap; T12 on LDAP; B01–B08 on Burp. 21 new topic pages provide navigation for unmatched groups. Same card classes, copy/favorite handlers, literal source text, formatted original context, original locators and canonical metadata. Notes are distinguished from executable examples. No new technical procedure, no command rewrite or merge. Old source URLs retained only as compatibility redirects.
