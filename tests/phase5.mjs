@@ -21,7 +21,7 @@ for(const v of cards){
  if(v.enrichment_status)assert(b.pages.get(b.entries.find(e=>e.id===v.id).href.split('#')[0]).includes(html),v.id);
 }
 const mutate=(fn)=>{const copy=structuredClone(j);fn(copy);return p=>p==='data/catalog.json'?JSON.stringify(copy):read(p);};
-assert.throws(()=>assemble(mutate(c=>{c.phase5.status='complete';})),/Phase 5 completeness/);
+assert.throws(()=>assemble(mutate(c=>{c.phase5.status='complete';c.phase5.reviewed_cards--; })),/Phase 5 completeness/);
 assert.throws(()=>assemble(mutate(c=>{c.canonicalEntries.flatMap(c=>c.variants).find(v=>v.enrichment_status==='reviewed').expected_output='';})),/Phase 5 fields/);
 assert.throws(()=>assemble(mutate(c=>{c.canonicalEntries.flatMap(c=>c.variants).find(v=>v.enrichment_status==='reviewed').enrichment_sources=['javascript:bad'];})),/Phase 5 evidence/);
 const clean=structuredClone(j);delete clean.phase5;for(const v of clean.canonicalEntries.flatMap(c=>c.variants))for(const k of keys)delete v[k];
