@@ -3,7 +3,7 @@ const read=p=>readFileSync(p,'utf8'),ui=read('site/ui.js'),search=read('site/sea
 let checks=0;const assert=(ok,label)=>{if(!ok)throw Error(label);checks++};
 const ev=()=>({events:{},addEventListener(k,fn){(this.events[k]??=[]).push(fn)},fire(k,arg={}){for(const f of this.events[k]||[])f(arg)}});
 let doc;const node=(tag="div")=>{const set=new Set(),attrs={};return Object.assign(ev(),{tag,children:[],hidden:false,inert:false,style:{},dataset:{},classList:{toggle(k,v){if(v===undefined)v=!set.has(k);v?set.add(k):set.delete(k);return v},contains:k=>set.has(k),add:k=>set.add(k),remove:k=>set.delete(k)},setAttribute:(k,v)=>attrs[k]=String(v),getAttribute:k=>attrs[k],removeAttribute:k=>delete attrs[k],focus(o){doc.activeElement=this;this.focusOptions=o},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},contains(t){return this===t||this.children.some(n=>n?.contains?.(t))},getClientRects:()=>[1],select(){},click(){this.fire("click",{})}})};
-const nodes=Object.fromEntries(["starfield","sidebar","fav-panel","overlay","main-content","favorites-toggle","theme-toggle","back-to-top","search","search-clear","global-results","sidebar-search-count","no-results","search-status","source-directory","toast","toast-icon","toast-text","fav-count"].map(id=>[id,node()]));
+const nodes=Object.fromEntries(["starfield","stars-toggle","sidebar","fav-panel","overlay","main-content","favorites-toggle","theme-toggle","back-to-top","search","search-clear","global-results","sidebar-search-count","no-results","search-status","source-directory","toast","toast-icon","toast-text","fav-count"].map(id=>[id,node()]));
 const header=node(),sidebarToggle=node(),sidebarLink=node("a"),favClose=node("button"),other=node(),sections=[node(),node()],overview=node(),divider=node();
 nodes.sidebar.querySelector=()=>sidebarLink;nodes["fav-panel"].querySelector=()=>favClose;nodes["fav-panel"].querySelectorAll=()=>[favClose,other];nodes.sidebar.querySelectorAll=()=>[sidebarLink,other];
 const root={dataset:{theme:"dark"}},body=node();body.dataset.root="./";
@@ -14,7 +14,20 @@ const storage=new Map(),localStorage={getItem:k=>storage.get(k)||null,setItem:(k
 let timers=new Map(),timerid=0;const setTimeout=f=>{timers.set(++timerid,f);return timerid},clearTimeout=i=>timers.delete(i);
 const api=new Function("window","document","localStorage","requestAnimationFrame","cancelAnimationFrame","Event","setTimeout","clearTimeout","navigator",ui+"\n"+search+"\nreturn {initAppearance,initPanels,openPanel,closeAll,initSearch,performSearch,findEntries};")(window,doc,localStorage,raf,cancel,function Event(type){this.type=type},setTimeout,clearTimeout,{});
 assert(calls===320&&frames.size===1,"initial animated stars");const before=JSON.stringify(arcPositions);const [id,cb]=[...frames][0];frames.delete(id);cb();assert(calls===320&&frames.size===1&&JSON.stringify(arcPositions)!==before,"stars move");
+// A star near the pointer must be displaced radially beyond its tiny natural drift.
+const step=()=>{const [id,cb]=[...frames][0];frames.delete(id);cb()};
+const star=arcPositions.findIndex(([x,y])=>x>90&&x<300&&y>90&&y<750);
+assert(star>=0,"testable star");const [sx,sy]=arcPositions[star];
+window.fire("pointermove",{clientX:sx-20,clientY:sy,pointerType:"mouse"});
+step();assert(arcPositions[star][0]-sx>1,"pointer repulsion exceeds natural drift");
+doc.fire("mouseleave");
+for(let i=0;i<180;i++)step();
+assert(Math.abs(arcPositions[star][0]-sx)<12,"spring returns star after pointer leaves");
 doc.hidden=true;doc.fire("visibilitychange");assert(calls===320&&frames.size===0,"hidden pause");doc.hidden=false;doc.fire("visibilitychange");assert(frames.size===1,"visible resume");motion.matches=true;motion.fire("change");assert(calls===320&&frames.size===0,"reduced motion static");
+nodes["stars-toggle"].fire("click");assert(frames.size===1&&storage.get("pwnref-stars")==="on","explicitly enable interaction with reduced motion");
+nodes["stars-toggle"].fire("click");assert(frames.size===0&&storage.get("pwnref-stars")==="off","pause persistent animation");
+// Re-enable before normal-motion checks below.
+nodes["stars-toggle"].fire("click");assert(frames.size===1,"resume animation");
 api.initAppearance();assert(nodes["back-to-top"].hidden,"top initially hidden");window.scrollY=320;window.fire("scroll");assert(!nodes["back-to-top"].hidden,"show after threshold");nodes["back-to-top"].fire("click");assert(window.lastScroll.top===0&&window.lastScroll.behavior==="instant","reduced top");motion.matches=false;motion.fire("change");nodes["back-to-top"].fire("click");assert(window.lastScroll.behavior==="smooth","smooth top");
 nodes["theme-toggle"].fire("click");assert(root.dataset.theme==="light"&&storage.get("pwnref-theme")==="light"&&frames.size===1,"theme storage and animation");nodes["theme-toggle"].fire("click");assert(root.dataset.theme==="dark","restore theme");
 api.initPanels();assert(nodes.sidebar.inert&&nodes["fav-panel"].inert&&!header.inert,"closed panels");doc.activeElement=sidebarToggle;api.openPanel("sidebar");assert(nodes.sidebar.classList.contains("open")&&header.inert&&nodes["main-content"].inert&&doc.activeElement===sidebarLink,"open sidebar");api.closeAll();assert(!header.inert&&doc.activeElement===sidebarToggle,"restore focus");doc.activeElement=nodes["favorites-toggle"];api.openPanel("favorites");assert(!nodes["fav-panel"].inert&&nodes.sidebar.inert&&doc.activeElement===favClose,"favorites open");doc.fire("keydown",{key:"Escape",preventDefault(){}});assert(nodes["fav-panel"].inert&&doc.activeElement===nodes["favorites-toggle"],"escape focus");

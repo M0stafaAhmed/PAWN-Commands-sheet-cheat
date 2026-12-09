@@ -8,7 +8,11 @@
   if (!canvas) return;
   const ctx = canvas.getContext('2d');if(!ctx)return;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let frame=0;
+  let frame=0, preference='auto';
+  try { const saved=localStorage.getItem('pwnref-stars'); if(saved==='on'||saved==='off')preference=saved; } catch (_) {}
+  const control=document.getElementById('stars-toggle');
+  const enabled=()=>preference==='on'||(preference==='auto'&&!motion.matches);
+  function syncControl(){if(!control)return;const active=enabled();control.setAttribute('aria-pressed',String(active));control.textContent=active?'✦ Stars: interactive':'✦ Stars: static';control.title=active?'Pause background animation':'Enable background animation';}
 
   let W, H, stars = [], mouse = { x: -9999, y: -9999 };
   const STAR_COUNT = 320;
@@ -17,8 +21,12 @@
   const RETURN_SPEED = 0.035;
 
   function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+    W = window.innerWidth;
+    H = window.innerHeight;
+    const scale=Math.min(2,window.devicePixelRatio||1);
+    canvas.width=Math.round(W*scale);
+    canvas.height=Math.round(H*scale);
+    ctx.setTransform?.(scale,0,0,scale,0,0);
   }
 
   function randBetween(a, b) { return a + Math.random() * (b - a); }
@@ -43,7 +51,7 @@
   function draw() {
     frame=0;
     ctx.clearRect(0, 0, W, H);
-    const still=motion.matches||document.hidden;
+    const still=!enabled()||document.hidden;
 
     stars.forEach(s => {
       if(!still){
@@ -93,11 +101,18 @@
 
   function refresh(){if(frame)cancelAnimationFrame(frame);frame=0;draw()}
   window.addEventListener('resize',()=>{resize();initStars();refresh()});
-  motion.addEventListener?.('change',refresh);
+  motion.addEventListener?.('change',()=>{syncControl();refresh()});
+  control?.addEventListener('click',()=>{preference=enabled()?'off':'on';try{localStorage.setItem('pwnref-stars',preference)}catch(_){}syncControl();refresh()});
   document.addEventListener('visibilitychange',refresh);
   document.addEventListener('pwnref-theme-change',refresh);
-  document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  document.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+  function move(e){if(e.pointerType==='touch')return;mouse.x=e.clientX;mouse.y=e.clientY}
+  function clear(){mouse.x=-9999;mouse.y=-9999}
+  // Listen at the viewport, not the non-interactive decorative canvas.
+  window.addEventListener('pointermove',move,{capture:true,passive:true});
+  window.addEventListener('mousemove',move,{capture:true,passive:true});
+  document.addEventListener('mouseleave',clear);
+  window.addEventListener('blur',clear);
+  syncControl();
   resize();
   initStars();
   draw();
