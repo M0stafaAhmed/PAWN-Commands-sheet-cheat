@@ -5843,7 +5843,17 @@
           "families": [
             "ldap-identity"
           ],
-          "rationale": "Anonymous LDAP Dump: Read-oriented directory queries with distinct identity, base and scope; credential-specific queries not merged."
+          "rationale": "Anonymous LDAP Dump: Read-oriented directory queries with distinct identity, base and scope; credential-specific queries not merged.",
+          "prerequisites": "OpenLDAP client and approved directory search base with explicit permission to test anonymous access.",
+          "expected_output": "LDAP directory search responses permitted by the server; not necessarily a full directory export.",
+          "error_handling": "Anonymous access restrictions or search limits can yield incomplete results.",
+          "alternatives": "Review the directory owner's access policy and approved inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://manpages.debian.org/trixie/ldap-utils/ldapsearch.1.en.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-ldapsearch-02",
@@ -5865,7 +5875,18 @@
           "families": [
             "ldap-identity"
           ],
-          "rationale": "⭐ User Enumeration (Auth): Read-oriented directory queries with distinct identity, base and scope; credential-specific queries not merged."
+          "rationale": "⭐ User Enumeration (Auth): Read-oriented directory queries with distinct identity, base and scope; credential-specific queries not merged.",
+          "prerequisites": "OpenLDAP client and an approved directory account and search scope.",
+          "expected_output": "Matching directory entries with the requested attributes, subject to directory policy.",
+          "error_handling": "The command shows credentials on the command line and requests simple bind without TLS; this can expose credentials or be rejected by policy.",
+          "alternatives": "Use an approved protected directory client and administrator-reviewed inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://manpages.debian.org/trixie/ldap-utils/ldapsearch.1.en.html",
+            "https://learn.microsoft.com/en-us/windows-server/identity/manage-ldap-signing-group-policy"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "T12.E01",
@@ -5885,7 +5906,17 @@
           "families": [
             "ldap-identity"
           ],
-          "rationale": "LDAP read: Read-oriented directory queries with distinct identity, base and scope; credential-specific queries not merged."
+          "rationale": "LDAP read: Read-oriented directory queries with distinct identity, base and scope; credential-specific queries not merged.",
+          "prerequisites": "OpenLDAP client and authorized synthetic base DN; approved directory endpoint.",
+          "expected_output": "Base-scope LDAP result with the requested DN attribute, subject to server limits and policy.",
+          "error_handling": "A size or time limit does not establish full coverage; no result does not prove the base is absent.",
+          "alternatives": "Use a controlled directory fixture and the owner's documented policy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://manpages.debian.org/trixie/ldap-utils/ldapsearch.1.en.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -5918,7 +5949,17 @@
           "families": [
             "metasploit-advisory"
           ],
-          "rationale": "Basic Search: General lookup versus CVE-specific lookup; retrieval/execution records separate."
+          "rationale": "Basic Search: General lookup versus CVE-specific lookup; retrieval/execution records separate.",
+          "prerequisites": "SearchSploit and a maintained local advisory index.",
+          "expected_output": "Local search matches for the supplied terms; no target request occurs.",
+          "error_handling": "A title or version match alone does not establish applicability to an installed service.",
+          "alternatives": "Review vendor security advisories and installed patch inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.exploit-db.com/searchsploit"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-searchsploit-04",
@@ -5940,7 +5981,17 @@
           "families": [
             "metasploit-advisory"
           ],
-          "rationale": "Search by CVE: General lookup versus CVE-specific lookup; retrieval/execution records separate."
+          "rationale": "Search by CVE: General lookup versus CVE-specific lookup; retrieval/execution records separate.",
+          "prerequisites": "SearchSploit and a current local index.",
+          "expected_output": "Local indexed matches for the supplied CVE identifier.",
+          "error_handling": "An empty result does not establish that no advisory or vulnerability exists.",
+          "alternatives": "Consult the vendor's security advisory and vulnerability database.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.exploit-db.com/searchsploit"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -5971,7 +6022,18 @@
           "families": [
             "metasploit-advisory"
           ],
-          "rationale": "info: Different module metadata views within review; execution remains separate."
+          "rationale": "info: Different module metadata views within review; execution remains separate.",
+          "prerequisites": "An open Metasploit console with the referenced module installed.",
+          "expected_output": "Local module metadata, if the named module exists; no scan is initiated by this information request.",
+          "error_handling": "A missing module or different installed release prevents metadata retrieval.",
+          "alternatives": "Review vendor advisories and approved local module documentation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.rapid7.com/metasploit/managing-metasploit/",
+            "https://docs.rapid7.com/metasploit/msf-overview/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "T10.E03",
@@ -5991,7 +6053,17 @@
           "families": [
             "metasploit-advisory"
           ],
-          "rationale": "show: Different module metadata views within review; execution remains separate."
+          "rationale": "show: Different module metadata views within review; execution remains separate.",
+          "prerequisites": "A Metasploit console in the intended module context.",
+          "expected_output": "Displays available configuration settings for the selected context.",
+          "error_handling": "The presence of an option does not demonstrate a successful target operation.",
+          "alternatives": "Review the module's local documentation without executing it.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.rapid7.com/metasploit/managing-metasploit/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7413,7 +7485,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. ⭐ List Shares (Null Session)"
+          "rationale": "Independent original identity; no equivalence established. ⭐ List Shares (Null Session)",
+          "prerequisites": "Samba client and permission to assess the specified server's share-access policy.",
+          "expected_output": "Advertised share information if access permits it; the option suppresses the password prompt.",
+          "error_handling": "No password prompt does not establish anonymous authorization or guest mapping; policies may reject the request.",
+          "alternatives": "Review the server owner's share inventory and guest-access configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.samba.org/samba/docs/current/man-html/smbclient.1.html",
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7442,7 +7525,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Connect to Share"
+          "rationale": "Independent original identity; no equivalence established. Connect to Share",
+          "prerequisites": "Samba client and an explicitly approved synthetic share.",
+          "expected_output": "Interactive file-service connection if allowed; no transfer is implied by connecting.",
+          "error_handling": "A connection failure can reflect access policy or protocol configuration; do not treat it as proof of absence.",
+          "alternatives": "Use the owner's supported file-sharing client and access-policy tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.samba.org/samba/docs/current/man-html/smbclient.1.html",
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7471,7 +7565,17 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Connect with Creds"
+          "rationale": "Independent original identity; no equivalence established. Connect with Creds",
+          "prerequisites": "Approved account and share, compatible Samba client.",
+          "expected_output": "Authenticated interactive share session if access is permitted.",
+          "error_handling": "Inline passwords may be exposed before process-title scrubbing; login success does not imply all file permissions.",
+          "alternatives": "Use an organization-managed authenticated file-sharing workflow with protected credentials.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.samba.org/samba/docs/current/man-html/smbclient.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7500,7 +7604,17 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Null Session Share Enum"
+          "rationale": "Independent original identity; no equivalence established. Null Session Share Enum",
+          "prerequisites": "SMBMap and explicit permission for a share-permission assessment.",
+          "expected_output": "Share-access observations, subject to the session established and server behavior.",
+          "error_handling": "The tool can perform write checks; do not assume that a default run is strictly read-only.",
+          "alternatives": "Use the file owner's access-control inventory and controlled regression fixtures.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/ShawnDEvans/smbmap"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7558,7 +7672,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Full Enumeration"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Full Enumeration",
+          "prerequisites": "Enum4linux-ng and a specifically approved isolated Windows/Samba host.",
+          "expected_output": "Collected configuration and directory-service observations for supported checks.",
+          "error_handling": "Unavailable modules and refused sessions can leave incomplete records; no findings is not evidence of safety.",
+          "alternatives": "Use administrator-approved service and account inventories.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/cddmp/enum4linux-ng",
+            "https://github.com/cddmp/enum4linux-ng/blob/master/enum4linux-ng.py"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7587,7 +7712,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Authenticated Enum"
+          "rationale": "Independent original identity; no equivalence established. Authenticated Enum",
+          "prerequisites": "Enum4linux-ng, approved synthetic credentials and a private writable report location.",
+          "expected_output": "Structured YAML observations if export succeeds; sensitive data must remain private.",
+          "error_handling": "The upstream export option appends its format suffix to the supplied basename; null values can indicate collection errors.",
+          "alternatives": "Use a reviewed owner-provided structured inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/cddmp/enum4linux-ng",
+            "https://github.com/cddmp/enum4linux-ng/blob/master/enum4linux-ng.py"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7616,7 +7752,17 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Null Session RPC"
+          "rationale": "Independent original identity; no equivalence established. Null Session RPC",
+          "prerequisites": "Samba RPC client and an approved test endpoint with explicit permission to review the named information.",
+          "expected_output": "Interactive RPC session and any permitted directory/policy observations.",
+          "error_handling": "A session can succeed while specific RPC requests are denied; do not infer broad permissions.",
+          "alternatives": "Use directory-owner account and policy reports.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.samba.org/samba/docs/current/man-html/rpcclient.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7679,7 +7825,18 @@
           "families": [
             "ldap-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. Find Kerberoastable Users"
+          "rationale": "Independent original identity; no equivalence established. Find Kerberoastable Users",
+          "prerequisites": "OpenLDAP client and an owner-approved service-account inventory review.",
+          "expected_output": "Matching directory entries with selected attributes; not evidence of a compromised account.",
+          "error_handling": "Simple bind without transport protection can expose credentials; directory metadata alone does not establish security impact.",
+          "alternatives": "Use the identity owner's service-account inventory and configuration audit.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://manpages.debian.org/trixie/ldap-utils/ldapsearch.1.en.html",
+            "https://learn.microsoft.com/en-us/windows-server/identity/manage-ldap-signing-group-policy"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7877,7 +8034,17 @@
           "families": [
             "metasploit-advisory"
           ],
-          "rationale": "Independent original identity; no equivalence established. Copy Exploit"
+          "rationale": "Independent original identity; no equivalence established. Copy Exploit",
+          "prerequisites": "SearchSploit, local index and writable analysis workspace.",
+          "expected_output": "Copies the referenced local artifact if the identifier resolves; does not execute it.",
+          "error_handling": "The example identifier may not resolve; treat any copied code as untrusted and do not run it.",
+          "alternatives": "Use vendor advisories and controlled static source review.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.exploit-db.com/searchsploit"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7910,7 +8077,17 @@
           "families": [
             "metasploit-advisory"
           ],
-          "rationale": "Independent original identity; no equivalence established. Examine Exploit"
+          "rationale": "Independent original identity; no equivalence established. Examine Exploit",
+          "prerequisites": "SearchSploit and a readable local reference artifact.",
+          "expected_output": "Opens the referenced file in the configured pager for inspection.",
+          "error_handling": "A missing index entry or pager failure prevents inspection; code remains untrusted.",
+          "alternatives": "Review vendor advisories or inspect the artifact in a safe static-analysis environment.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.exploit-db.com/searchsploit"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -8493,7 +8670,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. ⭐ BloodHound Python (Linux)"
+          "rationale": "Independent original identity; no equivalence established. ⭐ BloodHound Python (Linux)",
+          "prerequisites": "An owner-approved directory assessment and collector version compatible with the intended BloodHound deployment.",
+          "expected_output": "Directory relationship observations for subsequent graph analysis; treat output as restricted.",
+          "error_handling": "Legacy and CE collectors differ, and collection coverage is incomplete or permission-dependent.",
+          "alternatives": "Use the directory owner's approved identity-governance inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/dirkjanm/BloodHound.py/blob/master/bloodhound/__init__.py",
+            "https://github.com/dirkjanm/BloodHound.py/issues/206"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9386,7 +9574,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Connect with Password"
+          "rationale": "Independent original identity; no equivalence established. Connect with Password",
+          "prerequisites": "An explicitly approved administrative WinRM endpoint and test account.",
+          "expected_output": "A remote management session if the server accepts authentication and access policy permits it.",
+          "error_handling": "Connectivity, authentication and authorization are distinct; protect credentials from disclosure.",
+          "alternatives": "Use the organization's supported PowerShell remoting management channel.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/Hackplayers/evil-winrm",
+            "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote_requirements?view=powershell-7.5"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11168,7 +11367,24 @@
           "families": [
             "host-inspection"
           ],
-          "rationale": "Independent original identity; no equivalence established. Manual PrivEsc Checklist"
+          "rationale": "Independent original identity; no equivalence established. Manual PrivEsc Checklist",
+          "prerequisites": "Authorized local system administration context and the listed utilities; protect environment and history output.",
+          "expected_output": "Local permission, configuration, control-group and shell-context observations.",
+          "error_handling": "Suppressed diagnostics and unavailable files can hide gaps; control-group metadata alone does not prove container identity.",
+          "alternatives": "Use the organization's host-hardening and permissions audit.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man8/sudo.8.html",
+            "https://man7.org/linux/man-pages/man1/find.1.html",
+            "https://www.man7.org/linux/man-pages/man8/getcap.8.html",
+            "https://man7.org/linux/man-pages/man5/crontab.5.html",
+            "https://man7.org/linux/man-pages/man5/proc_pid_cgroup.5.html",
+            "https://man7.org/linux/man-pages/man1/env.1.html",
+            "https://man7.org/linux/man-pages/man1/cat.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11198,12 +11414,18 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ Run WinPEAS",
-          "warning_flag": "⚠️ Deprecation Note: System.Net.WebClient is obsolete in .NET 6+ (SYSLIB0014); older .NET Framework compatibility differs. Microsoft recommends HttpClient for maintained .NET networking code.",
-          "enrichment_status": "warning_only",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/dotnet/core/compatibility/networking/6.0/webrequest-deprecated"
+            "https://github.com/peass-ng/PEASS-ng",
+            "https://github.com/peass-ng/PEASS-ng/releases",
+            "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/tee-object"
           ],
-          "enrichment_reviewed_on": "2026-12-10"
+          "enrichment_reviewed_on": "2026-12-10",
+          "prerequisites": "Owner-approved host audit and independently reviewed WinPEAS artifact; private report location.",
+          "expected_output": "Local host-configuration observations; the PowerShell pipeline also writes its received output to the named file.",
+          "error_handling": "Tool output does not establish exploitation or complete coverage; executable and batch versions may differ. Do not disable security controls.",
+          "alternatives": "Use the organization's Windows configuration and permissions audit."
         }
       ]
     },
@@ -11238,12 +11460,23 @@
           ],
           "rationale": "Independent original identity; no equivalence established. Windows Manual Checks",
           "warning_flag": "⚠️ Deprecation Note: WMIC is deprecated since Windows 10 21H1; Microsoft documents its removal from current Windows releases. Use supported PowerShell CIM/WMI management for legitimate administrative inventory.",
-          "enrichment_status": "warning_only",
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami",
+            "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-user",
+            "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/net-commands-on-operating-systems",
+            "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/systeminfo",
             "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wmic",
+            "https://learn.microsoft.com/en-us/windows/win32/services/configuring-a-service-using-sc",
+            "https://learn.microsoft.com/sysinternals/downloads/accesschk",
+            "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/findstr",
             "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features/"
           ],
-          "enrichment_reviewed_on": "2026-12-10"
+          "enrichment_reviewed_on": "2026-12-10",
+          "prerequisites": "Authorized Windows local inventory and applicable installed utilities.",
+          "expected_output": "Account, privilege, host and service-configuration observations; some commands are legacy.",
+          "error_handling": "WMIC availability varies by Windows release; text filtering and denied queries can omit records.",
+          "alternatives": "Use supported Windows administrative inventory, CIM and approved permissions review."
         }
       ]
     },
@@ -20445,7 +20678,17 @@
           "families": [
             "authentication-verifier"
           ],
-          "rationale": "Independent original identity; no equivalence established. authorized offline procedure"
+          "rationale": "Independent original identity; no equivalence established. authorized offline procedure",
+          "prerequisites": "A synthetic authorized token and a defined offline assessment boundary.",
+          "expected_output": "A local token-security review with private results; no online attempt is implied.",
+          "error_handling": "Candidate matches are sensitive and must not be recorded in public repositories.",
+          "alternatives": "Use application token-validation tests and managed cryptographic key policy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://portswigger.net/burp/documentation/desktop/testing-workflow/vulnerabilities/session-management/jwts"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20598,7 +20841,18 @@
           "families": [
             "metasploit-advisory"
           ],
-          "rationale": "Independent original identity; no equivalence established. msfconsole"
+          "rationale": "Independent original identity; no equivalence established. msfconsole",
+          "prerequisites": "Installed Metasploit Framework and a local approved workspace.",
+          "expected_output": "Framework console prompt; opening it does not itself execute a target module.",
+          "error_handling": "Installation or startup errors are distinct from any assessment outcome.",
+          "alternatives": "Use the framework documentation for local module metadata review.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.rapid7.com/metasploit/managing-metasploit/",
+            "https://docs.rapid7.com/metasploit/msf-overview/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20792,7 +21046,18 @@
           "families": [
             "ldap-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. TLS/authorized bind note"
+          "rationale": "Independent original identity; no equivalence established. TLS/authorized bind note",
+          "prerequisites": "Approved LDAP endpoint, reviewed identity and transport requirements.",
+          "expected_output": "A client-selection and connection-security review; not a command.",
+          "error_handling": "ldap3 is a client library, not a drop-in shell invocation; simple binds require appropriate transport protection.",
+          "alternatives": "Use the owner's supported LDAP client and protected connection configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://ldap3.readthedocs.io/en/latest/",
+            "https://learn.microsoft.com/en-us/windows-server/identity/manage-ldap-signing-group-policy"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -22269,8 +22534,8 @@
     "version": 1,
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
-    "reviewed_cards": 282,
-    "warning_only_cards": 2,
+    "reviewed_cards": 307,
+    "warning_only_cards": 0,
     "total_cards": 388
   }
 }

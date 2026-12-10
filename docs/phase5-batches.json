@@ -1034,7 +1034,198 @@
         "T12.E02"
       ],
       "count": 38,
-      "status": "NOT_DISPATCHED"
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "PW-bloodhound-01",
+        "PW-evil-winrm-01",
+        "PW-ldapsearch-01",
+        "PW-ldapsearch-02",
+        "PW-ldapsearch-03",
+        "PW-smbclient-01",
+        "PW-smbclient-02",
+        "PW-smbclient-03",
+        "PW-smbclient-04",
+        "PW-smbclient-06",
+        "PW-smbclient-07",
+        "PW-smbclient-08",
+        "T12.E01",
+        "T12.E02"
+      ],
+      "verification_failed": [
+        {
+          "id": "PW-ad-attacks-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-ad-attacks-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-bloodhound-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Current SharpHound collector version and exact archive naming option not independently verified.",
+          "attempted_sources": []
+        },
+        {
+          "id": "PW-crackmapexec-01",
+          "status": "VERIFICATION_FAILED",
+          "reason": "NetExec upstream identifies its lineage; exact current SMB sweep behavior not checked against an accessible protocol manual.",
+          "attempted_sources": [
+            "https://github.com/Pennyw0rth/NetExec"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "NetExec share-information documentation URL failed to load.",
+          "attempted_sources": [
+            "https://github.com/Pennyw0rth/NetExec",
+            "https://www.netexec.wiki/smb-protocol/obtaining-information/enumerate-shares"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact user-inventory option and behavior not verified from current protocol docs.",
+          "attempted_sources": [
+            "https://github.com/Pennyw0rth/NetExec"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-04",
+          "status": "VERIFICATION_FAILED",
+          "reason": "NetExec password-policy documentation URL failed to load.",
+          "attempted_sources": [
+            "https://github.com/Pennyw0rth/NetExec",
+            "https://www.netexec.wiki/smb-protocol/obtaining-information/password-policy"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-05",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-crackmapexec-06",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-crackmapexec-07",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-crackmapexec-08",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-crackmapexec-09",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-evil-winrm-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-evil-winrm-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-impacket-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-impacket-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-impacket-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-impacket-04",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-impacket-05",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-impacket-06",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact operation not independently established in this checkpoint; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "SOURCE_PENDING"
+        },
+        {
+          "id": "PW-responder-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-responder-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Current installed analyze-mode behavior and network side effects not independently verified.",
+          "attempted_sources": []
+        },
+        {
+          "id": "PW-responder-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-smbclient-05",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current SMBMap upstream usage does not list the original uppercase -R option; legacy compatibility not established. Retain original; use owner-side share inventory.",
+          "attempted_sources": [
+            "https://github.com/ShawnDEvans/smbmap"
+          ]
+        }
+      ]
     },
     {
       "id": "W03-C",
@@ -1091,7 +1282,209 @@
         "T10.E04"
       ],
       "count": 37,
-      "status": "NOT_DISPATCHED"
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "PW-privesc-02",
+        "PW-privesc-03",
+        "PW-privesc-04",
+        "PW-searchsploit-01",
+        "PW-searchsploit-02",
+        "PW-searchsploit-03",
+        "PW-searchsploit-04",
+        "T08.E01",
+        "T10.E01",
+        "T10.E02",
+        "T10.E03"
+      ],
+      "verification_failed": [
+        {
+          "id": "PW-hashcat-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-hashcat-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-hashcat-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-hashcat-04",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-hydra-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-hydra-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-hydra-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-hydra-04",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-john-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-john-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-john-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact installed key-conversion helper compatibility not established.",
+          "attempted_sources": [
+            "https://www.openwall.com/john/doc/"
+          ]
+        },
+        {
+          "id": "PW-john-04",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact installed archive-conversion helper compatibility not established.",
+          "attempted_sources": [
+            "https://www.openwall.com/john/doc/"
+          ]
+        },
+        {
+          "id": "PW-metasploit-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-metasploit-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-metasploit-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-metasploit-04",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-metasploit-05",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-metasploit-06",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-privesc-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact current downloaded script contents and distribution-dependent runtime behavior not reviewed; piping mutable remote content to a shell is unsafe.",
+          "attempted_sources": [
+            "https://github.com/peass-ng/PEASS-ng/releases"
+          ]
+        },
+        {
+          "id": "PW-shells-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-shells-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-shells-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "PW-shells-04",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "T09.E01",
+          "status": "REVIEW_PENDING",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY"
+        },
+        {
+          "id": "T09.E02",
+          "status": "REVIEW_PENDING",
+          "reason": "The original attempt-ceiling statement is not established as a hard network-request bound; protocol and retry behavior require review.",
+          "attempted_sources": [
+            "https://github.com/vanhauser-thc/thc-hydra/blob/master/hydra.1"
+          ]
+        },
+        {
+          "id": "T10.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "All named platform-specific projects and versions not independently identified.",
+          "attempted_sources": [
+            "https://docs.rapid7.com/metasploit/managing-metasploit/"
+          ]
+        }
+      ]
     }
   ],
   "contract": {

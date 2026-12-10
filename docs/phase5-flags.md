@@ -5,7 +5,6 @@ Reviewed 2026-12-10. This checkpoint is not an exhaustive catalog audit. Origina
 | Card ID | Issue | Modern alternative | Primary evidence |
 |---|---|---|---|
 | PW-privesc-04 | WMIC is deprecated since Windows 10 21H1; Microsoft documents its removal from current Windows releases. Use supported PowerShell CIM/WMI management for legitimate administrative inventory. | PowerShell CIM/WMI management | [upstream](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wmic), [upstream](https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features/) |
-| PW-privesc-03 | System.Net.WebClient is obsolete in .NET 6+ (SYSLIB0014); older .NET Framework compatibility differs. Microsoft recommends HttpClient for maintained .NET networking code. | HttpClient for maintained networking code | [upstream](https://learn.microsoft.com/en-us/dotnet/core/compatibility/networking/6.0/webrequest-deprecated) |
 | PW-scp-06 | System.Net.WebClient is obsolete in .NET 6+ (SYSLIB0014); this is not a blanket removal from Windows PowerShell. HttpClient is Microsoft's supported .NET networking replacement. | HttpClient for maintained networking code | [upstream](https://learn.microsoft.com/en-us/dotnet/core/compatibility/networking/6.0/webrequest-deprecated) |
 
 ## Coverage
@@ -83,3 +82,67 @@ Unresolved cards (not counted as reviewed):
 - `P03.E07` — REVIEW_PENDING: Deployment-dependent Mura route requires vendor or owner evidence.
 - `P03.E08` — VERIFICATION_FAILED: Exact phpBB route not established from retrieved official documentation.
 - `P08.E02` — REVIEW_PENDING: Exact enumerate-iam upstream project and version not independently established.
+
+## Wave 3B / 3C — 2026-12-10
+
+- 25 additional complete documentation reviews within the supported administrative, defensive and local-inspection scope. No additional operational details were added to credential interception, credential dumping/reuse, brute-force, payload-generation or reverse-shell examples. Original cards retained. Deferred cards explicitly identified below, not counted as reviewed.
+- Correction: the prior WebClient deprecation warning attached to `PW-privesc-03` was unsupported by the actual original card, which invokes WinPEAS and Tee-Object, not WebClient. Removed the added warning and replaced its sources with the applicable PEASS and Microsoft documentation. The valid warning on `PW-scp-06` remains; the WMIC warning on `PW-privesc-04` also remains. Historical checkpoints are preserved.
+- `PW-smbclient-05`: the current SMBMap help does not list the original uppercase `-R`. Legacy version compatibility remains unverified; no universal deprecation claim or command edit. [Upstream](https://github.com/ShawnDEvans/smbmap).
+- `PW-ldapsearch-02` and `PW-ldapsearch-03`: simple bind without TLS is not transport-protected and may be rejected by current directory policy. [Microsoft](https://learn.microsoft.com/en-us/windows-server/identity/manage-ldap-signing-group-policy).
+- `PW-smbclient-01`: suppressing the password prompt does not by itself prove an anonymous session. [Samba](https://www.samba.org/samba/docs/current/man-html/smbclient.1.html).
+
+Unresolved cards (not counted as reviewed):
+- `PW-ad-attacks-01` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.
+- `PW-ad-attacks-02` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.
+- `PW-bloodhound-02` — REVIEW_PENDING: Current SharpHound collector version and exact archive naming option not independently verified.
+- `PW-crackmapexec-01` — VERIFICATION_FAILED: NetExec upstream identifies its lineage; exact current SMB sweep behavior not checked against an accessible protocol manual.
+- `PW-crackmapexec-02` — VERIFICATION_FAILED: NetExec share-information documentation URL failed to load.
+- `PW-crackmapexec-03` — REVIEW_PENDING: Exact user-inventory option and behavior not verified from current protocol docs.
+- `PW-crackmapexec-04` — VERIFICATION_FAILED: NetExec password-policy documentation URL failed to load.
+- `PW-crackmapexec-05` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-crackmapexec-06` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-crackmapexec-07` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-crackmapexec-08` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-crackmapexec-09` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-evil-winrm-02` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-evil-winrm-03` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-impacket-01` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-impacket-02` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-impacket-03` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-impacket-04` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-impacket-05` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-impacket-06` — REVIEW_PENDING (SOURCE_PENDING): Exact operation not independently established in this checkpoint; original retained.
+- `PW-responder-01` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.
+- `PW-responder-02` — REVIEW_PENDING: Current installed analyze-mode behavior and network side effects not independently verified.
+- `PW-responder-03` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-smbclient-05` — VERIFICATION_FAILED: Current SMBMap upstream usage does not list the original uppercase -R option; legacy compatibility not established. Retain original; use owner-side share inventory.
+- `PW-hashcat-01` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-hashcat-02` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-hashcat-03` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-hashcat-04` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-hydra-01` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-hydra-02` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-hydra-03` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-hydra-04` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-john-01` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-john-02` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `PW-john-03` — REVIEW_PENDING: Exact installed key-conversion helper compatibility not established.
+- `PW-john-04` — REVIEW_PENDING: Exact installed archive-conversion helper compatibility not established.
+- `PW-metasploit-01` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-metasploit-02` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-metasploit-03` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-metasploit-04` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-metasploit-05` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-metasploit-06` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-privesc-01` — REVIEW_PENDING: Exact current downloaded script contents and distribution-dependent runtime behavior not reviewed; piping mutable remote content to a shell is unsafe.
+- `PW-shells-01` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-shells-02` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-shells-03` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `PW-shells-04` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.
+- `T09.E01` — REVIEW_PENDING (DEFENSIVE_ONLY): Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.
+- `T09.E02` — REVIEW_PENDING: The original attempt-ceiling statement is not established as a hard network-request bound; protocol and retry behavior require review.
+- `T10.E04` — REVIEW_PENDING: All named platform-specific projects and versions not independently identified.
+
+## Current coverage
+
+307/388 fully populated; 0 warning-only. All initial batches accounted for; unresolved cards remain open. The model completeness gate remains active.
