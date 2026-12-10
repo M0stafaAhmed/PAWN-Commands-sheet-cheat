@@ -6180,14 +6180,15 @@
             "authentication-verifier"
           ],
           "rationale": "Wordlist with Auto-Detect: Different rules and verifier-selection behavior; retain both command texts.",
-          "prerequisites": "Password-storage review authorization and protected handling of sensitive records.",
-          "expected_output": "A documented assessment of storage controls without recovering user passwords.",
-          "error_handling": "A tool's format recognition is not proof of policy compliance.",
-          "alternatives": "Review storage design against current password-verifier requirements.",
+          "prerequisites": "John the Ripper is an offline password-auditing program with format-dependent input parsing.",
+          "expected_output": "Format identification and session statistics are distinct from evidence of a recovered password.",
+          "error_handling": "The exact command and input format have not been tested; automatic identification is not infallible.",
+          "alternatives": "Password-strength estimation and password-verifier design review are separate from offline recovery.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+            "https://www.openwall.com/john/",
+            "https://www.openwall.com/john/doc/FAQ.shtml"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         },
@@ -6212,14 +6213,15 @@
             "authentication-verifier"
           ],
           "rationale": "With Mangling Rules: Different rules and verifier-selection behavior; retain both command texts.",
-          "prerequisites": "Owner-approved password-policy documentation and blocklist configuration.",
-          "expected_output": "A review of common-password rejection and other documented controls.",
-          "error_handling": "A finite test corpus cannot establish universal password strength.",
-          "alternatives": "Use approved password blocklists and secure password storage.",
+          "prerequisites": "John distinguishes candidate-generation modes from the password-verification algorithm.",
+          "expected_output": "Rules transform candidate strings; they are not cryptographic transformations of stored hashes.",
+          "error_handling": "The configured rules and exact release behavior have not been verified.",
+          "alternatives": "Compare password-policy strength checks with offline password-audit results; they measure different properties.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+            "https://www.openwall.com/john/doc/MODES.shtml",
+            "https://attack.mitre.org/techniques/T1110/002/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -7747,14 +7749,15 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ Recursive Share List",
-          "prerequisites": "Authorized share inventory and an identified SMBMap release.",
-          "expected_output": "A review of managed share configuration; exact recursive output is unverified.",
-          "error_handling": "The consulted current upstream usage did not establish the legacy uppercase option.",
-          "alternatives": "Use owner-side SMB share and access-policy reporting.",
+          "prerequisites": "SMBMap is a Python 3 SMB share-listing tool; output is dependent on the authenticated user's accessible shares.",
+          "expected_output": "Lists share directories and filenames in its documented recursive listing mode.",
+          "error_handling": "The current README documents lowercase -r; legacy uppercase -R syntax in the original card is not listed. Access-denied entries are not evidence of absence.",
+          "alternatives": "Native SMB share reporting and the SMB client's normal directory browsing provide related read-only views.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
             "https://github.com/ShawnDEvans/smbmap/blob/master/README.md",
+            "https://github.com/ShawnDEvans/smbmap/releases",
             "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
           ],
           "enrichment_reviewed_on": "2026-12-10"
@@ -8006,14 +8009,14 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ Community String Brute",
-          "prerequisites": "Owner-side SNMP configuration review and an approved network-management inventory.",
-          "expected_output": "A report of configured SNMP security settings and obsolete community-based access.",
-          "error_handling": "Exact original utility options remain unverified; absence of a response is not evidence of secure configuration.",
-          "alternatives": "Prefer authenticated and encrypted SNMPv3 management and disable unnecessary legacy access.",
+          "prerequisites": "SNMPv1 and v2c use community names as a weak form of authentication; SNMPv3 has a different security model.",
+          "expected_output": "SNMP management responses contain managed-object values. This is not a verified transcript of the original community-testing utility.",
+          "error_handling": "A missing response is inconclusive; the exact original tool's options remain unverified.",
+          "alternatives": "SNMPv3 and normal authenticated SNMP management differ from community-based access.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://www.rfc-editor.org/info/rfc3512/"
+            "https://www.rfc-editor.org/rfc/rfc4088.html"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8383,16 +8386,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ Start Responder",
-          "prerequisites": "Network defense monitoring and approved name-resolution policy inventory.",
-          "expected_output": "A review of suspicious name-resolution activity and relay-related detections.",
-          "error_handling": "An absent alert is inconclusive when traffic visibility is incomplete.",
-          "alternatives": "Restrict unnecessary legacy name-resolution protocols and enforce signing.",
+          "prerequisites": "Responder is associated with local-network name-resolution poisoning and authentication interception.",
+          "expected_output": "Technique context: spoofed name-resolution responses and authentication exchanges can appear in network evidence.",
+          "error_handling": "A captured exchange is not evidence of plaintext password recovery or successful relay; the original invocation is not runtime-tested.",
+          "alternatives": "Compare ordinary name-resolution behavior with network captures in a controlled environment.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/techniques/T1557/001/",
-            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview",
-            "https://attack.mitre.org/software/S0174/"
+            "https://attack.mitre.org/software/S0174/",
+            "https://attack.mitre.org/techniques/T1557/001/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8424,15 +8426,15 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Analyze Mode (Passive)",
-          "prerequisites": "Approved network monitoring and identified Responder version.",
-          "expected_output": "A defensive record of name-resolution and authentication-related telemetry.",
-          "error_handling": "The passive label is not a verified guarantee of no network effects; do not run an unreviewed mode.",
-          "alternatives": "Use approved passive network monitoring and endpoint detection.",
+          "prerequisites": "Responder is a name-resolution poisoning and authentication-interception tool; analyze mode is distinct from active poisoning.",
+          "expected_output": "Network observation may contain name-resolution requests and related metadata.",
+          "error_handling": "The exact installed analyze-mode behavior is unverified; the word passive is not proof of zero transmitted packets.",
+          "alternatives": "Passive packet analysis provides an independent way to inspect name-resolution traffic.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
             "https://attack.mitre.org/software/S0174/",
-            "https://attack.mitre.org/detectionstrategies/DET0462/"
+            "https://attack.mitre.org/techniques/T1557/001/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8464,15 +8466,16 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Crack NTLMv2 Hashes",
-          "prerequisites": "Protected incident evidence and an approved credential exposure response plan.",
-          "expected_output": "An assessment of exposure and completed credential-remediation actions without recovering passwords.",
-          "error_handling": "An unresolved credential artifact remains sensitive; do not publish it.",
-          "alternatives": "Rotate exposed credentials and reduce legacy authentication dependency.",
+          "prerequisites": "NTLM challenge-response material differs from a plaintext password and from a stored NT hash.",
+          "expected_output": "Offline password recovery evaluates candidate passwords against captured authentication material; recovery is not guaranteed.",
+          "error_handling": "A captured NTLM exchange alone does not establish recovery or successful subsequent authentication; exact CLI output not tested.",
+          "alternatives": "Protocol analysis can identify the authentication exchange without recovering a password.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking",
-            "https://attack.mitre.org/techniques/T1557/001/"
+            "https://attack.mitre.org/software/S0174/",
+            "https://attack.mitre.org/techniques/T1110/002/",
+            "https://attack.mitre.org/techniques/T1550/002/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8530,16 +8533,16 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Subnet SMB Sweep",
-          "prerequisites": "Owner-side SMB asset inventory and an identified release of the original tool.",
-          "expected_output": "A report of managed SMB service exposure; current NetExec lineage is documented.",
-          "error_handling": "Exact original sweep behavior remains unverified; unmanaged hosts stay unknown.",
-          "alternatives": "Use approved configuration-management records and SMB administration inventory.",
+          "prerequisites": "CrackMapExec is the predecessor of NetExec. SMB is a network file-sharing protocol with negotiated security capabilities.",
+          "expected_output": "SMB service observations may identify a host and protocol properties; exact legacy tool columns have not been verified.",
+          "error_handling": "A failed connection does not establish that SMB is absent. Current NetExec and older CrackMapExec syntax may differ.",
+          "alternatives": "Nmap service inventory and native SMB administration provide distinct views of a managed host.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
             "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
-            "https://github.com/Pennyw0rth/NetExec/releases",
-            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-feature-descriptions",
+            "https://nmap.org/book/man.html"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8571,15 +8574,16 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. List Shares",
-          "prerequisites": "Approved share inventory and administrative access to the managed servers.",
-          "expected_output": "A record of configured SMB shares from owner-side administration.",
-          "error_handling": "The original protocol-specific tool output is unverified; missing entries do not prove absence.",
-          "alternatives": "Use native SMB share administration and reconcile access policy.",
+          "prerequisites": "SMB shares expose files, directories or printers through the SMB protocol.",
+          "expected_output": "Share names and access rights are separate from the contents of a share; actual legacy CLI columns depend on version.",
+          "error_handling": "An authenticated session is not proof of access to every share. Exact legacy output remains unverified.",
+          "alternatives": "Get-SmbShare provides native administrative share objects; SMB clients provide a user-context view.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
-            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
+            "https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-authentication",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare",
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8615,15 +8619,16 @@
             "ldap-identity"
           ],
           "rationale": "Independent original identity; no equivalence established. Enumerate Users",
-          "prerequisites": "Owner-approved directory account inventory and appropriate access permissions.",
-          "expected_output": "A controlled administrative account inventory, not a verified result of the original tool.",
-          "error_handling": "The exact original option and access-dependent output remain unresolved.",
-          "alternatives": "Use the directory owner's native account-management reporting.",
+          "prerequisites": "Windows accounts and groups are security principals identified internally by SIDs.",
+          "expected_output": "A directory-account inventory identifies principals rather than revealing passwords.",
+          "error_handling": "Account visibility and naming depend on the queried domain and permissions; exact legacy CLI behavior is unverified.",
+          "alternatives": "Native Active Directory user reporting is distinct from SMB-based observations.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
-            "https://learn.microsoft.com/powershell/module/activedirectory/get-aduser"
+            "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-principals",
+            "https://learn.microsoft.com/en-us/windows/win32/secauthz/security-identifiers",
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8655,16 +8660,16 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Password Policy",
-          "prerequisites": "Authorized access to domain password-policy records.",
-          "expected_output": "A policy report distinguishing domain defaults and account-specific policies.",
-          "error_handling": "The exact original tool behavior is unverified; a default policy need not be effective for every account.",
-          "alternatives": "Use native AD policy reporting and fine-grained policy review.",
+          "prerequisites": "Active Directory supports default domain password policy and separate fine-grained policies.",
+          "expected_output": "Policy objects describe password length, complexity and lockout-related properties, not account passwords.",
+          "error_handling": "Default domain policy may not be the effective policy for a specific user; exact legacy CLI output is unverified.",
+          "alternatives": "Get-ADDefaultDomainPasswordPolicy and resultant password-policy reporting expose distinct policy views.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
             "https://learn.microsoft.com/powershell/module/activedirectory/get-addefaultdomainpasswordpolicy",
-            "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies"
+            "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies",
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8700,15 +8705,15 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. ⭐ Password Spray",
-          "prerequisites": "Identity-provider audit records and documented account-lockout policy.",
-          "expected_output": "Evidence of throttling and alerts for repeated failed sign-ins.",
-          "error_handling": "No alert may reflect missing telemetry; avoid treating silence as a pass.",
-          "alternatives": "Apply rate limiting and monitor account lockouts.",
+          "prerequisites": "Password spraying is a form of online password guessing across multiple accounts.",
+          "expected_output": "Authentication attempts and account-lockout events are distinct observable outcomes.",
+          "error_handling": "An authentication result is not proof of administrative access; the original command's behavior is not runtime-tested.",
+          "alternatives": "Identity-provider sign-in records distinguish authentication outcomes without exposing passwords.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://pages.nist.gov/800-63-4/sp800-63b.html",
-            "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-account-lockout"
+            "https://attack.mitre.org/techniques/T1110/",
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-feature-descriptions"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8744,15 +8749,15 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. ⭐ Pass-The-Hash (Network)",
-          "prerequisites": "Endpoint authentication logs and local-account management policy.",
-          "expected_output": "Evidence of approved network logons and managed administrator credentials.",
-          "error_handling": "An authentication anomaly needs corroboration before assigning cause.",
-          "alternatives": "Use Windows LAPS and review restrictions on NTLM.",
+          "prerequisites": "Pass-the-hash refers to authentication using a password hash rather than the corresponding plaintext password.",
+          "expected_output": "A successful authentication is a session-level result, not evidence of password recovery.",
+          "error_handling": "Authentication and resource authorization are separate; exact command behavior is not runtime-tested.",
+          "alternatives": "Ordinary password-based authentication and Kerberos are different authentication contexts.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview",
-            "https://attack.mitre.org/techniques/T1550/002/"
+            "https://attack.mitre.org/techniques/T1550/002/",
+            "https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-authentication"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8784,14 +8789,16 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Command Execution",
-          "prerequisites": "Approved remote-administration baseline and endpoint process logs.",
-          "expected_output": "Evidence that remote administrative actions are attributable to authorized accounts.",
-          "error_handling": "A missing process event may indicate audit coverage gaps.",
-          "alternatives": "Restrict remote service access and correlate logon and process telemetry.",
+          "prerequisites": "Windows remote administration spans multiple management mechanisms, including WMI and WinRM.",
+          "expected_output": "Remote process execution and the collection of its output are different observable events.",
+          "error_handling": "Output alone cannot establish the identity or privileges of the executing process; exact original behavior is not runtime-tested.",
+          "alternatives": "Native Windows remote-management protocols provide documented administrative interfaces.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/detectionstrategies/DET0269/"
+            "https://learn.microsoft.com/en-us/windows/win32/WmiSdk/about-wmi",
+            "https://learn.microsoft.com/en-us/windows/win32/winrm/portal",
+            "https://attack.mitre.org/techniques/T1059/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8823,15 +8830,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Dump SAM Hashes",
-          "prerequisites": "Endpoint protection inventory and credential-access incident procedures.",
-          "expected_output": "A record of credential-protection status and relevant security alerts.",
-          "error_handling": "Do not interpret missing detections as proof that credentials were inaccessible.",
-          "alternatives": "Enable applicable LSA protections and review endpoint attack-surface controls.",
+          "prerequisites": "SAM is Windows' local account database; credential material is not equivalent to plaintext passwords.",
+          "expected_output": "Technique context: local credential extraction concerns account credential records rather than ordinary file contents.",
+          "error_handling": "Possession of credential records does not establish password recovery or a successful login; exact CLI output is not verified.",
+          "alternatives": "Windows account administration exposes account metadata without accessing credential secrets.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/windows/security/identity-protection/lsa-protection",
-            "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference?view=o365-worldwide"
+            "https://attack.mitre.org/techniques/T1003/",
+            "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-principals"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -8863,15 +8870,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Dump NTDS (Domain Admin)",
-          "prerequisites": "Domain-controller security review and a protected evidence-handling process.",
-          "expected_output": "A domain credential-protection assessment and documented directory access controls.",
-          "error_handling": "Incomplete directory evidence cannot rule out compromise; escalate to the identity owner.",
-          "alternatives": "Review privileged directory rights and identity security posture.",
+          "prerequisites": "NTDS is the Active Directory database, distinct from the local SAM account database.",
+          "expected_output": "Directory credential extraction concerns domain account data and credential material.",
+          "error_handling": "The presence of directory data does not establish that every credential was obtained; exact CLI behavior is not verified.",
+          "alternatives": "Native directory administration can inspect account and policy metadata without credential extraction.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-non-admin-accounts-dcsync",
-            "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-requirements"
+            "https://attack.mitre.org/techniques/T1003/003/",
+            "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-principals"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9042,14 +9049,15 @@
             "metasploit-advisory"
           ],
           "rationale": "Independent original identity; no equivalence established. ⭐ Basic MSF Workflow",
-          "prerequisites": "Owner-approved vulnerability assessment scope and vendor advisory evidence.",
-          "expected_output": "A vulnerability record with affected versions, remediation and supporting evidence.",
-          "error_handling": "A scanner report is not proof of exploitability; qualify unvalidated findings.",
-          "alternatives": "Use vendor advisories and documented non-exploit validation where available.",
+          "prerequisites": "Metasploit organizes functionality into modules, including auxiliary, exploit, payload and post modules.",
+          "expected_output": "Module results, vulnerability observations and established sessions are different evidence types.",
+          "error_handling": "A module selection or positive scanner result is not proof of exploitation; exact command sequence not runtime-tested.",
+          "alternatives": "Vendor vulnerability advisories and non-exploit validation provide independent applicability evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://docs.rapid7.com/metasploit/validating-a-vulnerability/"
+            "https://docs.rapid7.com/metasploit/msf-overview/",
+            "https://docs.rapid7.com/metasploit/modules/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9085,15 +9093,15 @@
             "metasploit-advisory"
           ],
           "rationale": "Independent original identity; no equivalence established. Multi/Handler (Catch Shells)",
-          "prerequisites": "Incident-response access to endpoint and network security telemetry.",
-          "expected_output": "A review of suspicious remote-control activity and affected assets.",
-          "error_handling": "An isolated connection is insufficient to attribute compromise.",
-          "alternatives": "Correlate remote activity with process records and apply network restrictions.",
+          "prerequisites": "Metasploit distinguishes payloads from the sessions associated with their operation.",
+          "expected_output": "A network connection and an interactive session are distinct states; neither follows merely from starting a module.",
+          "error_handling": "The original handler invocation has not been tested; no successful session is implied.",
+          "alternatives": "Network and process telemetry can independently establish whether a connection or process exists.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/detectionstrategies/DET0269/",
-            "https://attack.mitre.org/detectionstrategies/DET0516/"
+            "https://docs.rapid7.com/metasploit/msf-overview/",
+            "https://docs.rapid7.com/metasploit/glossary/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9129,15 +9137,15 @@
             "metasploit-advisory"
           ],
           "rationale": "Independent original identity; no equivalence established. Windows EXE Payload",
-          "prerequisites": "Windows endpoint-control policy and approved software inventory.",
-          "expected_output": "Evidence that execution policy and endpoint protection cover unauthorized binaries.",
-          "error_handling": "An absence of alerts does not certify a binary as safe.",
-          "alternatives": "Apply endpoint attack-surface reduction and approved application control.",
+          "prerequisites": "EXE is a Windows executable artifact format; artifact generation is distinct from execution.",
+          "expected_output": "A generated file is a binary artifact, not evidence that code executed on a remote host.",
+          "error_handling": "File existence alone does not establish compatibility, execution or a session; the original invocation is not verified.",
+          "alternatives": "Inspect executable metadata and provenance without executing untrusted artifacts.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference?view=o365-worldwide",
-            "https://learn.microsoft.com/en-us/powershell/scripting/security/application-control?view=powershell-7.4"
+            "https://docs.rapid7.com/metasploit/working-with-payloads/",
+            "https://docs.rapid7.com/metasploit/msf-overview/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9173,15 +9181,15 @@
             "metasploit-advisory"
           ],
           "rationale": "Independent original identity; no equivalence established. Linux ELF Payload",
-          "prerequisites": "Linux host inventory, software provenance and process telemetry.",
-          "expected_output": "A record of unexplained executable or shell activity for investigation.",
-          "error_handling": "A process name alone cannot establish malicious behavior.",
-          "alternatives": "Review process provenance and restrict execution to approved software.",
+          "prerequisites": "ELF is an executable object format used on Linux and other Unix-like systems.",
+          "expected_output": "A generated ELF file is an artifact, not proof of process execution or a connection.",
+          "error_handling": "Artifact generation does not establish platform compatibility or successful execution; exact CLI output not verified.",
+          "alternatives": "Static executable metadata inspection provides a separate view of an artifact.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/techniques/T1059/004/",
-            "https://attack.mitre.org/detectionstrategies/DET0516/"
+            "https://docs.rapid7.com/metasploit/working-with-payloads/",
+            "https://docs.rapid7.com/metasploit/msf-overview/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9217,14 +9225,15 @@
             "metasploit-advisory"
           ],
           "rationale": "Independent original identity; no equivalence established. PHP Webshell",
-          "prerequisites": "Approved web-root integrity baseline and server process telemetry.",
-          "expected_output": "A web-server integrity review with anomalous file or execution events documented.",
-          "error_handling": "A suspicious file extension alone is not proof of a web shell.",
-          "alternatives": "Restrict unauthorized web-root writes and investigate correlated server activity.",
+          "prerequisites": "PHP is a server-side language with multiple server interfaces, including a separate command-line interface.",
+          "expected_output": "A PHP source artifact and a server-side execution event are different observations.",
+          "error_handling": "A file with a PHP extension is not proof of execution or compromise; original command not runtime-tested.",
+          "alternatives": "Source inspection and web-server process evidence distinguish file presence from execution.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/detectionstrategies/DET0394/"
+            "https://www.php.net/manual/en/features.commandline.php",
+            "https://attack.mitre.org/techniques/T1505/003/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9260,14 +9269,15 @@
             "metasploit-advisory"
           ],
           "rationale": "Independent original identity; no equivalence established. ASPX Shell (IIS)",
-          "prerequisites": "IIS deployment baseline and approved application-file inventory.",
-          "expected_output": "A report comparing deployed files and server-side process events with authorized releases.",
-          "error_handling": "Unexpected files require provenance and runtime evidence before attribution.",
-          "alternatives": "Enforce controlled deployments and monitor server execution activity.",
+          "prerequisites": "ASPX is associated with ASP.NET server-side pages; a web shell is a server-side execution mechanism.",
+          "expected_output": "A generated server-side source artifact is not an established remote session.",
+          "error_handling": "A file extension alone does not prove execution or server compatibility; original invocation not runtime-tested.",
+          "alternatives": "Inspect application deployment artifacts and server execution telemetry independently.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/detectionstrategies/DET0394/"
+            "https://attack.mitre.org/techniques/T1505/003/",
+            "https://docs.rapid7.com/metasploit/working-with-payloads/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9494,15 +9504,14 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. SSH Brute Force",
-          "prerequisites": "Approved SSH authentication-policy and server audit logs.",
-          "expected_output": "A record of authentication control enforcement and anomalous login alerts.",
-          "error_handling": "Missing failures may reflect incomplete audit collection.",
-          "alternatives": "Restrict remote service access and monitor authentication abuse.",
+          "prerequisites": "SSH is a remote-access protocol; online password guessing is distinct from offline hash recovery.",
+          "expected_output": "Authentication events are the relevant evidence type, not plaintext recovered from a local hash file.",
+          "error_handling": "Authentication success and shell access are distinct outcomes; exact command behavior not tested.",
+          "alternatives": "SSH server authentication logs provide independent login evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/techniques/T1110/",
-            "https://attack.mitre.org/detectionstrategies/DET0269/"
+            "https://attack.mitre.org/techniques/T1110/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9538,14 +9547,14 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. ⭐ HTTP POST Form Brute",
-          "prerequisites": "Application-owner authentication policy and test evidence from approved fixtures.",
-          "expected_output": "Evidence that throttling and authentication protections behave as specified.",
-          "error_handling": "An HTTP response alone does not establish an authentication outcome.",
-          "alternatives": "Review rate limits and account protection against the authentication requirements.",
+          "prerequisites": "HTTP form submission and the application's authentication decision are distinct protocol/application layers.",
+          "expected_output": "A form response contains HTTP metadata and application content; a status code alone is not a login verdict.",
+          "error_handling": "An HTTP 200 response does not prove authentication succeeded; exact command-specific matching behavior is not verified.",
+          "alternatives": "Application authentication logs and controlled application test fixtures provide independent evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+            "https://attack.mitre.org/techniques/T1110/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9581,15 +9590,15 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. SMB Spray",
-          "prerequisites": "Managed Windows authentication logs and lockout configuration.",
-          "expected_output": "A review of repeated login failures and approved account-lockout settings.",
-          "error_handling": "A lockout is an operational event, not proof of a successful compromise.",
-          "alternatives": "Use documented lockout controls and security-event monitoring.",
+          "prerequisites": "SMB authentication establishes a security context; share access is a separate authorization check.",
+          "expected_output": "Online authentication attempts may produce failure or lockout events, without revealing a stored hash.",
+          "error_handling": "A lockout is not evidence of a successful authentication; exact command behavior not tested.",
+          "alternatives": "SMB authentication logs and account state provide independent event evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-account-lockout",
-            "https://attack.mitre.org/techniques/T1110/"
+            "https://attack.mitre.org/techniques/T1110/",
+            "https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-authentication"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9625,14 +9634,13 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. FTP Brute Force",
-          "prerequisites": "Approved file-transfer service inventory and authentication telemetry.",
-          "expected_output": "An access-policy review with unsupported or unnecessary services identified.",
-          "error_handling": "Missing service logs prevent a reliable authentication-control assessment.",
-          "alternatives": "Restrict unnecessary remote services and enforce approved authentication policy.",
+          "prerequisites": "FTP authentication is an online protocol interaction; it differs from offline password recovery.",
+          "expected_output": "A server authentication decision is distinct from subsequent file access.",
+          "error_handling": "A connection or login response alone does not establish authorization to every file; exact command behavior not tested.",
+          "alternatives": "FTP service logs can provide independent authentication evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/detectionstrategies/DET0269/",
             "https://attack.mitre.org/techniques/T1110/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
@@ -9699,15 +9707,15 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. Crack NTLM Hashes",
-          "prerequisites": "Owner-approved password-storage policy and protected audit evidence.",
-          "expected_output": "A compliance review of password protection and exposed-credential response.",
-          "error_handling": "Unknown or legacy storage formats require owner review; no plaintext recovery assumed.",
-          "alternatives": "Use suitable salted password hashing for application stores and managed Windows credentials.",
+          "prerequisites": "NT hashes are stored credential material, not plaintext passwords; offline recovery is a separate computation.",
+          "expected_output": "Technique context: candidate evaluation may recover a matching password, but this is not guaranteed.",
+          "error_handling": "Failure to recover a password does not establish that it is strong; original command and format not runtime-tested.",
+          "alternatives": "Password-verifier design and exposure analysis can be evaluated without recovering a password.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://pages.nist.gov/800-63-4/sp800-63b.html",
-            "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+            "https://attack.mitre.org/techniques/T1110/002/",
+            "https://attack.mitre.org/techniques/T1550/002/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9743,14 +9751,15 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. ⭐ Crack Kerberoast Hashes",
-          "prerequisites": "Service-account inventory and approved identity risk review.",
-          "expected_output": "Evidence of managed service-account adoption and outstanding exceptions.",
-          "error_handling": "Password recovery is neither required nor demonstrated by a policy review.",
-          "alternatives": "Migrate eligible services to managed accounts and protect service credentials.",
+          "prerequisites": "Kerberoasting concerns Kerberos service-ticket material and offline password-recovery risk.",
+          "expected_output": "Ticket material is not itself a recovered plaintext service-account password.",
+          "error_handling": "Ticket acquisition and password recovery are separate events; original command not runtime-tested.",
+          "alternatives": "Kerberos service-account configuration and ticket telemetry provide independent evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/defender-for-identity/service-account-discovery"
+            "https://attack.mitre.org/techniques/T1558/",
+            "https://attack.mitre.org/techniques/T1110/002/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9786,14 +9795,15 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. Crack AS-REP Hashes",
-          "prerequisites": "Directory account-policy records and identity-security review authorization.",
-          "expected_output": "Evidence that preauthentication policy is enforced on in-scope accounts.",
-          "error_handling": "An exception remains unresolved until its owner and rationale are established.",
-          "alternatives": "Remove unnecessary preauthentication exceptions.",
+          "prerequisites": "AS-REP roasting concerns Kerberos accounts without required preauthentication.",
+          "expected_output": "The authentication response material is distinct from a plaintext account password.",
+          "error_handling": "An AS-REP observation alone does not establish password recovery; exact original command not runtime-tested.",
+          "alternatives": "Directory preauthentication configuration and Kerberos event records are independent evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-unconstrained-kerberos"
+            "https://attack.mitre.org/techniques/T1558/004/",
+            "https://attack.mitre.org/techniques/T1110/002/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9829,14 +9839,14 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. Mask Attack (Brute Force)",
-          "prerequisites": "Password-policy documentation and approved password-storage review.",
-          "expected_output": "A report of blocklist, password-length and storage-policy compliance.",
-          "error_handling": "Absence of a recovered password is not evidence of password strength.",
-          "alternatives": "Review password-policy controls and use suitable password hashing.",
+          "prerequisites": "Offline password search differs from online authentication; a candidate pattern describes a constrained search space.",
+          "expected_output": "Completing a finite candidate search is not the same as recovering a password.",
+          "error_handling": "No matching result within a finite search does not prove password strength; exact command not tested.",
+          "alternatives": "Password-strength estimation assesses candidate-space assumptions without recovering credentials.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+            "https://attack.mitre.org/techniques/T1110/002/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9902,14 +9912,16 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. ⭐ Crack SSH Key Passphrase",
-          "prerequisites": "Owner-authorized key-protection review and secure custody of private key material.",
-          "expected_output": "A documented key-management assessment; exact helper compatibility is not established.",
-          "error_handling": "An unsupported format or conversion failure does not imply that a key is adequately protected.",
-          "alternatives": "Review key storage and rotation with the credential owner; do not recover passphrases.",
+          "prerequisites": "SSH private keys may be protected by passphrases; a key container and its protection format are distinct.",
+          "expected_output": "Technique context: offline password auditing does not itself prove a recovered passphrase or successful SSH login.",
+          "error_handling": "A key-format parsing failure does not establish key security; the exact helper and release remain unverified.",
+          "alternatives": "Key-format inspection and legitimate key-management or recovery procedures are separate approaches.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://www.openwall.com/john/"
+            "https://www.openwall.com/john/",
+            "https://www.openwall.com/john/doc/FAQ.shtml",
+            "https://attack.mitre.org/techniques/T1110/002/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -9945,14 +9957,16 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. Crack ZIP Password",
-          "prerequisites": "Owner-authorized archive-protection review and protected handling of archive contents.",
-          "expected_output": "A documented archive-protection assessment; original helper compatibility remains unknown.",
-          "error_handling": "A parsing failure or unsupported format does not establish archive security.",
-          "alternatives": "Use approved archive creation, access controls and key-recovery procedures.",
+          "prerequisites": "An encrypted ZIP archive is a file container with format-specific password protection.",
+          "expected_output": "Offline password auditing concerns the protection mechanism rather than ordinary archive listing.",
+          "error_handling": "Unsupported archive formats or parse failures are not evidence of strong encryption; exact helper compatibility is unverified.",
+          "alternatives": "Archive metadata inspection and legitimate recovery procedures are separate from password cracking.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://www.openwall.com/john/"
+            "https://www.openwall.com/john/",
+            "https://www.openwall.com/john/doc/FAQ.shtml",
+            "https://attack.mitre.org/techniques/T1110/002/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -10050,15 +10064,16 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ Pass-The-Hash",
-          "prerequisites": "WinRM access policy and authorized account inventory.",
-          "expected_output": "Evidence of approved remote-management sessions and credential policy compliance.",
-          "error_handling": "An authentication failure alone does not establish credential protection.",
-          "alternatives": "Restrict WinRM access and use managed administrator identities.",
+          "prerequisites": "WinRM implements WS-Management; pass-the-hash is a distinct authentication technique.",
+          "expected_output": "An authenticated remote-management session is not equivalent to plaintext password recovery.",
+          "error_handling": "Authentication and command authorization are separate; original invocation not runtime-tested.",
+          "alternatives": "Native WinRM and PowerShell remoting document legitimate remote-management interfaces.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/powershell/scripting/learn/remoting/winrmsecurity?view=powershell-7.3",
-            "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+            "https://learn.microsoft.com/en-us/windows/win32/winrm/portal",
+            "https://attack.mitre.org/techniques/T1550/002/",
+            "https://learn.microsoft.com/en-us/powershell/scripting/overview"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -10090,15 +10105,16 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Load Scripts & Executables",
-          "prerequisites": "Approved script inventory, application-control policy and script auditing.",
-          "expected_output": "A record of permitted script execution and policy enforcement.",
-          "error_handling": "Missing script events require checking logging configuration before drawing conclusions.",
-          "alternatives": "Use application control and PowerShell script-block logging.",
+          "prerequisites": "PowerShell is both a shell and a scripting language, while WinRM implements a remote-management protocol.",
+          "expected_output": "Script loading, execution and resulting output are separate observable events.",
+          "error_handling": "A script's presence or load event does not prove execution; original sequence not runtime-tested.",
+          "alternatives": "Native PowerShell administration and script/process telemetry provide independent context.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/powershell/scripting/security/security-features?view=powershell-7.7",
-            "https://learn.microsoft.com/en-us/powershell/scripting/security/application-control?view=powershell-7.4"
+            "https://learn.microsoft.com/en-us/powershell/scripting/overview",
+            "https://learn.microsoft.com/en-us/windows/win32/winrm/portal",
+            "https://attack.mitre.org/techniques/T1059/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -10156,14 +10172,16 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. PsExec Shell",
-          "prerequisites": "Authorized Windows service-management baseline and endpoint event records.",
-          "expected_output": "A review of remote administration activity against approved change records.",
-          "error_handling": "Unattributed remote execution needs investigation rather than an automatic finding.",
-          "alternatives": "Restrict remote management to approved administration channels.",
+          "prerequisites": "Windows service management and remote process execution are distinct from SMB file sharing.",
+          "expected_output": "An execution event and interactive remote session are different observable results.",
+          "error_handling": "A connection alone does not establish command execution or process privilege; original invocation not tested.",
+          "alternatives": "Native remote-management interfaces and service/process event records provide independent evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/detectionstrategies/DET0269/"
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-feature-descriptions",
+            "https://learn.microsoft.com/en-us/windows/win32/winrm/portal",
+            "https://attack.mitre.org/techniques/T1059/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -10195,14 +10213,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. WMIExec (Stealthier)",
-          "prerequisites": "WMI administration policy and endpoint logging coverage.",
-          "expected_output": "Evidence of legitimate WMI activity and any anomalous associated execution.",
-          "error_handling": "The original stealth claim is not a detection guarantee; correlate independent logs.",
-          "alternatives": "Monitor remote management activity and enforce least privilege.",
+          "prerequisites": "WMI exposes management information and control interfaces on Windows.",
+          "expected_output": "WMI activity and process execution are separate evidence types.",
+          "error_handling": "A WMI method is not inherently stealthy; detection depends on telemetry and context. Exact original behavior not tested.",
+          "alternatives": "WinRM and native WMI/CIM administration are documented management interfaces.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/detectionstrategies/DET0269/"
+            "https://learn.microsoft.com/en-us/windows/win32/WmiSdk/about-wmi",
+            "https://learn.microsoft.com/en-us/windows/win32/winrm/portal"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -10234,15 +10253,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ Kerberoasting",
-          "prerequisites": "Owner-side inventory of Kerberos service accounts and password-management policy.",
-          "expected_output": "A service-account hygiene report, with migration candidates documented.",
-          "error_handling": "An incomplete account inventory leaves service credential exposure unresolved.",
-          "alternatives": "Use managed service accounts and review service-account privileges.",
+          "prerequisites": "Kerberoasting concerns service tickets and their exposure to offline password recovery.",
+          "expected_output": "A service ticket and a recovered account password are different artifacts.",
+          "error_handling": "A service ticket alone does not establish password recovery or successful authentication; exact CLI behavior not tested.",
+          "alternatives": "Directory service-account inventory and Kerberos telemetry provide independent identity evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/defender-for-identity/service-account-discovery",
-            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-non-admin-accounts-dcsync"
+            "https://attack.mitre.org/techniques/T1558/",
+            "https://attack.mitre.org/techniques/T1110/002/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -10274,14 +10293,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ AS-REP Roasting",
-          "prerequisites": "Owner-approved AD account configuration inventory.",
-          "expected_output": "A report of accounts compliant with Kerberos preauthentication policy.",
-          "error_handling": "Missing or stale directory data cannot prove that all accounts comply.",
-          "alternatives": "Require Kerberos preauthentication unless a documented exception is justified.",
+          "prerequisites": "AS-REP roasting concerns the Kerberos preauthentication requirement.",
+          "expected_output": "An authentication response is not equivalent to plaintext credential recovery.",
+          "error_handling": "An observed response does not prove a password was recovered; exact CLI behavior not tested.",
+          "alternatives": "Directory configuration inspection and Kerberos event records provide independent evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-unconstrained-kerberos"
+            "https://attack.mitre.org/techniques/T1558/004/",
+            "https://attack.mitre.org/techniques/T1558/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -10313,14 +10333,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ SecretsDump (DCSync)",
-          "prerequisites": "Authorized directory ACL review and replication-rights inventory.",
-          "expected_output": "Evidence of appropriately restricted domain replication permissions.",
-          "error_handling": "Unresolved delegated rights require identity-owner review; do not extract secrets.",
-          "alternatives": "Remove unnecessary replication privileges and monitor identity security posture.",
+          "prerequisites": "DCSync refers to misuse of the Active Directory replication mechanism for credential access.",
+          "expected_output": "Replication credential material differs from local SAM data and plaintext password recovery.",
+          "error_handling": "A replication-related event is not proof of full domain credential extraction; exact command output not verified.",
+          "alternatives": "Directory ACL and replication-event analysis can assess the associated security exposure.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-non-admin-accounts-dcsync"
+            "https://attack.mitre.org/techniques/T1003/006/",
+            "https://attack.mitre.org/techniques/T1003/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -10356,15 +10377,15 @@
             "ldap-identity"
           ],
           "rationale": "Independent original identity; no equivalence established. SID/User Enumeration",
-          "prerequisites": "Approved directory identity review and version-matched Impacket documentation.",
-          "expected_output": "A controlled review of owner-supplied identity records; no original command result is certified.",
-          "error_handling": "Exact original operation and authorization-dependent output remain unverified.",
-          "alternatives": "Use native directory administration and approved account records.",
+          "prerequisites": "A Windows security identifier (SID) uniquely identifies a security principal; names are display representations.",
+          "expected_output": "Resolved identity records associate principals with identifiers; exact original tool output is unverified.",
+          "error_handling": "A SID that cannot be translated to a friendly name is not necessarily invalid. Tool compatibility depends on the release.",
+          "alternatives": "Native Windows account and directory reporting can resolve identities in their appropriate context.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://github.com/fortra/impacket/blob/master/README.md",
-            "https://learn.microsoft.com/powershell/module/activedirectory/get-aduser"
+            "https://learn.microsoft.com/en-us/windows/win32/secauthz/security-identifiers",
+            "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-principals"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -11634,15 +11655,15 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. CeWL + Rules Combo",
-          "prerequisites": "Approved local text fixture and password-policy review documentation.",
-          "expected_output": "A documented review of whether public text could contain organization-specific sensitive terms.",
-          "error_handling": "The original stdout behavior and bundled rule-file path remain unverified.",
-          "alternatives": "Use controlled synthetic fixtures and review password blocklists rather than generating attack inputs.",
+          "prerequisites": "CeWL is a custom word-list generator that extracts words from web content; transformation rules are a separate operation.",
+          "expected_output": "Extracted text and transformed candidates are different data products; neither is a recovered credential.",
+          "error_handling": "The original rule-file location and combined CLI behavior have not been established.",
+          "alternatives": "Local text analysis and password-policy strength review are separate from candidate generation.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
             "https://github.com/digininja/CeWL",
-            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+            "https://www.openwall.com/john/doc/MODES.shtml"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -11865,13 +11886,14 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ Run LinPEAS",
-          "prerequisites": "Approved host assessment, trusted release provenance and owner-side configuration evidence.",
-          "expected_output": "A Linux configuration review; neither the mutable download nor the claimed detection rate is certified.",
-          "error_handling": "Avoid treating unreviewed remote script execution or a scanner's silence as proof of safety.",
-          "alternatives": "Review pinned artifacts and use approved local configuration inventory.",
+          "prerequisites": "LinPEAS is a Linux enumeration script distributed through PEASS-ng releases; the original URL is a mutable artifact reference.",
+          "expected_output": "Its output is enumeration evidence, not proof of successful privilege escalation.",
+          "error_handling": "A changing remote artifact cannot be assumed identical to a previously reviewed script; exact downloaded contents not verified.",
+          "alternatives": "Inspect release provenance and compare local configuration evidence with vendor documentation.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
+            "https://github.com/peass-ng/PEASS-ng",
             "https://github.com/peass-ng/PEASS-ng/releases"
           ],
           "enrichment_reviewed_on": "2026-12-10"
@@ -12072,16 +12094,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ NTLM Relay Attack",
-          "prerequisites": "Approved SMB security-policy inventory and authentication telemetry.",
-          "expected_output": "Evidence of signing policy enforcement and any suspicious relay-related alerts.",
-          "error_handling": "Missing alerts do not establish immunity; confirm coverage and effective policy.",
-          "alternatives": "Require SMB signing and reduce unnecessary NTLM authentication.",
+          "prerequisites": "NTLM relay is a distinct form of adversary-in-the-middle authentication misuse; it is not offline password cracking.",
+          "expected_output": "Authentication relay attempts and successful authenticated sessions are distinct evidence types.",
+          "error_handling": "A captured exchange does not prove a successful relay or plaintext recovery; exact command sequence not tested.",
+          "alternatives": "SMB signing and authentication-protocol analysis explain the relevant protection mechanisms.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview",
             "https://attack.mitre.org/techniques/T1557/001/",
-            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking"
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -12113,14 +12134,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Find Relay Targets",
-          "prerequisites": "Owner-side inventory of SMB clients and servers, including policy exceptions.",
-          "expected_output": "A configuration report showing signing-policy compliance across managed assets.",
-          "error_handling": "An unreachable or unmanaged host remains unknown rather than compliant.",
-          "alternatives": "Use authenticated administrative configuration management instead of active target discovery.",
+          "prerequisites": "SMB signing provides message-integrity protection and helps prevent relay-related abuse.",
+          "expected_output": "A signing-policy observation describes a protocol security property, not proof of exploitability.",
+          "error_handling": "A service observation is not equivalent to validating a relay path; original target-finding command not tested.",
+          "alternatives": "Native SMB security configuration inspection can corroborate signing policy.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview"
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing",
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-feature-descriptions"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -12178,14 +12200,14 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Bash Reverse Shell",
-          "prerequisites": "Approved Linux shell activity baseline and host monitoring.",
-          "expected_output": "Evidence of anomalous shell execution requiring incident review.",
-          "error_handling": "A shell process may be legitimate; correlate its origin and session context.",
-          "alternatives": "Review unexpected interpreter activity and restrict unauthorized outbound access.",
+          "prerequisites": "Bash is a Unix command interpreter; network connections and interpreter processes are separate system objects.",
+          "expected_output": "Technique context: remote shell activity involves command interpretation associated with a network session.",
+          "error_handling": "A connection alone is not evidence of an interactive shell; exact command behavior not tested.",
+          "alternatives": "Process and network telemetry distinguish interpreter activity from ordinary connections.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/techniques/T1059/004/"
+            "https://attack.mitre.org/techniques/T1059/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -12217,14 +12239,14 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ Python3 Reverse Shell (PTY)",
-          "prerequisites": "Approved Python runtime inventory and endpoint telemetry.",
-          "expected_output": "A review of unusual interpreter activity against known workloads.",
-          "error_handling": "Interactive Python usage alone is not a compromise indicator.",
-          "alternatives": "Monitor unexpected interpreter execution and investigate associated events.",
+          "prerequisites": "Python is an interpreter; a pseudo-terminal provides terminal semantics distinct from a plain stream.",
+          "expected_output": "An interpreter process, a network connection and a terminal session are separate observable states.",
+          "error_handling": "Interpreter activity alone does not establish remote control; exact original behavior not tested.",
+          "alternatives": "Local process and terminal-state inspection can distinguish normal interpreter usage from abnormal activity.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/techniques/T1059/006/"
+            "https://attack.mitre.org/techniques/T1059/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -12256,15 +12278,16 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. PHP Reverse Shell",
-          "prerequisites": "Web application deployment baseline and server telemetry.",
-          "expected_output": "Evidence of unexpected server-side execution requiring triage.",
-          "error_handling": "Application failures alone do not establish unauthorized remote control.",
-          "alternatives": "Review deployment integrity and correlate server process events.",
+          "prerequisites": "PHP supports server interfaces and a distinct command-line interface.",
+          "expected_output": "PHP code execution and a network session are separate observable events.",
+          "error_handling": "A PHP process alone does not establish remote control; original invocation not runtime-tested.",
+          "alternatives": "Inspect application source and server execution events for independent evidence.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://attack.mitre.org/detectionstrategies/DET0394/",
-            "https://attack.mitre.org/detectionstrategies/DET0516/"
+            "https://www.php.net/manual/en/features.commandline.php",
+            "https://attack.mitre.org/techniques/T1505/003/",
+            "https://attack.mitre.org/techniques/T1059/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -12296,15 +12319,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. ⭐ PowerShell Reverse Shell",
-          "prerequisites": "PowerShell logging policy and approved administration inventory.",
-          "expected_output": "A review of script activity and unexpected remote-session behavior.",
-          "error_handling": "Missing script events may reflect logging gaps rather than safe execution.",
-          "alternatives": "Enable appropriate script logging and enforce application control.",
+          "prerequisites": "PowerShell is a command shell and scripting language with platform-dependent runtime versions.",
+          "expected_output": "Script execution and network-session establishment are distinct observations.",
+          "error_handling": "A PowerShell process or connection alone does not prove remote control; original command not runtime-tested.",
+          "alternatives": "Script and process logging can corroborate the origin and purpose of execution.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/powershell/scripting/security/security-features?view=powershell-7.7",
-            "https://learn.microsoft.com/en-us/powershell/scripting/security/application-control?view=powershell-7.4"
+            "https://learn.microsoft.com/en-us/powershell/scripting/overview",
+            "https://attack.mitre.org/techniques/T1059/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -14383,10 +14406,10 @@
             "artifact-secret-triage"
           ],
           "rationale": "Independent original identity; no equivalence established. remote-fetch alternative note",
-          "prerequisites": "Owner-approved local source artifacts and a documented secrets-handling policy.",
-          "expected_output": "A redacted review of potentially sensitive code artifacts.",
-          "error_handling": "The two named remote-fetch tools are not uniquely verified; do not upload private code to unknown services.",
-          "alternatives": "Use approved local code review and the organization's secrets-management process.",
+          "prerequisites": "The note concerns script-analysis tools that may retrieve remote content; the named projects are not uniquely identified.",
+          "expected_output": "Remote retrieval and local analysis are separate operations. Results from static script inspection are not proof of active credentials.",
+          "error_handling": "Exact jsscan/mantra implementations and their network behavior are unverified.",
+          "alternatives": "Use local static inspection of obtained artifacts; keep sensitive material out of external services.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
@@ -15015,10 +15038,10 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Google query 1",
-          "prerequisites": "An owner-approved public indexing review and a documented search scope.",
-          "expected_output": "Indexed search results only, which may be incomplete or stale.",
-          "error_handling": "The exact original operator is not established by consulted Google documentation.",
-          "alternatives": "Use Google's documented indexing diagnostics and Search Console for owned properties.",
+          "prerequisites": "A browser or search client and an indexed domain are sufficient for an ordinary Google search.",
+          "expected_output": "Returns indexed result URLs and snippets, not a comprehensive list of application endpoints.",
+          "error_handling": "Google documents indexing limits; exact inurl operator support was not confirmed in the consulted web-search documentation.",
+          "alternatives": "Google Advanced Search and Search Console provide related search/indexing views.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
@@ -15053,10 +15076,10 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. Google query 2",
-          "prerequisites": "An approved indexing review and the official Google search-operator reference.",
-          "expected_output": "Search results limited by the provider's documented indexing behavior.",
-          "error_handling": "The original alias remains unverified; an empty result does not establish absence.",
-          "alternatives": "Use supported Search Console and published search-operator documentation.",
+          "prerequisites": "An indexed domain and Google Search. Google's public documentation defines filetype-based filtering.",
+          "expected_output": "Returns indexed documents matching supported search constraints; a file extension does not prove file content or reachability.",
+          "error_handling": "The exact ext alias is unconfirmed in the consulted official documentation; indexing is incomplete.",
+          "alternatives": "Google's documented filetype operator and Search Console provide related indexed-file views.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
@@ -15168,17 +15191,16 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. provider alternatives",
-          "prerequisites": "An approved provider account, protected API credentials and owner asset scope.",
-          "expected_output": "Historical or indexed observations where supported by the provider and subscription.",
-          "error_handling": "Provider coverage, entitlements and all named services have not been independently reconciled.",
-          "alternatives": "Use the relevant provider's official documentation and the organization's asset inventory.",
+          "prerequisites": "Provider-specific data access differs by dataset and subscription; account/API access may be required.",
+          "expected_output": "Search providers expose indexed or historical host/DNS observations; they do not produce a live exhaustive inventory.",
+          "error_handling": "Missing results may reflect retention, coverage or entitlement; not all named provider capabilities were verified.",
+          "alternatives": "Compare Censys, Netlas and SecurityTrails data semantics rather than assuming interchangeable results.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
             "https://docs.censys.com/docs/platform-historical-data",
             "https://docs.netlas.io/api-reference/",
-            "https://docs.securitytrails.com/docs/overview",
-            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+            "https://docs.securitytrails.com/docs/overview"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -21136,14 +21158,15 @@
           "provenanceClassification": "HOLD",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. tplmap invocation",
-          "prerequisites": "Owner-approved source review and an identified template engine/runtime.",
-          "expected_output": "A documented template-safety assessment; the upstream tool's Python compatibility is unresolved.",
-          "error_handling": "A tool finding does not establish application exploitability, and runtime failures are inconclusive.",
-          "alternatives": "Review template rendering and input handling through the application's source and controlled tests.",
+          "prerequisites": "Tplmap is a Python project for server-side template-injection assessment; dependency and Python-version support depend on the release.",
+          "expected_output": "SSTI refers to untrusted input being interpreted as template code rather than data; exact tool output is not certified.",
+          "error_handling": "Python import and dependency failures are runtime issues, not evidence about the application. Exact compatibility remains unverified.",
+          "alternatives": "Template-engine source inspection and controlled rendering tests can establish whether input is treated as data.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://github.com/epinna/tplmap"
+            "https://github.com/epinna/tplmap",
+            "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.html"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -21251,13 +21274,14 @@
           "warning_flag": "⚠️ Deprecation Note: Rajesh Majumdar's BruteXSS GUI project explicitly states it is discontinued. The status of Shawar Khan's original CLI remains unverified.",
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md"
+            "https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md",
+            "https://top10proactive.owasp.org/the-top-10/c3-validate-input-and-handle-exceptions/"
           ],
           "enrichment_reviewed_on": "2026-12-10",
-          "prerequisites": "Identify the exact project and release before any approved web-security review.",
-          "expected_output": "A documented decision about supported review methods; not evidence of an XSS finding.",
-          "error_handling": "The original CLI project remains unverified; the discontinued GUI is a distinct variant.",
-          "alternatives": "Use maintained code review and controlled output-encoding regression tests."
+          "prerequisites": "The listed projects are distinct XSS assessment tools; identify the installed variant before interpreting results.",
+          "expected_output": "XSS concerns browser-side execution of untrusted content; scanner observations require interpretation in the relevant rendering context.",
+          "error_handling": "BruteXSS GUI discontinuation is documented; original CLI project compatibility remains unverified.",
+          "alternatives": "Inspect rendering and output encoding with controlled browser regression tests."
         }
       ]
     },
@@ -21562,15 +21586,14 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. hydra template",
-          "prerequisites": "Owner-approved authentication-control test plan and lockout safeguards.",
-          "expected_output": "Evidence of authentication protections using approved test fixtures, not recovered credentials.",
-          "error_handling": "Unexpected account lockout or service instability requires stopping and owner review.",
-          "alternatives": "Use identity-provider audit records and controlled policy validation.",
+          "prerequisites": "Online password guessing and offline password cracking are different assessment mechanisms.",
+          "expected_output": "Authentication outcomes are protocol-specific; an attempted request is not proof of an authenticated session.",
+          "error_handling": "The original template was not runtime-tested; a result must be interpreted in the relevant protocol context.",
+          "alternatives": "Identity-provider authentication events provide independent evidence of login decisions.",
           "warning_flag": null,
           "enrichment_status": "defensive_only",
           "enrichment_sources": [
-            "https://pages.nist.gov/800-63-4/sp800-63b.html",
-            "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-account-lockout"
+            "https://attack.mitre.org/techniques/T1110/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -21604,15 +21627,14 @@
             "authentication-verifier"
           ],
           "rationale": "Independent original identity; no equivalence established. attempt ceiling/protocol note",
-          "prerequisites": "Owner-approved authentication-control requirements and documented lockout safeguards.",
-          "expected_output": "An assessment of throttling and lockout policy against approved test criteria.",
-          "error_handling": "A file's line count is not verified as a hard network-attempt ceiling; stop on unexpected failures.",
-          "alternatives": "Use identity-provider policy and audit evidence rather than unverified attempt assumptions.",
+          "prerequisites": "File entries are input data, while network requests and authentication events are separate measurements.",
+          "expected_output": "A finite candidate list describes the input population, not a verified total number of network requests.",
+          "error_handling": "Retries and protocol exchanges make an input-line count insufficient as a hard request ceiling; exact tool behavior is unverified.",
+          "alternatives": "Use observed authentication-event counts when evaluating the test's actual effects.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://pages.nist.gov/800-63-4/sp800-63b.html",
-            "https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/account-lockout-threshold"
+            "https://attack.mitre.org/techniques/T1110/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -21718,14 +21740,15 @@
             "metasploit-advisory"
           ],
           "rationale": "Independent original identity; no equivalence established. module/tool review note",
-          "prerequisites": "Version-specific vendor advisories, approved scope and a reviewed tool identity.",
-          "expected_output": "A documented vulnerability applicability and remediation decision.",
-          "error_handling": "The named third-party project identities and versions are not all established; no exploitation claim is supported.",
-          "alternatives": "Prefer vendor advisories and non-exploit validation approved by the asset owner.",
+          "prerequisites": "Metasploit separates module categories; platform-specific projects and deployed software versions are independent inputs.",
+          "expected_output": "A module's presence or an advisory match does not establish an affected target or exploitation result.",
+          "error_handling": "AEM Hacker/Jira-Lens project identities and installed versions are not independently established.",
+          "alternatives": "Use vendor advisories and module metadata to assess applicability separately.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://docs.rapid7.com/metasploit/validating-a-vulnerability/"
+            "https://docs.rapid7.com/metasploit/modules/",
+            "https://docs.rapid7.com/metasploit/msf-overview/"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -22232,14 +22255,15 @@
             "api-schema-wordlists"
           ],
           "rationale": "Independent original identity; no equivalence established. compatibility and external ceiling note",
-          "prerequisites": "Approved local fixture, installed Kiterunner version and independently enforced execution boundary.",
-          "expected_output": "A record of configured test constraints; no hard per-request bound or header behavior is certified.",
-          "error_handling": "The installed release's forwarded-header behavior remains unverified; stop when constraints cannot be established.",
-          "alternatives": "Prefer local API specification review and externally bounded test fixtures.",
+          "prerequisites": "Kiterunner uses API-route datasets that encode HTTP methods, paths and request properties; a separate process timeout bounds execution time.",
+          "expected_output": "Results concern HTTP responses to candidate requests; a per-request timeout is not a total-run duration.",
+          "error_handling": "Current README lists a default forwarded-IP header; replacement behavior in the installed version is unverified.",
+          "alternatives": "Compare against the application's OpenAPI route definitions and controlled HTTP fixtures.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
-            "https://github.com/assetnote/kiterunner"
+            "https://github.com/assetnote/kiterunner/blob/main/readme.md",
+            "https://www.gnu.org/software/coreutils/manual/html_node/timeout-invocation.html"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
