@@ -189,3 +189,15 @@ Current coverage: 321/388 reviewed, 67 unresolved (17 VERIFICATION_FAILED, 13 or
 - All 30 remaining ordinary gaps now contain the five requested fields with `limited_review` scope. Fields distinguish documented behavior, defensive review, and unresolved original command/version compatibility; no guessed flag replacements or runtime outcomes. The earlier BruteXSS GUI warning remains visible and the original CLI identity gap remains open.
 - Sources include current upstream repositories, Google/Shodan/provider documentation, PortSwigger, NIST, Microsoft, OWASP and the SNMP management RFC. Some exact original tool identities, modes, versions and flags are still unresolved; references establish the limited added context only, not full operational verification.
 - Current population: 388/388 cards with all five fields (321 reviewed, 37 defensive-only, 30 limited-review, zero warning-only). No new deprecation warning established. The strict all-operational-reviewed gate remains unmet and `phase5.status` remains `in_progress`. Full regression deferred until expansion is finished, per owner request.
+
+## Technical wording correction — 2026-12-10
+
+- Owner rejected generic compliance language. Replaced it with concrete dependencies, documented output, errors and applicable tool alternatives for `PW-dnsrecon-03`, `PW-dnsrecon-02`, `T17.E01`, `PW-gobuster-03`, `R13.E08`, `B01.E03`. Original commands and descriptions unchanged.
+- Fully documentation-reviewed: `PW-dnsrecon-03`, `PW-dnsrecon-02`, `T17.E01`, `PW-gobuster-03`, `R13.E08`. `B01.E03` retains limited scope because the two named extension identities were not verified. No raw help dump substituted and no unsupported status promoted.
+- DNSRecon primary sources: README `916cf3db7e6f4562e8e38202f9f7a4779762f3e4`, package metadata `8fff49052f3dfa37203db2fab01dc66f8c8ae4d5`, man page `b1998cb2b90f1200e24b77b42e16a4f0edd9a0cf`, CLI implementation `6a1510b2fd0b0b577aab173a3b3d34342897b8cb`. Gobuster current DNS CLI `bca6914e978669ac8385d42772fce6779b0d1378` confirms -d is not declared for DNS domain. This is a version-compatibility caveat, not a newly established formal deprecation notice. dnscan README `e85e02cd8b8e50c730149cc8a72b13307c3968ea`, implementation `540a6c8a89354c1b2df71d211d3e3a59800e20fd`; Shodan CLI `4093b946e6516c68a1dd40de317778c30822d4cc`.
+- Coverage: 326 reviewed, 37 defensive-only, 25 limited review. Installed versions and runtime outputs not tested. No new formal deprecation asserted.
+
+### Technical wording correction — crawling and HTTP content discovery
+
+- `R07.E03` and `PW-feroxbuster-02`: current upstream CLI documentation and parser source confirm displayed options. Katana README blob `77f6ed120c8c40bcaf8b247c8bf62ab5b7582d68`, Feroxbuster parser `8f5dec9f5bb1b9bda4e233bc23cd0c2594bea7bb`. `T02.E01` now contains factual runtime/dependency and output context; exact dirsearch rate/time semantics remain unverified (argument parser path fetch failed). Original commands unchanged; no new deprecation established.
+- Coverage: 328 reviewed, 37 defensive-only, 23 limited. No installed runtime tested.
