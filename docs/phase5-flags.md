@@ -19,3 +19,27 @@ Reviewed 2026-12-10. This checkpoint is not an exhaustive catalog audit. Origina
 - 35 additional cards reviewed; no new deprecation identified in this batch.
 - `P12.E03`: VERIFICATION_FAILED; exact ripgrep behavior still requires review. Original retained.
 - Technical clarification: `PW-find-02` uses current-user writability, not world-writability; `PW-find-04` uses filename-sensitive default xargs parsing. These are not deprecations; originals remain unchanged.
+
+## Wave 1 continuation — 2026-12-10
+
+- 69 additional full card reviews; no new tool/flag deprecation established. The prior WebClient warning remains on `PW-scp-06`, now fully reviewed.
+- `P12.E03` resolved using the upstream ripgrep guide (line-number, case-insensitivity and default filtering sections).
+- Technical clarification (not a deprecation of `-oA`): Nmap's grepable output component is deprecated; XML is the supported extensible alternative. Affected current `-oA` cards include `PW-nmap-06`, `PW-nmap-07`, `PW-nmap-08`, `PW-nmap-10`, `R14.E01`. [Upstream](https://nmap.org/book/man-output.html).
+- `PW-netcat-02`: `-e` is implementation-dependent, not a universally supported shell option. [OpenBSD manual](https://man.openbsd.org/nc), [traditional manual](https://manpages.debian.org/trixie/netcat-traditional/nc.traditional.1.en.html).
+- `PW-scp-05`: Microsoft explicitly discourages production use of certutil, and the documented URLCache syntax does not establish the shown general-download destination behavior. [Upstream](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil).
+- `R02.E01`: the crt.sh operator describes the JSON identity-search interface as undocumented and unstable, not formally deprecated. [Operator explanation](https://groups.google.com/g/crtsh/c/IIb3h_v-P20/m/PJfiOc5PFQAJ).
+
+Unresolved cards (not counted as reviewed):
+- `P04.E04` — REVIEW_PENDING: Framework-specific proof conditions require an applicable official .NET processing-path source, not a general HTTP reference.
+- `P10.E04` — REVIEW_PENDING: Multiple LDAP, authentication and framework references require separate verification.
+- `P13.E04` — REVIEW_PENDING: Nine distinct primary references not all independently checked in this checkpoint.
+- `PW-snmpwalk-01` — VERIFICATION_FAILED: Upstream repository reached, but exact input option and installed variant not fully checked.
+- `PW-dnsrecon-02` — VERIFICATION_FAILED: Current upstream README did not establish the exact axfr CLI mode.
+- `PW-dnsrecon-03` — VERIFICATION_FAILED: Exact current mode and wordlist flag combination not established.
+- `R07.E03` — VERIFICATION_FAILED: The consulted current Katana references did not establish the exact redirect-control option; no replacement guessed.
+- `R13.E06` — VERIFICATION_FAILED: Official Google help established site: but not the exact inurl: operator.
+- `R13.E07` — VERIFICATION_FAILED: Official Google help documents filetype: but did not establish ext: as a supported alias.
+- `R13.E08` — VERIFICATION_FAILED: CLI search documentation fetch failed; exact fields option not verified.
+- `R13.E10` — REVIEW_PENDING: All listed provider-specific capabilities were not independently verified.
+- `T11.E02` — VERIFICATION_FAILED: Current Amass README did not establish compatibility of this major-version help invocation.
+- `T17.E01` — VERIFICATION_FAILED: Current upstream documents broader behavior including a zone-transfer attempt; exact Python/flags compatibility not fully checked.

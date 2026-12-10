@@ -4858,7 +4858,21 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Fast Full Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct."
+          "rationale": "Fast Full Scan: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct.",
+          "prerequisites": "Nmap and explicit approval for a full-range, high-traffic scripted assessment.",
+          "expected_output": "Port and service observations plus normal, XML and legacy grepable reports.",
+          "error_handling": "Aggressive timing can reduce reliability or disrupt services; absence of results is inconclusive.",
+          "alternatives": "Use the service owner's inventory and a narrowly scoped approved validation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-performance.html",
+            "https://nmap.org/book/man-port-specification.html",
+            "https://nmap.org/book/man-version-detection.html",
+            "https://nmap.org/book/man-nse.html",
+            "https://nmap.org/book/man-output.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-nmap-08",
@@ -4915,7 +4929,20 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Skip Ping (Firewalled Host): TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct."
+          "rationale": "Skip Ping (Firewalled Host): TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct.",
+          "prerequisites": "Nmap and explicit approval for the supplied host and script selection.",
+          "expected_output": "Attempts scanning without the usual host-discovery gate; writes named output files.",
+          "error_handling": "Skipping discovery does not establish that a host is online or bypass access policy.",
+          "alternatives": "Use the authorized inventory and service-owner validation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-host-discovery.html",
+            "https://nmap.org/book/man-version-detection.html",
+            "https://nmap.org/book/man-nse.html",
+            "https://nmap.org/book/man-output.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "R14",
@@ -4954,7 +4981,22 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "nmap selected-service baseline: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct."
+          "rationale": "nmap selected-service baseline: TCP/service discovery variants differ in scan selection, coverage, privilege or options; the narrow Codex baseline remains distinct.",
+          "prerequisites": "Nmap, approved service set and writable evidence location.",
+          "expected_output": "TCP-connect service inventory and normal, XML and legacy grepable reports.",
+          "error_handling": "Retry and host-time limits can leave incomplete coverage; no response is not proof of absence.",
+          "alternatives": "Review the known service inventory and corroborate with the administrator.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-port-scanning-techniques.html",
+            "https://nmap.org/book/man-performance.html",
+            "https://nmap.org/book/man-host-discovery.html",
+            "https://nmap.org/book/man-version-detection.html",
+            "https://nmap.org/book/man-port-specification.html",
+            "https://nmap.org/book/man-output.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -5009,7 +5051,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "dig Zone Transfer: Same zone-transfer concept through different tools; not ordinary DNS lookup."
+          "rationale": "dig Zone Transfer: Same zone-transfer concept through different tools; not ordinary DNS lookup.",
+          "prerequisites": "BIND dig and explicit approval to request a zone transfer.",
+          "expected_output": "Zone data only when the selected server permits the request.",
+          "error_handling": "Refusal or failure is not evidence that the zone has no records.",
+          "alternatives": "Ask the zone administrator for a controlled export or transfer-policy review.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://bind9.readthedocs.io/en/latest/manpages.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -5040,7 +5092,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "subfinder: Passive discovery providers have different data sources and implementations."
+          "rationale": "subfinder: Passive discovery providers have different data sources and implementations.",
+          "prerequisites": "Subfinder and access to permitted passive data providers.",
+          "expected_output": "Candidate subdomain names written to the specified output.",
+          "error_handling": "Provider errors or quota limits can leave incomplete results; discovery does not establish scope.",
+          "alternatives": "Compare with the owner's asset inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.projectdiscovery.io/opensource/subfinder/usage"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "R01.E02",
@@ -5060,7 +5122,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "assetfinder: Passive discovery providers have different data sources and implementations."
+          "rationale": "assetfinder: Passive discovery providers have different data sources and implementations.",
+          "prerequisites": "Assetfinder installed; approved domain and writable output.",
+          "expected_output": "Candidate subdomain names from available providers.",
+          "error_handling": "Provider limitations can make the list incomplete or stale.",
+          "alternatives": "Use the organization's authoritative DNS inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/tomnomnom/assetfinder"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6248,7 +6320,20 @@
           "families": [
             "transfer"
           ],
-          "rationale": "wget (Linux): Different client and platform for retrieval; server setup, upload and in-memory execution remain separate."
+          "rationale": "wget (Linux): Different client and platform for retrieval; server setup, upload and in-memory execution remain separate.",
+          "prerequisites": "Wget, an approved benign download and a writable destination.",
+          "expected_output": "Downloads a file and, only on successful retrieval, changes execute permission; does not launch it.",
+          "error_handling": "Download success is not authenticity verification; mode changes may fail separately.",
+          "alternatives": "Use authenticated file transfer and verify integrity before any use.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/wget.1.html",
+            "https://man7.org/linux/man-pages/man1/chmod.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html",
+            "https://man.openbsd.org/scp"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-scp-04",
@@ -6303,7 +6388,18 @@
           "families": [
             "transfer"
           ],
-          "rationale": "certutil (Windows): Different client and platform for retrieval; server setup, upload and in-memory execution remain separate."
+          "rationale": "certutil (Windows): Different client and platform for retrieval; server setup, upload and in-memory execution remain separate.",
+          "prerequisites": "Windows certutil; historical cache-operation reference, not a supported general download API.",
+          "expected_output": "The documented URL cache operation can fetch and update an entry; the shown destination behavior is version-sensitive.",
+          "error_handling": "Microsoft does not guarantee application compatibility; do not rely on an output file without verification.",
+          "alternatives": "Use supported authenticated file transfer or a managed download client.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil",
+            "https://man.openbsd.org/scp"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6500,7 +6596,19 @@
             "nmap-service-discovery",
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. Vuln Scan (Web)"
+          "rationale": "Independent original identity; no equivalence established. Vuln Scan (Web)",
+          "prerequisites": "Nmap with reviewed NSE scripts; separate approval for script side effects.",
+          "expected_output": "Selected service observations and any applicable script findings.",
+          "error_handling": "The vuln category is not uniformly nonintrusive; a script result is not independent confirmation.",
+          "alternatives": "Compare installed versions and configurations against vendor advisories.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-nse.html",
+            "https://nmap.org/book/man-version-detection.html",
+            "https://nmap.org/book/man-port-specification.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6533,7 +6641,18 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. SMB Vulnerabilities"
+          "rationale": "Independent original identity; no equivalence established. SMB Vulnerabilities",
+          "prerequisites": "Nmap and locally reviewed SMB NSE scripts; approval for each test.",
+          "expected_output": "Script observations for the selected SMB ports when applicable.",
+          "error_handling": "A wildcard can select multiple scripts with different effects; absence of output is not evidence of safety.",
+          "alternatives": "Review SMB configuration and vendor advisories.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://nmap.org/book/man-nse.html",
+            "https://nmap.org/book/man-port-specification.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6588,7 +6707,18 @@
           "favorite": true,
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Reverse Shell Listener"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Reverse Shell Listener",
+          "prerequisites": "Netcat implementation supporting the shown listener syntax; isolated authorized lab only.",
+          "expected_output": "A TCP listener awaiting connections, not a shell by itself.",
+          "error_handling": "Listener syntax and behavior differ across implementations; a connection is not authentication.",
+          "alternatives": "Use an authenticated administration service.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man.openbsd.org/nc",
+            "https://manpages.debian.org/trixie/netcat-traditional/nc.traditional.1.en.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6617,7 +6747,19 @@
           "favorite": true,
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Reverse Shell (Linux Target)"
+          "rationale": "Independent original identity; no equivalence established. Reverse Shell (Linux Target)",
+          "prerequisites": "Historical command reference; do not execute outside an isolated authorized lab.",
+          "expected_output": "May expose a remote command interpreter with implementations supporting program execution.",
+          "error_handling": "The meaning or availability of -e differs across netcat implementations; no universal behavior is implied.",
+          "alternatives": "Use authenticated SSH for remote administration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man.openbsd.org/nc",
+            "https://manpages.debian.org/trixie/netcat-traditional/nc.traditional.1.en.html",
+            "https://man.openbsd.org/ssh"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6646,7 +6788,20 @@
           "favorite": true,
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. mkfifo Reverse Shell"
+          "rationale": "Independent original identity; no equivalence established. mkfifo Reverse Shell",
+          "prerequisites": "Historical shell-pipeline reference; review only in an isolated lab.",
+          "expected_output": "Combines a named pipe and network stream with a shell; not authenticated administration.",
+          "error_handling": "Named-pipe creation, shell and network operations can fail independently; do not assume successful execution.",
+          "alternatives": "Use authenticated SSH for legitimate remote administration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/mkfifo.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html",
+            "https://man.openbsd.org/nc",
+            "https://man.openbsd.org/ssh"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6675,7 +6830,17 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Banner Grab / Connect"
+          "rationale": "Independent original identity; no equivalence established. Banner Grab / Connect",
+          "prerequisites": "Netcat and an approved endpoint.",
+          "expected_output": "A TCP connection and any bytes voluntarily emitted by the service.",
+          "error_handling": "A successful connection does not guarantee a banner; refusal and timeout have different causes.",
+          "alternatives": "Use the service's normal client or authorized monitoring.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man.openbsd.org/nc"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6708,7 +6873,20 @@
           "families": [
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. File Transfer"
+          "rationale": "Independent original identity; no equivalence established. File Transfer",
+          "prerequisites": "Compatible netcat variants, authorized lab transfer and non-sensitive fixture files.",
+          "expected_output": "A raw stream redirected to a local file; no built-in integrity verification.",
+          "error_handling": "Partial data, unexpected EOF or disk errors can leave an incomplete file.",
+          "alternatives": "Use authenticated scp/SFTP and a verified file digest.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man.openbsd.org/nc",
+            "https://manpages.debian.org/trixie/netcat-traditional/nc.traditional.1.en.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html",
+            "https://man.openbsd.org/scp"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7312,7 +7490,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Full MIB Walk"
+          "rationale": "Independent original identity; no equivalence established. Full MIB Walk",
+          "prerequisites": "Net-SNMP and an authorized, configured management credential.",
+          "expected_output": "Values returned below the default MIB-2 root, subject to access controls.",
+          "error_handling": "A timeout or empty result does not prove the agent is absent or the credential invalid.",
+          "alternatives": "Use the approved authenticated management platform.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.net-snmp.org/docs/man/snmpwalk.html",
+            "https://www.net-snmp.org/docs/man/snmpcmd.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7341,7 +7530,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Windows Users via SNMP"
+          "rationale": "Independent original identity; no equivalence established. Windows Users via SNMP",
+          "prerequisites": "Net-SNMP and an approved agent exposing the selected subtree.",
+          "expected_output": "Values returned from the selected numeric OID subtree, if exposed.",
+          "error_handling": "The numeric OID does not guarantee user information on every system; access and implementation vary.",
+          "alternatives": "Use the organization's authorized account directory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.net-snmp.org/docs/man/snmpwalk.html",
+            "https://www.net-snmp.org/docs/man/snmpcmd.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7500,7 +7700,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. Standard DNS Enum"
+          "rationale": "Independent original identity; no equivalence established. Standard DNS Enum",
+          "prerequisites": "DNSRecon and an explicitly approved domain.",
+          "expected_output": "DNS inventory observations from the selected standard mode.",
+          "error_handling": "Missing records or resolver errors do not prove absence.",
+          "alternatives": "Consult the authoritative DNS administrator's inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/darkoperator/dnsrecon"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7533,7 +7743,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. Quick DNS Lookups"
+          "rationale": "Independent original identity; no equivalence established. Quick DNS Lookups",
+          "prerequisites": "BIND host utility and an approved domain.",
+          "expected_output": "Mail exchanger, nameserver and default host lookup results; default lookup may include IPv6 and MX.",
+          "error_handling": "A missing record differs from a DNS error; do not assume that every name has an IPv4 address.",
+          "alternatives": "Use the authoritative DNS records.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://bind9.readthedocs.io/en/latest/manpages.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9188,7 +9408,17 @@
           "families": [
             "forwarding-pivoting"
           ],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Reverse SOCKS Proxy"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Reverse SOCKS Proxy",
+          "prerequisites": "Historical tunnel reference; explicit authorization of endpoints and traffic scope required.",
+          "expected_output": "Requests a reverse SOCKS tunnel; a transport session alone is not proof of permitted downstream access.",
+          "error_handling": "Authentication, connection and forwarding policy can fail independently.",
+          "alternatives": "Use an approved authenticated remote-access gateway.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/jpillora/chisel"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9221,7 +9451,17 @@
           "families": [
             "forwarding-pivoting"
           ],
-          "rationale": "Independent original identity; no equivalence established. Forward Specific Port"
+          "rationale": "Independent original identity; no equivalence established. Forward Specific Port",
+          "prerequisites": "Historical reverse-forwarding reference; both endpoints and destination require approval.",
+          "expected_output": "Requests a reverse TCP forward; it does not authenticate to the downstream application.",
+          "error_handling": "A tunnel connection does not guarantee access to the forwarded service.",
+          "alternatives": "Use an approved remote desktop gateway.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/jpillora/chisel"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9254,7 +9494,17 @@
           "families": [
             "forwarding-pivoting"
           ],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Ligolo-ng Full Setup"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Ligolo-ng Full Setup",
+          "prerequisites": "Historical Ligolo-ng setup; isolated lab authorization and version-specific interface review.",
+          "expected_output": "Intends to establish a routed tunnel; actual interface and commands depend on release.",
+          "error_handling": "The shown certificate-verification bypass weakens peer trust; missing interface or route prevents the intended operation.",
+          "alternatives": "Use a managed VPN with verified peer certificates.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.ligolo.ng/Quickstart/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9309,7 +9559,17 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Listener"
+          "rationale": "Independent original identity; no equivalence established. Listener",
+          "prerequisites": "socat and a permitted isolated local listener.",
+          "expected_output": "Incoming stream data relayed to standard output.",
+          "error_handling": "Address setup or binding failure prevents the intended relay.",
+          "alternatives": "For remote administration, use an authenticated service.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://manpages.debian.org/trixie/socat/socat.1.en.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9338,7 +9598,18 @@
           "favorite": true,
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Fully Interactive PTY Listener"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Fully Interactive PTY Listener",
+          "prerequisites": "Historical PTY relay example; isolated authorized lab review only.",
+          "expected_output": "Attempts to connect a terminal stream to a process; it does not establish authentication.",
+          "error_handling": "Terminal and process semantics vary across systems; do not assume a usable session.",
+          "alternatives": "Use a supported authenticated SSH terminal.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://manpages.debian.org/trixie/socat/socat.1.en.html",
+            "https://man.openbsd.org/ssh"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9371,7 +9642,17 @@
           "families": [
             "forwarding-pivoting"
           ],
-          "rationale": "Independent original identity; no equivalence established. Port Forwarding Relay"
+          "rationale": "Independent original identity; no equivalence established. Port Forwarding Relay",
+          "prerequisites": "socat and explicit permission for both relay endpoints.",
+          "expected_output": "A TCP stream relay between the configured addresses.",
+          "error_handling": "Listening success does not establish downstream connectivity.",
+          "alternatives": "Use the organization's approved application proxy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://manpages.debian.org/trixie/socat/socat.1.en.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9945,7 +10226,17 @@
           "families": [
             "forwarding-pivoting"
           ],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Local Port Forward"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Local Port Forward",
+          "prerequisites": "Authorized SSH account and explicit permission for forwarding.",
+          "expected_output": "An SSH session with a local forwarding request; not proof that the destination is reachable.",
+          "error_handling": "Forwarding policy and connection failures are distinct; a login can succeed without a usable forward.",
+          "alternatives": "Use the organization's managed remote-access service.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man.openbsd.org/ssh"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9978,7 +10269,17 @@
           "families": [
             "forwarding-pivoting"
           ],
-          "rationale": "Independent original identity; no equivalence established. Dynamic SOCKS Proxy"
+          "rationale": "Independent original identity; no equivalence established. Dynamic SOCKS Proxy",
+          "prerequisites": "Authorized SSH account and explicit approval for proxy access.",
+          "expected_output": "An SSH session requesting local dynamic application-level forwarding.",
+          "error_handling": "Successful SSH authentication does not authorize arbitrary downstream destinations.",
+          "alternatives": "Use an approved organization-managed proxy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man.openbsd.org/ssh"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10011,7 +10312,17 @@
           "families": [
             "forwarding-pivoting"
           ],
-          "rationale": "Independent original identity; no equivalence established. Reverse Tunnel (Shell Catch)"
+          "rationale": "Independent original identity; no equivalence established. Reverse Tunnel (Shell Catch)",
+          "prerequisites": "Authorized account and approved remote forwarding policy.",
+          "expected_output": "An SSH session requesting a remote forwarding endpoint.",
+          "error_handling": "The server can reject the forwarding request even if authentication succeeds.",
+          "alternatives": "Use an approved authenticated remote administration channel.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man.openbsd.org/ssh"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10364,7 +10675,18 @@
           "families": [
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. SMB File Server (Windows)"
+          "rationale": "Independent original identity; no equivalence established. SMB File Server (Windows)",
+          "prerequisites": "Authorized isolated SMB fixture, compatible Impacket and a permitted Windows copy operation.",
+          "expected_output": "An SMB share and attempted file copy; no executable is launched by the copy command.",
+          "error_handling": "SMB compatibility, authentication and file permission failures are separate.",
+          "alternatives": "Use the organization's authenticated file-transfer service.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/fortra/impacket/blob/master/examples/smbserver.py",
+            "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/copy"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10399,11 +10721,18 @@
           ],
           "rationale": "Independent original identity; no equivalence established. ⭐ PowerShell In-Memory",
           "warning_flag": "⚠️ Deprecation Note: System.Net.WebClient is obsolete in .NET 6+ (SYSLIB0014); this is not a blanket removal from Windows PowerShell. HttpClient is Microsoft's supported .NET networking replacement.",
-          "enrichment_status": "warning_only",
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
-            "https://learn.microsoft.com/en-us/dotnet/core/compatibility/networking/6.0/webrequest-deprecated"
+            "https://learn.microsoft.com/en-us/dotnet/core/compatibility/networking/6.0/webrequest-deprecated",
+            "https://learn.microsoft.com/en-us/dotnet/api/system.net.webclient.downloadstring",
+            "https://learn.microsoft.com/en-us/dotnet/api/system.net.webclient.downloadfile",
+            "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-expression"
           ],
-          "enrichment_reviewed_on": "2026-12-10"
+          "enrichment_reviewed_on": "2026-12-10",
+          "prerequisites": "Historical PowerShell/.NET reference; do not evaluate untrusted downloaded text.",
+          "expected_output": "DownloadString returns text; Invoke-Expression evaluates it. DownloadFile writes a local file; it does not itself execute it.",
+          "error_handling": "Network and evaluation errors are distinct; success does not establish authenticity or safety.",
+          "alternatives": "Use a maintained download API and separately inspect signed, approved scripts."
         }
       ]
     },
@@ -11328,7 +11657,19 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. cat aggregation"
+          "rationale": "Independent original identity; no equivalence established. cat aggregation",
+          "prerequisites": "Both local candidate files and GNU cat/sort.",
+          "expected_output": "A sorted, deduplicated list of candidate text lines.",
+          "error_handling": "An unreadable input can yield partial output in a pipeline; review input completeness.",
+          "alternatives": "Use a local inventory deduplication workflow.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/cat.1.html",
+            "https://man7.org/linux/man-pages/man1/sort.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11389,7 +11730,20 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. CT request"
+          "rationale": "Independent original identity; no equivalence established. CT request",
+          "prerequisites": "Authorized domain, reviewed HTTP wrapper and permission to query the public certificate index.",
+          "expected_output": "A saved certificate-search response, expected to be JSON when the endpoint responds as requested.",
+          "error_handling": "The operator describes JSON identity search as undocumented and not stable; validate the response format.",
+          "alternatives": "Use the certificate-search website or the owner's certificate inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://groups.google.com/g/crtsh/c/sCpRljHP4dw",
+            "https://groups.google.com/g/crtsh/c/IIb3h_v-P20/m/PJfiOc5PFQAJ",
+            "https://crt.sh/",
+            "https://curl.se/docs/manpage.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11420,7 +11774,20 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. jq parsing"
+          "rationale": "Independent original identity; no equivalence established. jq parsing",
+          "prerequisites": "A local crt.sh JSON array containing name_value fields; jq, sed and sort.",
+          "expected_output": "Text identities with a leading wildcard removed, then deduplicated.",
+          "error_handling": "Malformed JSON or missing fields can invalidate the list; name_value represents matching identities, not every SAN.",
+          "alternatives": "Review the certificate inventory directly.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://jqlang.org/manual/",
+            "https://man7.org/linux/man-pages/man1/sed.1.html",
+            "https://man7.org/linux/man-pages/man1/sort.1.html",
+            "https://groups.google.com/g/crtsh/c/bybDhKDszkg"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11481,7 +11848,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. dig lookup"
+          "rationale": "Independent original identity; no equivalence established. dig lookup",
+          "prerequisites": "BIND dig and an approved DNS name.",
+          "expected_output": "Terse A-query answers; aliases can also appear.",
+          "error_handling": "Blank short output hides response-status details.",
+          "alternatives": "Review the full DNS response or authoritative zone.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://bind9.readthedocs.io/en/latest/manpages.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11512,7 +11889,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. dig lookup"
+          "rationale": "Independent original identity; no equivalence established. dig lookup",
+          "prerequisites": "BIND dig and an approved DNS name.",
+          "expected_output": "Terse AAAA-query answers; aliases can also appear.",
+          "error_handling": "No AAAA answer is not evidence of no IPv4 service.",
+          "alternatives": "Review the complete DNS response.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://bind9.readthedocs.io/en/latest/manpages.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11543,7 +11930,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. dig lookup"
+          "rationale": "Independent original identity; no equivalence established. dig lookup",
+          "prerequisites": "BIND dig and an approved DNS name.",
+          "expected_output": "Terse CNAME answer if one is returned.",
+          "error_handling": "A missing alias does not establish that the host is nonexistent.",
+          "alternatives": "Review the authoritative DNS record set.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://bind9.readthedocs.io/en/latest/manpages.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11574,7 +11971,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. dig lookup"
+          "rationale": "Independent original identity; no equivalence established. dig lookup",
+          "prerequisites": "BIND dig and an approved IP address.",
+          "expected_output": "PTR answer if published for the address.",
+          "error_handling": "A missing PTR does not establish absence of a host or domain relationship.",
+          "alternatives": "Consult the address owner's reverse DNS inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://bind9.readthedocs.io/en/latest/manpages.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11605,7 +12012,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. hakrevdns"
+          "rationale": "Independent original identity; no equivalence established. hakrevdns",
+          "prerequisites": "Installed hakrevdns executable.",
+          "expected_output": "Local option help; no address input is processed.",
+          "error_handling": "Missing executable or incompatible help option prevents the intended output.",
+          "alternatives": "Read the upstream usage documentation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/hakluke/hakrevdns"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11636,7 +12053,19 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. alternate tool note"
+          "rationale": "Independent original identity; no equivalence established. alternate tool note",
+          "prerequisites": "Review the named DNS utilities and the applicable assessment scope.",
+          "expected_output": "A tool-selection note, not an executable command.",
+          "error_handling": "Amass/dnscan/hakrevdns have distinct behavior and version-specific syntax.",
+          "alternatives": "Use the approved authoritative DNS inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/owasp-amass/amass",
+            "https://github.com/rbsec/dnscan",
+            "https://github.com/hakluke/hakrevdns"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11689,7 +12118,18 @@
           "href": "sources.html#R04.E01",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. scope JSON fixture"
+          "rationale": "Independent original identity; no equivalence established. scope JSON fixture",
+          "prerequisites": "A local JSON configuration reviewed against actual authorization.",
+          "expected_output": "A scope-policy fixture containing host, exclusion, scheme and port criteria.",
+          "error_handling": "The file is not authorization; malformed or unsupported entries fail parser validation.",
+          "alternatives": "Use the organization's documented scope manifest.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/M0stafaAhmed/Codex-Projects/blob/54d10925901c5178587db828777393d3f2f88d83/cybersecurity/penetration-testing/skills/bug-hunt/scripts/scope_filter.py",
+            "https://www.rfc-editor.org/rfc/rfc8259"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11716,7 +12156,17 @@
           "href": "sources.html#R04.E02",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. scope_filter.py invocation"
+          "rationale": "Independent original identity; no equivalence established. scope_filter.py invocation",
+          "prerequisites": "Python 3, the pinned local scope-filter script, valid input and fresh distinct output paths.",
+          "expected_output": "Accepted candidates, rejected records and a JSON count summary; no network request.",
+          "error_handling": "Existing output paths or invalid policy produce an error; the script is only a prefilter.",
+          "alternatives": "Review candidates against the approved scope manually.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/M0stafaAhmed/Codex-Projects/blob/54d10925901c5178587db828777393d3f2f88d83/cybersecurity/penetration-testing/skills/bug-hunt/scripts/scope_filter.py"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11743,7 +12193,17 @@
           "href": "sources.html#R04.E03",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. human scope gate"
+          "rationale": "Independent original identity; no equivalence established. human scope gate",
+          "prerequisites": "A documented assessment scope and candidate inventory.",
+          "expected_output": "A human approval decision covering constraints beyond the local prefilter.",
+          "error_handling": "Host filtering does not decide path, account or tenant authorization.",
+          "alternatives": "Use the signed assessment scope as the authority.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/M0stafaAhmed/Codex-Projects/blob/54d10925901c5178587db828777393d3f2f88d83/cybersecurity/penetration-testing/skills/bug-hunt/scripts/scope_filter.py"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11804,7 +12264,17 @@
           "families": [
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. httpx"
+          "rationale": "Independent original identity; no equivalence established. httpx",
+          "prerequisites": "ProjectDiscovery httpx, an approved explicit-scheme URL list and agreed traffic limits.",
+          "expected_output": "JSON records with observed HTTP status, title, technology and redirect metadata where available.",
+          "error_handling": "A response or technology match is not a vulnerability; failures and incomplete output require review.",
+          "alternatives": "Use the service owner's HTTP inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.projectdiscovery.io/opensource/httpx/usage"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11835,7 +12305,18 @@
           "families": [
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. jq"
+          "rationale": "Independent original identity; no equivalence established. jq",
+          "prerequisites": "Valid local JSON lines containing url fields; jq and sort.",
+          "expected_output": "Sorted unique URL strings extracted from input objects.",
+          "error_handling": "Missing url fields can produce null; malformed JSON can stop processing.",
+          "alternatives": "Inspect the input records before exporting approved URLs.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://jqlang.org/manual/",
+            "https://man7.org/linux/man-pages/man1/sort.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11866,7 +12347,18 @@
           "families": [
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. output filtering and protocol restrictions"
+          "rationale": "Independent original identity; no equivalence established. output filtering and protocol restrictions",
+          "prerequisites": "Reviewed host and scheme restrictions plus a candidate URL list.",
+          "expected_output": "A scope-review procedure; not itself a network request.",
+          "error_handling": "Bare hostnames can leave protocol selection ambiguous; metadata does not establish a security flaw.",
+          "alternatives": "Use explicit authorized URL inventory and manual review.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/M0stafaAhmed/Codex-Projects/blob/54d10925901c5178587db828777393d3f2f88d83/cybersecurity/penetration-testing/skills/bug-hunt/scripts/scope_filter.py",
+            "https://docs.projectdiscovery.io/opensource/httpx/usage"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11919,7 +12411,17 @@
           "href": "sources.html#R06.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. waymore"
+          "rationale": "Independent original identity; no equivalence established. waymore",
+          "prerequisites": "Waymore installed, approved domain and configured permitted providers.",
+          "expected_output": "A URL-history file; existing output can be appended to by default.",
+          "error_handling": "Rate limits, provider errors or stale history can reduce coverage.",
+          "alternatives": "Use the owner's current endpoint inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/xnl-h4ck3r/waymore"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11946,7 +12448,18 @@
           "href": "sources.html#R06.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. printf alternative"
+          "rationale": "Independent original identity; no equivalence established. printf alternative",
+          "prerequisites": "Waybackurls and a permitted domain.",
+          "expected_output": "Historical URL records from supported archives in the output file.",
+          "error_handling": "An archived URL does not prove a currently reachable endpoint.",
+          "alternatives": "Consult the current application route inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/tomnomnom/waybackurls",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11973,7 +12486,18 @@
           "href": "sources.html#R06.E03",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. printf alternative"
+          "rationale": "Independent original identity; no equivalence established. printf alternative",
+          "prerequisites": "gau and configured permitted providers.",
+          "expected_output": "Historical URL candidates written to the file.",
+          "error_handling": "A provider can omit records; historical URLs can be obsolete.",
+          "alternatives": "Use approved application route records.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/lc/gau",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12000,7 +12524,17 @@
           "href": "sources.html#R06.E04",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. sort"
+          "rationale": "Independent original identity; no equivalence established. sort",
+          "prerequisites": "All three local URL files and GNU sort.",
+          "expected_output": "Sorted deduplicated text candidates.",
+          "error_handling": "Missing inputs cause an error; text deduplication does not validate URLs.",
+          "alternatives": "Use a reviewed structured inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/sort.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12027,7 +12561,19 @@
           "href": "sources.html#R06.E05",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. provider selection note"
+          "rationale": "Independent original identity; no equivalence established. provider selection note",
+          "prerequisites": "Approved data providers and a defined privacy boundary.",
+          "expected_output": "A provider-selection procedure, not a command.",
+          "error_handling": "Provider coverage and access requirements differ.",
+          "alternatives": "Use one authorized provider or owner-maintained inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/lc/gau",
+            "https://github.com/xnl-h4ck3r/waymore",
+            "https://github.com/tomnomnom/waybackurls"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12080,7 +12626,17 @@
           "href": "sources.html#R07.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. gospider"
+          "rationale": "Independent original identity; no equivalence established. gospider",
+          "prerequisites": "Gospider and explicit authorization for crawling the specified origin.",
+          "expected_output": "Crawl observations written to the selected output location.",
+          "error_handling": "Redirect disabling alone does not prove containment of all discovered requests; incomplete results are possible.",
+          "alternatives": "Use an approved static route export.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/jaeles-project/gospider"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12107,7 +12663,18 @@
           "href": "sources.html#R07.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. CRAWL_SCOPE_RE variable"
+          "rationale": "Independent original identity; no equivalence established. CRAWL_SCOPE_RE variable",
+          "prerequisites": "A compatible shell and a reviewed scope expression.",
+          "expected_output": "Stores a regular-expression string; no requests are sent.",
+          "error_handling": "Assignment alone enforces nothing; the actual consumer's matching behavior must be checked.",
+          "alternatives": "Use a reviewed explicit URL scope policy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html",
+            "https://github.com/M0stafaAhmed/Codex-Projects/blob/54d10925901c5178587db828777393d3f2f88d83/cybersecurity/penetration-testing/skills/bug-hunt/scripts/scope_filter.py"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12161,7 +12728,19 @@
           "href": "sources.html#R07.E04",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. crawler review contract"
+          "rationale": "Independent original identity; no equivalence established. crawler review contract",
+          "prerequisites": "Review crawler version, documented scope and side-effect policy.",
+          "expected_output": "A preflight checklist for a permitted crawl.",
+          "error_handling": "Filtering displayed results does not by itself establish that every request was authorized.",
+          "alternatives": "Prefer a controlled application route inventory when scope cannot be enforced.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.projectdiscovery.io/opensource/katana/usage",
+            "https://github.com/jaeles-project/gospider",
+            "https://github.com/M0stafaAhmed/Codex-Projects/blob/54d10925901c5178587db828777393d3f2f88d83/cybersecurity/penetration-testing/skills/bug-hunt/scripts/scope_filter.py"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12875,7 +13454,18 @@
           "href": "sources.html#R13.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Shodan query 1"
+          "rationale": "Independent original identity; no equivalence established. Shodan query 1",
+          "prerequisites": "Shodan access and a domain belonging to the authorized inventory.",
+          "expected_output": "Indexed service records matching the hostname filter.",
+          "error_handling": "Indexed information can be stale; no matches do not prove no exposure.",
+          "alternatives": "Compare with the owner's external asset inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://help.shodan.io/the-basics/search-query-fundamentals",
+            "https://www.shodan.io/search/filters"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12902,7 +13492,18 @@
           "href": "sources.html#R13.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Shodan query 2"
+          "rationale": "Independent original identity; no equivalence established. Shodan query 2",
+          "prerequisites": "Shodan access and an explicitly approved network range.",
+          "expected_output": "Indexed service records matching the network filter.",
+          "error_handling": "A matching IP range does not imply authorization for every service.",
+          "alternatives": "Use the organization's IP asset registry.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://help.shodan.io/the-basics/search-query-fundamentals",
+            "https://www.shodan.io/search/filters"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12929,7 +13530,18 @@
           "href": "sources.html#R13.E03",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Shodan query 3"
+          "rationale": "Independent original identity; no equivalence established. Shodan query 3",
+          "prerequisites": "Shodan access and an approved domain.",
+          "expected_output": "Indexed records matching the hostname and HTTP title conditions.",
+          "error_handling": "Title metadata alone cannot establish access or security impact.",
+          "alternatives": "Review the owner-maintained application inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://help.shodan.io/the-basics/search-query-fundamentals",
+            "https://www.shodan.io/search/filters"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12956,7 +13568,17 @@
           "href": "sources.html#R13.E04",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. GitHub query 1"
+          "rationale": "Independent original identity; no equivalence established. GitHub query 1",
+          "prerequisites": "Access to the organization's approved repositories; treat any matching text as sensitive.",
+          "expected_output": "Indexed code references matching the query; not proof of a live secret.",
+          "error_handling": "Search visibility and indexing are incomplete; avoid using any discovered credentials.",
+          "alternatives": "Use an approved secret-scanning and remediation workflow.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12983,7 +13605,17 @@
           "href": "sources.html#R13.E05",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. GitHub query 2"
+          "rationale": "Independent original identity; no equivalence established. GitHub query 2",
+          "prerequisites": "Access to the organization's approved repository scope.",
+          "expected_output": "Indexed code references matching the storage-domain string.",
+          "error_handling": "Matches may be examples or stale configuration, not evidence of storage access.",
+          "alternatives": "Review approved cloud asset and repository records.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13091,7 +13723,17 @@
           "href": "sources.html#R13.E09",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. httpx"
+          "rationale": "Independent original identity; no equivalence established. httpx",
+          "prerequisites": "ProjectDiscovery httpx, approved explicit-scheme URLs and separate probe authorization.",
+          "expected_output": "JSON metadata including a favicon hash when available.",
+          "error_handling": "A matching hash is not unique proof of application identity or a vulnerability.",
+          "alternatives": "Compare with authoritative application inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.projectdiscovery.io/opensource/httpx/usage"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13179,7 +13821,17 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. masscan example"
+          "rationale": "Independent original identity; no equivalence established. masscan example",
+          "prerequisites": "Masscan, approved input and exclusion lists, and an explicit assessment traffic budget.",
+          "expected_output": "JSON observations for the selected service ports; not service-version evidence.",
+          "error_handling": "No observation is not proof of a closed port; check scope and exclusions before any authorized run.",
+          "alternatives": "Use the approved asset inventory or narrowly scoped administrative checks.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/robertdavidgraham/masscan"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13210,7 +13862,19 @@
           "families": [
             "nmap-service-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. primary references (file-level)"
+          "rationale": "Independent original identity; no equivalence established. primary references (file-level)",
+          "prerequisites": "Access to the cited project documentation.",
+          "expected_output": "A reading list rather than a runnable command.",
+          "error_handling": "Links and flags may change between releases.",
+          "alternatives": "Use each project's version-matched official reference.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.projectdiscovery.io/opensource/subfinder/usage",
+            "https://docs.projectdiscovery.io/opensource/httpx/usage",
+            "https://nmap.org/book/man-nse.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15885,7 +16549,17 @@
             "nmap-service-discovery",
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. shortscan help"
+          "rationale": "Independent original identity; no equivalence established. shortscan help",
+          "prerequisites": "Installed Shortscan executable.",
+          "expected_output": "Displays option help and exits; no target test occurs.",
+          "error_handling": "A missing executable or incompatible version can prevent help display.",
+          "alternatives": "Consult the upstream usage reference.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/bitquark/shortscan"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15961,7 +16635,18 @@
             "nmap-service-discovery",
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. HTTP observation"
+          "rationale": "Independent original identity; no equivalence established. HTTP observation",
+          "prerequisites": "Reviewed HTTP wrapper, authorized URL and configured session limits.",
+          "expected_output": "HEAD response headers, normally without a message body.",
+          "error_handling": "HEAD behavior can differ from GET; an HTTP status is not proof of vulnerability.",
+          "alternatives": "Use the service owner's documented HTTP behavior or a controlled fixture.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -16986,7 +17671,17 @@
             "ldap-identity",
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. showmount"
+          "rationale": "Independent original identity; no equivalence established. showmount",
+          "prerequisites": "NFS client utility and an authorized NFS endpoint.",
+          "expected_output": "Export information reported by the mount service.",
+          "error_handling": "NFSv4-only servers may not expose the MOUNT service; no export list does not prove absence.",
+          "alternatives": "Check the server's approved export configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man8/showmount.8.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17021,7 +17716,17 @@
             "ldap-identity",
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. rsync"
+          "rationale": "Independent original identity; no equivalence established. rsync",
+          "prerequisites": "rsync and an authorized daemon endpoint.",
+          "expected_output": "A list of advertised modules, not a file copy.",
+          "error_handling": "Authentication or daemon policy can restrict visibility.",
+          "alternatives": "Use the administrator's module inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://download.samba.org/pub/rsync/rsync.1"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17410,7 +18115,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. rg"
+          "rationale": "Independent original identity; no equivalence established. rg",
+          "prerequisites": "ripgrep and readable, authorized decoded-artifact directories.",
+          "expected_output": "Matching text with line numbers; treat any credential-like text as sensitive evidence.",
+          "error_handling": "Default filtering skips ignored, hidden and binary files; a negative search is not exhaustive.",
+          "alternatives": "Review the approved artifact inventory and local source manually.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17598,7 +18313,18 @@
           "families": [
             "certificate-diagnostics"
           ],
-          "rationale": "Independent original identity; no equivalence established. HTTP diagnostic"
+          "rationale": "Independent original identity; no equivalence established. HTTP diagnostic",
+          "prerequisites": "Readable approved CA certificate, curl wrapper and authorized HTTPS origin.",
+          "expected_output": "Response headers and body written to the designated files if the transfer succeeds.",
+          "error_handling": "A CA mismatch, hostname failure or network error needs separate attribution; HTTP status is a separate check.",
+          "alternatives": "Use the organization's configured certificate trust store.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17629,7 +18355,18 @@
           "families": [
             "certificate-diagnostics"
           ],
-          "rationale": "Independent original identity; no equivalence established. trust troubleshooting note"
+          "rationale": "Independent original identity; no equivalence established. trust troubleshooting note",
+          "prerequisites": "A recorded TLS failure and expected server identity.",
+          "expected_output": "A diagnostic record separating trust, identity and transport symptoms.",
+          "error_handling": "A completed TLS handshake is not alone proof of a trusted peer.",
+          "alternatives": "Use a certificate-validating client and administrator-approved trust configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.openssl.org/3.5/man1/openssl-s_client/",
+            "https://curl.se/docs/manpage.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -18507,7 +19244,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. dnscan help"
+          "rationale": "Independent original identity; no equivalence established. dnscan help",
+          "prerequisites": "Local dnscan script and compatible Python environment.",
+          "expected_output": "Local usage information if the invocation is supported.",
+          "error_handling": "Missing dependencies or Python-version mismatch can prevent help output.",
+          "alternatives": "Read the upstream usage reference.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/rbsec/dnscan"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -19829,8 +20576,8 @@
     "version": 1,
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
-    "reviewed_cards": 54,
-    "warning_only_cards": 3,
+    "reviewed_cards": 123,
+    "warning_only_cards": 2,
     "total_cards": 388
   }
 }
