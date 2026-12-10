@@ -17,7 +17,7 @@ export function validatePlaybooks(data,built){
    for(const s of f.steps){
     if(!safeId(s.id)||steps.has(s.id)||!text(s.title)||!text(s.body)||!text(s.evidence)||!text(s.source)||typeof s.optional!=='boolean'||!Array.isArray(s.refs))throw Error('Invalid step '+s.id);
     if(s.body.length<100||(!s.refs.length&&!text(s.coverageGap)&&!text(s.coverageNote))||!/(advance|close only)/.test(s.evidence))throw Error('Missing depth or coverage '+s.id);
-    if(s.coverageGap!==undefined&&!text(s.coverageGap))throw Error('Invalid coverage gap '+s.id);
+    if(s.coverageGap!==undefined&&s.coverageGap!==null&&!text(s.coverageGap))throw Error('Invalid coverage gap '+s.id);
     steps.add(s.id);
     const seen=new Set();
     for(const r of s.refs){
