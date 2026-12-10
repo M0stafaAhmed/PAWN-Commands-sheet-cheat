@@ -5241,7 +5241,17 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "Standard Dir Scan: Alternative engines, extensions, recursion, calibration and request constraints differ."
+          "rationale": "Standard Dir Scan: Alternative engines, extensions, recursion, calibration and request constraints differ.",
+          "prerequisites": "Gobuster and an authorized isolated test application; readable wordlist.",
+          "expected_output": "Directory-mode response observations.",
+          "error_handling": "A reported candidate may be a generic response; an empty report is not proof of absence.",
+          "alternatives": "Use an approved route inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/OJ/gobuster"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-gobuster-02",
@@ -5263,7 +5273,17 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "⭐ Full Dir Scan + Extensions: Alternative engines, extensions, recursion, calibration and request constraints differ."
+          "rationale": "⭐ Full Dir Scan + Extensions: Alternative engines, extensions, recursion, calibration and request constraints differ.",
+          "prerequisites": "Gobuster, an approved lab URL, local wordlist and writable report path; explicit request-volume approval.",
+          "expected_output": "Directory-mode results including extension variants, saved to the designated report.",
+          "error_handling": "Timeouts, precheck errors and filtering may leave coverage incomplete.",
+          "alternatives": "Compare with the application's route manifest.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/OJ/gobuster"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-ffuf-01",
@@ -5286,7 +5306,17 @@
             "path-vhost-discovery",
             "api-schema-wordlists"
           ],
-          "rationale": "Basic Dir Fuzz: Alternative engines, extensions, recursion, calibration and request constraints differ."
+          "rationale": "Basic Dir Fuzz: Alternative engines, extensions, recursion, calibration and request constraints differ.",
+          "prerequisites": "ffuf, readable local wordlist and explicit permission for the test application.",
+          "expected_output": "Candidate responses from the requested wordlist operation, subject to the match criteria.",
+          "error_handling": "A reported response is not proof of a valid resource or vulnerability.",
+          "alternatives": "Review a controlled application route inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/ffuf/ffuf"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-ffuf-02",
@@ -5308,7 +5338,17 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "⭐ Full Web Fuzz: Alternative engines, extensions, recursion, calibration and request constraints differ."
+          "rationale": "⭐ Full Web Fuzz: Alternative engines, extensions, recursion, calibration and request constraints differ.",
+          "prerequisites": "ffuf, approved lab target and readable wordlist; high request volume requires explicit approval.",
+          "expected_output": "A JSON report of matched responses; the configured status filter excludes some responses.",
+          "error_handling": "Filtering can omit legitimate resources; the report is not an exhaustive inventory.",
+          "alternatives": "Prefer the application's approved route export.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/ffuf/ffuf"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-feroxbuster-01",
@@ -5330,7 +5370,17 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "Basic Recursive Scan: Alternative engines, extensions, recursion, calibration and request constraints differ."
+          "rationale": "Basic Recursive Scan: Alternative engines, extensions, recursion, calibration and request constraints differ.",
+          "prerequisites": "Feroxbuster and an approved isolated test application with a readable local wordlist.",
+          "expected_output": "Recursive content-discovery observations for the specified test origin.",
+          "error_handling": "No observations do not prove all paths are absent; scope, errors and filtering can affect results.",
+          "alternatives": "Use the service owner's documented route inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/epi052/feroxbuster"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-feroxbuster-02",
@@ -5372,7 +5422,17 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "ffuf path: Alternative engines, extensions, recursion, calibration and request constraints differ."
+          "rationale": "ffuf path: Alternative engines, extensions, recursion, calibration and request constraints differ.",
+          "prerequisites": "ffuf, approved lab URL and wordlist, documented traffic authorization.",
+          "expected_output": "A JSON report of candidate responses subject to the configured limits and matching behavior.",
+          "error_handling": "Tool limits are not proof of total traffic containment; no candidate is automatically a vulnerability.",
+          "alternatives": "Review the application route manifest.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/ffuf/ffuf"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "T02.E01",
@@ -5425,7 +5485,17 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "Virtual Host Enum: Shared virtual-host discovery objective; distinct engines and scope controls."
+          "rationale": "Virtual Host Enum: Shared virtual-host discovery objective; distinct engines and scope controls.",
+          "prerequisites": "Gobuster and permission for all candidate virtual hosts and the supplied endpoint.",
+          "expected_output": "Virtual-host response observations.",
+          "error_handling": "The URL hostname matters when appending a domain; a response difference is not proof of a separate authorized host.",
+          "alternatives": "Use the server owner's virtual-host inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/OJ/gobuster"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-ffuf-03",
@@ -5447,7 +5517,17 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "VHost Fuzzing: Shared virtual-host discovery objective; distinct engines and scope controls."
+          "rationale": "VHost Fuzzing: Shared virtual-host discovery objective; distinct engines and scope controls.",
+          "prerequisites": "ffuf and explicit approval for every hostname represented in the test fixture.",
+          "expected_output": "Candidate responses to Host-header variations, with a configured size filter.",
+          "error_handling": "A response-size difference does not prove that a separate authorized virtual host exists.",
+          "alternatives": "Use the owner's virtual-host configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/ffuf/ffuf"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "R10.E03",
@@ -5467,7 +5547,17 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "ffuf vhost: Shared virtual-host discovery objective; distinct engines and scope controls."
+          "rationale": "ffuf vhost: Shared virtual-host discovery objective; distinct engines and scope controls.",
+          "prerequisites": "ffuf and explicit permission for every proposed hostname; controlled fixture only.",
+          "expected_output": "A JSON report of candidate Host-header responses.",
+          "error_handling": "A different response does not establish authorization or actual virtual-host ownership.",
+          "alternatives": "Compare with the approved server configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/ffuf/ffuf"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -5573,7 +5663,17 @@
           "families": [
             "http-inventory-scanners"
           ],
-          "rationale": "Basic Scan: Same tool and scanning objective with distinct invocation coverage."
+          "rationale": "Basic Scan: Same tool and scanning objective with distinct invocation coverage.",
+          "prerequisites": "Nikto and a specifically authorized isolated web server.",
+          "expected_output": "Scanner observations about the web server and applicable checks.",
+          "error_handling": "Scanner findings may be false positives; no findings do not establish safety.",
+          "alternatives": "Compare server configuration and versions with vendor advisories.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/sullo/nikto"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-nikto-02",
@@ -5595,7 +5695,17 @@
           "families": [
             "http-inventory-scanners"
           ],
-          "rationale": "Full Nikto Scan: Same tool and scanning objective with distinct invocation coverage."
+          "rationale": "Full Nikto Scan: Same tool and scanning objective with distinct invocation coverage.",
+          "prerequisites": "Nikto, authorized test endpoint and writable report file; the selected test class needs separate approval.",
+          "expected_output": "A text report for the selected test category, not a comprehensive assessment.",
+          "error_handling": "A narrowed tuning category limits coverage; distinguish scanner observations from confirmed findings.",
+          "alternatives": "Review the service configuration and approved regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/sullo/nikto"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6015,7 +6125,17 @@
           "families": [
             "provider-resource-tools"
           ],
-          "rationale": "subzy: Same tool family, but invocation settings and review contract differ; no exact equivalence assumed."
+          "rationale": "subzy: Same tool family, but invocation settings and review contract differ; no exact equivalence assumed.",
+          "prerequisites": "Installed Subzy executable.",
+          "expected_output": "Local command help; no target scan occurs.",
+          "error_handling": "Missing executable or incompatible version can prevent help output.",
+          "alternatives": "Use the upstream command reference.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/PentestPad/subzy"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "T16.E01",
@@ -6035,7 +6155,18 @@
           "families": [
             "provider-resource-tools"
           ],
-          "rationale": "subzy: Same tool family, but invocation settings and review contract differ; no exact equivalence assumed."
+          "rationale": "subzy: Same tool family, but invocation settings and review contract differ; no exact equivalence assumed.",
+          "prerequisites": "Subzy and an approved isolated list of test hostnames; separate authorization for each request.",
+          "expected_output": "Candidate-check results; not proof of ownership or successful takeover.",
+          "error_handling": "Fingerprint and connectivity failures can produce incomplete or misleading observations.",
+          "alternatives": "Review DNS records and provider-side resource bindings.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/PentestPad/subzy",
+            "https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6066,7 +6197,17 @@
           "families": [
             "provider-resource-tools"
           ],
-          "rationale": "subjack: Same tool family, but invocation settings and review contract differ; no exact equivalence assumed."
+          "rationale": "subjack: Same tool family, but invocation settings and review contract differ; no exact equivalence assumed.",
+          "prerequisites": "Installed Subjack executable.",
+          "expected_output": "Local option help if supported by the installed build.",
+          "error_handling": "The documented usage lists flags but help behavior is version-sensitive.",
+          "alternatives": "Use the upstream usage reference for local review.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/haccer/subjack"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "T16.E02",
@@ -6086,7 +6227,18 @@
           "families": [
             "provider-resource-tools"
           ],
-          "rationale": "subjack: Same tool family, but invocation settings and review contract differ; no exact equivalence assumed."
+          "rationale": "subjack: Same tool family, but invocation settings and review contract differ; no exact equivalence assumed.",
+          "prerequisites": "Subjack and an approved isolated hostname list; writable output path.",
+          "expected_output": "Saved candidate observations from its configured checks.",
+          "error_handling": "HTTPS connection failures and fingerprint matches do not establish ownership or claimability.",
+          "alternatives": "Use owner-side DNS and resource-binding validation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/haccer/subjack",
+            "https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6117,7 +6269,19 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "owner request: Different account/control roles; all remain distinct evidence inputs."
+          "rationale": "owner request: Different account/control roles; all remain distinct evidence inputs.",
+          "prerequisites": "Authorized test identity A and an approved synthetic object with known access policy.",
+          "expected_output": "Saved HTTP response body for the owner control.",
+          "error_handling": "Transfer success does not prove expected authorization or representation.",
+          "alternatives": "Use an application integration test with an explicit expected-access assertion.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "W02.E03",
@@ -6137,7 +6301,19 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "other-account request: Different account/control roles; all remain distinct evidence inputs."
+          "rationale": "other-account request: Different account/control roles; all remain distinct evidence inputs.",
+          "prerequisites": "Authorized test identity B and the same synthetic fixture.",
+          "expected_output": "Saved response body for the comparison identity.",
+          "error_handling": "Status alone cannot establish unauthorized access; compare with the intended object policy.",
+          "alternatives": "Use server-side object-authorization regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "W02.E04",
@@ -6157,7 +6333,19 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "third control request: Different account/control roles; all remain distinct evidence inputs."
+          "rationale": "third control request: Different account/control roles; all remain distinct evidence inputs.",
+          "prerequisites": "Approved synthetic object and a reviewed credential-free request configuration.",
+          "expected_output": "Saved response body for the unauthenticated control.",
+          "error_handling": "A generic successful response may contain no protected data.",
+          "alternatives": "Use an application test asserting anonymous-access policy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6967,7 +7155,18 @@
           "favorite": true,
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. LFI Parameter Fuzz"
+          "rationale": "Independent original identity; no equivalence established. LFI Parameter Fuzz",
+          "prerequisites": "Historical local-file inclusion assessment example; use only a synthetic isolated application with explicit authorization.",
+          "expected_output": "Filtered HTTP observations, not proof of a file-read defect.",
+          "error_handling": "Status or size differences do not establish protected file access; do not infer impact from scanner output.",
+          "alternatives": "Review path handling in source code and use inert fixture-based regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/ffuf/ffuf",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -6996,7 +7195,18 @@
           "favorite": true,
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. POST Body Fuzz (Login)"
+          "rationale": "Independent original identity; no equivalence established. POST Body Fuzz (Login)",
+          "prerequisites": "Historical authentication-test example; only controlled test identities and approved attempt budgets.",
+          "expected_output": "Filtered HTTP response observations; the command does not verify successful authentication.",
+          "error_handling": "A redirect or other status alone cannot establish a valid login; protect against lockouts and unintended requests.",
+          "alternatives": "Use the application's password-policy and authentication regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/ffuf/ffuf",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7085,7 +7295,17 @@
           "families": [
             "http-evidence-proxy"
           ],
-          "rationale": "Independent original identity; no equivalence established. Route Through Burp"
+          "rationale": "Independent original identity; no equivalence established. Route Through Burp",
+          "prerequisites": "Nikto and an approved local intercepting proxy with authorization for all resulting requests.",
+          "expected_output": "Scanner traffic routed through the configured proxy and ordinary scanner observations.",
+          "error_handling": "Proxy connectivity, trust and target errors can produce incomplete results.",
+          "alternatives": "Review a captured approved request with the organization's HTTP diagnostic tooling.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/sullo/nikto"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10381,7 +10601,17 @@
           "families": [
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. Aggressive Fingerprint"
+          "rationale": "Independent original identity; no equivalence established. Aggressive Fingerprint",
+          "prerequisites": "WhatWeb and a test origin approved for active plugin probes.",
+          "expected_output": "Technology-identification observations; aggressive mode may send additional requests.",
+          "error_handling": "Fingerprint matches are not definitive installed-version evidence; plugin requests may have scope implications.",
+          "alternatives": "Use the application's software inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/urbanadventurer/WhatWeb"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10416,7 +10646,19 @@
             "http-evidence-proxy",
             "certificate-diagnostics"
           ],
-          "rationale": "Independent original identity; no equivalence established. HTTP Headers (Banner Grab)"
+          "rationale": "Independent original identity; no equivalence established. HTTP Headers (Banner Grab)",
+          "prerequisites": "curl, a readable authorized endpoint and GNU head for the second pipeline.",
+          "expected_output": "HEAD headers followed by a truncated verbose trace of a redirect-following transfer.",
+          "error_handling": "HEAD may differ from GET; the trace is truncated and can contain sensitive data. Redirect destinations need approval.",
+          "alternatives": "Use an approved HTTP monitoring record or service configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "https://man7.org/linux/man-pages/man1/head.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10445,7 +10687,20 @@
           "favorite": true,
           "provenanceClassification": "PUBLIC",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Check robots.txt"
+          "rationale": "Independent original identity; no equivalence established. Check robots.txt",
+          "prerequisites": "curl and an approved web origin.",
+          "expected_output": "Response text for the named policy, sitemap and disclosure files, if present.",
+          "error_handling": "An HTTP error body may still print; these documents do not grant testing authorization.",
+          "alternatives": "Consult the owner's published policy and authorized scope.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9309.html",
+            "https://www.rfc-editor.org/rfc/rfc9116.html",
+            "https://www.sitemaps.org/protocol.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10534,7 +10789,17 @@
           "families": [
             "authentication-verifier"
           ],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Generate Target Wordlist"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Generate Target Wordlist",
+          "prerequisites": "CeWL and explicit permission to crawl the specified test site; writable output path.",
+          "expected_output": "A word-list file derived from site text, subject to configured collection constraints.",
+          "error_handling": "Missing or incomplete content can reflect crawl restrictions or retrieval errors; the list is not exhaustive.",
+          "alternatives": "Use an approved synthetic word fixture for training or password-policy evaluation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/digininja/CeWL"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12793,7 +13058,17 @@
           "href": "sources.html#R08.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. arjun"
+          "rationale": "Independent original identity; no equivalence established. arjun",
+          "prerequisites": "Arjun, approved isolated endpoint, readable local wordlist and writable evidence directory.",
+          "expected_output": "JSON candidate-parameter observations.",
+          "error_handling": "A single worker is not a hard request-count guarantee; response differences do not establish a security defect.",
+          "alternatives": "Use a documented API schema or controlled application tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/s0md3v/Arjun/wiki/Usage"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12820,7 +13095,17 @@
           "href": "sources.html#R08.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. paramspider"
+          "rationale": "Independent original identity; no equivalence established. paramspider",
+          "prerequisites": "ParamSpider and permission to query the archive provider for the specified domain.",
+          "expected_output": "Archived URL candidates from the provider.",
+          "error_handling": "Archive coverage can be incomplete or stale; output is not a current route inventory.",
+          "alternatives": "Use owner-maintained API and route documentation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/devanshbatham/ParamSpider"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12847,7 +13132,18 @@
           "href": "sources.html#R08.E03",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. method and pacing review"
+          "rationale": "Independent original identity; no equivalence established. method and pacing review",
+          "prerequisites": "Review the installed utilities and approved assessment constraints.",
+          "expected_output": "A method-selection note, not a runnable command.",
+          "error_handling": "Archived URLs and parameter candidates are hypotheses; tools have distinct request behavior.",
+          "alternatives": "Prefer an approved local schema or route inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/s0md3v/Arjun/wiki/Usage",
+            "https://github.com/devanshbatham/ParamSpider"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12908,7 +13204,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. approved script retrieval"
+          "rationale": "Independent original identity; no equivalence established. approved script retrieval",
+          "prerequisites": "Reviewed curl wrapper, approved script URL and private writable output path.",
+          "expected_output": "Response body stored as a local artifact; it is not executed.",
+          "error_handling": "A saved body alone does not prove it is JavaScript or a successful HTTP response.",
+          "alternatives": "Use an approved locally supplied script.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12939,7 +13245,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. rg search"
+          "rationale": "Independent original identity; no equivalence established. rg search",
+          "prerequisites": "ripgrep and a readable local authorized JavaScript file.",
+          "expected_output": "Matching source lines with line numbers for the selected strings.",
+          "error_handling": "A static match does not establish runtime behavior; minification or indirect references may obscure results.",
+          "alternatives": "Review the application's approved source or architecture documentation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -12970,7 +13286,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. rg search"
+          "rationale": "Independent original identity; no equivalence established. rg search",
+          "prerequisites": "ripgrep and authorized local artifact access; handle any matching text as sensitive.",
+          "expected_output": "Case-insensitive matching lines from the local file.",
+          "error_handling": "A string match is not proof of a usable secret; do not expose or reuse credentials.",
+          "alternatives": "Use an approved secret-detection and remediation workflow.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13001,7 +13327,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. linkfinder.py"
+          "rationale": "Independent original identity; no equivalence established. linkfinder.py",
+          "prerequisites": "Python 3, LinkFinder dependencies and a readable authorized local script.",
+          "expected_output": "Candidate endpoint strings written to standard output.",
+          "error_handling": "Static extraction can omit dynamically assembled values or include false positives.",
+          "alternatives": "Use the application's route documentation and local source review.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/GerbenJavado/LinkFinder"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13032,7 +13368,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. SecretFinder.py"
+          "rationale": "Independent original identity; no equivalence established. SecretFinder.py",
+          "prerequisites": "Python 3, SecretFinder dependencies and a readable authorized local script.",
+          "expected_output": "Candidate sensitive-string matches printed to standard output; treat the output as restricted.",
+          "error_handling": "A match is not evidence of a valid credential; do not reuse or disclose it.",
+          "alternatives": "Use approved local secret-scanning and revocation procedures.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/m4ll0k/SecretFinder"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13155,7 +13501,18 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. baseline request"
+          "rationale": "Independent original identity; no equivalence established. baseline request",
+          "prerequisites": "Reviewed curl wrapper, approved synthetic missing-route fixture and private output directory.",
+          "expected_output": "Separate header and body artifacts for the control response.",
+          "error_handling": "A missing route can return a generic successful-looking response; inspect application semantics.",
+          "alternatives": "Use the application's controlled not-found regression test.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13186,7 +13543,18 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. vhost scope note"
+          "rationale": "Independent original identity; no equivalence established. vhost scope note",
+          "prerequisites": "An owner-approved hostname list and TLS configuration.",
+          "expected_output": "A scope decision rather than executable output.",
+          "error_handling": "Shared addresses do not establish shared authorization; verify each approved origin.",
+          "alternatives": "Use the authoritative virtual-host and certificate inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "https://www.rfc-editor.org/rfc/rfc3986.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13247,7 +13615,17 @@
           "families": [
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. nuclei list/review"
+          "rationale": "Independent original identity; no equivalence established. nuclei list/review",
+          "prerequisites": "Nuclei and a readable local reviewed template file.",
+          "expected_output": "Template-validation diagnostics; not a target vulnerability scan.",
+          "error_handling": "Validation errors indicate a template issue; passing syntax validation does not prove safe behavior.",
+          "alternatives": "Inspect the template source and its documented protocol actions.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.projectdiscovery.io/opensource/nuclei/running"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13278,7 +13656,17 @@
           "families": [
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. nuclei bounded invocation"
+          "rationale": "Independent original identity; no equivalence established. nuclei bounded invocation",
+          "prerequisites": "Nuclei, approved lab targets and a separately reviewed template; explicit traffic authorization.",
+          "expected_output": "JSONL findings if matches occur, saved to the designated report.",
+          "error_handling": "No findings do not prove safety; template behavior and failed requests affect coverage.",
+          "alternatives": "Review the applicable advisory and perform controlled regression checks.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://docs.projectdiscovery.io/opensource/nuclei/running"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13339,7 +13727,18 @@
           "families": [
             "provider-resource-tools"
           ],
-          "rationale": "Independent original identity; no equivalence established. dig"
+          "rationale": "Independent original identity; no equivalence established. dig",
+          "prerequisites": "BIND dig and an authorized DNS fixture.",
+          "expected_output": "Terse CNAME response, if published.",
+          "error_handling": "A DNS alias alone does not establish resource ownership or claimability.",
+          "alternatives": "Use the authoritative DNS and cloud-resource inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://bind9.readthedocs.io/en/latest/manpages.html",
+            "https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13370,7 +13769,18 @@
           "families": [
             "provider-resource-tools"
           ],
-          "rationale": "Independent original identity; no equivalence established. HTTP observation"
+          "rationale": "Independent original identity; no equivalence established. HTTP observation",
+          "prerequisites": "Approved test hostname, reviewed curl wrapper and private artifact paths.",
+          "expected_output": "Saved HTTP response headers and body.",
+          "error_handling": "A provider error page alone does not establish resource claimability.",
+          "alternatives": "Ask the resource owner to verify binding and ownership.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13401,7 +13811,17 @@
           "families": [
             "provider-resource-tools"
           ],
-          "rationale": "Independent original identity; no equivalence established. claimability caveat"
+          "rationale": "Independent original identity; no equivalence established. claimability caveat",
+          "prerequisites": "Authorized DNS and resource inventory with applicable provider ownership policy.",
+          "expected_output": "A candidate-versus-confirmed ownership assessment.",
+          "error_handling": "An unbound resource or error response does not prove another party can claim it.",
+          "alternatives": "Review provider-supported dangling-DNS prevention and resource bindings.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14088,7 +14508,17 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. OBJECT variable"
+          "rationale": "Independent original identity; no equivalence established. OBJECT variable",
+          "prerequisites": "Compatible shell and a synthetic object identifier belonging to the approved test fixture.",
+          "expected_output": "Assigns OBJECT locally without sending a request.",
+          "error_handling": "The assignment does not create an object or grant access.",
+          "alternatives": "Use a controlled application test fixture.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14119,7 +14549,18 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. revocation/session note"
+          "rationale": "Independent original identity; no equivalence established. revocation/session note",
+          "prerequisites": "Controlled test identities, documented revocation policy and approved session fixtures.",
+          "expected_output": "A comparison of post-revocation behavior against expected authorization.",
+          "error_handling": "A stale session or open connection is not automatically evidence of continued protected access.",
+          "alternatives": "Use application-level revocation and session lifecycle tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+            "https://websockets.spec.whatwg.org/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14172,7 +14613,18 @@
           "href": "sources.html#W03.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. method discovery request"
+          "rationale": "Independent original identity; no equivalence established. method discovery request",
+          "prerequisites": "Approved synthetic resource, reviewed curl wrapper and writable output paths.",
+          "expected_output": "Saved OPTIONS response headers and body.",
+          "error_handling": "An advertised method is not a grant of authorization or evidence of allowed state changes.",
+          "alternatives": "Review the API contract and access-control tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14199,7 +14651,18 @@
           "href": "sources.html#W03.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. method comparison"
+          "rationale": "Independent original identity; no equivalence established. method comparison",
+          "prerequisites": "Reviewed curl wrapper and an approved synthetic resource.",
+          "expected_output": "HTTP HEAD response headers without the representation body.",
+          "error_handling": "HEAD behavior does not establish what a different method returns.",
+          "alternatives": "Use the API's documented method and authorization tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14226,7 +14689,18 @@
           "href": "sources.html#W03.E03",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. HTTP request fixture"
+          "rationale": "Independent original identity; no equivalence established. HTTP request fixture",
+          "prerequisites": "Raw request fixture for a controlled, reversible test object; explicit authorization for state changes.",
+          "expected_output": "Describes a partial resource modification request; the text is not a shell command.",
+          "error_handling": "A successful response alone does not prove a persisted state change or authorization defect.",
+          "alternatives": "Use a reversible application integration test.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc5789.html",
+            "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14253,7 +14727,18 @@
           "href": "sources.html#W03.E04",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. persisted state check"
+          "rationale": "Independent original identity; no equivalence established. persisted state check",
+          "prerequisites": "Controlled initial and final application state with an explicit access policy.",
+          "expected_output": "A persisted-state comparison against the expected result.",
+          "error_handling": "Response status alone is insufficient evidence of modification.",
+          "alternatives": "Use server-side state assertions in regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc5789.html",
+            "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14306,7 +14791,17 @@
           "href": "sources.html#W04.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. JSON fixture 1"
+          "rationale": "Independent original identity; no equivalence established. JSON fixture 1",
+          "prerequisites": "An isolated JSON-parser fixture with known expected behavior.",
+          "expected_output": "An object containing duplicate member names; interpretation varies by parser.",
+          "error_handling": "Different implementations may reject the input, retain one member or preserve multiple values.",
+          "alternatives": "Define and test a consistent duplicate-member rejection policy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc8259.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14333,7 +14828,18 @@
           "href": "sources.html#W04.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. JSON fixture 2"
+          "rationale": "Independent original identity; no equivalence established. JSON fixture 2",
+          "prerequisites": "Isolated JSON-schema test fixture.",
+          "expected_output": "An object whose ownerId value is an array.",
+          "error_handling": "An array is valid JSON but may violate the application schema.",
+          "alternatives": "Use schema-validation tests that assert the expected type.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc8259.html",
+            "https://spec.openapis.org/oas/v3.2.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14360,7 +14866,18 @@
           "href": "sources.html#W04.E03",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. JSON fixture 3"
+          "rationale": "Independent original identity; no equivalence established. JSON fixture 3",
+          "prerequisites": "Isolated JSON-schema test fixture.",
+          "expected_output": "An object containing an explicit null value.",
+          "error_handling": "Null is a JSON value, not identical to an absent field; application validity depends on its schema.",
+          "alternatives": "Use explicit required-field and nullable-value tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc8259.html",
+            "https://spec.openapis.org/oas/v3.2.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14387,7 +14904,18 @@
           "href": "sources.html#W04.E04",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. HTTP form fixture"
+          "rationale": "Independent original identity; no equivalence established. HTTP form fixture",
+          "prerequisites": "Raw request fixture for an isolated test operation.",
+          "expected_output": "A form-encoded request containing two entries with the same field name.",
+          "error_handling": "Parsing and application validation determine the interpretation; no authorization impact follows from the text alone.",
+          "alternatives": "Use deterministic parser and schema-validation tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://url.spec.whatwg.org/",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14689,7 +15217,18 @@
           "href": "sources.html#W07.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. CALLBACK variable"
+          "rationale": "Independent original identity; no equivalence established. CALLBACK variable",
+          "prerequisites": "Compatible shell and an approved controlled callback URL.",
+          "expected_output": "Assigns a local string; no callback occurs by assignment.",
+          "error_handling": "The placeholder must not be treated as an actual reachable endpoint.",
+          "alternatives": "Use a local synthetic callback fixture.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html",
+            "https://www.rfc-editor.org/rfc/rfc3986.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14716,7 +15255,18 @@
           "href": "sources.html#W07.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. URL-fetch request"
+          "rationale": "Independent original identity; no equivalence established. URL-fetch request",
+          "prerequisites": "Approved isolated preview endpoint and a controlled callback fixture; reviewed request wrapper.",
+          "expected_output": "Saved HTTP response artifacts for the test request.",
+          "error_handling": "A timeout or returned status does not establish a server-side request or impact.",
+          "alternatives": "Use application-side outbound-request logs and a controlled integration test.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14743,7 +15293,17 @@
           "href": "sources.html#W07.E03",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. callback correlation note"
+          "rationale": "Independent original identity; no equivalence established. callback correlation note",
+          "prerequisites": "An approved callback fixture and correlated application-side evidence.",
+          "expected_output": "A correlation record identifying whether a synthetic request was observed.",
+          "error_handling": "Timing or a timeout alone cannot establish causality.",
+          "alternatives": "Use controlled server logs and integration assertions.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14804,7 +15364,18 @@
           "families": [
             "api-schema-wordlists"
           ],
-          "rationale": "Independent original identity; no equivalence established. minimal query request"
+          "rationale": "Independent original identity; no equivalence established. minimal query request",
+          "prerequisites": "Authorized GraphQL test endpoint, reviewed curl configuration and private output directory.",
+          "expected_output": "A GraphQL response containing a root type name if the query is accepted.",
+          "error_handling": "HTTP success can coexist with GraphQL errors; a type name does not establish protected access.",
+          "alternatives": "Use the application's local schema and GraphQL regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://spec.graphql.org/September2025/",
+            "https://curl.se/docs/manpage.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14835,7 +15406,18 @@
           "families": [
             "api-schema-wordlists"
           ],
-          "rationale": "Independent original identity; no equivalence established. schema request"
+          "rationale": "Independent original identity; no equivalence established. schema request",
+          "prerequisites": "Approved GraphQL test endpoint with applicable introspection policy.",
+          "expected_output": "A response describing the query root name if introspection is allowed.",
+          "error_handling": "An introspection response does not itself establish an authorization flaw.",
+          "alternatives": "Use the application's approved local schema artifact.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://spec.graphql.org/September2025/",
+            "https://curl.se/docs/manpage.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14866,7 +15448,18 @@
           "families": [
             "api-schema-wordlists"
           ],
-          "rationale": "Independent original identity; no equivalence established. controlled resolver comparison"
+          "rationale": "Independent original identity; no equivalence established. controlled resolver comparison",
+          "prerequisites": "Controlled object, approved test identities and an explicit resolver-access policy.",
+          "expected_output": "A local comparison of resolver behavior against the expected policy.",
+          "error_handling": "Schema visibility does not establish protected-data exposure.",
+          "alternatives": "Use resolver authorization integration tests and local schema review.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://spec.graphql.org/September2025/",
+            "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14927,7 +15520,18 @@
           "families": [
             "api-schema-wordlists"
           ],
-          "rationale": "Independent original identity; no equivalence established. schema retrieval"
+          "rationale": "Independent original identity; no equivalence established. schema retrieval",
+          "prerequisites": "Approved endpoint and test identity, reviewed curl wrapper and private output location.",
+          "expected_output": "Saved response body that may contain an OpenAPI document.",
+          "error_handling": "A filename ending in .json does not guarantee valid OpenAPI content or a successful response.",
+          "alternatives": "Use the application's approved local OpenAPI artifact.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://spec.openapis.org/oas/v3.2.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14999,7 +15603,17 @@
           "families": [
             "api-schema-wordlists"
           ],
-          "rationale": "Independent original identity; no equivalence established. kr example"
+          "rationale": "Independent original identity; no equivalence established. kr example",
+          "prerequisites": "Installed Kiterunner executable.",
+          "expected_output": "Local help for the scan subcommand; no network test is required.",
+          "error_handling": "Missing executable or incompatible release can prevent help display.",
+          "alternatives": "Read the upstream CLI help.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/assetnote/kiterunner"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15061,7 +15675,18 @@
           "families": [
             "api-schema-wordlists"
           ],
-          "rationale": "Independent original identity; no equivalence established. wordlist method review"
+          "rationale": "Independent original identity; no equivalence established. wordlist method review",
+          "prerequisites": "A local reviewed wordlist and explicit authorization for each request method.",
+          "expected_output": "A preflight review of methods and request side effects, not a scan result.",
+          "error_handling": "A wordlist may describe methods other than GET; do not assume read-only behavior.",
+          "alternatives": "Use the approved OpenAPI contract and controlled fixtures.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/assetnote/kiterunner",
+            "https://spec.openapis.org/oas/v3.2.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15126,7 +15751,18 @@
             "http-evidence-proxy",
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. origin header control"
+          "rationale": "Independent original identity; no equivalence established. origin header control",
+          "prerequisites": "Approved test endpoint and synthetic origin, controlled account and reviewed request wrapper.",
+          "expected_output": "Saved HTTP headers and response body from the supplied Origin-header request.",
+          "error_handling": "curl does not enforce browser CORS; the response alone cannot establish script-readable protected data.",
+          "alternatives": "Use browser integration tests for the intended CORS policy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://fetch.spec.whatwg.org/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15159,7 +15795,19 @@
             "http-evidence-proxy",
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. preflight comparison"
+          "rationale": "Independent original identity; no equivalence established. preflight comparison",
+          "prerequisites": "Approved test endpoint, synthetic null-origin header fixture and controlled account.",
+          "expected_output": "Saved response headers and body for the supplied literal Origin value.",
+          "error_handling": "A manually set header does not create a browser opaque origin; it is not a preflight request.",
+          "alternatives": "Use an authorized browser-policy regression test.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://fetch.spec.whatwg.org/",
+            "https://url.spec.whatwg.org/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15220,7 +15868,18 @@
           "families": [
             "http-evidence-proxy"
           ],
-          "rationale": "Independent original identity; no equivalence established. redirect request"
+          "rationale": "Independent original identity; no equivalence established. redirect request",
+          "prerequisites": "Approved isolated redirect fixture and a synthetic destination.",
+          "expected_output": "Saved response artifacts; the reviewed wrapper is intended not to follow redirects.",
+          "error_handling": "A Location value or redirect status is not by itself proof of security impact.",
+          "alternatives": "Use application redirect-policy tests with controlled destinations.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15273,7 +15932,18 @@
           "href": "sources.html#W12.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. CACHE_KEY variable"
+          "rationale": "Independent original identity; no equivalence established. CACHE_KEY variable",
+          "prerequisites": "Compatible shell and a unique synthetic test identifier.",
+          "expected_output": "Assigns CACHE_KEY locally; no HTTP request occurs.",
+          "error_handling": "A unique string does not establish the cache's actual key definition.",
+          "alternatives": "Use a controlled cache test fixture.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html",
+            "https://www.rfc-editor.org/rfc/rfc9111.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15300,7 +15970,18 @@
           "href": "sources.html#W12.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. baseline request"
+          "rationale": "Independent original identity; no equivalence established. baseline request",
+          "prerequisites": "Approved isolated cache-test endpoint and synthetic query value.",
+          "expected_output": "Saved baseline response headers and body.",
+          "error_handling": "Age or cache-related headers are observations, not proof of a security defect.",
+          "alternatives": "Review the cache configuration and controlled cache-policy tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9111.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15327,7 +16008,18 @@
           "href": "sources.html#W12.E03",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. comparison request"
+          "rationale": "Independent original identity; no equivalence established. comparison request",
+          "prerequisites": "Approved isolated cache fixture and synthetic header value; no production traffic.",
+          "expected_output": "Saved comparison response headers and body.",
+          "error_handling": "Reflection or a header difference does not establish shared-cache impact.",
+          "alternatives": "Use controlled cache-key and response-isolation regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9111.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15354,7 +16046,17 @@
           "href": "sources.html#W12.E04",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. impact and cleanup caveat"
+          "rationale": "Independent original identity; no equivalence established. impact and cleanup caveat",
+          "prerequisites": "Approved cache fixture, known expected behavior and an explicit cleanup policy.",
+          "expected_output": "A documented impact-assessment requirement rather than a command.",
+          "error_handling": "Age and cache hits indicate cache behavior, not independently verified poisoning.",
+          "alternatives": "Use application and cache-layer integration tests with isolated state.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc9111.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15415,7 +16117,17 @@
           "families": [
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. inert fixture creation"
+          "rationale": "Independent original identity; no equivalence established. inert fixture creation",
+          "prerequisites": "Compatible shell and writable private fixture path.",
+          "expected_output": "A local text file containing the inert marker and a newline.",
+          "error_handling": "Redirection or write errors can leave missing or incomplete data.",
+          "alternatives": "Use a pre-created benign test fixture.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15446,7 +16158,19 @@
           "families": [
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. upload request"
+          "rationale": "Independent original identity; no equivalence established. upload request",
+          "prerequisites": "Approved upload endpoint and controlled account, readable inert text fixture and private output path.",
+          "expected_output": "A multipart upload request and saved response body; application acceptance is separate.",
+          "error_handling": "HTTP success does not prove storage or rendering behavior.",
+          "alternatives": "Use an application upload regression test with an inert file.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc7578.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15477,7 +16201,18 @@
           "families": [
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. controlled filename/MIME note"
+          "rationale": "Independent original identity; no equivalence established. controlled filename/MIME note",
+          "prerequisites": "Controlled upload fixture with documented filename and media-type policy.",
+          "expected_output": "A test comparison of accepted or rejected inert files.",
+          "error_handling": "Client-provided filename and media type are not proof of actual content or safe storage.",
+          "alternatives": "Validate content and storage policy in application tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc7578.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15530,7 +16265,18 @@
           "href": "sources.html#W14.E01",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. baseline route request"
+          "rationale": "Independent original identity; no equivalence established. baseline route request",
+          "prerequisites": "Approved isolated route fixture and reviewed curl wrapper.",
+          "expected_output": "Saved baseline headers and body for the requested path.",
+          "error_handling": "A status code alone does not establish protected-resource access.",
+          "alternatives": "Use application routing and authorization regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15557,7 +16303,19 @@
           "href": "sources.html#W14.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. normalization variant"
+          "rationale": "Independent original identity; no equivalence established. normalization variant",
+          "prerequisites": "Approved isolated route-normalization fixture, reviewed curl wrapper.",
+          "expected_output": "Saved response for the literal path variant.",
+          "error_handling": "Client path handling and server routing are distinct; a response difference is not proof of bypass.",
+          "alternatives": "Use deterministic path-normalization and authorization tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc3986.html",
+            "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15584,7 +16342,18 @@
           "href": "sources.html#W14.E03",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. protected-state oracle"
+          "rationale": "Independent original identity; no equivalence established. protected-state oracle",
+          "prerequisites": "Controlled expected-denial and permitted-resource fixtures.",
+          "expected_output": "A comparison of protected application behavior against the intended policy.",
+          "error_handling": "Generic success pages and login responses are not evidence of protected access.",
+          "alternatives": "Use server-side access-control and state assertions.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15637,7 +16406,19 @@
           "href": "sources.html#W15.E01",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. response header probe"
+          "rationale": "Independent original identity; no equivalence established. response header probe",
+          "prerequisites": "Historical response-header validation fixture; isolated authorized test application only.",
+          "expected_output": "Saved response headers and body for the supplied synthetic request.",
+          "error_handling": "An encoded marker or reflected value alone does not establish response splitting.",
+          "alternatives": "Use server-side header-validation and encoding regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "https://www.rfc-editor.org/rfc/rfc3986.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15690,7 +16471,18 @@
           "href": "sources.html#W16.E01",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. grouped-request procedure and limits"
+          "rationale": "Independent original identity; no equivalence established. grouped-request procedure and limits",
+          "prerequisites": "Burp Repeater with an approved reversible isolated fixture and explicit concurrency authorization.",
+          "expected_output": "A documented grouped-request comparison; not an automatic proof of a race condition.",
+          "error_handling": "Parallel response differences alone do not establish an unintended state transition.",
+          "alternatives": "Use deterministic concurrency and transaction regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://portswigger.net/burp/documentation/desktop/tools/repeater/send-group",
+            "https://github.com/PortSwigger/turbo-intruder"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15812,7 +16604,18 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. HTML marker"
+          "rationale": "Independent original identity; no equivalence established. HTML marker",
+          "prerequisites": "An isolated synthetic HTML fixture and controlled browser context.",
+          "expected_output": "An image-load error may trigger the existing console marker when the document permits execution.",
+          "error_handling": "CSP or safe rendering may correctly prevent handler execution; mere reflection is not proof.",
+          "alternatives": "Use inert rendering and output-encoding regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://html.spec.whatwg.org/multipage/images.html",
+            "https://w3c.github.io/webappsec-csp/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15843,7 +16646,18 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. context/CSP and blind-marker note"
+          "rationale": "Independent original identity; no equivalence established. context/CSP and blind-marker note",
+          "prerequisites": "Approved synthetic rendering fixture and known output-encoding and CSP policies.",
+          "expected_output": "A local observation of the documented marker behavior.",
+          "error_handling": "Reflection, blocking and actual script execution are distinct outcomes.",
+          "alternatives": "Review contextual output encoding and CSP enforcement in browser tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://w3c.github.io/webappsec-csp/",
+            "https://html.spec.whatwg.org/multipage/images.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -15874,7 +16688,21 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. primary references (file-level)"
+          "rationale": "Independent original identity; no equivalence established. primary references (file-level)",
+          "prerequisites": "Access to the listed upstream documentation; no target is needed.",
+          "expected_output": "A reading list for HTTP clients and assessment tooling.",
+          "error_handling": "References are not runtime evidence; match documentation to installed versions.",
+          "alternatives": "Use version-pinned official manuals and release notes.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://github.com/sqlmapproject/sqlmap/wiki/Usage",
+            "https://portswigger.net/burp/documentation/desktop/tools/repeater",
+            "https://portswigger.net/burp/documentation/desktop/testing-workflow/vulnerabilities/session-management/jwts",
+            "https://github.com/assetnote/kiterunner"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20359,7 +21187,17 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. credentialed cross-origin fixture"
+          "rationale": "Independent original identity; no equivalence established. credentialed cross-origin fixture",
+          "prerequisites": "An approved browser test origin and synthetic endpoint with a documented credential policy.",
+          "expected_output": "A controlled cross-origin read observation when the browser permits it.",
+          "error_handling": "Network success and script-readable response access are different; browser credential policy also applies.",
+          "alternatives": "Use browser CORS integration tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://fetch.spec.whatwg.org/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20390,7 +21228,18 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. frame fixture"
+          "rationale": "Independent original identity; no equivalence established. frame fixture",
+          "prerequisites": "Controlled frame source and approved test browser.",
+          "expected_output": "An observation of frame loading or policy rejection.",
+          "error_handling": "A loaded frame does not establish readable cross-origin contents; frame restrictions may apply.",
+          "alternatives": "Use application frame-policy regression tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://html.spec.whatwg.org/multipage/iframe-embed-object.html",
+            "https://w3c.github.io/webappsec-csp/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20421,7 +21270,17 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. WebSocket fixture"
+          "rationale": "Independent original identity; no equivalence established. WebSocket fixture",
+          "prerequisites": "Approved synthetic WebSocket service and test browser.",
+          "expected_output": "A connection outcome and, where applicable, the controlled test message.",
+          "error_handling": "A handshake or message alone does not establish unintended access.",
+          "alternatives": "Use service-side WebSocket authorization and lifecycle tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://websockets.spec.whatwg.org/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20483,7 +21342,19 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. origin note"
+          "rationale": "Independent original identity; no equivalence established. origin note",
+          "prerequisites": "An approved test browser and actual intended origin.",
+          "expected_output": "An origin-dependent test observation.",
+          "error_handling": "A forged Origin header is not equivalent to an opaque browser origin; local and remote origins may differ.",
+          "alternatives": "Use browser integration tests from a controlled approved origin.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://fetch.spec.whatwg.org/",
+            "https://url.spec.whatwg.org/",
+            "https://html.spec.whatwg.org/multipage/iframe-embed-object.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20514,7 +21385,20 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. redirect/subresource boundary"
+          "rationale": "Independent original identity; no equivalence established. redirect/subresource boundary",
+          "prerequisites": "Approved browser fixture and separately enforced network scope.",
+          "expected_output": "A reviewed request-containment procedure, not an automatic network allowlist.",
+          "error_handling": "Frame sandboxing does not guarantee that all network destinations are contained; inspect scope independently.",
+          "alternatives": "Use controlled single-request tests or an enforced test-network boundary.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://html.spec.whatwg.org/multipage/iframe-embed-object.html",
+            "https://fetch.spec.whatwg.org/",
+            "https://websockets.spec.whatwg.org/",
+            "https://curl.se/docs/manpage.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20576,7 +21460,7 @@
     "version": 1,
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
-    "reviewed_cards": 123,
+    "reviewed_cards": 205,
     "warning_only_cards": 2,
     "total_cards": 388
   }

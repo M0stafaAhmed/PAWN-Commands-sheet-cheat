@@ -458,7 +458,99 @@
         "T16.E02"
       ],
       "count": 43,
-      "status": "NOT_DISPATCHED"
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "PW-cewl-01",
+        "PW-feroxbuster-01",
+        "PW-ffuf-01",
+        "PW-ffuf-02",
+        "PW-ffuf-03",
+        "PW-ffuf-04",
+        "PW-ffuf-05",
+        "PW-gobuster-01",
+        "PW-gobuster-02",
+        "PW-gobuster-04",
+        "PW-nikto-01",
+        "PW-nikto-02",
+        "PW-nikto-03",
+        "PW-whatweb-01",
+        "PW-whatweb-02",
+        "PW-whatweb-03",
+        "R08.E01",
+        "R08.E02",
+        "R08.E03",
+        "R09.E01",
+        "R09.E02",
+        "R09.E03",
+        "R09.E04",
+        "R09.E05",
+        "R10.E01",
+        "R10.E02",
+        "R10.E03",
+        "R10.E04",
+        "R11.E01",
+        "R11.E02",
+        "R12.E01",
+        "R12.E02",
+        "R12.E03",
+        "R12.E04",
+        "R12.E05",
+        "T16.E01",
+        "T16.E02"
+      ],
+      "verification_failed": [
+        {
+          "id": "PW-cewl-02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact current --stdout behavior and bundled rule-file path not fully established by consulted upstream sources.",
+          "attempted_sources": [
+            "https://github.com/digininja/CeWL",
+            "https://hashcat.net/wiki/doku.php?id=rule_based_attack"
+          ]
+        },
+        {
+          "id": "PW-feroxbuster-02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Detailed current command-line documentation fetch failed; all shown flags not independently checked.",
+          "attempted_sources": [
+            "https://github.com/epi052/feroxbuster",
+            "https://epi052.github.io/feroxbuster-docs/docs/configuration/command-line/"
+          ]
+        },
+        {
+          "id": "PW-gobuster-03",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current README uses different DNS domain shorthand; exact legacy alias support not established from the attempted CLI source.",
+          "attempted_sources": [
+            "https://github.com/OJ/gobuster",
+            "https://github.com/OJ/gobuster/blob/master/cli/cmd/dns.go"
+          ]
+        },
+        {
+          "id": "R09.E06",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Upstream package README confirms URL extraction, but exact CLI output format/argument behavior not reconciled; CLI README retrieval failed.",
+          "attempted_sources": [
+            "https://github.com/BishopFox/jsluice",
+            "https://github.com/BishopFox/jsluice/tree/main/cmd/jsluice"
+          ]
+        },
+        {
+          "id": "R09.E07",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact identities and current behavior of both named remote-fetch alternatives not independently established.",
+          "attempted_sources": []
+        },
+        {
+          "id": "T02.E01",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current detailed argument documentation not retrieved; exact flags require further review.",
+          "attempted_sources": [
+            "https://github.com/maurosoria/dirsearch",
+            "https://github.com/maurosoria/dirsearch/blob/master/lib/parse/arguments.py"
+          ]
+        }
+      ]
     },
     {
       "id": "W02-B",
@@ -530,7 +622,68 @@
         "W18.E03"
       ],
       "count": 47,
-      "status": "NOT_DISPATCHED"
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "B07.E01",
+        "B07.E02",
+        "B07.E03",
+        "B07.E05",
+        "B07.E06",
+        "W02.E01",
+        "W02.E02",
+        "W02.E03",
+        "W02.E04",
+        "W02.E05",
+        "W03.E01",
+        "W03.E02",
+        "W03.E03",
+        "W03.E04",
+        "W04.E01",
+        "W04.E02",
+        "W04.E03",
+        "W04.E04",
+        "W07.E01",
+        "W07.E02",
+        "W07.E03",
+        "W08.E01",
+        "W08.E02",
+        "W08.E03",
+        "W09.E01",
+        "W09.E03",
+        "W09.E05",
+        "W10.E01",
+        "W10.E02",
+        "W11.E01",
+        "W12.E01",
+        "W12.E02",
+        "W12.E03",
+        "W12.E04",
+        "W13.E01",
+        "W13.E02",
+        "W13.E03",
+        "W14.E01",
+        "W14.E02",
+        "W14.E03",
+        "W15.E01",
+        "W16.E01",
+        "W18.E01",
+        "W18.E02",
+        "W18.E03"
+      ],
+      "verification_failed": [
+        {
+          "id": "W09.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "The precise sj executable identity and version-specific help behavior not established.",
+          "attempted_sources": []
+        },
+        {
+          "id": "B07.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Actual local browser fixture implementation not inspected; standard browser docs cannot verify project-specific behavior.",
+          "attempted_sources": []
+        }
+      ]
     },
     {
       "id": "W02-C",

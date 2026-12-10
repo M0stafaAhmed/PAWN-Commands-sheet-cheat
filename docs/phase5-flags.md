@@ -43,3 +43,22 @@ Unresolved cards (not counted as reviewed):
 - `R13.E10` — REVIEW_PENDING: All listed provider-specific capabilities were not independently verified.
 - `T11.E02` — VERIFICATION_FAILED: Current Amass README did not establish compatibility of this major-version help invocation.
 - `T17.E01` — VERIFICATION_FAILED: Current upstream documents broader behavior including a zone-transfer attempt; exact Python/flags compatibility not fully checked.
+
+## Wave 2A/B — 2026-12-10
+
+- 82 additional full card reviews. No newly established tool/flag deprecation; unresolved compatibility checks remain below.
+- `PW-gobuster-03`: current upstream README uses a different DNS domain shorthand; legacy alias support not established. Original retained. [Upstream](https://github.com/OJ/gobuster).
+- `W10.E02`: the original label says preflight comparison, but the actual command sends an Origin header without an OPTIONS request. This is a technical clarification, not a deprecation. [Fetch standard](https://fetch.spec.whatwg.org/).
+- `W04.E01`: duplicate JSON object member handling varies across implementations. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html).
+- `PW-whatweb-01`: aggression level 3 can send additional requests; it is not a passive fingerprint. [Upstream](https://github.com/urbanadventurer/WhatWeb).
+- `R11.E01`: validation is not a guarantee of template safety or a vulnerability finding. [Upstream](https://docs.projectdiscovery.io/opensource/nuclei/running).
+
+Unresolved cards (not counted as reviewed):
+- `PW-cewl-02` — VERIFICATION_FAILED: Exact current --stdout behavior and bundled rule-file path not fully established by consulted upstream sources.
+- `PW-feroxbuster-02` — VERIFICATION_FAILED: Detailed current command-line documentation fetch failed; all shown flags not independently checked.
+- `PW-gobuster-03` — VERIFICATION_FAILED: Current README uses different DNS domain shorthand; exact legacy alias support not established from the attempted CLI source.
+- `R09.E06` — VERIFICATION_FAILED: Upstream package README confirms URL extraction, but exact CLI output format/argument behavior not reconciled; CLI README retrieval failed.
+- `R09.E07` — REVIEW_PENDING: Exact identities and current behavior of both named remote-fetch alternatives not independently established.
+- `T02.E01` — VERIFICATION_FAILED: Current detailed argument documentation not retrieved; exact flags require further review.
+- `W09.E04` — REVIEW_PENDING: The precise sj executable identity and version-specific help behavior not established.
+- `B07.E04` — REVIEW_PENDING: Actual local browser fixture implementation not inspected; standard browser docs cannot verify project-specific behavior.
