@@ -4,8 +4,9 @@ import {assemble} from '../site/model.mjs';
 import {extendPlaybooks,validatePlaybooks} from '../site/playbooks.mjs';
 const read=p=>readFileSync(p,'utf8'),b=assemble(read),data=JSON.parse(read('data/playbooks.json'));
 const original=new Map(b.pages),copy=JSON.stringify(b.copyValues),fav=JSON.stringify(b.favoriteValues),cards=JSON.stringify(b.cardHtml);
+assert.equal(data.playbooks.length,7);assert(data.playbooks.every(p=>p.phases.flatMap(f=>f.steps).length>=15));
 validatePlaybooks(data,b);extendPlaybooks(b,read);
-assert.equal(b.pages.size,original.size+4);
+assert.equal(b.pages.size,original.size+1+data.playbooks.length);
 assert.equal(JSON.stringify(b.copyValues),copy);assert.equal(JSON.stringify(b.favoriteValues),fav);assert.equal(JSON.stringify(b.cardHtml),cards);
 for(const [path,html] of original)if(path.endsWith('.html')){
  const next=b.pages.get(path);assert(next.includes('data-mode="reference"'));assert(next.includes('data-mode-link="playbooks"'));assert(next.includes('data-mode-link="reference"'));
@@ -23,6 +24,7 @@ for(const p of data.playbooks){
  assert(!html.includes('class="cmd-card"')); // cards are reused at interaction time, never duplicated in steps.
 }
 const bad=structuredClone(data);bad.playbooks[0].phases[0].steps[0].refs[0].canonicalId='invalid';assert.throws(()=>validatePlaybooks(bad,b),/Broken playbook reference/);
+const uncovered=structuredClone(data);uncovered.playbooks[0].phases[0].steps[0].refs=[];assert.throws(()=>validatePlaybooks(uncovered,b),/Missing depth or coverage/);
 const duplicate=structuredClone(data);duplicate.playbooks[0].phases[0].steps.push(duplicate.playbooks[0].phases[0].steps[0]);assert.throws(()=>validatePlaybooks(duplicate,b),/Invalid step/);
 const browser=read('site/playbooks.js');const api=new Function('document',browser+'\nreturn {pbRead,pbWrite,pbNormalize,pbRequiredProgress};')({addEventListener(){}});
 const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
@@ -30,4 +32,9 @@ assert(api.pbWrite(storage,'book',{revision:1,done:['a','a','b','missing']}));as
 assert.deepEqual(api.pbNormalize(api.pbRead(storage,'book'),2,['a','b']),[]);assert.deepEqual(api.pbNormalize({revision:1,done:'bad'},1,['a']),[]);assert.equal(api.pbRequiredProgress(['a','optional'],['a','b']),1);
 assert.equal(api.pbWrite(null,'book',{}),false);assert.equal(api.pbRead(null,'book'),null);
 assert(browser.includes('panel.showModal()')&&browser.includes('panel.show()')&&browser.includes('preventScroll:true'));
-console.log('PASS Phase 6: 3 pilots, 4 additive pages, canonical reference integrity, unchanged original reference content, progress-state oracles, advisory navigation');
+console.log('PASS Phase 6: 7 playbooks, 8 additive pages, depth and coverage disclosure, canonical reference integrity, unchanged original reference content, progress-state oracles, advisory navigation');
+
+// Route restoration must accept every registered playbook and reject an unknown route.
+const route=new Function('document','window','location',browser+'\nreturn pbRoute;')({addEventListener(){},body:{dataset:{root:'../'}}},{PWNREF_DATA:{entries:[]}},new URL('https://example.test/playbooks/index.html'));
+for(const p of data.playbooks)assert(route('playbooks','playbooks/'+p.id+'.html'));
+assert.equal(route('playbooks','playbooks/unknown.html'),null);

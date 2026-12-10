@@ -14,7 +14,7 @@ function pbRoute(mode,route){
  let url;try{url=new URL(route,pbRoot())}catch(_){return null}
  const root=pbRoot();if(url.origin!==root.origin||!url.pathname.startsWith(root.pathname))return null;
  const path=url.pathname.slice(root.pathname.length);
- if(mode==='playbooks')return /^playbooks\/(?:index|external-recon|web-application|active-directory)\.html$/.test(path)?url:null;
+ if(mode==='playbooks')return /^playbooks\/(?:index|external-recon|web-application|active-directory|cloud-infrastructure|api-testing|host-network|bug-bounty-web)\.html$/.test(path)?url:null;
  return (path==='index.html'||path==='sources.html'||window.PWNREF_DATA.entries.some(e=>e.href.split('#')[0]===path))?url:null;
 }
 function pbCapture(){

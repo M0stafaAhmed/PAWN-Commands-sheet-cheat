@@ -47,91 +47,318 @@
   "playbooks": [
     {
       "id": "external-recon",
-      "revision": 1,
       "title": "External Recon & Asset Discovery",
-      "summary": "Organize an external asset inventory, corroborate observations and separate candidates from verified findings.",
+      "summary": "Build a defensible authorized Internet-facing asset inventory from passive records, approved service observations and owner reconciliation.",
       "tags": [
         "Recon",
         "DNS",
-        "Asset inventory"
+        "HTTP",
+        "OSINT"
       ],
       "phases": [
         {
           "id": "scope",
-          "title": "Scope & context",
-          "description": "Define the assessment boundary before interpreting assets.",
-          "gate": "Scope and exclusions are understood.",
+          "title": "Scope & inventory",
+          "description": "Establish evidence and inventory boundaries.",
+          "gate": "Every seed and exclusion is classified; unknown ownership is not permission.",
           "steps": [
             {
               "id": "scope-review",
-              "title": "Review engagement scope",
-              "body": "Record the applicable rules, approved asset boundaries and exclusions in your private assessment notes.",
-              "evidence": "Scope decision and owner-provided boundaries.",
+              "title": "Confirm scope and permitted methods",
+              "body": "Establish the approved asset and identity boundary before interpreting any result. Record prohibited actions, collection limits, stop conditions and the owner who can resolve ambiguity.",
+              "evidence": "Dated scope register with authorization basis and exclusions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "hunter-workflow.md#H02",
               "optional": false,
               "refs": [
                 {
                   "cardId": "R04.E03",
                   "canonicalId": "CANON-r04-e03-human-scope-gate"
+                },
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
                 }
               ]
             },
             {
               "id": "asset-table",
-              "title": "Prepare asset inventory",
-              "body": "Use hostname, source, scope decision, observed address, entry point and observation time as inventory columns.",
-              "evidence": "A deduplicated inventory structure.",
+              "title": "Define inventory schema",
+              "body": "Use stable asset IDs with hostname, address, source, timestamp, ownership, protocol and evidence status. Retain stale and unresolved candidates separately so discovery cannot silently expand the engagement.",
+              "evidence": "Deduplicated inventory with owner-confirmed seed and explicit status columns; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Inventory before automation",
               "optional": false,
-              "refs": []
+              "refs": [
+                {
+                  "cardId": "R04.E01",
+                  "canonicalId": "CANON-r04-e01-scope-json-fixture"
+                }
+              ]
+            },
+            {
+              "id": "budget",
+              "title": "Record discovery budgets",
+              "body": "Distinguish passive sources from target-facing observation because traffic and permission differ. Agree on concurrency, timeouts, request ceilings and ports before selecting tools, and stop on disruption or scope ambiguity.",
+              "evidence": "Approved discovery budget and permitted observation types; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H04",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R00.E06",
+                  "canonicalId": "CANON-r00-e06-rps-variable"
+                },
+                {
+                  "cardId": "R00.E07",
+                  "canonicalId": "CANON-r00-e07-http-budget-variable"
+                },
+                {
+                  "cardId": "R08.E03",
+                  "canonicalId": "CANON-r08-e03-method-and-pacing-review"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "recon",
-          "title": "Asset discovery",
-          "description": "Reconcile permitted observations into the inventory.",
-          "gate": "In-scope observations and unresolved leads are separated.",
+          "id": "passive",
+          "title": "Passive discovery",
+          "description": "Collect independent time-stamped observations.",
+          "gate": "Each candidate has source, date and ownership disposition.",
           "steps": [
             {
+              "id": "ct",
+              "title": "Review certificate transparency records",
+              "body": "Certificate names can identify historical or alternate deployments but do not prove current ownership. Record issuance context and distinguish wildcard names from concrete hostnames and expired observations.",
+              "evidence": "Certificate-derived candidate inventory with dates and duplicate disposition; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Inventory before automation",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R02.E01",
+                  "canonicalId": "CANON-r02-e01-ct-request"
+                },
+                {
+                  "cardId": "R02.E02",
+                  "canonicalId": "CANON-r02-e02-jq-parsing"
+                }
+              ]
+            },
+            {
               "id": "names",
-              "title": "Review domain observations",
-              "body": "Normalize and deduplicate domain names from permitted sources. Treat certificate and organization relationships as leads rather than ownership proof.",
-              "evidence": "Hostname list with provenance and scope decisions.",
+              "title": "Reconcile passive domain sources",
+              "body": "Compare the owner inventory with independently supplied passive domain records. Differences may indicate historical DNS, provider-hosted aliases or inventory omissions, so preserve provenance instead of assuming each name is current.",
+              "evidence": "Normalized names with source and conflicting records flagged; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Inventory before automation",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R01.E01",
+                  "canonicalId": "CANON-dns-passive-name-sources"
+                },
+                {
+                  "cardId": "R01.E02",
+                  "canonicalId": "CANON-dns-passive-name-sources"
+                },
+                {
+                  "cardId": "R01.E03",
+                  "canonicalId": "CANON-r01-e03-cat-aggregation"
+                }
+              ]
+            },
+            {
+              "id": "shodan-censys",
+              "title": "Review Shodan and Censys exposure records",
+              "body": "Review indexed observations restricted to the authorized organization asset set to compare reported services and collection dates. Historical records are not current vulnerability evidence; reconcile them with owner-confirmed inventory.",
+              "evidence": "Indexed service metadata, collection time and approved asset association; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Takeover, public-code and search leads",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R13.E01",
+                  "canonicalId": "CANON-r13-e01-shodan-query-1"
+                },
+                {
+                  "cardId": "R13.E02",
+                  "canonicalId": "CANON-r13-e02-shodan-query-2"
+                }
+              ],
+              "coverageGap": "Censys: no provider-specific card found; use approved exported observations."
+            }
+          ]
+        },
+        {
+          "id": "candidate-review",
+          "title": "Candidate reconciliation",
+          "description": "Verify naming, public-code context and ownership.",
+          "gate": "All candidates are scoped and marked resolved, unresolved or excluded; no arbitrary host quota.",
+          "steps": [
+            {
+              "id": "public-code",
+              "title": "Review approved GitHub repository references",
+              "body": "Public code can identify documented service origins, storage locations or retired deployments missing from inventory. Review only approved repositories; refer possible secret exposure to the owner without testing or retaining credentials.",
+              "evidence": "Repository path, commit and redacted non-secret deployment lead with owner disposition; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Takeover, public-code and search leads",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R13.E05",
+                  "canonicalId": "CANON-r13-e05-github-query-2"
+                }
+              ],
+              "coverageGap": "No dedicated safe secret-exposure review card identified.",
+              "coverageNote": "Credential-search templates are not linked."
+            },
+            {
+              "id": "permutations",
+              "title": "Evaluate subdomain naming patterns",
+              "body": "Compare naming conventions supplied by the owner with the documented inventory to identify omissions. Treat inferred names as hypotheses requiring scope confirmation before resolution or target-facing activity.",
+              "evidence": "Owner-reviewed candidate names, provenance and rejected patterns; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Inventory before automation",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R04.E03",
+                  "canonicalId": "CANON-r04-e03-human-scope-gate"
+                }
+              ],
+              "coverageGap": "No dedicated subdomain-permutation card found."
+            },
+            {
+              "id": "dns",
+              "title": "Verify DNS ownership associations",
+              "body": "Resolve approved names and compare records with the owner inventory, distinguishing aliases, shared hosting and CDNs from owned endpoints. A DNS or certificate relationship alone never expands authorized scope.",
+              "evidence": "Dated DNS records, address and ownership classification per approved name; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Inventory before automation",
               "optional": false,
               "refs": [
                 {
                   "cardId": "PW-dnsrecon-05",
                   "canonicalId": "CANON-pw-dnsrecon-05-quick-dns-lookups"
+                },
+                {
+                  "cardId": "R03.E01",
+                  "canonicalId": "CANON-r03-e01-dig-lookup"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "recon",
+          "title": "Approved service observation",
+          "description": "Correlate application and transport observations.",
+          "gate": "Every observed entry point has approved host, protocol, timestamp and observation status.",
+          "steps": [
+            {
+              "id": "http",
+              "title": "Review httpx HTTP inventory",
+              "body": "Reconcile scheme, status, title and redirect observations with the approved URL list. Distinguish unavailable responses, application denial and external redirects; do not follow out-of-scope destinations.",
+              "evidence": "Dated scoped HTTP inventory with redirect disposition and unresolved failures; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Focused tools",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R05.E01",
+                  "canonicalId": "CANON-r05-e01-httpx"
+                },
+                {
+                  "cardId": "R05.E03",
+                  "canonicalId": "CANON-r05-e03-output-filtering-and-protocol-restrictions"
                 }
               ]
             },
             {
               "id": "certificate",
-              "title": "Review certificate metadata",
-              "body": "Compare the subject, issuer and validity of an owner-provided certificate against the inventory.",
-              "evidence": "Recorded certificate metadata and uncertainty.",
-              "source": "commands-specialized.md#T07",
+              "title": "Inspect transport and certificates",
+              "body": "Transport metadata helps distinguish expected services behind shared infrastructure. Compare names, validity and protocol observations with documented deployment configuration rather than treating mismatch as proof of ownership.",
+              "evidence": "Certificate metadata, expected hostname and mismatch classification; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Inventory before automation",
               "optional": false,
               "refs": [
                 {
                   "cardId": "T07.E01",
                   "canonicalId": "CANON-t07-e01-openssl-certificate-inspection"
+                },
+                {
+                  "cardId": "P13.E03",
+                  "canonicalId": "CANON-p13-e03-trust-troubleshooting-note"
                 }
               ]
             },
             {
-              "id": "http",
-              "title": "Review HTTP observations",
-              "body": "Record observed entry points, response metadata and redirects; distinguish a recorded observation from a verified security finding.",
-              "evidence": "Entry-point inventory with timestamped observations.",
-              "source": "recon.md#Inventory before automation",
-              "optional": true,
+              "id": "vhost",
+              "title": "Review virtual-host configuration",
+              "body": "Compare owner-provided virtual-host mapping with an approved staging fixture to distinguish expected routing from a default response. Treat unfamiliar hostnames as candidates and do not direct unrestricted Host-header wordlists at shared systems.",
+              "evidence": "Expected host-to-application mapping and known default-response control; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Focused tools",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R10.E01",
+                  "canonicalId": "CANON-r10-e01-baseline-request"
+                },
+                {
+                  "cardId": "R10.E04",
+                  "canonicalId": "CANON-r10-e04-vhost-scope-note"
+                }
+              ],
+              "coverageNote": "Vhost fuzzing cards exist; operational discovery instructions are not linked."
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "title": "Application surface triage",
+          "description": "Group verified entry points by ownership and function.",
+          "gate": "Reachable surfaces have owner, application role and assessment disposition; historical URLs remain candidates.",
+          "steps": [
+            {
+              "id": "visual",
+              "title": "Review visual inventory and screenshot artifacts",
+              "body": "Screenshots differentiate login surfaces, error pages and duplicate deployments but may reveal sensitive information. Review owner-approved images, redact sensitive elements and correlate each with its URL and observation time.",
+              "evidence": "Redacted image inventory with title, URL and capture date; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Completion evidence",
+              "optional": false,
               "refs": [
                 {
                   "cardId": "R12.E02",
                   "canonicalId": "CANON-r12-e02-http-observation"
+                }
+              ],
+              "coverageGap": "No Aquatone/aquatainer or EyeWitness screenshot-specific card found."
+            },
+            {
+              "id": "history",
+              "title": "Reconcile historical URLs",
+              "body": "Compare approved archived URLs with current application inventory to identify retired routes and coverage omissions. Historical presence is not current reachability, so retain obsolete endpoints separately.",
+              "evidence": "Dated historical and current URL sets with disposition; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#URL and input discovery",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R06.E05",
+                  "canonicalId": "CANON-r06-e05-provider-selection-note"
+                },
+                {
+                  "cardId": "R07.E04",
+                  "canonicalId": "CANON-r07-e04-crawler-review-contract"
+                }
+              ]
+            },
+            {
+              "id": "service",
+              "title": "Classify service exposure",
+              "body": "Compare owner-supplied port and application observations with expected architecture. Distinguish protocol labels from verified services and keep version-only vulnerability claims as candidates until configuration is corroborated.",
+              "evidence": "Service-to-asset map and explicit evidence level for discrepancies; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#Inventory before automation",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P04.E04",
+                  "canonicalId": "CANON-p04-e04-applicability-note"
+                },
+                {
+                  "cardId": "P10.E04",
+                  "canonicalId": "CANON-p10-e04-protocol-and-scope-note"
                 }
               ]
             }
@@ -139,136 +366,52 @@
         },
         {
           "id": "triage",
-          "title": "Triage & handoff",
-          "description": "Make the state of evidence explicit.",
-          "gate": "Each candidate has a supported status or documented gap.",
+          "title": "Coverage & handoff",
+          "description": "Reconcile missing coverage and transfer evidence.",
+          "gate": "Approved, excluded, unresolved and observed totals reconcile; each priority hypothesis has traceable basis.",
           "steps": [
             {
               "id": "coverage",
-              "title": "Reconcile coverage",
-              "body": "Separate confirmed in-scope observations, out-of-scope leads, unresolved records and coverage gaps.",
-              "evidence": "Inventory and unresolved list.",
+              "title": "Calculate inventory completeness",
+              "body": "Reconcile seed, candidate, approved, resolved and observed counts instead of using a fixed minimum number of hosts. Report inaccessible sources and unobserved assets as coverage gaps, not negative findings.",
+              "evidence": "Count reconciliation and reason for each unobserved approved asset; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Completion evidence",
-              "optional": false,
-              "refs": []
-            },
-            {
-              "id": "handoff",
-              "title": "Prepare evidence handoff",
-              "body": "Summarize observations, evidence references, uncertainty and next review objective without recording sensitive data in PwnRef.",
-              "evidence": "A private handoff and evidence status.",
-              "source": "hunter-workflow.md#H08",
-              "optional": false,
-              "refs": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "web-application",
-      "revision": 1,
-      "title": "Web Application Testing — Auth, IDOR, SQLi",
-      "summary": "Review authentication, object authorization and database input boundaries using controlled fixtures and evidence.",
-      "tags": [
-        "Auth",
-        "IDOR",
-        "SQLi",
-        "Web"
-      ],
-      "phases": [
-        {
-          "id": "baseline",
-          "title": "Baseline & feature map",
-          "description": "Define observed features, identities and intended permissions.",
-          "gate": "A normal baseline and expected behavior are documented.",
-          "steps": [
-            {
-              "id": "features",
-              "title": "Map user journeys",
-              "body": "Document registration, sign-in, recovery, role and tenant boundaries, and relevant application features.",
-              "evidence": "Feature map and expected permissions.",
-              "source": "hunter-workflow.md#H02",
               "optional": false,
               "refs": [
                 {
-                  "cardId": "B01.E01",
-                  "canonicalId": "CANON-b01-e01-project-and-profile-setup"
+                  "cardId": "R04.E03",
+                  "canonicalId": "CANON-r04-e03-human-scope-gate"
+                },
+                {
+                  "cardId": "R05.E03",
+                  "canonicalId": "CANON-r05-e03-output-filtering-and-protocol-restrictions"
                 }
               ]
             },
             {
-              "id": "baseline",
-              "title": "Preserve baseline evidence",
-              "body": "Keep a normal request and response from the controlled environment, and distinguish displayed content from persisted state.",
-              "evidence": "Baseline record with relevant actor context.",
-              "source": "proxy-playbook.md#B01",
+              "id": "classify",
+              "title": "Classify evidence and uncertainty",
+              "body": "Separate observations, candidates, contradicted hypotheses and blocked coverage so an untested condition cannot become a finding. Tie each material claim to a redacted artifact and record the strongest competing explanation.",
+              "evidence": "Evidence register with disposition and next discriminator for each candidate; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H05",
               "optional": false,
               "refs": [
-                {
-                  "cardId": "B01.E03",
-                  "canonicalId": "CANON-b01-e03-history-artifact-extraction"
-                },
                 {
                   "cardId": "W01.E04",
                   "canonicalId": "CANON-w01-e04-diff"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "auth",
-          "title": "Authentication & session review",
-          "description": "Evaluate intended identity and session behavior.",
-          "gate": "Identity observations are separated from unauthorized-effect claims.",
-          "steps": [
-            {
-              "id": "identity-map",
-              "title": "Review identity lifecycle",
-              "body": "Describe registration, recovery, sign-in, MFA and logout behavior from provided application evidence and controlled fixtures.",
-              "evidence": "Lifecycle map and intended session properties.",
-              "source": "identity.md#Session lifecycle",
-              "optional": false,
-              "refs": [
+                },
                 {
-                  "cardId": "B01.E03",
-                  "canonicalId": "CANON-b01-e03-history-artifact-extraction"
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
                 }
               ]
             },
             {
-              "id": "federation",
-              "title": "Review identity boundaries",
-              "body": "Review issuer, audience, relying-party binding and session lifecycle where federation applies. Treat readable tokens as expected, not a finding.",
-              "evidence": "Documented identity trust boundary.",
-              "source": "feature-playbooks.md#F07",
-              "optional": true,
-              "refs": []
-            }
-          ]
-        },
-        {
-          "id": "idor",
-          "title": "Object authorization review",
-          "description": "Assess permissions against the application's intended access matrix.",
-          "gate": "Object ownership and expected enforcement are recorded.",
-          "steps": [
-            {
-              "id": "matrix",
-              "title": "Document object permissions",
-              "body": "Build the expected permission matrix for synthetic objects, controlled roles and tenants; distinguish public sharing from restricted ownership.",
-              "evidence": "Expected access matrix.",
-              "source": "access-logic-api.md#Build a permission matrix",
-              "optional": false,
-              "refs": []
-            },
-            {
-              "id": "state",
-              "title": "Interpret authorization evidence",
-              "body": "Review supplied controlled-case responses and resulting application state against the matrix. A hidden menu or status code alone is insufficient.",
-              "evidence": "Expected versus observed authorization decision.",
-              "source": "hunter-workflow.md#H05",
+              "id": "handoff",
+              "title": "Prepare remediation and retest handoff",
+              "body": "Describe the affected security property, confirmed effect, scope and responsible owner rather than listing tools. Specify an allowed positive control and a denied negative regression case so the fix can be verified independently.",
+              "evidence": "Evidence-indexed report with remediation owner, limitations and explicit retest criteria; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "evidence-report.md#Report fields",
               "optional": false,
               "refs": [
                 {
@@ -278,33 +421,315 @@
               ]
             }
           ]
+        }
+      ],
+      "revision": 2
+    },
+    {
+      "id": "web-application",
+      "title": "Web Application Testing — Auth, IDOR, SQLi",
+      "summary": "Assess controlled application identities, authorization, business invariants, input handling and evidence-backed remediation.",
+      "tags": [
+        "Web",
+        "Auth",
+        "IDOR",
+        "SQLi"
+      ],
+      "phases": [
+        {
+          "id": "baseline",
+          "title": "Baseline & feature model",
+          "description": "Map features, actors and controlled resources.",
+          "gate": "Each selected feature has a permitted test identity, expected policy and normal baseline.",
+          "steps": [
+            {
+              "id": "scope-review",
+              "title": "Confirm scope and permitted methods",
+              "body": "Establish the approved asset and identity boundary before interpreting any result. Record prohibited actions, collection limits, stop conditions and the owner who can resolve ambiguity.",
+              "evidence": "Dated scope register with authorization basis and exclusions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H02",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R04.E03",
+                  "canonicalId": "CANON-r04-e03-human-scope-gate"
+                },
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
+                }
+              ]
+            },
+            {
+              "id": "features",
+              "title": "Map actors, features and state transitions",
+              "body": "Inventory registration, recovery, membership, exports, billing and integration features by actor and data ownership. Separate reads from state changes and identify asynchronous operations whose final effect can differ from the HTTP response.",
+              "evidence": "Feature and actor/action/resource matrix; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H02",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B01.E01",
+                  "canonicalId": "CANON-b01-e01-project-and-profile-setup"
+                },
+                {
+                  "cardId": "B02.E01",
+                  "canonicalId": "CANON-b02-e01-controlled-identity-configuration"
+                }
+              ]
+            },
+            {
+              "id": "baseline",
+              "title": "Establish independent normal controls",
+              "body": "Capture normal synthetic requests and corresponding authorized state to distinguish later discrepancies from fixture failure. Preserve redacted baselines with tenant, role and response context for each selected feature.",
+              "evidence": "Positive control and independent state observation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H03",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B01.E02",
+                  "canonicalId": "CANON-b01-e02-baseline-and-comparison"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "auth",
+          "title": "Authentication & sessions",
+          "description": "Assess identity verification, session lifecycle and server-side enforcement.",
+          "gate": "Every applicable authentication transition has an expected result and observation or gap.",
+          "steps": [
+            {
+              "id": "identity-map",
+              "title": "Assess authentication enforcement and bypass risk",
+              "body": "Map login, recovery, registration and MFA requirements against documented identity policy. Use controlled expected-denial observations and configuration review; exposed forms and client-side changes do not establish an authentication bypass.",
+              "evidence": "Authentication-state matrix with expected versus observed decisions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "identity.md#Registration and account identity",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B01.E02",
+                  "canonicalId": "CANON-b01-e02-baseline-and-comparison"
+                },
+                {
+                  "cardId": "W14.E03",
+                  "canonicalId": "CANON-w14-e03-protected-state-oracle"
+                }
+              ]
+            },
+            {
+              "id": "recovery",
+              "title": "Review recovery, MFA and federation boundaries",
+              "body": "Review reset-token binding, lifetime, reuse restrictions and federation trust against owner documentation. Compare synthetic account lifecycle events and revocation evidence without accessing another person's account.",
+              "evidence": "Identity lifecycle evidence and documented policy exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "identity.md#Password recovery and MFA",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W02.E05",
+                  "canonicalId": "CANON-w02-e05-revocation-session-note"
+                },
+                {
+                  "cardId": "B03.E02",
+                  "canonicalId": "CANON-b03-e02-controlled-key-secret-assessment-constraints"
+                }
+              ]
+            },
+            {
+              "id": "federation",
+              "title": "Review session and token lifecycle",
+              "body": "Distinguish token claims, signature validation, session identity and server-side authorization; decoding alone does not prove authenticity. Evaluate controlled expiry, rotation, logout and revocation observations separately from policy.",
+              "evidence": "Session lifecycle matrix and redacted revocation results; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "identity.md#Session lifecycle",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B03.E01",
+                  "canonicalId": "CANON-jwt-local-inspection"
+                },
+                {
+                  "cardId": "W02.E05",
+                  "canonicalId": "CANON-w02-e05-revocation-session-note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "idor",
+          "title": "Object and function authorization",
+          "description": "Measure enforcement at data and operation boundaries.",
+          "gate": "Each material resource class has intended actor/action/resource policy and evidence, not status-code-only findings.",
+          "steps": [
+            {
+              "id": "matrix",
+              "title": "Build an IDOR and role permission matrix",
+              "body": "Identify resource classes, ownership, tenant membership, nested objects and actions from the approved feature model. Mark documented sharing and inherited roles separately so legitimate access is not confused with cross-tenant exposure.",
+              "evidence": "Controlled object/actor/action matrix and intended access rules; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "access-logic-api.md#Build a permission matrix",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B02.E01",
+                  "canonicalId": "CANON-b02-e01-controlled-identity-configuration"
+                }
+              ]
+            },
+            {
+              "id": "state",
+              "title": "Assess object-level enforcement",
+              "body": "Review application access decisions for owner-created synthetic objects and controlled roles. Distinguish actual disclosure or persisted changes from caching, response differences or client-side display.",
+              "evidence": "Expected and observed access decisions with independent synthetic state evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "access-logic-api.md#Object and function authorization",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                },
+                {
+                  "cardId": "B02.E02",
+                  "canonicalId": "CANON-b02-e02-manual-validation-replay-stop"
+                }
+              ]
+            },
+            {
+              "id": "function",
+              "title": "Review function and field permissions",
+              "body": "Compare documented roles with backend function and field-level decisions on synthetic records. Include bulk actions, nested resources and export metadata because enforcement may differ from the primary interface.",
+              "evidence": "Function/field coverage table and corroborated policy exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "access-logic-api.md#Object and function authorization",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W03.E04",
+                  "canonicalId": "CANON-w03-e04-persisted-state-check"
+                },
+                {
+                  "cardId": "W14.E03",
+                  "canonicalId": "CANON-w14-e03-protected-state-oracle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "logic",
+          "title": "Business logic & abuse controls",
+          "description": "Model stateful invariants and approved resource limits.",
+          "gate": "Applicable invariants, limits and rollback constraints have documented observations.",
+          "steps": [
+            {
+              "id": "business",
+              "title": "Assess business invariants",
+              "body": "Model entitlement, invitation, order, credit and cancellation transitions against authoritative server state. Use synthetic or sandbox records only; apparent UI success is not proof of unauthorized financial effect.",
+              "evidence": "State-transition matrix with before/after evidence and sandbox constraints; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "feature-playbooks.md#F05",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W03.E04",
+                  "canonicalId": "CANON-w03-e04-persisted-state-check"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "race",
+              "title": "Review idempotency and asynchronous workflows",
+              "body": "Identify transaction uniqueness, job ownership and event replay rules from design and controlled observations. Compare expected sequential behavior with approved test records rather than producing repeated side effects or uncontrolled concurrency.",
+              "evidence": "Event IDs, expected final state and observed outcome; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "feature-playbooks.md#F06",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W16.E01",
+                  "canonicalId": "CANON-w16-e01-grouped-request-procedure-and-limits"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "rate",
+              "title": "Assess rate-limit and lockout policy",
+              "body": "Identify expected limits by identity, endpoint and time window and compare with supplied logs or approved low-volume fixtures. Distinguish throttling from infrastructure errors and stop before disruption.",
+              "evidence": "Configured thresholds, redacted observations and documented exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H04",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R08.E03",
+                  "canonicalId": "CANON-r08-e03-method-and-pacing-review"
+                }
+              ],
+              "coverageGap": "No dedicated rate-limit measurement card found; pacing note is supporting evidence."
+            }
+          ]
         },
         {
           "id": "sqli",
-          "title": "Database input review",
-          "description": "Review data-to-query boundaries without adding payloads or exploitation instructions.",
-          "gate": "Database behavior is classified as evidence, candidate or unresolved.",
+          "title": "Input & database boundaries",
+          "description": "Distinguish parameter, schema and query-handling risks.",
+          "gate": "Selected inputs have provenance, expected validation and a disposition independent of scanner results.",
           "steps": [
             {
               "id": "input-map",
-              "title": "Identify data-to-query boundary",
-              "body": "From available source, schemas or approved observations, document where application input reaches the data-access layer and whether parameter binding is used.",
-              "evidence": "Input boundary and expected secure behavior.",
-              "source": "server-inputs.md#Injection families",
+              "title": "Inventory parameters and parser boundaries",
+              "body": "Collect parameter names, types and content formats from schemas, forms, proxy history and approved source artifacts. Distinguish client-only fields from server-consumed values and group by actual state effect.",
+              "evidence": "Parameter inventory with type, source and normal control; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#URL and input discovery",
               "optional": false,
-              "refs": []
+              "refs": [
+                {
+                  "cardId": "W09.E02",
+                  "canonicalId": "CANON-w09-e02-jq-operation-inventory"
+                },
+                {
+                  "cardId": "B06.E01",
+                  "canonicalId": "CANON-b06-e01-parameter-and-logging-procedure"
+                }
+              ]
+            },
+            {
+              "id": "parameter",
+              "title": "Review parameter variation and validation",
+              "body": "Use bounded synthetic fixtures to assess type, length, unknown fields and encoding against documented schema. Compare validation and final state instead of equating a response-size difference with a flaw.",
+              "evidence": "Baseline and synthetic validation evidence; accepted, ignored and rejected fields classified; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "server-inputs.md#JSON, content types and prototype handling",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B06.E01",
+                  "canonicalId": "CANON-b06-e01-parameter-and-logging-procedure"
+                },
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                }
+              ]
             },
             {
               "id": "interpret",
-              "title": "Review supplied control results",
-              "body": "Compare provided normal and harmless control observations. Distinguish filtering, syntax errors and demonstrated query influence; an error page alone is only a candidate.",
-              "evidence": "Evidence comparison with limitations.",
+              "title": "Assess SQL injection resistance",
+              "body": "Trace approved source or configuration evidence from server input to data access, checking parameter binding and query construction. Review controlled test results alongside benign controls and distinguish errors or timing variation from proven query-boundary failure.",
+              "evidence": "Query-boundary evidence, paired controls and demonstrated or unresolved effect; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "server-inputs.md#Injection families",
               "optional": false,
               "refs": [
                 {
-                  "cardId": "W01.E04",
-                  "canonicalId": "CANON-w01-e04-diff"
+                  "cardId": "W05.E02",
+                  "canonicalId": "CANON-w05-e02-paired-controls"
                 },
                 {
                   "cardId": "W01.E05",
@@ -316,101 +741,179 @@
         },
         {
           "id": "report",
-          "title": "Evidence & retest",
-          "description": "Consolidate supported findings and review gaps.",
-          "gate": "Claims distinguish evidence from assumptions.",
+          "title": "Evidence & regression",
+          "description": "Consolidate findings by root cause and security property.",
+          "gate": "Every finding has independent evidence, scoped impact, limitations and a retest oracle.",
           "steps": [
             {
               "id": "classify",
-              "title": "Classify results",
-              "body": "Mark each observation as candidate, confirmed, rejected or blocked based on actual evidence; keep distinct root causes separate.",
-              "evidence": "Finding status and evidence references.",
-              "source": "hunter-workflow.md#H03",
+              "title": "Classify evidence and uncertainty",
+              "body": "Separate observations, candidates, contradicted hypotheses and blocked coverage so an untested condition cannot become a finding. Tie each material claim to a redacted artifact and record the strongest competing explanation.",
+              "evidence": "Evidence register with disposition and next discriminator for each candidate; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H05",
               "optional": false,
-              "refs": []
+              "refs": [
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
             },
             {
               "id": "retest",
-              "title": "Review fix criteria",
-              "body": "Record expected secure behavior and a regression criterion that preserves legitimate access.",
-              "evidence": "Retest criteria and remaining coverage.",
+              "title": "Define positive and negative regression checks",
+              "body": "Specify the originally forbidden behavior and legitimate operation that must still work after remediation. Include controlled role, tenant, resource and expected state so a superficial status-code change cannot pass.",
+              "evidence": "Regression matrix tied to original evidence IDs; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "evidence-report.md#Report fields",
               "optional": false,
-              "refs": []
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                },
+                {
+                  "cardId": "W14.E03",
+                  "canonicalId": "CANON-w14-e03-protected-state-oracle"
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "title": "Prepare remediation and retest handoff",
+              "body": "Describe the affected security property, confirmed effect, scope and responsible owner rather than listing tools. Specify an allowed positive control and a denied negative regression case so the fix can be verified independently.",
+              "evidence": "Evidence-indexed report with remediation owner, limitations and explicit retest criteria; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "evidence-report.md#Report fields",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "id": "active-directory",
-      "revision": 1,
       "title": "Active Directory / Internal Network",
-      "summary": "Review internal service inventory, identity boundaries, directory policy and evidence without adding attack chains.",
+      "summary": "Assess approved directory identity trust, credential exposure risk, effective permissions, service boundaries and segmentation from authorized observations.",
       "tags": [
         "AD",
-        "Internal",
-        "SMB",
-        "LDAP"
+        "Kerberos",
+        "Identity",
+        "Internal"
       ],
       "phases": [
         {
           "id": "scope",
-          "title": "Internal scope",
-          "description": "Establish the authorized network and directory context.",
-          "gate": "Internal boundaries and intended roles are documented.",
+          "title": "Internal scope & directory model",
+          "description": "Establish network and identity boundaries.",
+          "gate": "Approved domain/forest, segments, test identities and prohibited methods are recorded.",
           "steps": [
             {
               "id": "network",
-              "title": "Record network boundaries",
-              "body": "Use the owner-provided network and host inventory to distinguish approved systems, exclusions and unknowns.",
-              "evidence": "Network scope and host inventory.",
+              "title": "Confirm scope and permitted methods",
+              "body": "Establish the approved asset and identity boundary before interpreting any result. Record prohibited actions, collection limits, stop conditions and the owner who can resolve ambiguity.",
+              "evidence": "Dated scope register with authorization basis and exclusions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "hunter-workflow.md#H02",
               "optional": false,
               "refs": [
                 {
                   "cardId": "R04.E03",
                   "canonicalId": "CANON-r04-e03-human-scope-gate"
+                },
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
                 }
               ]
             },
             {
               "id": "identity",
-              "title": "Document directory context",
-              "body": "Record domain and forest context, intended role assignments and account classes from supplied directory documentation.",
-              "evidence": "Identity and role map.",
-              "source": "hunter-workflow.md#H02",
-              "optional": false,
-              "refs": []
-            }
-          ]
-        },
-        {
-          "id": "services",
-          "title": "Service review",
-          "description": "Interpret internal protocol and certificate observations.",
-          "gate": "Protocol observations are distinguished from findings.",
-          "steps": [
-            {
-              "id": "protocols",
-              "title": "Reconcile service observations",
-              "body": "Compare provided service inventory with expected host roles. Port presence alone does not establish a vulnerability.",
-              "evidence": "Service-to-host map and observed discrepancies.",
-              "source": "commands-platform.md#P10",
+              "title": "Map domain, forest and trusts",
+              "body": "Identify domain controllers, forests, trust direction and intended authentication from supplied directory records. Distinguish cross-domain authentication from authorization to a protected resource and mark unverified relationships unknown.",
+              "evidence": "Directory topology with source, trust direction and scope per node; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / map",
               "optional": false,
               "refs": [
                 {
                   "cardId": "P10.E04",
                   "canonicalId": "CANON-p10-e04-protocol-and-scope-note"
+                },
+                {
+                  "cardId": "T12.E02",
+                  "canonicalId": "CANON-t12-e02-tls-authorized-bind-note"
                 }
               ]
             },
             {
+              "id": "roles",
+              "title": "Document identities and administrative tiers",
+              "body": "Inventory approved account types, service principals, administrative tiers and group responsibilities without collecting credentials. Identify synthetic accounts and their permitted resource access.",
+              "evidence": "Role and account-class matrix with expected privileges; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / map",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "T12.E02",
+                  "canonicalId": "CANON-t12-e02-tls-authorized-bind-note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "services",
+          "title": "Unauthenticated exposure review",
+          "description": "Assess network-visible service and name-resolution evidence without interception.",
+          "gate": "Every observation has approved segment, observation basis and confidence.",
+          "steps": [
+            {
+              "id": "protocols",
+              "title": "Reconcile service inventory",
+              "body": "Compare owner-provided service observations with expected protocol and segment inventory. A banner cannot establish vulnerability or authentication requirements; record anonymous-access policy and permitted verification boundaries.",
+              "evidence": "Host/service/protocol table with expected authentication; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / map",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P10.E04",
+                  "canonicalId": "CANON-p10-e04-protocol-and-scope-note"
+                },
+                {
+                  "cardId": "P04.E04",
+                  "canonicalId": "CANON-p04-e04-applicability-note"
+                }
+              ]
+            },
+            {
+              "id": "responder",
+              "title": "Review passive Responder analysis evidence",
+              "body": "Evaluate approved passive observation records for LLMNR, NBT-NS and similar legacy name-resolution behavior. Distinguish passive evidence from active poisoning and credential interception, which are excluded from this workflow.",
+              "evidence": "Redacted protocol observations, segment and policy correlation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / inspect",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-responder-02",
+                  "canonicalId": "CANON-pw-responder-02-analyze-mode-passive"
+                }
+              ],
+              "coverageNote": "Passive analysis only; card is limited review."
+            },
+            {
               "id": "tls",
-              "title": "Review TLS and LDAP context",
-              "body": "Review owner-provided certificate metadata and intended directory bind policy. Distinguish transport identity from directory permissions.",
-              "evidence": "Certificate and directory-policy observations.",
-              "source": "commands-specialized.md#T12",
+              "title": "Review LDAP transport and authentication policy",
+              "body": "Compare LDAP transport, signing and authentication requirements with approved configuration. A connection or certificate does not establish anonymous directory access or credential compromise.",
+              "evidence": "TLS and LDAP policy compared with observed configuration; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / inspect",
               "optional": false,
               "refs": [
                 {
@@ -427,57 +930,1362 @@
         },
         {
           "id": "directory",
-          "title": "Directory & access review",
-          "description": "Assess intended identity and resource permissions from supplied configuration and controlled evidence.",
-          "gate": "Claims distinguish authentication, authorization and privilege.",
+          "title": "Authenticated identity & graph review",
+          "description": "Evaluate directory relationships and effective access using approved artifacts.",
+          "gate": "Snapshot age, source and actual permissions are recorded; graph edges are not proof of compromise.",
           "steps": [
             {
-              "id": "permissions",
-              "title": "Review access matrix",
-              "body": "Compare documented group membership and resource permissions with expected roles; record scope and uncertainty without collecting credentials.",
-              "evidence": "Role and resource access matrix.",
-              "source": "hunter-workflow.md#H02",
+              "id": "graph",
+              "title": "Review BloodHound graph evidence",
+              "body": "Use an owner-approved exported graph or directory inventory to inspect membership, trust and administrative relationship coverage. Validate candidate relationships against authoritative directory policy and record collection limitations.",
+              "evidence": "Redacted graph inventory, snapshot age and corroborated versus speculative edges; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / map",
               "optional": false,
-              "refs": []
+              "refs": [
+                {
+                  "cardId": "T12.E02",
+                  "canonicalId": "CANON-t12-e02-tls-authorized-bind-note"
+                }
+              ],
+              "coverageNote": "BloodHound collector cards exist; supplied graph exports are reviewed instead of linking operational collection."
             },
             {
-              "id": "boundaries",
-              "title": "Review identity and service boundaries",
-              "body": "Separate service availability, authenticated session evidence, resource authorization and actual effective privilege.",
-              "evidence": "Boundary-specific evidence and gaps.",
-              "source": "hunter-workflow.md#H05",
+              "id": "permissions",
+              "title": "Review nested groups and delegated roles",
+              "body": "Inspect group nesting, tier membership and delegated rights against the intended least-privilege model. Distinguish direct membership, inheritance and effective authorization using approved configuration artifacts.",
+              "evidence": "Principal-to-role matrix and owner-reviewed exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / inspect",
               "optional": false,
-              "refs": []
+              "refs": [
+                {
+                  "cardId": "T12.E02",
+                  "canonicalId": "CANON-t12-e02-tls-authorized-bind-note"
+                }
+              ]
+            },
+            {
+              "id": "acl",
+              "title": "Assess directory ACL boundaries",
+              "body": "Compare inherited and explicit ACL permissions on selected approved objects with the delegation policy. Classify excessive rights as configuration risk unless independently validated in a controlled fixture; do not abuse ACLs.",
+              "evidence": "Object/permission/principal matrix and authoritative policy comparison; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / inspect",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated AD ACL configuration-review card identified; operational abuse is excluded."
+            }
+          ]
+        },
+        {
+          "id": "credential-risk",
+          "title": "Credential exposure & Kerberos",
+          "description": "Assess credential hygiene and service identity configuration without acquiring secrets.",
+          "gate": "No secret values retained; risks are based on owner policy or redacted artifacts.",
+          "steps": [
+            {
+              "id": "credential",
+              "title": "Review credential exposure controls",
+              "body": "Assess credential storage, rotation, local administrator hygiene and secret-discovery alerts using redacted reports and approved configuration. Do not collect passwords, hashes or tickets, and separate possible exposure from confirmed compromise.",
+              "evidence": "Credential-control matrix and redacted configuration or alert references; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / hypothesize",
+              "optional": false,
+              "refs": [],
+              "coverageNote": "Credential-harvesting cards exist; acquisition instructions are excluded."
+            },
+            {
+              "id": "kerberos",
+              "title": "Review service-account and Kerberos risk",
+              "body": "Inspect approved SPN inventory, service-account password policy, encryption configuration and assigned privileges for conditions associated with Kerberoasting. Do not request or crack tickets; a risky configuration is not evidence of compromise.",
+              "evidence": "Service-account inventory, policy discrepancy and remediation rationale; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / model",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "T12.E02",
+                  "canonicalId": "CANON-t12-e02-tls-authorized-bind-note"
+                }
+              ],
+              "coverageNote": "Kerberoasting/cracking cards exist; operational sequence is not linked."
+            },
+            {
+              "id": "delegation",
+              "title": "Review delegation and privileged authentication",
+              "body": "Compare delegation settings and privileged authentication policy with the owner-approved tiering design. Separate service authentication from effective resource permissions and classify only settings supported by evidence.",
+              "evidence": "Delegation-policy evidence and affected role inventory; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / inspect",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated safe Kerberos delegation policy-review card found."
+            }
+          ]
+        },
+        {
+          "id": "movement",
+          "title": "Privilege and segmentation boundaries",
+          "description": "Evaluate access relationships as evidence, not execution instructions.",
+          "gate": "Each candidate edge is confirmed, hypothetical, blocked or untested; no speculative movement is reported as achieved.",
+          "steps": [
+            {
+              "id": "boundaries",
+              "title": "Assess effective privilege boundaries",
+              "body": "Compare effective rights and owner-approved local administration records with the intended directory tier. Determine whether the principal has the documented permission rather than treating a graph relationship or group name as proof.",
+              "evidence": "Principal, resource, permitted action and authoritative evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-PATH-01 / frame",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-privesc-04",
+                  "canonicalId": "CANON-pw-privesc-04-windows-manual-checks"
+                }
+              ]
+            },
+            {
+              "id": "segmentation",
+              "title": "Review lateral-movement exposure",
+              "body": "Review firewall policy, remote administration authorization and approved connectivity records to assess tier isolation. Use supplied logs or designated synthetic evidence, not credential reuse or remote execution.",
+              "evidence": "Segment policy and observed allow/deny evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-PATH-01 / inspect",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P10.E04",
+                  "canonicalId": "CANON-p10-e04-protocol-and-scope-note"
+                }
+              ],
+              "coverageGap": "No dedicated segmentation-policy review card found.",
+              "coverageNote": "Operational lateral movement cards are not linked."
+            },
+            {
+              "id": "path",
+              "title": "Correlate access relationship evidence",
+              "body": "Record required identity, network reachability and authorization separately for each candidate relationship. Check whether directory and actual access observations support the same conclusion; keep hypothetical relationships distinct from demonstrated impact.",
+              "evidence": "Evidence-edge register with prerequisites, status and missing observations; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-PATH-01 / verify",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
             }
           ]
         },
         {
           "id": "handoff",
           "title": "Evidence & remediation",
-          "description": "Summarize demonstrated conditions and next review objectives.",
-          "gate": "Evidence supports each finding and its stated effect.",
+          "description": "Prioritize identity and segmentation control improvements.",
+          "gate": "All claims have supporting evidence and counterexamples; secrets are redacted.",
           "steps": [
             {
               "id": "evidence",
-              "title": "Classify internal observations",
-              "body": "Record observed configuration, confirmed findings, candidate discrepancies and missing proof separately.",
-              "evidence": "Evidence inventory and confidence status.",
+              "title": "Classify evidence and uncertainty",
+              "body": "Separate observations, candidates, contradicted hypotheses and blocked coverage so an untested condition cannot become a finding. Tie each material claim to a redacted artifact and record the strongest competing explanation.",
+              "evidence": "Evidence register with disposition and next discriminator for each candidate; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "hunter-workflow.md#H05",
               "optional": false,
-              "refs": []
+              "refs": [
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "fix",
+              "title": "Define directory and network retests",
+              "body": "Translate excessive rights, legacy-protocol exposure and segmentation exceptions into specific configuration and controlled access checks. Confirm legitimate administration still works under corrected policy and retain untested trust boundaries.",
+              "evidence": "Owner-approved retest matrix with expected deny and allow outcomes; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / conclude",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "T12.E02",
+                  "canonicalId": "CANON-t12-e02-tls-authorized-bind-note"
+                },
+                {
+                  "cardId": "P10.E04",
+                  "canonicalId": "CANON-p10-e04-protocol-and-scope-note"
+                }
+              ]
             },
             {
               "id": "report",
-              "title": "Prepare private handoff",
-              "body": "Summarize affected boundaries, supporting evidence, remediation and a safe retest criterion; do not put secrets or assessment evidence in local progress storage.",
-              "evidence": "Report and retest checklist.",
+              "title": "Prepare remediation and retest handoff",
+              "body": "Describe the affected security property, confirmed effect, scope and responsible owner rather than listing tools. Specify an allowed positive control and a denied negative regression case so the fix can be verified independently.",
+              "evidence": "Evidence-indexed report with remediation owner, limitations and explicit retest criteria; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "evidence-report.md#Report fields",
               "optional": false,
-              "refs": []
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "revision": 2
+    },
+    {
+      "id": "cloud-infrastructure",
+      "title": "Cloud & Infrastructure — AWS, Azure, GCP",
+      "summary": "Assess provider scope, effective identity, resource exposure, workload boundaries and configuration assurance across approved cloud environments.",
+      "tags": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "IAM"
+      ],
+      "phases": [
+        {
+          "id": "scope",
+          "title": "Cloud scope & inventory",
+          "description": "Establish account ownership and control-plane boundaries.",
+          "gate": "Approved accounts, subscriptions, projects, identities, regions and exclusions are known.",
+          "steps": [
+            {
+              "id": "scope-review",
+              "title": "Confirm scope and permitted methods",
+              "body": "Establish the approved asset and identity boundary before interpreting any result. Record prohibited actions, collection limits, stop conditions and the owner who can resolve ambiguity.",
+              "evidence": "Dated scope register with authorization basis and exclusions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H02",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R04.E03",
+                  "canonicalId": "CANON-r04-e03-human-scope-gate"
+                },
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
+                }
+              ]
+            },
+            {
+              "id": "hierarchy",
+              "title": "Map provider resource hierarchies",
+              "body": "Model AWS organizations/accounts, Azure tenants/subscriptions/resource groups and GCP organizations/folders/projects from owner exports. Separate public reachability from resource ownership and distinguish provider-specific inheritance.",
+              "evidence": "Provider hierarchy and owner-approved scope decisions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / frame",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P08.E01",
+                  "canonicalId": "CANON-p08-e01-aws-profile-identity-example"
+                },
+                {
+                  "cardId": "P09.E03",
+                  "canonicalId": "CANON-p09-e03-identity-caveat"
+                }
+              ],
+              "coverageGap": "No Azure resource hierarchy inventory card."
+            },
+            {
+              "id": "identity",
+              "title": "Establish approved assessment identities",
+              "body": "Record the owner-issued assessment identity, assigned read-only role and expected resource scope without secret values. Verify the identity provenance before interpreting policy observations.",
+              "evidence": "Redacted identity and authorization context; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / frame",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P08.E01",
+                  "canonicalId": "CANON-p08-e01-aws-profile-identity-example"
+                },
+                {
+                  "cardId": "P09.E03",
+                  "canonicalId": "CANON-p09-e03-identity-caveat"
+                }
+              ],
+              "coverageGap": "No Azure identity-specific card."
+            }
+          ]
+        },
+        {
+          "id": "iam",
+          "title": "Identity and policy boundaries",
+          "description": "Review effective permissions and trust decisions.",
+          "gate": "Each material exception has principal, resource, expected decision and evidence.",
+          "steps": [
+            {
+              "id": "aws-iam",
+              "title": "Review AWS IAM and trust policies",
+              "body": "Compare approved IAM exports, trust policy and permission boundaries against intended least privilege. Distinguish individual statements from effective decisions affected by organization restrictions and resource policy.",
+              "evidence": "Policy matrix with inherited and explicit restrictions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / inspect",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P08.E02",
+                  "canonicalId": "CANON-p08-e02-enumerate-iam-review-note"
+                }
+              ]
+            },
+            {
+              "id": "azure-iam",
+              "title": "Review Azure role assignments",
+              "body": "Evaluate supplied role assignments, management-group inheritance and privileged identity controls against documented responsibilities. A role label does not establish its effective permission without scope and inheritance context.",
+              "evidence": "Assignment/scope matrix and unresolved inheritance; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / inspect",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No Azure RBAC/PIM policy-review card."
+            },
+            {
+              "id": "gcp-iam",
+              "title": "Review GCP IAM and service identities",
+              "body": "Compare project, folder and organization policy exports and service-account roles against expected access. Separate inherited policy from resource-level permissions and never use discovered credentials.",
+              "evidence": "Redacted principal/resource/role matrix and exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / inspect",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P09.E03",
+                  "canonicalId": "CANON-p09-e03-identity-caveat"
+                }
+              ],
+              "coverageGap": "No dedicated GCP IAM policy-export analysis card."
+            }
+          ]
+        },
+        {
+          "id": "resources",
+          "title": "Resource exposure & storage",
+          "description": "Assess public access and approved resource boundaries.",
+          "gate": "Each selected resource has documented exposure intent and configuration-backed or controlled decision.",
+          "steps": [
+            {
+              "id": "s3",
+              "title": "Assess AWS storage access",
+              "body": "Review approved bucket and known-object permission evidence against expected public/private policy. A denied listing does not prove every object private; classify only resources actually examined.",
+              "evidence": "Known-object metadata and policy evidence without unrelated object collection; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / verify",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P05.E03",
+                  "canonicalId": "CANON-p05-e03-head-object-example"
+                },
+                {
+                  "cardId": "P06.E03",
+                  "canonicalId": "CANON-p06-e03-version-specific-metadata-note"
+                }
+              ]
+            },
+            {
+              "id": "azure-storage",
+              "title": "Assess Azure storage policy",
+              "body": "Review owner-exported container visibility, shared-access policy and network restrictions against data classification. Distinguish intended public content from confidential storage without enumerating unrelated accounts.",
+              "evidence": "Storage policy and approved object-access evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / verify",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No Azure Storage permission-review card."
+            },
+            {
+              "id": "gcp-storage",
+              "title": "Assess GCP and Firebase storage",
+              "body": "Compare approved known-object permissions and storage policy with intended public content and private records. Treat identity context and resource permissions as distinct and retain only redacted metadata.",
+              "evidence": "Known-object decision and policy basis; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / verify",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P09.E01",
+                  "canonicalId": "CANON-p09-e01-gcloud-object-check"
+                },
+                {
+                  "cardId": "P09.E03",
+                  "canonicalId": "CANON-p09-e03-identity-caveat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "workloads",
+          "title": "Network, workloads & deployment",
+          "description": "Separate control-plane, workload and isolation boundaries.",
+          "gate": "Network, workload and deployment exceptions have configuration evidence.",
+          "steps": [
+            {
+              "id": "network",
+              "title": "Review ingress and egress policy",
+              "body": "Compare supplied security-group, NSG, firewall and routing exports against documented service dependencies. A permitted rule is not proof of reachability, so correlate policy with approved connectivity evidence.",
+              "evidence": "Resource/segment policy map and exception status; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / map",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P10.E04",
+                  "canonicalId": "CANON-p10-e04-protocol-and-scope-note"
+                }
+              ],
+              "coverageGap": "No provider-specific firewall-policy inventory cards."
+            },
+            {
+              "id": "workload",
+              "title": "Review workload identity and isolation",
+              "body": "Inspect configuration exports for service identities, metadata restrictions, container privileges and host mounts. Assess confinement without obtaining metadata credentials or using workload identities for expanded access.",
+              "evidence": "Workload identity and isolation matrix with unknowns; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / inspect",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated workload identity/container isolation policy-review card."
+            },
+            {
+              "id": "pipeline",
+              "title": "Review deployment and secret-handling controls",
+              "body": "Compare CI/CD role scope, artifact provenance, rotation and approval policies with the deployment trust model. Broad service identity scope is not proof of unauthorized deployment; preserve redacted configuration only.",
+              "evidence": "Deployment identity, approved targets and exception register; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / verify",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated cloud CI/CD trust review card."
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Evidence, monitoring & remediation",
+          "description": "Identify policy deviations and actionable controls.",
+          "gate": "Findings have resource owner, documented control failure and least-privilege retest.",
+          "steps": [
+            {
+              "id": "logging",
+              "title": "Review audit and monitoring coverage",
+              "body": "Compare provider audit configuration and retention with required control-plane and data-access events. Absence of a record does not establish absence of activity unless collection and time coverage are known.",
+              "evidence": "Audit coverage table, retention and blind spots; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-CLOUD-01 / verify",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No CloudTrail, Azure Monitor or Cloud Audit Logs review card."
+            },
+            {
+              "id": "classify",
+              "title": "Classify evidence and uncertainty",
+              "body": "Separate observations, candidates, contradicted hypotheses and blocked coverage so an untested condition cannot become a finding. Tie each material claim to a redacted artifact and record the strongest competing explanation.",
+              "evidence": "Evidence register with disposition and next discriminator for each candidate; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H05",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "title": "Prepare remediation and retest handoff",
+              "body": "Describe the affected security property, confirmed effect, scope and responsible owner rather than listing tools. Specify an allowed positive control and a denied negative regression case so the fix can be verified independently.",
+              "evidence": "Evidence-indexed report with remediation owner, limitations and explicit retest criteria; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "evidence-report.md#Report fields",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "revision": 1
+    },
+    {
+      "id": "api-testing",
+      "title": "API Testing — REST, GraphQL & OpenAPI",
+      "summary": "Review API contracts, authentication, authorization, data handling, business-state integrity and controlled error behavior.",
+      "tags": [
+        "REST",
+        "GraphQL",
+        "OpenAPI",
+        "API"
+      ],
+      "phases": [
+        {
+          "id": "inventory",
+          "title": "Scope, schemas & operations",
+          "description": "Build approved API inventory.",
+          "gate": "Endpoint families, schema versions and test data ownership are identified; undocumented routes are candidates.",
+          "steps": [
+            {
+              "id": "scope-review",
+              "title": "Confirm scope and permitted methods",
+              "body": "Establish the approved asset and identity boundary before interpreting any result. Record prohibited actions, collection limits, stop conditions and the owner who can resolve ambiguity.",
+              "evidence": "Dated scope register with authorization basis and exclusions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H02",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R04.E03",
+                  "canonicalId": "CANON-r04-e03-human-scope-gate"
+                },
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
+                }
+              ]
+            },
+            {
+              "id": "openapi",
+              "title": "Inventory OpenAPI operations",
+              "body": "Review supplied schema locally to identify methods, paths, parameters, security declarations and response contracts. Compare documented versions with approved inventory; missing documentation is not permission to access a route.",
+              "evidence": "Operation table with schema revision and authentication policy; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "access-logic-api.md#REST and schema-driven APIs",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W09.E02",
+                  "canonicalId": "CANON-w09-e02-jq-operation-inventory"
+                },
+                {
+                  "cardId": "W09.E05",
+                  "canonicalId": "CANON-w09-e05-wordlist-method-review"
+                }
+              ]
+            },
+            {
+              "id": "graphql",
+              "title": "Review GraphQL schema and resolver inventory",
+              "body": "Use owner-supplied schema or approved schema artifacts to map fields, types, mutations and resolver responsibilities. Distinguish schema visibility from actual object access and record undocumented or restricted fields separately.",
+              "evidence": "Schema revision and resolver/field matrix; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "access-logic-api.md#GraphQL",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "T01.E02",
+                  "canonicalId": "CANON-t01-e02-local-visualization-note"
+                },
+                {
+                  "cardId": "W08.E03",
+                  "canonicalId": "CANON-w08-e03-controlled-resolver-comparison"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "identity",
+          "title": "API identity & authorization",
+          "description": "Model authentication, roles and resource enforcement.",
+          "gate": "Each high-risk resource has expected principal, operation and server-side effect.",
+          "steps": [
+            {
+              "id": "auth",
+              "title": "Review API key and token contracts",
+              "body": "Record issuer, audience, scope, expiry, rotation and revocation for owner-created test credentials without retaining values. Compare session and service identity expectations with the documented API authentication contract.",
+              "evidence": "Redacted credential-class matrix and lifecycle decisions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "feature-playbooks.md#F02",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B03.E01",
+                  "canonicalId": "CANON-jwt-local-inspection"
+                },
+                {
+                  "cardId": "W02.E05",
+                  "canonicalId": "CANON-w02-e05-revocation-session-note"
+                }
+              ]
+            },
+            {
+              "id": "object",
+              "title": "Assess object and tenant authorization",
+              "body": "Map controlled object ownership and tenant membership across REST and GraphQL, including nested fields and bulk operations. Compare approved synthetic access evidence with policy and do not infer disclosure from HTTP status.",
+              "evidence": "Actor/object/operation matrix and independent state evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "access-logic-api.md#Object and function authorization",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B02.E01",
+                  "canonicalId": "CANON-b02-e01-controlled-identity-configuration"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "function",
+              "title": "Review function and property permissions",
+              "body": "Compare operation and field permissions with supplied policy and synthetic fixtures. Distinguish schema visibility from authorization to access or change a value, including partially successful GraphQL responses.",
+              "evidence": "Field/function control table and resulting state observations; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "access-logic-api.md#Object and function authorization",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W08.E03",
+                  "canonicalId": "CANON-w08-e03-controlled-resolver-comparison"
+                },
+                {
+                  "cardId": "W03.E04",
+                  "canonicalId": "CANON-w03-e04-persisted-state-check"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "input",
+          "title": "Data contracts & parsers",
+          "description": "Review validation, serialization and route behavior.",
+          "gate": "Each selected operation has normal controls, input expectations and evidence-backed disposition.",
+          "steps": [
+            {
+              "id": "parameters",
+              "title": "Inventory parameter and content contracts",
+              "body": "Collect required types, parameters and formats from schemas and approved captures. Group equivalent paths by actual operation while retaining differences in method, state and data model.",
+              "evidence": "Parameter/content-type matrix with known valid request; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "access-logic-api.md#REST and schema-driven APIs",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W09.E02",
+                  "canonicalId": "CANON-w09-e02-jq-operation-inventory"
+                },
+                {
+                  "cardId": "B06.E01",
+                  "canonicalId": "CANON-b06-e01-parameter-and-logging-procedure"
+                }
+              ]
+            },
+            {
+              "id": "validation",
+              "title": "Review schema validation behavior",
+              "body": "Compare approved synthetic invalid-type, missing-field and unexpected-property observations with the API contract. Record whether the application rejects, ignores or persists data; response variation alone does not establish incorrect state.",
+              "evidence": "Controlled validation results and persisted-state evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "server-inputs.md#JSON, content types and prototype handling",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "methods",
+              "title": "Review method and route consistency",
+              "body": "Compare documented operation permissions and supplied router configuration across versions, methods and path normalization. Verify that equivalent protected operations follow intended policy rather than assuming equivalent URLs guarantee enforcement.",
+              "evidence": "Route/method/version policy map and controlled outcomes; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "access-logic-api.md#Method and route mismatches",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W03.E02",
+                  "canonicalId": "CANON-w03-e02-method-comparison"
+                },
+                {
+                  "cardId": "W14.E03",
+                  "canonicalId": "CANON-w14-e03-protected-state-oracle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state",
+          "title": "Business state & resource controls",
+          "description": "Review lifecycle, concurrency and quotas.",
+          "gate": "Selected state-changing operations have expected final state and sandbox limits.",
+          "steps": [
+            {
+              "id": "jobs",
+              "title": "Review job and export lifecycle",
+              "body": "Map submission, status, cancellation and retrieval to the initiating identity and artifact owner. Use synthetic job records or supplied logs to distinguish request acceptance from asynchronous completion.",
+              "evidence": "Job ownership and lifecycle evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "feature-playbooks.md#F04",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W03.E04",
+                  "canonicalId": "CANON-w03-e04-persisted-state-check"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "limits",
+              "title": "Review API quotas and GraphQL complexity",
+              "body": "Compare per-identity limits, pagination ceilings and complexity policy against approved measurements. Do not generate load or exhaustion conditions; report unobserved behavior as a gap.",
+              "evidence": "Configured budgets, supplied logs and exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-WEB-01 / control",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R08.E03",
+                  "canonicalId": "CANON-r08-e03-method-and-pacing-review"
+                }
+              ],
+              "coverageGap": "No API quota or GraphQL complexity measurement card."
+            },
+            {
+              "id": "integrations",
+              "title": "Review webhook and delegated access",
+              "body": "Assess event authentication, destination ownership, replay controls and scopes with synthetic events or supplied records. Delivery success is not proof of permission to send or read another tenant's data.",
+              "evidence": "Event and delegated-authority matrix; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "feature-playbooks.md#F03",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                },
+                {
+                  "cardId": "B05.E01",
+                  "canonicalId": "CANON-b05-e01-connection-review"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Evidence & contract regression",
+          "description": "Translate discrepancies into API security properties.",
+          "gate": "Evidence IDs, operation, actual effect and expected regression behavior are documented.",
+          "steps": [
+            {
+              "id": "classify",
+              "title": "Classify evidence and uncertainty",
+              "body": "Separate observations, candidates, contradicted hypotheses and blocked coverage so an untested condition cannot become a finding. Tie each material claim to a redacted artifact and record the strongest competing explanation.",
+              "evidence": "Evidence register with disposition and next discriminator for each candidate; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H05",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "regression",
+              "title": "Specify API regression contract",
+              "body": "Define positive and negative actor/operation/resource cases using synthetic data and expected state. Legitimate requests must remain valid while forbidden operations do not expose data or alter state.",
+              "evidence": "Regression cases tied to schema revision and evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "evidence-report.md#Report fields",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                },
+                {
+                  "cardId": "W14.E03",
+                  "canonicalId": "CANON-w14-e03-protected-state-oracle"
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "title": "Prepare remediation and retest handoff",
+              "body": "Describe the affected security property, confirmed effect, scope and responsible owner rather than listing tools. Specify an allowed positive control and a denied negative regression case so the fix can be verified independently.",
+              "evidence": "Evidence-indexed report with remediation owner, limitations and explicit retest criteria; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "evidence-report.md#Report fields",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "revision": 1
+    },
+    {
+      "id": "host-network",
+      "title": "Host & Network Post-Exploitation — Privilege & Boundary Review",
+      "summary": "Review approved host inventory, OS privileges, service boundaries, segmentation and observed access impact without executing escalation, persistence or pivot chains.",
+      "tags": [
+        "Linux",
+        "Windows",
+        "Privilege",
+        "Network"
+      ],
+      "phases": [
+        {
+          "id": "scope",
+          "title": "Scope & host context",
+          "description": "Establish host and supplied access context.",
+          "gate": "Approved host, identity, permitted checks and prohibited changes are recorded.",
+          "steps": [
+            {
+              "id": "scope-review",
+              "title": "Confirm scope and permitted methods",
+              "body": "Establish the approved asset and identity boundary before interpreting any result. Record prohibited actions, collection limits, stop conditions and the owner who can resolve ambiguity.",
+              "evidence": "Dated scope register with authorization basis and exclusions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H02",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R04.E03",
+                  "canonicalId": "CANON-r04-e03-human-scope-gate"
+                },
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
+                }
+              ]
+            },
+            {
+              "id": "baseline",
+              "title": "Establish OS and host inventory",
+              "body": "Record OS, build, purpose and approved account from owner inventory or authorized local observations. Distinguish a version identifier from applicable patch and mitigation state.",
+              "evidence": "Host inventory with source and date; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-OS-01 / map",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-privesc-04",
+                  "canonicalId": "CANON-pw-privesc-04-windows-manual-checks"
+                }
+              ]
+            },
+            {
+              "id": "identity",
+              "title": "Map effective identity and privilege",
+              "body": "Compare supplied effective user, group, token and service-account context with intended authorization. A username or group label does not establish effective privileges of a particular process.",
+              "evidence": "Identity/role matrix with effective privilege evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-OS-01 / identify",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-find-07",
+                  "canonicalId": "CANON-pw-find-07-list-real-users"
+                },
+                {
+                  "cardId": "PW-privesc-04",
+                  "canonicalId": "CANON-pw-privesc-04-windows-manual-checks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "linux",
+          "title": "Linux permission boundaries",
+          "description": "Assess policy, filesystem and privileged services.",
+          "gate": "Linux risks have principal, protected object and owner-confirmed policy.",
+          "steps": [
+            {
+              "id": "sudo",
+              "title": "Review sudo policy",
+              "body": "Compare approved account policy and command authorization with least privilege and intended execution identity. Corroborate effective rights without executing privileged actions or composing escalation commands.",
+              "evidence": "Redacted sudo policy and authorized-role comparison; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-OS-01 / identify",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-find-09",
+                  "canonicalId": "CANON-pw-find-09-check-sudo-rights"
+                }
+              ]
+            },
+            {
+              "id": "files",
+              "title": "Review file permissions and capabilities",
+              "body": "Inspect supplied permission and capability inventories for sensitive paths and privileged executables. Distinguish ownership, write permission and actual privileged execution context before identifying a boundary weakness.",
+              "evidence": "File/object/permission matrix and intended policy; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-OS-01 / control",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated safe Linux capabilities/ACL inventory card."
+            },
+            {
+              "id": "services",
+              "title": "Review Linux services and scheduled jobs",
+              "body": "Compare supplied service and timer definitions, execution identities and file ownership with expected configuration. A writable file alone is not proof of privileged execution; require independent service configuration evidence.",
+              "evidence": "Service-to-identity/path matrix and configuration exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-OS-01 / control",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No safe dedicated systemd/cron privilege-configuration review card."
+            }
+          ]
+        },
+        {
+          "id": "windows",
+          "title": "Windows token & service boundaries",
+          "description": "Assess effective privileges and administration configuration.",
+          "gate": "Material concerns have principal, policy source, resource and evidence classification.",
+          "steps": [
+            {
+              "id": "tokens",
+              "title": "Review Windows tokens and account context",
+              "body": "Compare supplied token privileges, local groups and administrative roles with intended policy. Distinguish membership from enabled privilege and record constrained and elevated process contexts separately.",
+              "evidence": "Redacted token/group evidence and expected role; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-OS-01 / identify",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-privesc-04",
+                  "canonicalId": "CANON-pw-privesc-04-windows-manual-checks"
+                }
+              ]
+            },
+            {
+              "id": "windows-services",
+              "title": "Review Windows service configuration",
+              "body": "Inspect approved service inventory for execution identities, access controls and executable ownership. Record deprecated inspection utilities separately and do not modify services or execute escalation actions.",
+              "evidence": "Service-account and permission comparison with source; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-OS-01 / control",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-privesc-04",
+                  "canonicalId": "CANON-pw-privesc-04-windows-manual-checks"
+                }
+              ]
+            },
+            {
+              "id": "tasks",
+              "title": "Review scheduled tasks and local policy",
+              "body": "Assess supplied task definitions, run-as identities and delegation against intended boundaries. Separate configuration exceptions from proof that a low-trust identity influences execution.",
+              "evidence": "Task and local-policy matrix with exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-OS-01 / control",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No safe dedicated Windows scheduled-task ACL/policy review card."
+            }
+          ]
+        },
+        {
+          "id": "network",
+          "title": "Segmentation & access boundaries",
+          "description": "Assess approved relationships through policy and evidence.",
+          "gate": "Network edges have source, destination, approved policy and status; no pivot execution.",
+          "steps": [
+            {
+              "id": "routes",
+              "title": "Review routes and network segments",
+              "body": "Compare supplied route tables, interfaces and subnet ownership with approved topology. An address or route does not establish reachability or authorization; preserve the distinction in the evidence model.",
+              "evidence": "Host/segment table with approved endpoints; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-PATH-01 / map",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P10.E04",
+                  "canonicalId": "CANON-p10-e04-protocol-and-scope-note"
+                }
+              ],
+              "coverageGap": "No dedicated routing-table evidence review card."
+            },
+            {
+              "id": "pivot",
+              "title": "Assess pivot and segmentation risk",
+              "body": "Review approved connectivity evidence and firewall policy for unintended cross-segment access. Evaluate isolation controls without creating tunnels, forwarding traffic or using credentials to move between systems.",
+              "evidence": "Policy-to-observation matrix with blocked and hypothetical edges; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-PATH-01 / inspect",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "P10.E04",
+                  "canonicalId": "CANON-p10-e04-protocol-and-scope-note"
+                }
+              ],
+              "coverageGap": "No safe dedicated pivot-risk/segmentation review card.",
+              "coverageNote": "Operational pivoting is excluded."
+            },
+            {
+              "id": "access",
+              "title": "Assess demonstrated access impact",
+              "body": "Compare supplied service access observations with original objectives and effective identity. Distinguish the ability to connect from permission to access sensitive data or execute an action on another host.",
+              "evidence": "Evidence-edge table with access type, prerequisites and direct observation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-PATH-01 / verify",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Cleanup, evidence & regression",
+          "description": "Ensure attributable observations and testable fixes.",
+          "gate": "Sensitive artifacts are redacted; no unapproved changes and remediation checks are defined.",
+          "steps": [
+            {
+              "id": "cleanup",
+              "title": "Reconcile assessment artifacts",
+              "body": "Record owner-approved test artifacts, disposition and unexpected changes reported by the owner. Do not remove unrelated logs or modify production state; assign unresolved cleanup to the responsible owner.",
+              "evidence": "Artifact disposition register and owner confirmation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "evidence-report.md#Report fields",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
+                }
+              ]
+            },
+            {
+              "id": "classify",
+              "title": "Classify evidence and uncertainty",
+              "body": "Separate observations, candidates, contradicted hypotheses and blocked coverage so an untested condition cannot become a finding. Tie each material claim to a redacted artifact and record the strongest competing explanation.",
+              "evidence": "Evidence register with disposition and next discriminator for each candidate; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H05",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "title": "Prepare remediation and retest handoff",
+              "body": "Describe the affected security property, confirmed effect, scope and responsible owner rather than listing tools. Specify an allowed positive control and a denied negative regression case so the fix can be verified independently.",
+              "evidence": "Evidence-indexed report with remediation owner, limitations and explicit retest criteria; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "evidence-report.md#Report fields",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "revision": 1
+    },
+    {
+      "id": "bug-bounty-web",
+      "title": "Bug Bounty / Web Fuzzing — Controlled Validation",
+      "summary": "Organize program-scoped feature review, input validation, WAF policy evaluation and browser/server trust-boundary evidence.",
+      "tags": [
+        "Bug bounty",
+        "Fuzzing",
+        "XSS",
+        "SSRF"
+      ],
+      "phases": [
+        {
+          "id": "scope",
+          "title": "Program contract & feature model",
+          "description": "Establish eligibility, methods and evidence retention.",
+          "gate": "Selected features and categories are permitted under actual program rules.",
+          "steps": [
+            {
+              "id": "scope-review",
+              "title": "Confirm scope and permitted methods",
+              "body": "Establish the approved asset and identity boundary before interpreting any result. Record prohibited actions, collection limits, stop conditions and the owner who can resolve ambiguity.",
+              "evidence": "Dated scope register with authorization basis and exclusions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H02",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R04.E03",
+                  "canonicalId": "CANON-r04-e03-human-scope-gate"
+                },
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
+                }
+              ]
+            },
+            {
+              "id": "program",
+              "title": "Record program-specific limits",
+              "body": "Capture eligibility rules, excluded categories, approved identities, budgets and report requirements. Distinguish asset access permission from permission to use automation, callbacks or state-changing tests.",
+              "evidence": "Dated program rules and per-method authorization; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H02",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R04.E03",
+                  "canonicalId": "CANON-r04-e03-human-scope-gate"
+                },
+                {
+                  "cardId": "R08.E03",
+                  "canonicalId": "CANON-r08-e03-method-and-pacing-review"
+                }
+              ]
+            },
+            {
+              "id": "features",
+              "title": "Map features and data boundaries",
+              "body": "Organize the approved application by user journey, ownership, content rendering and outbound-fetch functions. Prioritize hypotheses by documented business impact rather than a scanner's list of weaknesses.",
+              "evidence": "Feature-to-boundary map and expected secure behavior; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H03",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B01.E01",
+                  "canonicalId": "CANON-b01-e01-project-and-profile-setup"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "input",
+          "title": "Parameter & input coverage",
+          "description": "Build evidence from schemas and bounded benign fixtures.",
+          "gate": "Selected inputs have source, expected handling and control result or gap.",
+          "steps": [
+            {
+              "id": "inventory",
+              "title": "Inventory parameter and input contexts",
+              "body": "Collect names and types from approved forms, schemas and supplied traffic; group by processing context. Record whether the application consumes the field rather than assuming every visible parameter matters.",
+              "evidence": "Parameter/context matrix and known normal control; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "recon.md#URL and input discovery",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W09.E02",
+                  "canonicalId": "CANON-w09-e02-jq-operation-inventory"
+                },
+                {
+                  "cardId": "B06.E01",
+                  "canonicalId": "CANON-b06-e01-parameter-and-logging-procedure"
+                }
+              ]
+            },
+            {
+              "id": "fuzz",
+              "title": "Review bounded benign input variation",
+              "body": "Use controlled synthetic fixtures to compare type, length and encoding validation with documented policy. Keep intensity within agreed limits, stop on unexpected side effects and classify using independent state evidence.",
+              "evidence": "Redacted baseline, synthetic variation and validation decision; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "server-inputs.md#JSON, content types and prototype handling",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "B06.E01",
+                  "canonicalId": "CANON-b06-e01-parameter-and-logging-procedure"
+                },
+                {
+                  "cardId": "R08.E03",
+                  "canonicalId": "CANON-r08-e03-method-and-pacing-review"
+                }
+              ]
+            },
+            {
+              "id": "controls",
+              "title": "Review scanner results and false positives",
+              "body": "Treat automation results as leads and compare with approved source, configuration or controlled evidence. Distinguish transport errors, generic denials and application-specific behavior before assigning a finding.",
+              "evidence": "Candidate register with competing explanations and evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H05",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "R11.E01",
+                  "canonicalId": "CANON-r11-e01-nuclei-list-review"
+                },
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "waf",
+          "title": "WAF & request-processing policy",
+          "description": "Evaluate protective controls without evasion recipes.",
+          "gate": "WAF and backend decisions are separately attributable.",
+          "steps": [
+            {
+              "id": "policy",
+              "title": "Map WAF and backend responsibilities",
+              "body": "Review supplied WAF policies, routing and application validation responsibilities to identify the expected enforcement layer. Distinguish blocked traffic from correct backend validation and record unobservable controls.",
+              "evidence": "Control-layer matrix and expected outcomes; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-WEB-01 / map",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated WAF policy-review card; bypass recipes are excluded."
+            },
+            {
+              "id": "logs",
+              "title": "Review WAF decision evidence",
+              "body": "Correlate approved benign fixture results with WAF and application logs to determine whether requests were blocked, passed or processed. Avoid evasion attempts and interpret missing logs as unknown unless collection coverage is established.",
+              "evidence": "Redacted correlation IDs and per-layer decisions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-WEB-01 / challenge",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                }
+              ]
+            },
+            {
+              "id": "normalization",
+              "title": "Review parser and normalization consistency",
+              "body": "Compare documented edge and backend handling of methods, routes and formats using configuration or supplied synthetic fixtures. Classify differences without developing alternate encodings to evade protection.",
+              "evidence": "Parser-policy comparison and canonical representation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "server-inputs.md#HTTP request parsing",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W14.E03",
+                  "canonicalId": "CANON-w14-e03-protected-state-oracle"
+                },
+                {
+                  "cardId": "W03.E02",
+                  "canonicalId": "CANON-w03-e02-method-comparison"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "browser-server",
+          "title": "Browser & server trust boundaries",
+          "description": "Assess XSS and SSRF risks using controlled evidence and source review.",
+          "gate": "Rendering and outbound-fetch features have expected trust properties and evidence classifications.",
+          "steps": [
+            {
+              "id": "xss",
+              "title": "Review rendering contexts and XSS controls",
+              "body": "Trace approved data flow from input to output context and inspect encoding, sanitization and CSP policy. Use inert synthetic markers or supplied browser evidence to distinguish reflection from script execution; no exploit payloads.",
+              "evidence": "Rendering-context matrix and redacted browser evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-WEB-01 / identify",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W18.E02",
+                  "canonicalId": "CANON-w18-e02-context-csp-and-blind-marker-note"
+                },
+                {
+                  "cardId": "B04.E01",
+                  "canonicalId": "CANON-b04-e01-dom-instrumentation-and-control"
+                }
+              ]
+            },
+            {
+              "id": "ssrf",
+              "title": "Review server-side URL-fetch boundaries",
+              "body": "Map approved fetch features, destination validation, redirects and egress policy from source or supplied configuration. Review synthetic callback evidence if authorized and avoid internal-service or metadata probing.",
+              "evidence": "Fetch-policy matrix and redacted request correlation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "server-inputs.md#SSRF",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W07.E03",
+                  "canonicalId": "CANON-w07-e03-callback-correlation-note"
+                }
+              ]
+            },
+            {
+              "id": "files",
+              "title": "Review upload and import processing",
+              "body": "Compare documented file type, ownership, processing and rendering rules with approved inert fixtures. Distinguish storage acceptance from execution or access impact without active files or third-party compromise.",
+              "evidence": "File-processing state, ownership and rejection evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "feature-playbooks.md#F08",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W13.E01",
+                  "canonicalId": "CANON-w13-e01-inert-fixture-creation"
+                },
+                {
+                  "cardId": "W13.E03",
+                  "canonicalId": "CANON-w13-e03-controlled-filename-mime-note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Triage, report & retest",
+          "description": "Deliver eligible findings with demonstrated effects and negative results.",
+          "gate": "Reports meet program eligibility, evidence and reproducibility criteria; speculative paths labeled.",
+          "steps": [
+            {
+              "id": "classify",
+              "title": "Classify evidence and uncertainty",
+              "body": "Separate observations, candidates, contradicted hypotheses and blocked coverage so an untested condition cannot become a finding. Tie each material claim to a redacted artifact and record the strongest competing explanation.",
+              "evidence": "Evidence register with disposition and next discriminator for each candidate; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "hunter-workflow.md#H05",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E04",
+                  "canonicalId": "CANON-w01-e04-diff"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "eligibility",
+              "title": "Review report eligibility and severity",
+              "body": "Match evidence-backed findings against actual program impact and disclosure rules. Separate demonstrated effects from plausible additional impact and consolidate duplicates by actual root cause rather than tool category.",
+              "evidence": "Eligibility and severity rationale with evidence and exclusions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "evidence-report.md#Validate a candidate",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "title": "Prepare remediation and retest handoff",
+              "body": "Describe the affected security property, confirmed effect, scope and responsible owner rather than listing tools. Specify an allowed positive control and a denied negative regression case so the fix can be verified independently.",
+              "evidence": "Evidence-indexed report with remediation owner, limitations and explicit retest criteria; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "evidence-report.md#Report fields",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "revision": 1
     }
   ]
 }
