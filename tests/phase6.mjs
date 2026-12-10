@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {assemble} from '../site/model.mjs';
-import {extendPlaybooks,validatePlaybooks} from '../site/playbooks.mjs';
-const read=p=>readFileSync(p,'utf8'),b=assemble(read),data=JSON.parse(read('data/playbooks.json'));
+import {extendPlaybooks,validatePlaybooks,preparePlaybooks} from '../site/playbooks.mjs';
+const read=p=>readFileSync(p,'utf8'),b=assemble(read),raw=JSON.parse(read('data/playbooks.json')),rawSnapshot=JSON.stringify(raw),data=preparePlaybooks(raw,b);
+assert.equal(JSON.stringify(raw),rawSnapshot,'source data remains unchanged');
 const original=new Map(b.pages),copy=JSON.stringify(b.copyValues),fav=JSON.stringify(b.favoriteValues),cards=JSON.stringify(b.cardHtml);
 assert.equal(data.playbooks.length,7);assert(data.playbooks.every(p=>p.phases.flatMap(f=>f.steps).length>=15));
 validatePlaybooks(data,b);extendPlaybooks(b,read);
@@ -24,6 +25,30 @@ for(const p of data.playbooks){
  assert(!html.includes('class="cmd-card"')); // cards are reused at interaction time, never duplicated in steps.
 }
 const bad=structuredClone(data);bad.playbooks[0].phases[0].steps[0].refs[0].canonicalId='invalid';assert.throws(()=>validatePlaybooks(bad,b),/Broken playbook reference/);
+// Malformed strings are deliberately not resolved into cards. Strict validation remains strict.
+const malformed=structuredClone(data),probe=malformed.playbooks[0].phases[0].steps[0];
+const validCount=probe.refs.length;probe.refs.push('UNRESOLVED_TEST_FIXTURE');
+assert.throws(()=>validatePlaybooks(malformed,b),/Broken playbook reference/);
+const projected=preparePlaybooks(malformed,b);
+assert.equal(projected.playbooks[0].phases[0].steps[0].refs.length,validCount);
+assert.equal(probe.refs.length,validCount+1);
+const badProjected=structuredClone(malformed);
+badProjected.playbooks[0].phases[0].steps[0].refs[0].canonicalId='invalid';
+assert.throws(()=>preparePlaybooks(badProjected,b),/Broken playbook reference/);
+for(const p of raw.playbooks){
+ const html=b.pages.get('playbooks/'+p.id+'.html');
+ const accepted=data.playbooks.find(x=>x.id===p.id);
+ const expected=accepted.phases.flatMap(f=>f.steps).flatMap(s=>s.refs);
+ assert.equal((html.match(/class="pb-ref" data-card=/g)||[]).length,expected.length,'only validated reference buttons render');
+ for(const f of p.phases)for(const s of f.steps){
+  if(s.refs.some(r=>typeof r==='string')){
+   const rendered=accepted.phases.find(x=>x.id===f.id).steps.find(x=>x.id===s.id);
+   assert((rendered.coverageGap||'').includes('unavailable in the Inspector')||(rendered.coverageNote||'').includes('unavailable in the Inspector'));
+   assert.deepEqual(rendered.refs,s.refs.filter(r=>typeof r!=='string'));
+  }
+ }
+}
+assert.equal(JSON.stringify(raw),rawSnapshot);
 const uncovered=structuredClone(data);uncovered.playbooks[0].phases[0].steps[0].refs=[];assert.throws(()=>validatePlaybooks(uncovered,b),/Missing depth or coverage/);
 const duplicate=structuredClone(data);duplicate.playbooks[0].phases[0].steps.push(duplicate.playbooks[0].phases[0].steps[0]);assert.throws(()=>validatePlaybooks(duplicate,b),/Invalid step/);
 const browser=read('site/playbooks.js');const api=new Function('document',browser+'\nreturn {pbRead,pbWrite,pbNormalize,pbRequiredProgress};')({addEventListener(){}});
