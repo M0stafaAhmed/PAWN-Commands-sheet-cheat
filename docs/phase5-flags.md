@@ -62,3 +62,24 @@ Unresolved cards (not counted as reviewed):
 - `T02.E01` — VERIFICATION_FAILED: Current detailed argument documentation not retrieved; exact flags require further review.
 - `W09.E04` — REVIEW_PENDING: The precise sj executable identity and version-specific help behavior not established.
 - `B07.E04` — REVIEW_PENDING: Actual local browser fixture implementation not inspected; standard browser docs cannot verify project-specific behavior.
+
+## Wave 2C / 3A — 2026-12-10
+
+- 77 additional complete card reviews; no newly confirmed tool/flag deprecations. Original commands retained.
+- `T15.E03`: upstream Kiterunner documentation is accessible now; this does not resolve installed-binary compatibility or revoke the original withdrawal. [Upstream](https://github.com/assetnote/kiterunner).
+- `P06.E02`: version listing requires distinct authorization and is not supported for S3 directory buckets. [AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/s3api/list-object-versions.html).
+- `P07.E05`, `P07.E09`, `P07.E10`: conditional operations have versioning/permission-dependent behavior and deletion may be irreversible; the original fixture procedure has not been runtime-tested against AWS. [AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-object.html).
+- `W17.E01`: decoding is not cryptographic verification; private claims are sensitive. [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html).
+- `P03.E04`: Elasticsearch Serverless version metadata has different semantics from traditional deployments. [Vendor API](https://www.elastic.co/docs/api/elasticsearch/operation/operation-info).
+
+Unresolved cards (not counted as reviewed):
+- `B01.E03` — REVIEW_PENDING: LinkDumper and BurpJSFinder exact upstream identities not established.
+- `T03.E03` — REVIEW_PENDING: Browser-profile-specific implementation and cleanup evidence not independently established.
+- `T04.E01` — VERIFICATION_FAILED: Upstream project reached; exact Python 3 runtime compatibility remains unresolved.
+- `T05.E02` — REVIEW_PENDING: All named alternative projects and behavior not independently checked.
+- `T15.E04` — REVIEW_PENDING: Installed version, forwarded-header behavior and external timeout contract not verified.
+- `T18.E02` — REVIEW_PENDING: Every referenced project's current documentation not separately reconciled.
+- `P03.E02` — VERIFICATION_FAILED: Exact Jenkins route not established from retrieved official documentation.
+- `P03.E07` — REVIEW_PENDING: Deployment-dependent Mura route requires vendor or owner evidence.
+- `P03.E08` — VERIFICATION_FAILED: Exact phpBB route not established from retrieved official documentation.
+- `P08.E02` — REVIEW_PENDING: Exact enumerate-iam upstream project and version not independently established.

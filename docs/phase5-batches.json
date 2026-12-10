@@ -760,7 +760,102 @@
         "W17.E02"
       ],
       "count": 47,
-      "status": "NOT_DISPATCHED"
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "B01.E01",
+        "B01.E02",
+        "B02.E01",
+        "B02.E02",
+        "B03.E01",
+        "B03.E02",
+        "B04.E01",
+        "B04.E02",
+        "B05.E01",
+        "B05.E02",
+        "B06.E01",
+        "B06.E02",
+        "B08.E01",
+        "PW-sqlmap-01",
+        "PW-sqlmap-02",
+        "PW-sqlmap-03",
+        "PW-sqlmap-04",
+        "PW-sqlmap-05",
+        "T01.E01",
+        "T01.E02",
+        "T03.E01",
+        "T03.E02",
+        "T05.E01",
+        "T06.E01",
+        "T06.E02",
+        "T13.E01",
+        "T14.E01",
+        "T15.E01",
+        "T15.E02",
+        "T15.E03",
+        "T18.E01",
+        "W05.E01",
+        "W05.E02",
+        "W06.E01",
+        "W06.E02",
+        "W06.E03",
+        "W06.E04",
+        "W06.E05",
+        "W06.E06",
+        "W17.E01",
+        "W17.E02"
+      ],
+      "verification_failed": [
+        {
+          "id": "B01.E03",
+          "status": "REVIEW_PENDING",
+          "reason": "LinkDumper and BurpJSFinder exact upstream identities not established.",
+          "attempted_sources": [
+            "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history"
+          ]
+        },
+        {
+          "id": "T03.E03",
+          "status": "REVIEW_PENDING",
+          "reason": "Browser-profile-specific implementation and cleanup evidence not independently established.",
+          "attempted_sources": []
+        },
+        {
+          "id": "T04.E01",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Upstream project reached; exact Python 3 runtime compatibility remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/epinna/tplmap"
+          ]
+        },
+        {
+          "id": "T05.E02",
+          "status": "REVIEW_PENDING",
+          "reason": "All named alternative projects and behavior not independently checked.",
+          "attempted_sources": [
+            "https://github.com/s0md3v/XSStrike/wiki/Usage"
+          ]
+        },
+        {
+          "id": "T15.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Installed version, forwarded-header behavior and external timeout contract not verified.",
+          "attempted_sources": [
+            "https://github.com/assetnote/kiterunner"
+          ]
+        },
+        {
+          "id": "T18.E02",
+          "status": "REVIEW_PENDING",
+          "reason": "Every referenced project's current documentation not separately reconciled.",
+          "attempted_sources": [
+            "https://github.com/dolevf/graphw00f",
+            "https://github.com/epinna/tplmap",
+            "https://github.com/s0md3v/XSStrike/wiki/Usage",
+            "https://github.com/defparam/smuggler",
+            "https://github.com/assetnote/kiterunner"
+          ]
+        }
+      ]
     },
     {
       "id": "W03-A",
@@ -818,7 +913,71 @@
         "P09.E03"
       ],
       "count": 40,
-      "status": "NOT_DISPATCHED"
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "P01.E01",
+        "P01.E02",
+        "P02.E01",
+        "P02.E02",
+        "P02.E03",
+        "P03.E01",
+        "P03.E03",
+        "P03.E04",
+        "P03.E05",
+        "P03.E06",
+        "P03.E09",
+        "P03.E10",
+        "P03.E11",
+        "P05.E01",
+        "P05.E02",
+        "P05.E03",
+        "P06.E01",
+        "P06.E02",
+        "P06.E03",
+        "P07.E01",
+        "P07.E02",
+        "P07.E03",
+        "P07.E04",
+        "P07.E05",
+        "P07.E06",
+        "P07.E07",
+        "P07.E08",
+        "P07.E09",
+        "P07.E10",
+        "P07.E11",
+        "P07.E12",
+        "P07.E13",
+        "P07.E14",
+        "P09.E01",
+        "P09.E02",
+        "P09.E03"
+      ],
+      "verification_failed": [
+        {
+          "id": "P03.E02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact Jenkins route not established from retrieved official documentation.",
+          "attempted_sources": []
+        },
+        {
+          "id": "P03.E07",
+          "status": "REVIEW_PENDING",
+          "reason": "Deployment-dependent Mura route requires vendor or owner evidence.",
+          "attempted_sources": []
+        },
+        {
+          "id": "P03.E08",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact phpBB route not established from retrieved official documentation.",
+          "attempted_sources": []
+        },
+        {
+          "id": "P08.E02",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact enumerate-iam upstream project and version not independently established.",
+          "attempted_sources": []
+        }
+      ]
     },
     {
       "id": "W03-B",
