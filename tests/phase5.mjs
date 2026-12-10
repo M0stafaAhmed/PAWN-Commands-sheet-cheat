@@ -18,11 +18,10 @@ for(const v of cards){
  const html=b.cardHtml[v.id];
  assert.equal(html.includes('class="cmd-desc phase5-enrichment"'),Boolean(v.enrichment_status),v.id);
  if(v.enrichment_status){
-  assert(html.includes('data-review="'+v.enrichment_status+'"'),v.id+' visible scope');
-  assert(html.includes('<details class="phase5-details"><summary>'),v.id+' native collapsed details');
-  assert(html.includes('<time datetime="'+v.enrichment_reviewed_on+'">'),v.id+' evidence date');
+  assert(!/phase5-review-label|phase5-scope|phase5-evidence|phase5-sources|data-review=/.test(html),v.id+' no review chrome');
+  if(v.enrichment_status!=='warning_only')assert(html.includes('<details class="phase5-details"><summary>'),v.id+' native collapsed details');
   if(v.enrichment_status!=='warning_only')assert.equal((html.match(/class="phase5-field"/g)||[]).length,4,v.id+' four fields');
-  if(v.warning_flag)assert(html.indexOf('class="phase5-warning"')<html.indexOf('<details class="phase5-details">'),v.id+' warning visible when closed');
+  if(v.warning_flag&&v.enrichment_status!=='warning_only')assert(html.indexOf('class="phase5-warning"')<html.indexOf('<details class="phase5-details">'),v.id+' warning visible when closed');
  }
  if(v.warning_flag){assert(html.includes('⚠️ Deprecation Note:'),v.id);assert(flags.includes('| '+v.id+' |'),v.id);}
  if(v.enrichment_status)assert(b.pages.get(b.entries.find(e=>e.id===v.id).href.split('#')[0]).includes(html),v.id);

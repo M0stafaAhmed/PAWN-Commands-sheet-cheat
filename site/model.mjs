@@ -39,15 +39,8 @@ export function assemble(read) {
     const labels=['Prerequisites','Expected output','Error handling','Alternatives'];
     const lines=enrichmentFields.flatMap((k,i)=>v[k]?[('<div class="phase5-field"><dt>'+labels[i]+'</dt><dd>'+esc(v[k])+'</dd></div>')]:[]);
     const warning=v.warning_flag?'<p class="phase5-warning"><strong>'+esc(v.warning_flag)+'</strong></p>':'';
-    const scope={
-      reviewed:['Documentation reviewed',''],
-      warning_only:['Warning only','Warning-only review; other fields pending'],
-      defensive_only:['Defensive review','Defensive review only; original command behavior not validated'],
-      limited_review:['Limited review','Limited documentation review; original command compatibility or behavior unresolved']
-    }[v.enrichment_status];
-    const links=v.enrichment_sources.map((url,i)=>'<a href="'+esc(url)+'" rel="noopener noreferrer">Source '+(i+1)+' · '+esc(url.slice(8).split(/[/?#]/)[0])+'</a>').join('');
-    const evidence='<div class="phase5-evidence"><p>Upstream review: <time datetime="'+esc(v.enrichment_reviewed_on)+'">'+esc(v.enrichment_reviewed_on)+'</time></p><div class="phase5-sources">'+links+'</div></div>';
-    const content='<div class="cmd-desc phase5-enrichment" data-review="'+esc(v.enrichment_status)+'">'+warning+'<details class="phase5-details"><summary><span class="phase5-summary-label">Technical details</span><span class="phase5-review-label">'+scope[0]+'</span></summary>'+(lines.length?'<dl class="phase5-fields">'+lines.join('')+'</dl>':'')+evidence+'</details>'+(scope[1]?'<p class="phase5-scope">'+scope[1]+'</p>':'')+'</div>';
+    const details=lines.length?'<details class="phase5-details"><summary><span class="phase5-summary-label">Technical details</span></summary><dl class="phase5-fields">'+lines.join('')+'</dl></details>':'';
+    const content='<div class="cmd-desc phase5-enrichment">'+warning+details+'</div>';
     const i=card.lastIndexOf('</div>');
     if(i<0)throw Error('Phase 5 card structure '+id);
     return card.slice(0,i)+content+card.slice(i);

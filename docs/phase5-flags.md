@@ -201,3 +201,9 @@ Current coverage: 321/388 reviewed, 67 unresolved (17 VERIFICATION_FAILED, 13 or
 
 - `R07.E03` and `PW-feroxbuster-02`: current upstream CLI documentation and parser source confirm displayed options. Katana README blob `77f6ed120c8c40bcaf8b247c8bf62ab5b7582d68`, Feroxbuster parser `8f5dec9f5bb1b9bda4e233bc23cd0c2594bea7bb`. `T02.E01` now contains factual runtime/dependency and output context; exact dirsearch rate/time semantics remain unverified (argument parser path fetch failed). Original commands unchanged; no new deprecation established.
 - Coverage: 328 reviewed, 37 defensive-only, 23 limited. No installed runtime tested.
+
+## Technical context and presentation revision — 2026-12-10
+
+- Owner requested removal of review chrome and replacement of generic compliance phrasing. Renderer no longer displays review status, evidence date, source lists or scope footer; genuine deprecation warnings remain visible. JSON audit metadata and strict review counts remain intact. The accepted dirsearch and Burp history entries are preserved unchanged.
+- 58 other scope-limited cards revised to describe technical context and evidence interpretation with concise command/version uncertainty in the fields. Sensitive techniques receive non-operational context, not exact execution prerequisites, flags, credential acquisition/recovery troubleshooting or payload/session setup. This is not a claim of operational verification or 58 newly completed reviews.
+- 328 documentation-reviewed, 37 defensive-only, 23 limited-review, all 388 populated. No new formal deprecation established. Sources preserved or replaced with relevant primary project, vendor, standards and MITRE technique references. No runtime commands executed.
