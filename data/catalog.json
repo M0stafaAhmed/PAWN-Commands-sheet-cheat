@@ -16052,7 +16052,17 @@
           "families": [
             "api-schema-wordlists"
           ],
-          "rationale": "Independent original identity; no equivalence established. sj example"
+          "rationale": "Independent original identity; no equivalence established. sj example",
+          "prerequisites": "The Bishop Fox Swagger Jacker executable, identified against its official documentation.",
+          "expected_output": "Local help listing available commands and options, not a security assessment result.",
+          "error_handling": "An unknown command or differing help screen may indicate a different executable or version.",
+          "alternatives": "Use the official README and review a local OpenAPI definition without sending generated requests.",
+          "enrichment_sources": [
+            "https://github.com/BishopFox/sj/blob/main/README.md"
+          ],
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17711,7 +17721,18 @@
             "http-inventory-scanners",
             "metasploit-advisory"
           ],
-          "rationale": "Independent original identity; no equivalence established. Mura example"
+          "rationale": "Independent original identity; no equivalence established. Mura example",
+          "prerequisites": "Owner-approved Mura site and its observed or configured login path; identify the deployed version.",
+          "expected_output": "The configured login page or normal authentication redirect, not proof of a vulnerability.",
+          "error_handling": "A missing default page does not establish absence of authentication; Mura permits a custom login URL.",
+          "alternatives": "Consult the site's owner-provided Extranet configuration and normal login workflow.",
+          "enrichment_sources": [
+            "https://docs.murasoftware.com/v10/settings-configuration/",
+            "https://docs.murasoftware.com/v6/installation-setup/site-settings/"
+          ],
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -19107,7 +19128,18 @@
           "href": "sources.html#P08.E02",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. enumerate-iam review note"
+          "rationale": "Independent original identity; no equivalence established. enumerate-iam review note",
+          "prerequisites": "Owner-approved IAM review with explicitly defined account scope and policy-review objectives.",
+          "expected_output": "A documented permission-review decision; the upstream project performs API requests, not merely offline policy analysis.",
+          "error_handling": "An unsuccessful or incomplete API response is not proof of the full effective permission set.",
+          "alternatives": "Prefer owner-side IAM Access Analyzer and policy validation for defensive permission review.",
+          "enrichment_sources": [
+            "https://github.com/andresriancho/enumerate-iam",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+          ],
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20541,7 +20573,13 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. alternative tool note"
+          "rationale": "Independent original identity; no equivalence established. alternative tool note",
+          "warning_flag": "⚠️ Deprecation Note: Rajesh Majumdar's BruteXSS GUI project explicitly states it is discontinued. The status of Shawar Khan's original CLI remains unverified.",
+          "enrichment_status": "warning_only",
+          "enrichment_sources": [
+            "https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -21081,7 +21119,18 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Independent original identity; no equivalence established. amass example"
+          "rationale": "Independent original identity; no equivalence established. amass example",
+          "prerequisites": "An identified Amass release and an approved local environment; current v5 source can initialize its engine before enum help.",
+          "expected_output": "The enum usage/options screen if engine startup and argument parsing succeed.",
+          "error_handling": "An engine startup failure can precede help output; do not mistake it for an unsupported help option.",
+          "alternatives": "Read the version-matched CLI source and documentation without starting the tool.",
+          "enrichment_sources": [
+            "https://github.com/owasp-amass/amass/blob/main/cmd/amass/main.go",
+            "https://github.com/owasp-amass/amass/blob/main/internal/enum/cli.go"
+          ],
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -22656,8 +22705,8 @@
     "version": 1,
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
-    "reviewed_cards": 317,
-    "warning_only_cards": 0,
+    "reviewed_cards": 321,
+    "warning_only_cards": 1,
     "total_cards": 388
   }
 }

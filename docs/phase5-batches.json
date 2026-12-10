@@ -327,7 +327,8 @@
         "R13.E04",
         "R13.E05",
         "R13.E09",
-        "T11.E01"
+        "T11.E01",
+        "T11.E02"
       ],
       "verification_failed": [
         {
@@ -388,20 +389,24 @@
           "attempted_sources": []
         },
         {
-          "id": "T11.E02",
-          "status": "VERIFICATION_FAILED",
-          "reason": "Current Amass README did not establish compatibility of this major-version help invocation.",
-          "attempted_sources": [
-            "https://github.com/owasp-amass/amass"
-          ]
-        },
-        {
           "id": "T17.E01",
           "status": "VERIFICATION_FAILED",
           "reason": "Current upstream documents broader behavior including a zone-transfer attempt; exact Python/flags compatibility not fully checked.",
           "attempted_sources": [
             "https://github.com/rbsec/dnscan"
           ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "T11.E02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current Amass README did not establish compatibility of this major-version help invocation.",
+          "attempted_sources": [
+            "https://github.com/owasp-amass/amass"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
         }
       ]
     },
@@ -638,7 +643,7 @@
         "W18.E03"
       ],
       "count": 47,
-      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "status": "REVIEW_COMPLETE_MAIN_THREAD",
       "reviewed_ids": [
         "B07.E01",
         "B07.E02",
@@ -667,6 +672,7 @@
         "W08.E03",
         "W09.E01",
         "W09.E03",
+        "W09.E04",
         "W09.E05",
         "W10.E01",
         "W10.E02",
@@ -687,14 +693,7 @@
         "W18.E02",
         "W18.E03"
       ],
-      "verification_failed": [
-        {
-          "id": "W09.E04",
-          "status": "REVIEW_PENDING",
-          "reason": "The precise sj executable identity and version-specific help behavior not established.",
-          "attempted_sources": []
-        }
-      ],
+      "verification_failed": [],
       "resolved_verification": [
         {
           "id": "B07.E04",
@@ -703,6 +702,14 @@
           "attempted_sources": [],
           "resolved_on": "2026-12-10",
           "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "W09.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "The precise sj executable identity and version-specific help behavior not established.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
         }
       ]
     },
@@ -847,9 +854,13 @@
         {
           "id": "T05.E02",
           "status": "REVIEW_PENDING",
-          "reason": "All named alternative projects and behavior not independently checked.",
+          "reason": "All named alternative projects and behavior not independently checked. GUI variant verified discontinued; original CLI repository unavailable. Warning-only; excluded from full count.",
           "attempted_sources": [
-            "https://github.com/s0md3v/XSStrike/wiki/Usage"
+            "https://github.com/s0md3v/XSStrike/wiki/Usage",
+            "https://github.com/s0md3v/XSStrike",
+            "https://github.com/epsylon/xsser",
+            "https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md",
+            "https://github.com/shawarkhanethicalhacker/BruteXSS"
           ]
         },
         {
@@ -942,7 +953,7 @@
         "P09.E03"
       ],
       "count": 40,
-      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "status": "REVIEW_COMPLETE_MAIN_THREAD",
       "reviewed_ids": [
         "P01.E01",
         "P01.E02",
@@ -955,6 +966,7 @@
         "P03.E04",
         "P03.E05",
         "P03.E06",
+        "P03.E07",
         "P03.E08",
         "P03.E09",
         "P03.E10",
@@ -979,24 +991,12 @@
         "P07.E12",
         "P07.E13",
         "P07.E14",
+        "P08.E02",
         "P09.E01",
         "P09.E02",
         "P09.E03"
       ],
-      "verification_failed": [
-        {
-          "id": "P03.E07",
-          "status": "REVIEW_PENDING",
-          "reason": "Deployment-dependent Mura route requires vendor or owner evidence.",
-          "attempted_sources": []
-        },
-        {
-          "id": "P08.E02",
-          "status": "REVIEW_PENDING",
-          "reason": "Exact enumerate-iam upstream project and version not independently established.",
-          "attempted_sources": []
-        }
-      ],
+      "verification_failed": [],
       "resolved_verification": [
         {
           "id": "P03.E02",
@@ -1013,6 +1013,22 @@
           "attempted_sources": [],
           "resolved_on": "2026-12-10",
           "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "P03.E07",
+          "status": "REVIEW_PENDING",
+          "reason": "Deployment-dependent Mura route requires vendor or owner evidence.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
+        },
+        {
+          "id": "P08.E02",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact enumerate-iam upstream project and version not independently established.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
         }
       ]
     },

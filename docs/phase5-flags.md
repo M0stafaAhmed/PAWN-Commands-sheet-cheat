@@ -162,3 +162,17 @@ Current coverage: 314/388 reviewed, 74 unresolved; 37 limited to defensive treat
 - No new deprecation established; original commands and text unchanged. Prior unresolved statuses retained in the batch manifest's `resolved_verification` history.
 
 Current coverage: 317/388 reviewed, 71 unresolved (18 VERIFICATION_FAILED, 16 ordinary REVIEW_PENDING, 37 DEFENSIVE_ONLY). Completeness remains false.
+
+## Verification retry 3 — 2026-12-10
+
+- Recovered `P03.E07`, `P08.E02`, `W09.E04`, and `T11.E02` as documentation-only reviews. Mura vendor indexed documentation confirms configurable login URLs; direct v10 page fetch failed. The exact installed route is not claimed.
+- Amass current v5 main source shows the enum dispatcher starts or waits for the engine before parsing enum help; this is not a guaranteed side-effect-free local invocation. The CLI parser still defines `-h`. Source blobs: main.go `16369abe429300a8ff0f6f8d4fae36bc08919648`, cli.go `d222c642091f722f3fe4600c804a2824e4b861ab`.
+- Swagger Jacker README confirms its help invocation (blob `6f7f96d461e01487b4dfa91f6348acf15ead7528`).
+- BruteXSS GUI repository explicitly states discontinuation (README blob `54fcb791141f3d8da69c95d54369bd32f6c531c7`; repository metadata archived). Original CLI repository inaccessible, so warning is limited to the GUI project; `T05.E02` remains warning-only, not fully reviewed.
+- Still unresolved: `B01.E03` exact extension identities and `R09.E07` exact remote-fetch tool identities not established; `T15.E04` installed-version header behavior not established. No substitutions guessed.
+
+| Card ID | Issue | Modern alternative | Primary evidence |
+|---|---|---|---|
+| T05.E02 | Rajesh Majumdar's BruteXSS GUI discontinued; original CLI status unverified | Maintained defensive code review and controlled regression tests | [upstream](https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md) |
+
+Current coverage: 321/388 reviewed, 67 unresolved (17 VERIFICATION_FAILED, 13 ordinary REVIEW_PENDING, 37 DEFENSIVE_ONLY; one warning-only within unresolved). Completeness remains false.
