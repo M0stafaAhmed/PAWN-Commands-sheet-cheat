@@ -523,3 +523,20 @@ body[data-mode=reference] .sidebar-rail a:nth-of-type(1),body[data-mode=playbook
  .sidebar-rail{width:52px;flex-basis:52px;padding-inline:4px}
  .rail-control{width:40px;min-height:44px}
 }
+/* Two-column sidebar: master remains fixed; child is compact icons or labeled navigation. */
+:root{--sidebar-child-w:60px}
+.sidebar-compact{display:none;flex:0 0 var(--sidebar-child-w);min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:12px 6px;scrollbar-width:thin}
+.sidebar-compact-group{display:flex;flex-direction:column;align-items:center;gap:6px;padding:5px 0}
+.sidebar-compact-group+.sidebar-compact-group{margin-top:6px;padding-top:12px;border-top:1px solid var(--border)}
+.sidebar-compact-item{width:44px;min-height:44px;flex:none;display:grid;place-items:center;color:var(--text-muted);border:1px solid transparent;border-radius:8px;text-decoration:none}
+.sidebar-compact-item:hover,.sidebar-compact-item:focus-visible,.sidebar-compact-item.active,.sidebar-compact-item[aria-current]{color:var(--accent-bright);background:var(--accent-dim);border-color:var(--accent-border);text-decoration:none}
+.sidebar-compact-item:focus-visible{outline-offset:-3px}
+.sidebar-compact-item svg{display:block;flex:none}
+@media(min-width:901px){
+ :root:not([data-sidebar-pinned=true]){--sidebar-w:calc(var(--sidebar-rail-w) + var(--sidebar-child-w))}
+ :root:not([data-sidebar-pinned=true]) .sidebar-compact{display:block}
+ :root[data-sidebar-pinned=true] .sidebar-compact{display:none}
+}
+@media(max-width:900px){
+ .sidebar-compact{display:none!important}
+}

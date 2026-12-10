@@ -199,8 +199,9 @@ function syncPanels(){
  fav.classList.toggle('open',activePanel==='favorites');
  sidebar.inert=mobile?activePanel!=='sidebar':activePanel==='favorites';
  fav.inert=activePanel!=='favorites';
- const content=document.getElementById('sidebar-content'),pin=document.getElementById('sidebar-pin'),expanded=mobile?activePanel==='sidebar':sidebarPinned();
+ const content=document.getElementById('sidebar-content'),compact=document.getElementById('sidebar-compact'),pin=document.getElementById('sidebar-pin'),expanded=mobile?activePanel==='sidebar':sidebarPinned();
  if(content)content.inert=mobile?activePanel!=='sidebar':!expanded||activePanel==='favorites';
+ if(compact)compact.inert=mobile||expanded||activePanel==='favorites';
  if(pin){const label=mobile?'Close sidebar':expanded?'Unpin and collapse sidebar':'Expand and pin sidebar';pin.setAttribute('aria-expanded',String(expanded));pin.setAttribute('aria-label',label);pin.setAttribute('title',label)}
  document.querySelector('.sidebar-toggle').setAttribute('aria-expanded',String(activePanel==='sidebar'));
  document.getElementById('favorites-toggle').setAttribute('aria-expanded',String(activePanel==='favorites'));
@@ -285,7 +286,10 @@ function initAppearance(){
  top.addEventListener('click',()=>{document.getElementById('main-content').focus({preventScroll:true});window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'})});
 }
 document.addEventListener('DOMContentLoaded',()=>{
- if(document.body.dataset?.mode!=='playbooks'){buildSidebar();initScrollSpy();initSearch()}updateFavCount();syncFavButtons();initPanels();initAppearance();
+ const reference=document.body.dataset?.mode!=='playbooks';
+ if(reference)buildSidebar();
+ initCompactNavigation();
+ if(reference){initScrollSpy();initSearch()}updateFavCount();syncFavButtons();initPanels();initAppearance();
  followReferenceFragment();window.addEventListener('hashchange',followReferenceFragment);
  const refreshFavorites=()=>{favorites=loadFavorites();updateFavCount();syncFavButtons();renderFavList()};
  window.addEventListener('storage',e=>{if(e.key==='pwnref-favs'||e.key===null)refreshFavorites()});

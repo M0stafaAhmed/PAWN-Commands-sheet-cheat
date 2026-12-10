@@ -48,3 +48,9 @@ console.log('PASS: legacy bookmark forwarding, rejected external forwarding, sou
 for(const [path,html] of b.pages)if(path.endsWith('.html'))assert(!html.includes('id="stars-toggle"'),path+': obsolete control');
 assert(!read('site/ui.js').includes('pwnref-stars'));
 console.log('PASS: no animation preference or control');
+const iconKeys=new Function('window',read('site/navigation.js')+'\nreturn SIDEBAR_ICON_KEYS;')({PWNREF_DATA:{navigation:[]}});
+const icons=new Function('window',read('site/navigation.js')+'\nreturn SIDEBAR_ICON_PATHS;')({PWNREF_DATA:{navigation:[]}});
+const navIds=[...b.manifest.sections.map(s=>s.anchor),...Object.keys(b.placement.additionalPages)];
+assert.equal(navIds.length,55);for(const id of navIds)assert(icons[iconKeys[id]],id+' navigation icon');
+for(const [path,html] of b.pages)if(path.endsWith('.html'))assert(html.includes('id="sidebar-compact"'),path+' compact column');
+console.log('PASS navigation icon coverage: '+navIds.length+' reference destinations');

@@ -3,7 +3,7 @@ const read=p=>readFileSync(p,'utf8'),ui=read('site/ui.js'),search=read('site/sea
 let checks=0;const assert=(ok,label)=>{if(!ok)throw Error(label);checks++};
 const ev=()=>({events:{},addEventListener(k,fn){(this.events[k]??=[]).push(fn)},fire(k,arg={}){for(const f of this.events[k]||[])f(arg)}});
 let doc;const node=(tag="div")=>{const set=new Set(),attrs={};return Object.assign(ev(),{tag,children:[],hidden:false,inert:false,style:{},dataset:{},classList:{toggle(k,v){if(v===undefined)v=!set.has(k);v?set.add(k):set.delete(k);return v},contains:k=>set.has(k),add:k=>set.add(k),remove:k=>set.delete(k)},setAttribute:(k,v)=>attrs[k]=String(v),getAttribute:k=>attrs[k],removeAttribute:k=>delete attrs[k],focus(o){doc.activeElement=this;this.focusOptions=o},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},contains(t){return this===t||this.children.some(n=>n?.contains?.(t))},getClientRects:()=>[1],select(){},click(){this.fire("click",{})}})};
-const nodes=Object.fromEntries(["starfield","sidebar","sidebar-content","sidebar-pin","fav-panel","overlay","main-content","favorites-toggle","theme-toggle","back-to-top","search","search-clear","global-results","sidebar-search-count","no-results","search-status","source-directory","toast","toast-icon","toast-text","fav-count"].map(id=>[id,node()]));
+const nodes=Object.fromEntries(["starfield","sidebar","sidebar-content","sidebar-compact","sidebar-pin","fav-panel","overlay","main-content","favorites-toggle","theme-toggle","back-to-top","search","search-clear","global-results","sidebar-search-count","no-results","search-status","source-directory","toast","toast-icon","toast-text","fav-count"].map(id=>[id,node()]));
 const header=node(),sidebarToggle=node(),sidebarLink=node("a"),favClose=node("button"),other=node(),sections=[node(),node()],overview=node(),divider=node();
 nodes.sidebar.querySelector=()=>sidebarLink;nodes["fav-panel"].querySelector=()=>favClose;nodes["fav-panel"].querySelectorAll=()=>[favClose,other];nodes.sidebar.querySelectorAll=()=>[sidebarLink,other];
 const root={dataset:{theme:"dark"}},body=node();body.dataset.root="./";
@@ -28,13 +28,30 @@ api.initAppearance();assert(nodes["back-to-top"].hidden,"top initially hidden");
 nodes["theme-toggle"].fire("click");assert(root.dataset.theme==="light"&&storage.get("pwnref-theme")==="light"&&frames.size===1,"theme storage and animation");nodes["theme-toggle"].fire("click");assert(root.dataset.theme==="dark","restore theme");
 api.initPanels();assert(nodes.sidebar.inert&&nodes["fav-panel"].inert&&!header.inert,"closed panels");doc.activeElement=sidebarToggle;api.openPanel("sidebar");assert(nodes.sidebar.classList.contains("open")&&header.inert&&nodes["main-content"].inert&&doc.activeElement===sidebarLink,"open sidebar");api.closeAll();assert(!header.inert&&doc.activeElement===sidebarToggle,"restore focus");doc.activeElement=nodes["favorites-toggle"];api.openPanel("favorites");assert(!nodes["fav-panel"].inert&&nodes.sidebar.inert&&doc.activeElement===favClose,"favorites open");doc.fire("keydown",{key:"Escape",preventDefault(){}});assert(nodes["fav-panel"].inert&&doc.activeElement===nodes["favorites-toggle"],"escape focus");
 // Desktop rail stays interactive; pin state persists across resize and repeated initialization.
-window.innerWidth=1280;window.fire("resize");assert(!nodes.sidebar.inert&&nodes["sidebar-content"].inert&&nodes["sidebar-pin"].getAttribute("aria-expanded")==="false","desktop collapsed rail");
-api.toggleSidebar();assert(root.dataset.sidebarPinned==="true"&&storage.get("pwnref-sidebar-pinned")==="true"&&!nodes["sidebar-content"].inert&&!header.inert&&nodes["sidebar-pin"].getAttribute("aria-expanded")==="true","desktop pinned without modal");
-window.innerWidth=390;window.fire("resize");assert(nodes.sidebar.inert&&nodes["sidebar-content"].inert,"mobile closed regardless of desktop pin");
+window.innerWidth=1280;window.fire("resize");assert(!nodes.sidebar.inert&&nodes["sidebar-content"].inert&&!nodes["sidebar-compact"].inert&&nodes["sidebar-pin"].getAttribute("aria-expanded")==="false","desktop collapsed rail");
+api.toggleSidebar();assert(root.dataset.sidebarPinned==="true"&&storage.get("pwnref-sidebar-pinned")==="true"&&!nodes["sidebar-content"].inert&&nodes["sidebar-compact"].inert&&!header.inert&&nodes["sidebar-pin"].getAttribute("aria-expanded")==="true","desktop pinned without modal");
+window.innerWidth=390;window.fire("resize");assert(nodes.sidebar.inert&&nodes["sidebar-content"].inert&&nodes["sidebar-compact"].inert,"mobile closed regardless of desktop pin");
 window.innerWidth=1280;window.fire("resize");assert(!nodes["sidebar-content"].inert,"desktop pin survives resize");
-api.toggleSidebar();assert(root.dataset.sidebarPinned==="false"&&storage.get("pwnref-sidebar-pinned")==="false"&&nodes["sidebar-content"].inert,"same button collapses rail");
+api.toggleSidebar();assert(root.dataset.sidebarPinned==="false"&&storage.get("pwnref-sidebar-pinned")==="false"&&nodes["sidebar-content"].inert&&!nodes["sidebar-compact"].inert,"same button collapses rail");
 window.innerWidth=390;window.fire("resize");api.initSearch();nodes.search.value="nmap";api.performSearch("nmap");assert(nodes["global-results"].children[1].children.length===2&&sections.every(s=>s.classList.contains("hidden"))&&overview.hidden&&divider.hidden,"flat search");assert(nodes["global-results"].children[1].children[0].children[0].href==="./tools/nmap.html#nmap","destination");nodes.search.fire("keydown",{key:"ArrowDown",preventDefault(){}});assert(doc.activeElement===doc.querySelector("#global-results a"),"keyboard result focus");nodes["search-clear"].fire("click");assert(nodes["global-results"].hidden&&!overview.hidden&&!divider.hidden&&sections.every(s=>!s.classList.contains("hidden")),"clear restores content");api.performSearch("no match");assert(nodes["no-results"].style.display==="block","empty result");
 const favoriteStore=new Map([["pwnref-favs","[]"]]);const fs={getItem:k=>favoriteStore.get(k),setItem:(k,v)=>favoriteStore.set(k,v)};
 const button=node(),card={id:"fixture-id",dataset:{cmd:"broken browser representation"},querySelector:()=>({textContent:"fixture"})};button.closest=()=>card;const fd={getElementById:()=>null,querySelectorAll:()=>[button]};const fa=new Function("window","document","localStorage","showToast",fav+"\nreturn {toggleFav,syncFavButtons,get:()=>favorites};")({PWNREF_DATA:{favoriteValues:{"fixture-id":{cmd:"synthetic fixture",desc:"description",label:"fixture"}}}},fd,fs,()=>{});
 fa.toggleFav(button);assert(fa.get().length===1&&fa.get()[0].cmd==="synthetic fixture"&&button.getAttribute("aria-pressed")==="true","canonical favorite and pressed state");fa.toggleFav(button);assert(fa.get().length===0&&button.getAttribute("aria-pressed")==="false","favorite removal");
 console.log("PASS Phase 3: "+checks+" simulated interaction checks");
+/* The compact column must mirror every existing link, including links inside closed groups. */
+const compact=node(),content=node(),sourceGroup=node(),phaseGroup=node();
+function sourceLink(href,label,target,current){
+ const a=node("a");a.setAttribute("href",href);a.textContent=label;if(target)a.dataset.target=target;if(current)a.setAttribute("aria-current",current);return a;
+}
+const links=[sourceLink("./tools/example.html#example","Example tool","example","location"),sourceLink("./tools/another.html#another","Another tool","another")];
+sourceGroup.querySelectorAll=()=>links;
+phaseGroup.querySelectorAll=()=>[sourceLink("#phase-review","01 · Review")];
+content.querySelectorAll=()=>[sourceGroup,phaseGroup];
+const navDoc={getElementById:id=>({"sidebar-content":content,"sidebar-compact":compact})[id],createElement:node,createElementNS:(_,tag)=>node(tag)};
+const navApi=new Function("window","document",read("site/navigation.js")+"\nreturn {initCompactNavigation};")({PWNREF_DATA:{navigation:[]}},navDoc);
+navApi.initCompactNavigation();
+assert(compact.children.length===2&&compact.children.flatMap(x=>x.children).length===3,"all groups mirrored");
+const first=compact.children[0].children[0];assert(first.getAttribute("href")===links[0].getAttribute("href")&&first.getAttribute("aria-label")==="Example tool"&&first.getAttribute("title")==="Example tool"&&first.getAttribute("aria-current")==="location"&&first.dataset.target==="example","compact route, accessible label and active state");
+assert(compact.children[1].children[0].children[0].children[1].textContent==="1","phase number icon");
+navApi.initCompactNavigation();assert(compact.children.flatMap(x=>x.children).length===3,"rebuild idempotent");
+console.log("PASS compact navigation: 4 mirror assertions");

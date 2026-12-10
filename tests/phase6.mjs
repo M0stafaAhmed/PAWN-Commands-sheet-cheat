@@ -47,3 +47,8 @@ console.log('PASS Phase 6: 7 playbooks, 8 additive pages, depth and coverage dis
 const route=new Function('document','window','location',browser+'\nreturn pbRoute;')({addEventListener(){},body:{dataset:{root:'../'}}},{PWNREF_DATA:{entries:[]}},new URL('https://example.test/playbooks/index.html'));
 for(const p of data.playbooks)assert(route('playbooks','playbooks/'+p.id+'.html'));
 assert.equal(route('playbooks','playbooks/unknown.html'),null);
+const iconKeys=new Function('window',read('site/navigation.js')+'\nreturn SIDEBAR_ICON_KEYS;')({PWNREF_DATA:{navigation:[]}});
+const iconPaths=new Function('window',read('site/navigation.js')+'\nreturn SIDEBAR_ICON_PATHS;')({PWNREF_DATA:{navigation:[]}});
+for(const p of data.playbooks)assert(iconPaths[iconKeys[p.id]],p.id+' playbook icon');
+for(const path of ['playbooks/index.html',...data.playbooks.map(p=>'playbooks/'+p.id+'.html')])assert(b.pages.get(path).includes('id="sidebar-compact"'));
+console.log('PASS compact playbook navigation: 7 track icons and shared child column');
