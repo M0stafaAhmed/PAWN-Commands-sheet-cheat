@@ -979,7 +979,8 @@
               "source": "SEC-AD-01 / inspect",
               "optional": false,
               "refs": [],
-              "coverageGap": "No dedicated AD ACL configuration-review card identified; operational abuse is excluded."
+              "coverageGap": "No dedicated AD ACL configuration-review card identified; operational abuse is excluded.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             }
           ]
         },
@@ -1027,7 +1028,8 @@
               "source": "SEC-AD-01 / inspect",
               "optional": false,
               "refs": [],
-              "coverageGap": "No dedicated safe Kerberos delegation policy-review card found."
+              "coverageGap": "No dedicated safe Kerberos delegation policy-review card found.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             }
           ]
         },
@@ -1247,7 +1249,8 @@
               "source": "SEC-CLOUD-01 / inspect",
               "optional": false,
               "refs": [],
-              "coverageGap": "No Azure RBAC/PIM policy-review card."
+              "coverageGap": "No Azure RBAC/PIM policy-review card.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             },
             {
               "id": "gcp-iam",
@@ -1298,7 +1301,8 @@
               "source": "SEC-CLOUD-01 / verify",
               "optional": false,
               "refs": [],
-              "coverageGap": "No Azure Storage permission-review card."
+              "coverageGap": "No Azure Storage permission-review card.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             },
             {
               "id": "gcp-storage",
@@ -1349,7 +1353,8 @@
               "source": "SEC-CLOUD-01 / inspect",
               "optional": false,
               "refs": [],
-              "coverageGap": "No dedicated workload identity/container isolation policy-review card."
+              "coverageGap": "No dedicated workload identity/container isolation policy-review card.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             },
             {
               "id": "pipeline",
@@ -1383,7 +1388,8 @@
               "source": "SEC-CLOUD-01 / verify",
               "optional": false,
               "refs": [],
-              "coverageGap": "No CloudTrail, Azure Monitor or Cloud Audit Logs review card."
+              "coverageGap": "No CloudTrail, Azure Monitor or Cloud Audit Logs review card.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             },
             {
               "id": "classify",
@@ -1844,7 +1850,8 @@
               "source": "SEC-OS-01 / control",
               "optional": false,
               "refs": [],
-              "coverageGap": "No dedicated safe Linux capabilities/ACL inventory card."
+              "coverageGap": "No dedicated safe Linux capabilities/ACL inventory card.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             },
             {
               "id": "services",
@@ -1854,7 +1861,8 @@
               "source": "SEC-OS-01 / control",
               "optional": false,
               "refs": [],
-              "coverageGap": "No safe dedicated systemd/cron privilege-configuration review card."
+              "coverageGap": "No safe dedicated systemd/cron privilege-configuration review card.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             }
           ]
         },
@@ -1900,7 +1908,8 @@
               "source": "SEC-OS-01 / control",
               "optional": false,
               "refs": [],
-              "coverageGap": "No safe dedicated Windows scheduled-task ACL/policy review card."
+              "coverageGap": "No safe dedicated Windows scheduled-task ACL/policy review card.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             }
           ]
         },
@@ -2167,7 +2176,8 @@
               "source": "SEC-WEB-01 / map",
               "optional": false,
               "refs": [],
-              "coverageGap": "No dedicated WAF policy-review card; bypass recipes are excluded."
+              "coverageGap": "No dedicated WAF policy-review card; bypass recipes are excluded.",
+              "audit_missing_link": "NO_VERIFIED_SUITABLE_CARD"
             },
             {
               "id": "logs",
