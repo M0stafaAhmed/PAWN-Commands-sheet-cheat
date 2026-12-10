@@ -1,0 +1,20 @@
+# Whole-site visual refinement — review candidate
+
+Base: 6440a34875c1c2ab96c5c34a939377e7de1bf207. Scope: visual presentation only. The existing reference and playbook content, application state, DOM, JavaScript, data schema, routing and build configuration remain unchanged.
+
+## Findings from static inspection
+- Multiple generations of CSS rules have accumulated, including conflicting mobile header breakpoints and inconsistent surface treatments.
+- Reference home, section pages, cards, tables, result rows, playbook library, timeline and dialogs use different radius and surface conventions.
+- Titles and labels require consistent natural line heights and wrapping; long content must not be clipped.
+- The approved violet space identity, both existing theme palettes, interactive starfield and reduced-motion behavior must be preserved.
+
+## Implemented
+A final scoped CSS layer standardizes surfaces, radius, typography, spacing and wrapping across existing views, harmonizes visual controls, preserves theme tokens and removes moving-card hover layout distraction. The existing three-row mobile header layout now applies consistently at widths up to 900px, matching the sidebar breakpoint. Inspector and favorites retain the same geometry, controls and behavior except surface styling. No new navigation, commands, linking, automation, content or features.
+
+## Method provenance
+- ART-DESIGN-01 / SUB-033-01 — b9889e3f8a321ff0c6e49bd2d6a3f120a5cf3616: consistency, hierarchy and contrast.
+- SW-ARCH-01 / SUB-009-03 — bece824aacc731fb87245b2854059537da918212: presentation boundary and preservation of data/behavior.
+- SW-TEST-01 / SUB-009-12 — 53b80a660718d3e0b2c1abdef3f93a60d6ac939a: exact changed-file and content invariants.
+
+## Acceptance and limitations
+Static source review only; no independent screenshot, interactive browser, computed contrast or device testing performed. Review reference home, tool pages, cards, search results, favorites, playbook library, timeline and Inspector in dark and light at 320, 390, 768, 900, 1024 and 1440px. Verify no page overflow or clipped text, preserved starfield, visual focus, modal dismissal, scrolling and persisted state. Existing build tests remain unchanged. This is a presentation review candidate, not a claim that the entire UX is accepted. No merge authorized.
