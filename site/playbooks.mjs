@@ -1,0 +1,61 @@
+// Phase 6: additive static-page extension; the original reference model stays unchanged.
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const safeId=s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s);
+const text=s=>typeof s==='string'&&s.trim().length>0;
+export function validatePlaybooks(data,built){
+ if(data.version!==1||!Array.isArray(data.playbooks)||data.playbooks.length!==3)throw Error('Phase 6 pilot count');
+ const registry=new Map(built.integration.canonicalEntries.flatMap(c=>c.variants.map(v=>[v.id,c.id])));
+ const entries=new Map(built.entries.map(e=>[e.id,e]));
+ const books=new Set();
+ for(const p of data.playbooks){
+  if(!safeId(p.id)||books.has(p.id)||!Number.isInteger(p.revision)||p.revision<1||!text(p.title)||!text(p.summary)||!Array.isArray(p.tags)||!p.tags.every(text)||!Array.isArray(p.phases)||!p.phases.length)throw Error('Invalid playbook '+p.id);
+  books.add(p.id);const phases=new Set(),steps=new Set();
+  for(const f of p.phases){
+   if(!safeId(f.id)||phases.has(f.id)||!text(f.title)||!text(f.description)||!text(f.gate)||!Array.isArray(f.steps)||!f.steps.length)throw Error('Invalid phase '+f.id);
+   phases.add(f.id);
+   for(const s of f.steps){
+    if(!safeId(s.id)||steps.has(s.id)||!text(s.title)||!text(s.body)||!text(s.evidence)||!text(s.source)||typeof s.optional!=='boolean'||!Array.isArray(s.refs))throw Error('Invalid step '+s.id);
+    steps.add(s.id);
+    const seen=new Set();
+    for(const r of s.refs){
+     if(seen.has(r.cardId)||registry.get(r.cardId)!==r.canonicalId||!Object.hasOwn(built.cardHtml,r.cardId)||!entries.has(r.cardId))throw Error('Broken playbook reference '+r.cardId);
+     seen.add(r.cardId);
+    }
+   }
+  }
+ }
+ return data;
+}
+function nav(root,mode){return '<nav class="pb-mode-switch" aria-label="PwnRef mode"><a data-mode-link="reference" href="'+root+'index.html"'+(mode==='reference'?' aria-current="page"':'')+'>Reference</a><a data-mode-link="playbooks" href="'+root+'playbooks/index.html"'+(mode==='playbooks'?' aria-current="page"':'')+'>Playbooks</a></nav>'}
+function addShell(html,root,mode){
+ return html.replace('<body data-root="'+root+'">','<body data-root="'+root+'" data-mode="'+mode+'">').replace('<div class="search-wrap">',nav(root,mode)+'\n  <div class="search-wrap">').replace('</body>','<script src="'+root+'assets/playbooks.js"></script>\n</body>');
+}
+const href=p=>p.id+'.html';
+const required=p=>p.phases.flatMap(f=>f.steps).filter(s=>!s.optional).length;
+const linkList=(p)=>'<a class="sidebar-home" href="./index.html">Playbook library</a>'+ (p?'<div class="pb-sidebar-phases">'+p.phases.map((f,i)=>'<a class="sidebar-item" href="#phase-'+f.id+'"><span class="dot" aria-hidden="true"></span>'+esc(String(i+1).padStart(2,'0')+' · '+f.title)+'</a>').join('')+'</div>':'');
+function playbookShell(template,content,title,p){
+ let html=template.replace('{{CONTENT}}',()=>content).replaceAll('{{ROOT}}','../').replace('{{TITLE}}',()=>esc(title+' — PwnRef'));
+ html=addShell(html,'../','playbooks').replace('Skip to reference','Skip to playbook').replace('aria-label="Reference navigation"','aria-label="Playbook navigation"').replace('<a class="sidebar-home" href="../index.html">⌂ Reference home</a>',linkList(p)).replace('aria-label="Search all PwnRef entries"','aria-label="Find playbooks"').replace('placeholder="Search commands, flags, tools..."','placeholder="Find playbooks..."');
+ return html;
+}
+function library(data){return '<section class="pb-library"><div class="overview-kicker"><span class="signal-dot"></span> METHODOLOGIES &amp; PLAYBOOKS</div><h1>Choose your workflow.</h1><p class="pb-lead">Follow a methodology at your own pace. Existing PwnRef cards stay one click away.</p><div class="pb-library-grid">'+data.playbooks.map(p=>'<article class="pb-library-card" data-book-search="'+esc([p.title,p.summary,...p.tags].join(' ').toLowerCase())+'" data-book="'+p.id+'" data-revision="'+p.revision+'" data-required="'+required(p)+'" data-step-ids="'+esc(JSON.stringify(p.phases.flatMap(f=>f.steps).filter(s=>!s.optional).map(s=>s.id)))+'"><div class="pb-tags">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><h2><a href="'+href(p)+'">'+esc(p.title)+'</a></h2><p>'+esc(p.summary)+'</p><div class="pb-library-meta">'+p.phases.length+' phases · '+required(p)+' required steps</div><progress max="'+required(p)+'" value="0" aria-label="Playbook progress"></progress><p class="pb-library-progress">Not started</p><a class="pb-primary" href="'+href(p)+'">Open playbook <span aria-hidden="true">→</span></a></article>').join('')+'</div><p id="pb-empty" hidden>No matching playbooks.</p></section>';}
+function workflow(p,entryMap){
+ const total=required(p),stepCount=p.phases.flatMap(f=>f.steps).length;
+ const nav='<nav class="pb-phase-nav" aria-label="Jump to phase"><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 4 H98" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/></svg>'+p.phases.map((f,i)=>'<a href="#phase-'+f.id+'" data-phase-link="'+f.id+'"><span class="pb-node">'+(i+1)+'</span><span>'+esc(f.title)+'</span></a>').join('')+'</nav>';
+ const timeline=p.phases.map((f,i)=>'<section class="pb-phase" id="phase-'+f.id+'" data-phase="'+f.id+'"><div class="pb-phase-heading"><span class="pb-phase-number">'+String(i+1).padStart(2,'0')+'</span><div><h2>'+esc(f.title)+'</h2><p>'+esc(f.description)+'</p></div><span class="pb-phase-count" data-phase-count></span></div><div class="pb-steps">'+f.steps.map(s=>'<article class="pb-step" id="step-'+s.id+'"><label class="pb-step-title"><input type="checkbox" data-step="'+s.id+'"'+(s.optional?' data-optional="true"':'')+'><span>'+esc(s.title)+(s.optional?' <small>Optional</small>':'')+'</span></label><p>'+esc(s.body)+'</p><p class="pb-evidence"><strong>Evidence:</strong> '+esc(s.evidence)+'</p>'+(s.refs.length?'<div class="pb-refs">'+s.refs.map(r=>'<button type="button" class="pb-ref" data-card="'+esc(r.cardId)+'" data-canonical="'+esc(r.canonicalId)+'" data-from="'+esc(f.title+' · '+s.title)+'"><span aria-hidden="true">↗</span> '+esc(entryMap.get(r.cardId).title)+'</button>').join('')+'</div>':'')+'</article>').join('')+'</div><div class="pb-gate" data-gate><span class="pb-gate-icon" aria-hidden="true">◆</span><div><strong>Checkpoint</strong><p>'+esc(f.gate)+'</p><span data-gate-status>Not all required steps completed</span></div></div></section>').join('');
+ return '<section class="pb-workflow" data-playbook="'+p.id+'" data-revision="'+p.revision+'" data-total="'+total+'"><div class="pb-workspace-head"><a class="pb-back" href="./index.html">← Playbook library</a><div class="overview-kicker">WORKFLOW · '+p.phases.length+' PHASES · '+stepCount+' STEPS</div><h1>'+esc(p.title)+'</h1><p class="pb-lead">'+esc(p.summary)+'</p><div class="pb-progress-box"><div><strong id="pb-progress-text">0 / '+total+' required steps</strong><span id="pb-storage-note" role="status"></span></div><progress id="pb-progress" max="'+total+'" value="0" aria-labelledby="pb-progress-text"></progress><button type="button" id="pb-reset">Reset progress</button></div>'+nav+'</div><div class="pb-timeline">'+timeline+'</div></section>';
+}
+const inspector='<dialog id="pb-inspector" class="pb-inspector" aria-labelledby="pb-inspector-title"><div class="pb-inspector-header"><div><h2 id="pb-inspector-title">Reference inspector</h2><p id="pb-inspector-context"></p></div><button type="button" id="pb-inspector-close" aria-label="Close reference inspector">×</button></div><div id="pb-inspector-card" class="pb-inspector-card"></div><a id="pb-full-reference" class="pb-full-reference" href="../index.html">Open full reference ↗</a></dialog>';
+export function extendPlaybooks(built,read){
+ const data=validatePlaybooks(JSON.parse(read('data/playbooks.json')),built),template=read('site/layout.html'),entryMap=new Map(built.entries.map(e=>[e.id,e]));
+ for(const [path,html] of [...built.pages])if(path.endsWith('.html')){
+  const root=path.includes('/')?'../':'./';built.pages.set(path,addShell(html,root,'reference'));
+ }
+ built.pages.set('playbooks/index.html',playbookShell(template,library(data),'Playbooks'));
+ for(const p of data.playbooks){
+  let html=playbookShell(template,workflow(p,entryMap),p.title,p);
+  html=html.replace('</body>',inspector+'\n</body>');
+  built.pages.set('playbooks/'+href(p),html);
+ }
+ return built;
+}

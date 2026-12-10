@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {assemble} from '../site/model.mjs';
+import {extendPlaybooks,validatePlaybooks} from '../site/playbooks.mjs';
+const read=p=>readFileSync(p,'utf8'),b=assemble(read),data=JSON.parse(read('data/playbooks.json'));
+const original=new Map(b.pages),copy=JSON.stringify(b.copyValues),fav=JSON.stringify(b.favoriteValues),cards=JSON.stringify(b.cardHtml);
+validatePlaybooks(data,b);extendPlaybooks(b,read);
+assert.equal(b.pages.size,original.size+4);
+assert.equal(JSON.stringify(b.copyValues),copy);assert.equal(JSON.stringify(b.favoriteValues),fav);assert.equal(JSON.stringify(b.cardHtml),cards);
+for(const [path,html] of original)if(path.endsWith('.html')){
+ const next=b.pages.get(path);assert(next.includes('data-mode="reference"'));assert(next.includes('data-mode-link="playbooks"'));assert(next.includes('data-mode-link="reference"'));
+ assert.equal(next.replace(' data-mode="reference"','').replace(/<nav class="pb-mode-switch"[^]*?<\/nav>\n  /,'').replace(/<script src="[^"]*assets\/playbooks\.js"><\/script>\n/,''),html,path);
+}
+assert(b.pages.get('playbooks/index.html').includes('Choose your workflow'));
+for(const p of data.playbooks){
+ const html=b.pages.get('playbooks/'+p.id+'.html');
+ assert(html.includes('data-mode="playbooks"')&&html.includes('id="pb-inspector"'));
+ for(const f of p.phases){
+  assert(html.includes('href="#phase-'+f.id+'"'));assert(html.includes('id="phase-'+f.id+'"'));assert(html.includes('data-gate-status'));
+  for(const s of f.steps){assert(html.includes('data-step="'+s.id+'"'));for(const r of s.refs){assert(html.includes('data-card="'+r.cardId+'"'));assert(html.includes('data-canonical="'+r.canonicalId+'"'));}}
+ }
+ assert(!/data-phase-link="[^"]+"[^>]*disabled/.test(html));
+ assert(!html.includes('class="cmd-card"')); // cards are reused at interaction time, never duplicated in steps.
+}
+const bad=structuredClone(data);bad.playbooks[0].phases[0].steps[0].refs[0].canonicalId='invalid';assert.throws(()=>validatePlaybooks(bad,b),/Broken playbook reference/);
+const duplicate=structuredClone(data);duplicate.playbooks[0].phases[0].steps.push(duplicate.playbooks[0].phases[0].steps[0]);assert.throws(()=>validatePlaybooks(duplicate,b),/Invalid step/);
+const browser=read('site/playbooks.js');const api=new Function('document',browser+'\nreturn {pbRead,pbWrite,pbNormalize,pbRequiredProgress};')({addEventListener(){}});
+const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+assert(api.pbWrite(storage,'book',{revision:1,done:['a','a','b','missing']}));assert.deepEqual(api.pbNormalize(api.pbRead(storage,'book'),1,['a','b']),['a','b']);
+assert.deepEqual(api.pbNormalize(api.pbRead(storage,'book'),2,['a','b']),[]);assert.deepEqual(api.pbNormalize({revision:1,done:'bad'},1,['a']),[]);assert.equal(api.pbRequiredProgress(['a','optional'],['a','b']),1);
+assert.equal(api.pbWrite(null,'book',{}),false);assert.equal(api.pbRead(null,'book'),null);
+assert(browser.includes('panel.showModal()')&&browser.includes('panel.show()')&&browser.includes('preventScroll:true'));
+console.log('PASS Phase 6: 3 pilots, 4 additive pages, canonical reference integrity, unchanged original reference content, progress-state oracles, advisory navigation');
