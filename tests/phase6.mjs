@@ -13,6 +13,15 @@ for(const [path,html] of original)if(path.endsWith('.html')){
  assert.equal(next.replace(' data-mode="reference"','').replace(/<nav class="pb-mode-switch"[^]*?<\/nav>\n  /,'').replace(/<script src="[^"]*assets\/playbooks\.js"><\/script>\n/,''),html,path);
 }
 assert(b.pages.get('playbooks/index.html').includes('Choose your workflow'));
+for(const path of ['playbooks/index.html',...data.playbooks.map(p=>'playbooks/'+p.id+'.html')]){
+ const html=b.pages.get(path);
+ assert(html.includes('id="sidebar-pin"')&&html.includes('id="sidebar-content"'));
+ assert(html.includes('href="../favicon.svg"'));
+ const menu=html.match(/<div class="pb-sidebar-books">([\s\S]*?)<\/div>/)?.[1];
+ assert(menu,path+' playbook menu');
+ for(const p of data.playbooks)assert(menu.includes('href="./'+p.id+'.html"'),path+' menu entry '+p.id);
+}
+assert(b.pages.get('index.html').includes('href="./favicon.svg"'));
 for(const p of data.playbooks){
  const html=b.pages.get('playbooks/'+p.id+'.html');
  assert(html.includes('data-mode="playbooks"')&&html.includes('id="pb-inspector"'));

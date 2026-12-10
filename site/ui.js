@@ -190,12 +190,18 @@ function copyCmd(btn, text, literal=false) {
    MOBILE SIDEBAR
    ============================================================ */
 let activePanel=null, panelTrigger=null;
+const SIDEBAR_PIN_KEY='pwnref-sidebar-pinned';
+function sidebarPinned(){return document.documentElement.dataset.sidebarPinned==='true'}
+function setSidebarPinned(pinned){document.documentElement.dataset.sidebarPinned=String(Boolean(pinned));try{localStorage.setItem(SIDEBAR_PIN_KEY,String(Boolean(pinned)))}catch(_){}syncPanels()}
 function syncPanels(){
  const sidebar=document.getElementById('sidebar'),fav=document.getElementById('fav-panel'),mobile=window.innerWidth<=900;
  sidebar.classList.toggle('open',activePanel==='sidebar');
  fav.classList.toggle('open',activePanel==='favorites');
  sidebar.inert=mobile?activePanel!=='sidebar':activePanel==='favorites';
  fav.inert=activePanel!=='favorites';
+ const content=document.getElementById('sidebar-content'),pin=document.getElementById('sidebar-pin'),expanded=mobile?activePanel==='sidebar':sidebarPinned();
+ if(content)content.inert=mobile?activePanel!=='sidebar':!expanded||activePanel==='favorites';
+ if(pin){const label=mobile?'Close sidebar':expanded?'Unpin and collapse sidebar':'Expand and pin sidebar';pin.setAttribute('aria-expanded',String(expanded));pin.setAttribute('aria-label',label);pin.setAttribute('title',label)}
  document.querySelector('.sidebar-toggle').setAttribute('aria-expanded',String(activePanel==='sidebar'));
  document.getElementById('favorites-toggle').setAttribute('aria-expanded',String(activePanel==='favorites'));
  document.getElementById('overlay').classList.toggle('show',Boolean(activePanel));
@@ -205,9 +211,11 @@ function syncPanels(){
  document.body.classList.toggle('panel-open',Boolean(activePanel));
 }
 function openPanel(name){if(typeof closePlaybookInspector==='function')closePlaybookInspector(false);panelTrigger=document.activeElement;activePanel=name;syncPanels();const el=document.getElementById(name==='sidebar'?'sidebar':'fav-panel');el.querySelector(name==='sidebar'?'a':'.fav-close')?.focus()}
-function toggleSidebar(){if(activePanel==='sidebar')closeAll();else openPanel('sidebar')}
+function toggleSidebar(){if(window.innerWidth>900){setSidebarPinned(!sidebarPinned());return}if(activePanel==='sidebar')closeAll();else openPanel('sidebar')}
 function closeAll(restore=true){const previous=panelTrigger;activePanel=null;panelTrigger=null;syncPanels();if(restore&&previous)previous.focus()}
 function initPanels(){
+ try{document.documentElement.dataset.sidebarPinned=String(localStorage.getItem(SIDEBAR_PIN_KEY)==='true')}catch(_){}
+ document.getElementById('sidebar').addEventListener('click',e=>{if(window.innerWidth<=900&&activePanel==='sidebar'&&e.target?.closest?.('a[href]'))closeAll(false)});
  syncPanels();window.addEventListener('resize',()=>{if(window.innerWidth>900&&activePanel==='sidebar')closeAll(false);else syncPanels()});
  document.addEventListener('keydown',e=>{
   if(!activePanel)return;

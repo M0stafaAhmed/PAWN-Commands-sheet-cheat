@@ -495,3 +495,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
   .header-right .header-btn { min-width:44px; }
   .pb-workflow h1,.pb-library h1 { font-size:clamp(23px,6vw,30px); }
 }
+/* Sidebar: stable icon rail + persistent desktop pin. Mobile keeps the modal drawer. */
+:root{--sidebar-rail-w:60px;--sidebar-pinned-w:300px}
+.sidebar{display:flex;padding:0;overflow:hidden;align-items:stretch}
+.sidebar-rail{width:var(--sidebar-rail-w);flex:0 0 var(--sidebar-rail-w);display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-right:1px solid var(--border);overflow-y:auto}
+.rail-control{width:44px;min-height:44px;flex:none;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text-muted);font:inherit;cursor:pointer;text-decoration:none}
+.rail-control:hover,.rail-control:focus-visible{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent-bright);text-decoration:none}
+#sidebar-pin{border-color:var(--control);background:var(--bg2);margin-bottom:6px}
+#sidebar-pin[aria-expanded=true] svg{transform:scaleX(-1)}
+body[data-mode=reference] .sidebar-rail a:nth-of-type(1),body[data-mode=playbooks] .sidebar-rail a:nth-of-type(2){color:var(--accent-bright);background:var(--accent-dim);border-color:var(--accent-border)}
+.sidebar-content{flex:1 1 0;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 8px}
+.sidebar-list-heading{padding:13px 10px 5px;color:var(--text-dim);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pb-sidebar-book,.pb-sidebar-phases .sidebar-item{align-items:flex-start;line-height:1.5;padding:9px 8px 9px 12px;white-space:normal}
+.pb-sidebar-book .dot,.pb-sidebar-phases .dot{margin-top:.52em}
+@media(min-width:901px){
+ :root{--sidebar-w:var(--sidebar-rail-w)}
+ :root[data-sidebar-pinned=true]{--sidebar-w:var(--sidebar-pinned-w)}
+ :root:not([data-sidebar-pinned=true]) .sidebar-content{display:none}
+ .sidebar{width:var(--sidebar-w)}
+ .main{margin-left:var(--sidebar-w);width:calc(100% - var(--sidebar-w))}
+}
+@media(max-width:900px){
+ .sidebar{width:min(340px,94vw)}
+ .sidebar-content{display:block}
+}
+@media(max-width:420px){
+ .sidebar-rail{width:52px;flex-basis:52px;padding-inline:4px}
+ .rail-control{width:40px;min-height:44px}
+}

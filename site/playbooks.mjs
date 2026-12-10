@@ -35,10 +35,10 @@ function addShell(html,root,mode){
 }
 const href=p=>p.id+'.html';
 const required=p=>p.phases.flatMap(f=>f.steps).filter(s=>!s.optional).length;
-const linkList=(p)=>'<a class="sidebar-home" href="./index.html">Playbook library</a>'+ (p?'<div class="pb-sidebar-phases">'+p.phases.map((f,i)=>'<a class="sidebar-item" href="#phase-'+f.id+'"><span class="dot" aria-hidden="true"></span>'+esc(String(i+1).padStart(2,'0')+' · '+f.title)+'</a>').join('')+'</div>':'');
-function playbookShell(template,content,title,p){
+const linkList=(data,p)=>'<a class="sidebar-home" href="./index.html"'+(!p?' aria-current="page"':'')+'>Playbook library</a><div class="sidebar-list-heading">Playbooks</div><div class="pb-sidebar-books">'+data.playbooks.map(book=>'<a class="sidebar-item pb-sidebar-book'+(p?.id===book.id?' active':'')+'" href="./'+esc(href(book))+'"'+(p?.id===book.id?' aria-current="page"':'')+'><span class="dot" aria-hidden="true"></span>'+esc(book.title)+'</a>').join('')+'</div>'+ (p?'<div class="sidebar-list-heading">Current track</div><div class="pb-sidebar-phases">'+p.phases.map((f,i)=>'<a class="sidebar-item" href="#phase-'+f.id+'"><span class="dot" aria-hidden="true"></span>'+esc(String(i+1).padStart(2,'0')+' · '+f.title)+'</a>').join('')+'</div>':'');
+function playbookShell(template,content,title,data,p){
  let html=template.replace('{{CONTENT}}',()=>content).replaceAll('{{ROOT}}','../').replace('{{TITLE}}',()=>esc(title+' — PwnRef'));
- html=addShell(html,'../','playbooks').replace('Skip to reference','Skip to playbook').replace('aria-label="Reference navigation"','aria-label="Playbook navigation"').replace('<a class="sidebar-home" href="../index.html">⌂ Reference home</a>',linkList(p)).replace('aria-label="Search all PwnRef entries"','aria-label="Find playbooks"').replace('placeholder="Search commands, flags, tools..."','placeholder="Find playbooks..."');
+ html=addShell(html,'../','playbooks').replace('Skip to reference','Skip to playbook').replace('aria-label="Reference navigation"','aria-label="Playbook navigation"').replace('<a class="sidebar-home" href="../index.html">⌂ Reference home</a>',linkList(data,p)).replace('aria-label="Search all PwnRef entries"','aria-label="Find playbooks"').replace('placeholder="Search commands, flags, tools..."','placeholder="Find playbooks..."');
  return html;
 }
 function library(data){return '<section class="pb-library"><div class="overview-kicker"><span class="signal-dot"></span> METHODOLOGIES &amp; PLAYBOOKS</div><h1>Choose your workflow.</h1><p class="pb-lead">Follow a methodology at your own pace. Existing PwnRef cards stay one click away.</p><div class="pb-library-grid">'+data.playbooks.map(p=>'<article class="pb-library-card" data-book-search="'+esc([p.title,p.summary,...p.tags].join(' ').toLowerCase())+'" data-book="'+p.id+'" data-revision="'+p.revision+'" data-required="'+required(p)+'" data-step-ids="'+esc(JSON.stringify(p.phases.flatMap(f=>f.steps).filter(s=>!s.optional).map(s=>s.id)))+'"><div class="pb-tags">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><h2><a href="'+href(p)+'">'+esc(p.title)+'</a></h2><p>'+esc(p.summary)+'</p><div class="pb-library-meta">'+p.phases.length+' phases · '+required(p)+' required steps</div><progress max="'+required(p)+'" value="0" aria-label="Playbook progress"></progress><p class="pb-library-progress">Not started</p><a class="pb-primary" href="'+href(p)+'">Open playbook <span aria-hidden="true">→</span></a></article>').join('')+'</div><p id="pb-empty" hidden>No matching playbooks.</p></section>';}
@@ -54,9 +54,9 @@ export function extendPlaybooks(built,read){
  for(const [path,html] of [...built.pages])if(path.endsWith('.html')){
   const root=path.includes('/')?'../':'./';built.pages.set(path,addShell(html,root,'reference'));
  }
- built.pages.set('playbooks/index.html',playbookShell(template,library(data),'Playbooks'));
+ built.pages.set('playbooks/index.html',playbookShell(template,library(data),'Playbooks',data));
  for(const p of data.playbooks){
-  let html=playbookShell(template,workflow(p,entryMap),p.title,p);
+  let html=playbookShell(template,workflow(p,entryMap),p.title,data,p);
   html=html.replace('</body>',inspector+'\n</body>');
   built.pages.set('playbooks/'+href(p),html);
  }
