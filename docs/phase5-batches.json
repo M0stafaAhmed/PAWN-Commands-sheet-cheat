@@ -1108,17 +1108,27 @@
       "verification_failed": [
         {
           "id": "PW-ad-attacks-01",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview",
+            "https://attack.mitre.org/techniques/T1557/001/",
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking"
+          ]
         },
         {
           "id": "PW-ad-attacks-02",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview"
+          ]
         },
         {
           "id": "PW-crackmapexec-01",
@@ -1156,87 +1166,142 @@
         },
         {
           "id": "PW-crackmapexec-05",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html",
+            "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-account-lockout"
+          ]
         },
         {
           "id": "PW-crackmapexec-06",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview",
+            "https://attack.mitre.org/techniques/T1550/002/"
+          ]
         },
         {
           "id": "PW-crackmapexec-07",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/"
+          ]
         },
         {
           "id": "PW-crackmapexec-08",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows/security/identity-protection/lsa-protection",
+            "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference?view=o365-worldwide"
+          ]
         },
         {
           "id": "PW-crackmapexec-09",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-non-admin-accounts-dcsync",
+            "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-requirements"
+          ]
         },
         {
           "id": "PW-evil-winrm-02",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/powershell/scripting/learn/remoting/winrmsecurity?view=powershell-7.3",
+            "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+          ]
         },
         {
           "id": "PW-evil-winrm-03",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/security-features?view=powershell-7.7",
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/application-control?view=powershell-7.4"
+          ]
         },
         {
           "id": "PW-impacket-01",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/"
+          ]
         },
         {
           "id": "PW-impacket-02",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/"
+          ]
         },
         {
           "id": "PW-impacket-03",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/service-account-discovery",
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-non-admin-accounts-dcsync"
+          ]
         },
         {
           "id": "PW-impacket-04",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-unconstrained-kerberos"
+          ]
         },
         {
           "id": "PW-impacket-05",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-non-admin-accounts-dcsync"
+          ]
         },
         {
           "id": "PW-impacket-06",
@@ -1247,10 +1312,16 @@
         },
         {
           "id": "PW-responder-01",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1557/001/",
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview",
+            "https://attack.mitre.org/software/S0174/"
+          ]
         },
         {
           "id": "PW-responder-02",
@@ -1260,10 +1331,15 @@
         },
         {
           "id": "PW-responder-03",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking",
+            "https://attack.mitre.org/techniques/T1557/001/"
+          ]
         },
         {
           "id": "PW-smbclient-05",
@@ -1283,6 +1359,24 @@
           "resolved_on": "2026-12-10",
           "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
         }
+      ],
+      "defensive_populated_ids": [
+        "PW-ad-attacks-01",
+        "PW-ad-attacks-02",
+        "PW-crackmapexec-05",
+        "PW-crackmapexec-06",
+        "PW-crackmapexec-07",
+        "PW-crackmapexec-08",
+        "PW-crackmapexec-09",
+        "PW-evil-winrm-02",
+        "PW-evil-winrm-03",
+        "PW-impacket-01",
+        "PW-impacket-02",
+        "PW-impacket-03",
+        "PW-impacket-04",
+        "PW-impacket-05",
+        "PW-responder-01",
+        "PW-responder-03"
       ]
     },
     {
@@ -1357,73 +1451,117 @@
       "verification_failed": [
         {
           "id": "PW-hashcat-01",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html",
+            "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+          ]
         },
         {
           "id": "PW-hashcat-02",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/service-account-discovery"
+          ]
         },
         {
           "id": "PW-hashcat-03",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-unconstrained-kerberos"
+          ]
         },
         {
           "id": "PW-hashcat-04",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ]
         },
         {
           "id": "PW-hydra-01",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1110/",
+            "https://attack.mitre.org/detectionstrategies/DET0269/"
+          ]
         },
         {
           "id": "PW-hydra-02",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ]
         },
         {
           "id": "PW-hydra-03",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-account-lockout",
+            "https://attack.mitre.org/techniques/T1110/"
+          ]
         },
         {
           "id": "PW-hydra-04",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/",
+            "https://attack.mitre.org/techniques/T1110/"
+          ]
         },
         {
           "id": "PW-john-01",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ]
         },
         {
           "id": "PW-john-02",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ]
         },
         {
           "id": "PW-john-03",
@@ -1443,45 +1581,72 @@
         },
         {
           "id": "PW-metasploit-01",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://docs.rapid7.com/metasploit/validating-a-vulnerability/"
+          ]
         },
         {
           "id": "PW-metasploit-02",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/",
+            "https://attack.mitre.org/detectionstrategies/DET0516/"
+          ]
         },
         {
           "id": "PW-metasploit-03",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference?view=o365-worldwide",
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/application-control?view=powershell-7.4"
+          ]
         },
         {
           "id": "PW-metasploit-04",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1059/004/",
+            "https://attack.mitre.org/detectionstrategies/DET0516/"
+          ]
         },
         {
           "id": "PW-metasploit-05",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0394/"
+          ]
         },
         {
           "id": "PW-metasploit-06",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0394/"
+          ]
         },
         {
           "id": "PW-privesc-01",
@@ -1493,38 +1658,61 @@
         },
         {
           "id": "PW-shells-01",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1059/004/"
+          ]
         },
         {
           "id": "PW-shells-02",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1059/006/"
+          ]
         },
         {
           "id": "PW-shells-03",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0394/",
+            "https://attack.mitre.org/detectionstrategies/DET0516/"
+          ]
         },
         {
           "id": "PW-shells-04",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/security-features?view=powershell-7.7",
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/application-control?view=powershell-7.4"
+          ]
         },
         {
           "id": "T09.E01",
-          "status": "REVIEW_PENDING",
-          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained.",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
           "attempted_sources": [],
-          "review_boundary": "DEFENSIVE_ONLY"
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html",
+            "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-account-lockout"
+          ]
         },
         {
           "id": "T09.E02",
@@ -1542,6 +1730,29 @@
             "https://docs.rapid7.com/metasploit/managing-metasploit/"
           ]
         }
+      ],
+      "defensive_populated_ids": [
+        "PW-hashcat-01",
+        "PW-hashcat-02",
+        "PW-hashcat-03",
+        "PW-hashcat-04",
+        "PW-hydra-01",
+        "PW-hydra-02",
+        "PW-hydra-03",
+        "PW-hydra-04",
+        "PW-john-01",
+        "PW-john-02",
+        "PW-metasploit-01",
+        "PW-metasploit-02",
+        "PW-metasploit-03",
+        "PW-metasploit-04",
+        "PW-metasploit-05",
+        "PW-metasploit-06",
+        "PW-shells-01",
+        "PW-shells-02",
+        "PW-shells-03",
+        "PW-shells-04",
+        "T09.E01"
       ]
     }
   ],

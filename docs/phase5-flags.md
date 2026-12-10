@@ -176,3 +176,10 @@ Current coverage: 317/388 reviewed, 71 unresolved (18 VERIFICATION_FAILED, 16 or
 | T05.E02 | Rajesh Majumdar's BruteXSS GUI discontinued; original CLI status unverified | Maintained defensive code review and controlled regression tests | [upstream](https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md) |
 
 Current coverage: 321/388 reviewed, 67 unresolved (17 VERIFICATION_FAILED, 13 ordinary REVIEW_PENDING, 37 DEFENSIVE_ONLY; one warning-only within unresolved). Completeness remains false.
+
+## Defensive documentation expansion — 2026-12-10
+
+- All 37 previously deferred defensive-only cards now have the five structured fields, scoped explicitly to defensive control review, evidence interpretation and remediation. Their original commands and text are untouched. The new fields describe defensive review results, not operational command output, and do not certify the original flags or runtime behavior.
+- `defensive_only` is a distinct enrichment status; the renderer identifies this scope and the strict completion gate still requires all 388 fully reviewed. The existing batch failure records are retained and marked `defensive_fields_populated` rather than counted as fully reviewed.
+- No new tool/flag deprecation asserted for these cards. A null warning means none established in this defensive scope; not a compatibility claim.
+- Coverage: 321 fully reviewed + 37 defensive-only = 358 cards with all five fields; 1 warning-only; 29 without enrichment. 67 not fully reviewed, including the 37 defensive-only. Full regression deferred until expansion is finished per owner instruction.
