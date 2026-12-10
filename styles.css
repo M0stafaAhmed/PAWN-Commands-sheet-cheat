@@ -469,3 +469,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
 @media(prefers-reduced-motion:reduce) {
   .cmd-card:hover { transform:none; }
 }
+/* Screenshot regression: natural heading metrics, no clipped descenders or fixed title boxes. */
+.reference-overview h1,.pb-library h1,.pb-workflow h1,.section-title {
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+  line-height:1.42;
+  padding-block:.06em .14em;
+  height:auto; min-height:0; max-height:none;
+  overflow:visible; white-space:normal;
+  word-break:normal; overflow-wrap:anywhere;
+}
+.pb-workspace-head,.pb-library,.reference-overview,.section-title-wrap {
+  min-width:0; overflow:visible;
+}
+.cmd-label,.cmd-desc,.phase5-fields,.pb-inspector-header h2 { min-width:0; overflow-wrap:anywhere; }
+.cmd-card-header { flex-wrap:wrap; }
+.cmd-label { flex:1 1 11rem; }
+.cmd-actions { margin-left:auto; flex:0 0 auto; }
+.card-grid,.card-grid-2 { min-width:0; }
+.pb-phase-heading>div { flex:1 1 auto; }
+.pb-ref,.pb-primary,.pb-full-reference { white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:420px) {
+  .cmd-label { flex-basis:100%; }
+  .header .logo { white-space:nowrap; }
+  .header .logo-icon { width:24px; height:24px; }
+  .header-right .header-btn { min-width:44px; }
+  .pb-workflow h1,.pb-library h1 { font-size:clamp(23px,6vw,30px); }
+}

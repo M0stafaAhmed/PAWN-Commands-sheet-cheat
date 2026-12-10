@@ -143,9 +143,15 @@ export function assemble(read) {
       }
     }
     let j=0;
-    let identified=canonical.replace(/<div class="cmd-card"(?=[\s>])/g,()=>{const id=s.cards[j++].id;return '<div class="cmd-card" id="'+id+'" data-canonical-id="'+esc(byOriginal.get(id).canonical.id)+'"';})
+    // Render a fresh opening tag instead of copying legacy command-bearing attributes.
+    // Clipboard and favorites values have already been extracted into the existing maps.
+    let identified=canonical.replace(/<div class="cmd-card"(?=[\s>])[\s\S]*?(?=<div class="cmd-card-header">)/g,()=>{
+      const id=s.cards[j++].id;
+      return '<div class="cmd-card" id="'+esc(id)+'" data-canonical-id="'+esc(byOriginal.get(id).canonical.id)+'">\n';
+    })
       .replace(/<button class="cmd-btn" onclick="copyCmd\(this,[\s\S]*?\)">copy<\/button>/g,'<button class="cmd-btn" onclick="copyCard(this)" aria-label="Copy command">copy</button>')
       .replace(/<button class="cmd-btn fav-btn"/g,'<button class="cmd-btn fav-btn" aria-label="Save command to favorites" aria-pressed="false"');
+    if(j!==s.cards.length)throw Error('Rendered original card count '+s.id);
     // Related links are navigational only. Root-relative prefixes are resolved per rendered page.
     const rel=(related[s.anchor]||[]).map(id=>({id,href:relatedHref(id)}));
     const breadcrumb='<nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Reference home</a><span aria-hidden="true">/</span><span>'+esc(s.category)+'</span><span aria-hidden="true">/</span><span aria-current="page">'+esc(s.title)+'</span></nav>';

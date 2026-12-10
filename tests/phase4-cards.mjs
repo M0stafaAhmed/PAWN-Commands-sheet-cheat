@@ -65,3 +65,23 @@ const observed=[];const fakeBtn={closest:()=>({id:'search-T10.E01',dataset:{card
 new Function('window','navigator','document','showToast','setTimeout','button',copy+'\ncopyCard(button);')({PWNREF_DATA:{copyValues:{'T10.E01':'literal &lt; unchanged'},favoriteValues:{'T10.E01':{cardId:'T10.E01'}}}},{clipboard:{writeText:v=>{observed.push(v);return Promise.resolve()}}},{},()=>{},()=>{},fakeBtn);
 assert.deepEqual(observed,['literal &lt; unchanged']);
 console.log('PASS unified cards: 247 exact copies, 176 code / 71 procedure cards, primary routes, shared variants, search rendering, independent favorite reload and literal clipboard');
+
+// Verify all original card wrappers against their immutable source modules.
+// No command/description content is copied into opening-tag attributes.
+let originalWrappers=0;
+for(const section of b.manifest.sections){
+ const raw=read(section.module).trimEnd(),starts=[...raw.matchAll(/<div class="cmd-card"(?=[\s>])/g)];
+ assert.equal(starts.length,section.cards.length);
+ for(let i=0;i<section.cards.length;i++){
+  const id=section.cards[i].id,source=raw.slice(starts[i].index,starts[i+1]?.index??raw.length),html=b.cardHtml[id];
+  assert(/^<div class="cmd-card" id="[^"]+" data-canonical-id="[^"]+">\s*<div class="cmd-card-header">/.test(html),id+' clean opening tag');
+  for(const cls of ['cmd-code','cmd-desc']){
+   const block=new RegExp('<div class="'+cls+'">[\\s\\S]*?<\\/div>');
+   const expected=source.match(block)?.[0];if(expected)assert.equal(html.match(block)?.[0],expected,id+' unchanged '+cls);
+  }
+  assert(b.pages.get(section.module).includes(html),id+' rendered card');
+  originalWrappers++;
+ }
+}
+assert.equal(originalWrappers,141);
+console.log('PASS original card markup: '+originalWrappers+' clean wrappers, unchanged displayed code/descriptions');
