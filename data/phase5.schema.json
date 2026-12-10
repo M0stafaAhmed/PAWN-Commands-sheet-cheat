@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PwnRef Phase 5 variant enrichment",
+  "type": "object",
+  "properties": {
+    "enrichment_status": {
+      "enum": [
+        "reviewed",
+        "warning_only",
+        "defensive_only",
+        "limited_review"
+      ]
+    },
+    "prerequisites": {
+      "$ref": "#/$defs/brief"
+    },
+    "expected_output": {
+      "$ref": "#/$defs/brief"
+    },
+    "error_handling": {
+      "$ref": "#/$defs/brief"
+    },
+    "alternatives": {
+      "$ref": "#/$defs/brief"
+    },
+    "warning_flag": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "pattern": "^⚠️ Deprecation Note:"
+        }
+      ]
+    },
+    "enrichment_sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^https://"
+      }
+    },
+    "enrichment_reviewed_on": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "enrichment_status",
+    "enrichment_sources",
+    "enrichment_reviewed_on",
+    "warning_flag"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "enrichment_status": {
+            "enum": [
+              "reviewed",
+              "defensive_only",
+              "limited_review"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "prerequisites",
+          "expected_output",
+          "error_handling",
+          "alternatives"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "enrichment_status": {
+            "const": "warning_only"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "warning_flag": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "brief": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280
+    }
+  }
+}

@@ -1,0 +1,1957 @@
+{
+  "version": 1,
+  "initial_head": "74a0517a56935d458c9915fcae111d0add0999a2",
+  "initial_pending": 369,
+  "execution_mode": "MAIN_THREAD_WITH_CONCURRENT_RETRIEVAL",
+  "independent_subagents_dispatched": 0,
+  "batches": [
+    {
+      "id": "W01-A",
+      "title": "Shell, files, metadata and static inspection",
+      "parents": [
+        "R00",
+        "PW-find",
+        "P11",
+        "P12",
+        "W01"
+      ],
+      "card_ids": [
+        "P11.E01",
+        "P11.E02",
+        "P11.E03",
+        "P11.E04",
+        "P11.E05",
+        "P12.E01",
+        "P12.E02",
+        "P12.E03",
+        "P12.E04",
+        "P12.E05",
+        "P12.E06",
+        "PW-find-01",
+        "PW-find-02",
+        "PW-find-03",
+        "PW-find-04",
+        "PW-find-05",
+        "PW-find-06",
+        "PW-find-07",
+        "PW-find-08",
+        "R00.E01",
+        "R00.E02",
+        "R00.E03",
+        "R00.E04",
+        "R00.E05",
+        "R00.E06",
+        "R00.E07",
+        "R00.E08",
+        "R00.E09",
+        "R00.E10",
+        "R00.E11",
+        "R00.E12",
+        "W01.E01",
+        "W01.E02",
+        "W01.E03",
+        "W01.E04",
+        "W01.E05"
+      ],
+      "count": 36,
+      "status": "REVIEW_COMPLETE_MAIN_THREAD",
+      "reviewed_ids": [
+        "P11.E01",
+        "P11.E02",
+        "P11.E03",
+        "P11.E04",
+        "P11.E05",
+        "P12.E01",
+        "P12.E02",
+        "P12.E03",
+        "P12.E04",
+        "P12.E05",
+        "P12.E06",
+        "PW-find-01",
+        "PW-find-02",
+        "PW-find-03",
+        "PW-find-04",
+        "PW-find-05",
+        "PW-find-06",
+        "PW-find-07",
+        "PW-find-08",
+        "R00.E01",
+        "R00.E02",
+        "R00.E03",
+        "R00.E04",
+        "R00.E05",
+        "R00.E06",
+        "R00.E07",
+        "R00.E08",
+        "R00.E09",
+        "R00.E10",
+        "R00.E11",
+        "R00.E12",
+        "W01.E01",
+        "W01.E02",
+        "W01.E03",
+        "W01.E04",
+        "W01.E05"
+      ],
+      "verification_failed": []
+    },
+    {
+      "id": "W01-B",
+      "title": "Network services, TLS and transport",
+      "parents": [
+        "PW-nmap",
+        "R14",
+        "R15",
+        "P04",
+        "P10",
+        "PW-snmpwalk",
+        "PW-netcat",
+        "PW-socat",
+        "PW-ssh",
+        "P13",
+        "PW-chisel",
+        "PW-scp"
+      ],
+      "card_ids": [
+        "P04.E01",
+        "P04.E03",
+        "P04.E04",
+        "P10.E01",
+        "P10.E02",
+        "P10.E04",
+        "P13.E02",
+        "P13.E03",
+        "P13.E04",
+        "PW-chisel-01",
+        "PW-chisel-02",
+        "PW-chisel-03",
+        "PW-netcat-01",
+        "PW-netcat-02",
+        "PW-netcat-03",
+        "PW-netcat-04",
+        "PW-netcat-05",
+        "PW-nmap-07",
+        "PW-nmap-09",
+        "PW-nmap-10",
+        "PW-nmap-11",
+        "PW-scp-02",
+        "PW-scp-03",
+        "PW-scp-05",
+        "PW-scp-06",
+        "PW-snmpwalk-01",
+        "PW-snmpwalk-02",
+        "PW-snmpwalk-03",
+        "PW-socat-01",
+        "PW-socat-02",
+        "PW-socat-03",
+        "PW-ssh-02",
+        "PW-ssh-03",
+        "PW-ssh-04",
+        "R14.E01",
+        "R15.E01",
+        "R15.E02"
+      ],
+      "count": 37,
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "P04.E01",
+        "P04.E03",
+        "P04.E04",
+        "P10.E01",
+        "P10.E02",
+        "P10.E04",
+        "P13.E02",
+        "P13.E03",
+        "P13.E04",
+        "PW-chisel-01",
+        "PW-chisel-02",
+        "PW-chisel-03",
+        "PW-netcat-01",
+        "PW-netcat-02",
+        "PW-netcat-03",
+        "PW-netcat-04",
+        "PW-netcat-05",
+        "PW-nmap-07",
+        "PW-nmap-09",
+        "PW-nmap-10",
+        "PW-nmap-11",
+        "PW-scp-02",
+        "PW-scp-03",
+        "PW-scp-05",
+        "PW-scp-06",
+        "PW-snmpwalk-02",
+        "PW-snmpwalk-03",
+        "PW-socat-01",
+        "PW-socat-02",
+        "PW-socat-03",
+        "PW-ssh-02",
+        "PW-ssh-03",
+        "PW-ssh-04",
+        "R14.E01",
+        "R15.E01",
+        "R15.E02"
+      ],
+      "verification_failed": [
+        {
+          "id": "PW-snmpwalk-01",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Upstream repository reached, but exact input option and installed variant not fully checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/trailofbits/onesixtyone"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://www.rfc-editor.org/info/rfc3512/"
+          ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "P13.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Nine distinct primary references not all independently checked in this checkpoint.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "P04.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Framework-specific proof conditions require an applicable official .NET processing-path source, not a general HTTP reference.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation verified for the original defensive/procedural note only; no command executed."
+        },
+        {
+          "id": "P10.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Multiple LDAP, authentication and framework references require separate verification.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation verified for the original defensive/procedural note only; no command executed."
+        }
+      ],
+      "limited_populated_ids": [
+        "PW-snmpwalk-01"
+      ]
+    },
+    {
+      "id": "W01-C",
+      "title": "Passive and DNS/HTTP inventory",
+      "parents": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R13",
+        "T11",
+        "T17",
+        "PW-dnsrecon"
+      ],
+      "card_ids": [
+        "PW-dnsrecon-01",
+        "PW-dnsrecon-02",
+        "PW-dnsrecon-03",
+        "PW-dnsrecon-04",
+        "PW-dnsrecon-05",
+        "R01.E01",
+        "R01.E02",
+        "R01.E03",
+        "R02.E01",
+        "R02.E02",
+        "R03.E01",
+        "R03.E02",
+        "R03.E03",
+        "R03.E04",
+        "R03.E05",
+        "R03.E06",
+        "R04.E01",
+        "R04.E02",
+        "R04.E03",
+        "R05.E01",
+        "R05.E02",
+        "R05.E03",
+        "R06.E01",
+        "R06.E02",
+        "R06.E03",
+        "R06.E04",
+        "R06.E05",
+        "R07.E01",
+        "R07.E02",
+        "R07.E03",
+        "R07.E04",
+        "R13.E01",
+        "R13.E02",
+        "R13.E03",
+        "R13.E04",
+        "R13.E05",
+        "R13.E06",
+        "R13.E07",
+        "R13.E08",
+        "R13.E09",
+        "R13.E10",
+        "T11.E01",
+        "T11.E02",
+        "T17.E01"
+      ],
+      "count": 44,
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "PW-dnsrecon-01",
+        "PW-dnsrecon-04",
+        "PW-dnsrecon-05",
+        "R01.E01",
+        "R01.E02",
+        "R01.E03",
+        "R02.E01",
+        "R02.E02",
+        "R03.E01",
+        "R03.E02",
+        "R03.E03",
+        "R03.E04",
+        "R03.E05",
+        "R03.E06",
+        "R04.E01",
+        "R04.E02",
+        "R04.E03",
+        "R05.E01",
+        "R05.E02",
+        "R05.E03",
+        "R06.E01",
+        "R06.E02",
+        "R06.E03",
+        "R06.E04",
+        "R06.E05",
+        "R07.E01",
+        "R07.E02",
+        "R07.E04",
+        "R13.E01",
+        "R13.E02",
+        "R13.E03",
+        "R13.E04",
+        "R13.E05",
+        "R13.E09",
+        "T11.E01",
+        "T11.E02"
+      ],
+      "verification_failed": [
+        {
+          "id": "PW-dnsrecon-02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current upstream README did not establish the exact axfr CLI mode. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/darkoperator/dnsrecon"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/darkoperator/dnsrecon",
+            "https://github.com/darkoperator/dnsrecon/releases"
+          ]
+        },
+        {
+          "id": "PW-dnsrecon-03",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact current mode and wordlist flag combination not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/darkoperator/dnsrecon"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/darkoperator/dnsrecon"
+          ]
+        },
+        {
+          "id": "R07.E03",
+          "status": "VERIFICATION_FAILED",
+          "reason": "The consulted current Katana references did not establish the exact redirect-control option; no replacement guessed. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://docs.projectdiscovery.io/opensource/katana/usage",
+            "https://github.com/projectdiscovery/katana"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/projectdiscovery/katana"
+          ]
+        },
+        {
+          "id": "R13.E06",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Official Google help established site: but not the exact inurl: operator. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://support.google.com/websearch/answer/2466433",
+            "https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://developers.google.com/search/docs/monitor-debug/search-operators",
+            "https://support.google.com/websearch/answer/2466433?gl=us&hl=en"
+          ]
+        },
+        {
+          "id": "R13.E07",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Official Google help documents filetype: but did not establish ext: as a supported alias. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://support.google.com/websearch/answer/2466433"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://developers.google.com/search/docs/monitor-debug/search-operators",
+            "https://support.google.com/websearch/answer/2466433?gl=us&hl=en"
+          ]
+        },
+        {
+          "id": "R13.E08",
+          "status": "VERIFICATION_FAILED",
+          "reason": "CLI search documentation fetch failed; exact fields option not verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://help.shodan.io/command-line-interface/2-searching",
+            "https://help.shodan.io/command-line-interface/0-installation"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://help.shodan.io/command-line-interface/2-search-download"
+          ]
+        },
+        {
+          "id": "R13.E10",
+          "status": "REVIEW_PENDING",
+          "reason": "All listed provider-specific capabilities were not independently verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://docs.censys.com/docs/platform-historical-data",
+            "https://docs.netlas.io/api-reference/",
+            "https://docs.securitytrails.com/docs/overview",
+            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+          ]
+        },
+        {
+          "id": "T17.E01",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current upstream documents broader behavior including a zone-transfer attempt; exact Python/flags compatibility not fully checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/rbsec/dnscan"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/rbsec/dnscan"
+          ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "T11.E02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current Amass README did not establish compatibility of this major-version help invocation.",
+          "attempted_sources": [
+            "https://github.com/owasp-amass/amass"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
+        }
+      ],
+      "limited_populated_ids": [
+        "PW-dnsrecon-02",
+        "PW-dnsrecon-03",
+        "R07.E03",
+        "R13.E06",
+        "R13.E07",
+        "R13.E08",
+        "R13.E10",
+        "T17.E01"
+      ]
+    },
+    {
+      "id": "W02-A",
+      "title": "Web discovery and scanners",
+      "parents": [
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "PW-cewl",
+        "PW-feroxbuster",
+        "PW-ffuf",
+        "PW-gobuster",
+        "PW-nikto",
+        "PW-whatweb",
+        "T02",
+        "T16"
+      ],
+      "card_ids": [
+        "PW-cewl-01",
+        "PW-cewl-02",
+        "PW-feroxbuster-01",
+        "PW-feroxbuster-02",
+        "PW-ffuf-01",
+        "PW-ffuf-02",
+        "PW-ffuf-03",
+        "PW-ffuf-04",
+        "PW-ffuf-05",
+        "PW-gobuster-01",
+        "PW-gobuster-02",
+        "PW-gobuster-03",
+        "PW-gobuster-04",
+        "PW-nikto-01",
+        "PW-nikto-02",
+        "PW-nikto-03",
+        "PW-whatweb-01",
+        "PW-whatweb-02",
+        "PW-whatweb-03",
+        "R08.E01",
+        "R08.E02",
+        "R08.E03",
+        "R09.E01",
+        "R09.E02",
+        "R09.E03",
+        "R09.E04",
+        "R09.E05",
+        "R09.E06",
+        "R09.E07",
+        "R10.E01",
+        "R10.E02",
+        "R10.E03",
+        "R10.E04",
+        "R11.E01",
+        "R11.E02",
+        "R12.E01",
+        "R12.E02",
+        "R12.E03",
+        "R12.E04",
+        "R12.E05",
+        "T02.E01",
+        "T16.E01",
+        "T16.E02"
+      ],
+      "count": 43,
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "PW-cewl-01",
+        "PW-feroxbuster-01",
+        "PW-ffuf-01",
+        "PW-ffuf-02",
+        "PW-ffuf-03",
+        "PW-ffuf-04",
+        "PW-ffuf-05",
+        "PW-gobuster-01",
+        "PW-gobuster-02",
+        "PW-gobuster-04",
+        "PW-nikto-01",
+        "PW-nikto-02",
+        "PW-nikto-03",
+        "PW-whatweb-01",
+        "PW-whatweb-02",
+        "PW-whatweb-03",
+        "R08.E01",
+        "R08.E02",
+        "R08.E03",
+        "R09.E01",
+        "R09.E02",
+        "R09.E03",
+        "R09.E04",
+        "R09.E05",
+        "R09.E06",
+        "R10.E01",
+        "R10.E02",
+        "R10.E03",
+        "R10.E04",
+        "R11.E01",
+        "R11.E02",
+        "R12.E01",
+        "R12.E02",
+        "R12.E03",
+        "R12.E04",
+        "R12.E05",
+        "T16.E01",
+        "T16.E02"
+      ],
+      "verification_failed": [
+        {
+          "id": "PW-cewl-02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact current --stdout behavior and bundled rule-file path not fully established by consulted upstream sources. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/digininja/CeWL",
+            "https://hashcat.net/wiki/doku.php?id=rule_based_attack"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/digininja/CeWL",
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ]
+        },
+        {
+          "id": "PW-feroxbuster-02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Detailed current command-line documentation fetch failed; all shown flags not independently checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/epi052/feroxbuster",
+            "https://epi052.github.io/feroxbuster-docs/docs/configuration/command-line/"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/epi052/feroxbuster",
+            "https://github.com/epi052/feroxbuster/blob/main/shell_completions/_feroxbuster"
+          ]
+        },
+        {
+          "id": "PW-gobuster-03",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current README uses different DNS domain shorthand; exact legacy alias support not established from the attempted CLI source. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/OJ/gobuster",
+            "https://github.com/OJ/gobuster/blob/master/cli/cmd/dns.go"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/OJ/gobuster/blob/master/README.md",
+            "https://github.com/OJ/gobuster/blob/master/cli/dns/dns.go"
+          ]
+        },
+        {
+          "id": "R09.E07",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact identities and current behavior of both named remote-fetch alternatives not independently established. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+          ]
+        },
+        {
+          "id": "T02.E01",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current detailed argument documentation not retrieved; exact flags require further review. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/maurosoria/dirsearch",
+            "https://github.com/maurosoria/dirsearch/blob/master/lib/parse/arguments.py"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/maurosoria/dirsearch/blob/master/docs/usage.md",
+            "https://github.com/maurosoria/dirsearch/blob/master/docs/configuration.md"
+          ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "R09.E06",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Upstream package README confirms URL extraction, but exact CLI output format/argument behavior not reconciled; CLI README retrieval failed.",
+          "attempted_sources": [
+            "https://github.com/BishopFox/jsluice",
+            "https://github.com/BishopFox/jsluice/tree/main/cmd/jsluice"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        }
+      ],
+      "limited_populated_ids": [
+        "PW-cewl-02",
+        "PW-feroxbuster-02",
+        "PW-gobuster-03",
+        "R09.E07",
+        "T02.E01"
+      ]
+    },
+    {
+      "id": "W02-B",
+      "title": "HTTP semantics and authorization comparison",
+      "parents": [
+        "W02",
+        "W03",
+        "W04",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W16",
+        "W18",
+        "B07"
+      ],
+      "card_ids": [
+        "B07.E01",
+        "B07.E02",
+        "B07.E03",
+        "B07.E04",
+        "B07.E05",
+        "B07.E06",
+        "W02.E01",
+        "W02.E02",
+        "W02.E03",
+        "W02.E04",
+        "W02.E05",
+        "W03.E01",
+        "W03.E02",
+        "W03.E03",
+        "W03.E04",
+        "W04.E01",
+        "W04.E02",
+        "W04.E03",
+        "W04.E04",
+        "W07.E01",
+        "W07.E02",
+        "W07.E03",
+        "W08.E01",
+        "W08.E02",
+        "W08.E03",
+        "W09.E01",
+        "W09.E03",
+        "W09.E04",
+        "W09.E05",
+        "W10.E01",
+        "W10.E02",
+        "W11.E01",
+        "W12.E01",
+        "W12.E02",
+        "W12.E03",
+        "W12.E04",
+        "W13.E01",
+        "W13.E02",
+        "W13.E03",
+        "W14.E01",
+        "W14.E02",
+        "W14.E03",
+        "W15.E01",
+        "W16.E01",
+        "W18.E01",
+        "W18.E02",
+        "W18.E03"
+      ],
+      "count": 47,
+      "status": "REVIEW_COMPLETE_MAIN_THREAD",
+      "reviewed_ids": [
+        "B07.E01",
+        "B07.E02",
+        "B07.E03",
+        "B07.E04",
+        "B07.E05",
+        "B07.E06",
+        "W02.E01",
+        "W02.E02",
+        "W02.E03",
+        "W02.E04",
+        "W02.E05",
+        "W03.E01",
+        "W03.E02",
+        "W03.E03",
+        "W03.E04",
+        "W04.E01",
+        "W04.E02",
+        "W04.E03",
+        "W04.E04",
+        "W07.E01",
+        "W07.E02",
+        "W07.E03",
+        "W08.E01",
+        "W08.E02",
+        "W08.E03",
+        "W09.E01",
+        "W09.E03",
+        "W09.E04",
+        "W09.E05",
+        "W10.E01",
+        "W10.E02",
+        "W11.E01",
+        "W12.E01",
+        "W12.E02",
+        "W12.E03",
+        "W12.E04",
+        "W13.E01",
+        "W13.E02",
+        "W13.E03",
+        "W14.E01",
+        "W14.E02",
+        "W14.E03",
+        "W15.E01",
+        "W16.E01",
+        "W18.E01",
+        "W18.E02",
+        "W18.E03"
+      ],
+      "verification_failed": [],
+      "resolved_verification": [
+        {
+          "id": "B07.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Actual local browser fixture implementation not inspected; standard browser docs cannot verify project-specific behavior.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "W09.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "The precise sj executable identity and version-specific help behavior not established.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
+        }
+      ]
+    },
+    {
+      "id": "W02-C",
+      "title": "Web application and browser assessment",
+      "parents": [
+        "W05",
+        "W06",
+        "W17",
+        "PW-sqlmap",
+        "T01",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T13",
+        "T14",
+        "T15",
+        "T18",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B08"
+      ],
+      "card_ids": [
+        "B01.E01",
+        "B01.E02",
+        "B01.E03",
+        "B02.E01",
+        "B02.E02",
+        "B03.E01",
+        "B03.E02",
+        "B04.E01",
+        "B04.E02",
+        "B05.E01",
+        "B05.E02",
+        "B06.E01",
+        "B06.E02",
+        "B08.E01",
+        "PW-sqlmap-01",
+        "PW-sqlmap-02",
+        "PW-sqlmap-03",
+        "PW-sqlmap-04",
+        "PW-sqlmap-05",
+        "T01.E01",
+        "T01.E02",
+        "T03.E01",
+        "T03.E02",
+        "T03.E03",
+        "T04.E01",
+        "T05.E01",
+        "T05.E02",
+        "T06.E01",
+        "T06.E02",
+        "T13.E01",
+        "T14.E01",
+        "T15.E01",
+        "T15.E02",
+        "T15.E03",
+        "T15.E04",
+        "T18.E01",
+        "T18.E02",
+        "W05.E01",
+        "W05.E02",
+        "W06.E01",
+        "W06.E02",
+        "W06.E03",
+        "W06.E04",
+        "W06.E05",
+        "W06.E06",
+        "W17.E01",
+        "W17.E02"
+      ],
+      "count": 47,
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "B01.E01",
+        "B01.E02",
+        "B02.E01",
+        "B02.E02",
+        "B03.E01",
+        "B03.E02",
+        "B04.E01",
+        "B04.E02",
+        "B05.E01",
+        "B05.E02",
+        "B06.E01",
+        "B06.E02",
+        "B08.E01",
+        "PW-sqlmap-01",
+        "PW-sqlmap-02",
+        "PW-sqlmap-03",
+        "PW-sqlmap-04",
+        "PW-sqlmap-05",
+        "T01.E01",
+        "T01.E02",
+        "T03.E01",
+        "T03.E02",
+        "T03.E03",
+        "T05.E01",
+        "T06.E01",
+        "T06.E02",
+        "T13.E01",
+        "T14.E01",
+        "T15.E01",
+        "T15.E02",
+        "T15.E03",
+        "T18.E01",
+        "T18.E02",
+        "W05.E01",
+        "W05.E02",
+        "W06.E01",
+        "W06.E02",
+        "W06.E03",
+        "W06.E04",
+        "W06.E05",
+        "W06.E06",
+        "W17.E01",
+        "W17.E02"
+      ],
+      "verification_failed": [
+        {
+          "id": "B01.E03",
+          "status": "REVIEW_PENDING",
+          "reason": "LinkDumper and BurpJSFinder exact upstream identities not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history",
+            "https://portswigger.net/burp/documentation/desktop/extend-burp/extensions",
+            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+          ]
+        },
+        {
+          "id": "T04.E01",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Upstream project reached; exact Python 3 runtime compatibility remains unresolved. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/epinna/tplmap"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/epinna/tplmap"
+          ]
+        },
+        {
+          "id": "T05.E02",
+          "status": "REVIEW_PENDING",
+          "reason": "All named alternative projects and behavior not independently checked. GUI variant verified discontinued; original CLI repository unavailable. Warning-only; excluded from full count. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/s0md3v/XSStrike/wiki/Usage",
+            "https://github.com/s0md3v/XSStrike",
+            "https://github.com/epsylon/xsser",
+            "https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md",
+            "https://github.com/shawarkhanethicalhacker/BruteXSS"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md"
+          ]
+        },
+        {
+          "id": "T15.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Installed version, forwarded-header behavior and external timeout contract not verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/assetnote/kiterunner"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/assetnote/kiterunner"
+          ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "T03.E03",
+          "status": "REVIEW_PENDING",
+          "reason": "Browser-profile-specific implementation and cleanup evidence not independently established.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "T18.E02",
+          "status": "REVIEW_PENDING",
+          "reason": "Every referenced project's current documentation not separately reconciled.",
+          "attempted_sources": [
+            "https://github.com/dolevf/graphw00f",
+            "https://github.com/epinna/tplmap",
+            "https://github.com/s0md3v/XSStrike/wiki/Usage",
+            "https://github.com/defparam/smuggler",
+            "https://github.com/assetnote/kiterunner"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation verified for the original defensive/procedural note only; no command executed."
+        }
+      ],
+      "limited_populated_ids": [
+        "B01.E03",
+        "T04.E01",
+        "T05.E02",
+        "T15.E04"
+      ]
+    },
+    {
+      "id": "W03-A",
+      "title": "Platform and cloud inventory",
+      "parents": [
+        "P01",
+        "P02",
+        "P03",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "card_ids": [
+        "P01.E01",
+        "P01.E02",
+        "P02.E01",
+        "P02.E02",
+        "P02.E03",
+        "P03.E01",
+        "P03.E02",
+        "P03.E03",
+        "P03.E04",
+        "P03.E05",
+        "P03.E06",
+        "P03.E07",
+        "P03.E08",
+        "P03.E09",
+        "P03.E10",
+        "P03.E11",
+        "P05.E01",
+        "P05.E02",
+        "P05.E03",
+        "P06.E01",
+        "P06.E02",
+        "P06.E03",
+        "P07.E01",
+        "P07.E02",
+        "P07.E03",
+        "P07.E04",
+        "P07.E05",
+        "P07.E06",
+        "P07.E07",
+        "P07.E08",
+        "P07.E09",
+        "P07.E10",
+        "P07.E11",
+        "P07.E12",
+        "P07.E13",
+        "P07.E14",
+        "P08.E02",
+        "P09.E01",
+        "P09.E02",
+        "P09.E03"
+      ],
+      "count": 40,
+      "status": "REVIEW_COMPLETE_MAIN_THREAD",
+      "reviewed_ids": [
+        "P01.E01",
+        "P01.E02",
+        "P02.E01",
+        "P02.E02",
+        "P02.E03",
+        "P03.E01",
+        "P03.E02",
+        "P03.E03",
+        "P03.E04",
+        "P03.E05",
+        "P03.E06",
+        "P03.E07",
+        "P03.E08",
+        "P03.E09",
+        "P03.E10",
+        "P03.E11",
+        "P05.E01",
+        "P05.E02",
+        "P05.E03",
+        "P06.E01",
+        "P06.E02",
+        "P06.E03",
+        "P07.E01",
+        "P07.E02",
+        "P07.E03",
+        "P07.E04",
+        "P07.E05",
+        "P07.E06",
+        "P07.E07",
+        "P07.E08",
+        "P07.E09",
+        "P07.E10",
+        "P07.E11",
+        "P07.E12",
+        "P07.E13",
+        "P07.E14",
+        "P08.E02",
+        "P09.E01",
+        "P09.E02",
+        "P09.E03"
+      ],
+      "verification_failed": [],
+      "resolved_verification": [
+        {
+          "id": "P03.E02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact Jenkins route not established from retrieved official documentation.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "P03.E08",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact phpBB route not established from retrieved official documentation.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "P03.E07",
+          "status": "REVIEW_PENDING",
+          "reason": "Deployment-dependent Mura route requires vendor or owner evidence.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
+        },
+        {
+          "id": "P08.E02",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact enumerate-iam upstream project and version not independently established.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
+        }
+      ]
+    },
+    {
+      "id": "W03-B",
+      "title": "Directory services and Windows protocols",
+      "parents": [
+        "PW-ad-attacks",
+        "PW-bloodhound",
+        "PW-crackmapexec",
+        "PW-evil-winrm",
+        "PW-impacket",
+        "PW-ldapsearch",
+        "PW-responder",
+        "PW-smbclient",
+        "T12"
+      ],
+      "card_ids": [
+        "PW-ad-attacks-01",
+        "PW-ad-attacks-02",
+        "PW-bloodhound-01",
+        "PW-bloodhound-02",
+        "PW-crackmapexec-01",
+        "PW-crackmapexec-02",
+        "PW-crackmapexec-03",
+        "PW-crackmapexec-04",
+        "PW-crackmapexec-05",
+        "PW-crackmapexec-06",
+        "PW-crackmapexec-07",
+        "PW-crackmapexec-08",
+        "PW-crackmapexec-09",
+        "PW-evil-winrm-01",
+        "PW-evil-winrm-02",
+        "PW-evil-winrm-03",
+        "PW-impacket-01",
+        "PW-impacket-02",
+        "PW-impacket-03",
+        "PW-impacket-04",
+        "PW-impacket-05",
+        "PW-impacket-06",
+        "PW-ldapsearch-01",
+        "PW-ldapsearch-02",
+        "PW-ldapsearch-03",
+        "PW-responder-01",
+        "PW-responder-02",
+        "PW-responder-03",
+        "PW-smbclient-01",
+        "PW-smbclient-02",
+        "PW-smbclient-03",
+        "PW-smbclient-04",
+        "PW-smbclient-05",
+        "PW-smbclient-06",
+        "PW-smbclient-07",
+        "PW-smbclient-08",
+        "T12.E01",
+        "T12.E02"
+      ],
+      "count": 38,
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "PW-bloodhound-01",
+        "PW-bloodhound-02",
+        "PW-evil-winrm-01",
+        "PW-ldapsearch-01",
+        "PW-ldapsearch-02",
+        "PW-ldapsearch-03",
+        "PW-smbclient-01",
+        "PW-smbclient-02",
+        "PW-smbclient-03",
+        "PW-smbclient-04",
+        "PW-smbclient-06",
+        "PW-smbclient-07",
+        "PW-smbclient-08",
+        "T12.E01",
+        "T12.E02"
+      ],
+      "verification_failed": [
+        {
+          "id": "PW-ad-attacks-01",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview",
+            "https://attack.mitre.org/techniques/T1557/001/",
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking"
+          ]
+        },
+        {
+          "id": "PW-ad-attacks-02",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-01",
+          "status": "VERIFICATION_FAILED",
+          "reason": "NetExec upstream identifies its lineage; exact current SMB sweep behavior not checked against an accessible protocol manual. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/Pennyw0rth/NetExec"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://github.com/Pennyw0rth/NetExec/releases",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "NetExec share-information documentation URL failed to load. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/Pennyw0rth/NetExec",
+            "https://www.netexec.wiki/smb-protocol/obtaining-information/enumerate-shares"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact user-inventory option and behavior not verified from current protocol docs. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/Pennyw0rth/NetExec"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://learn.microsoft.com/powershell/module/activedirectory/get-aduser"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-04",
+          "status": "VERIFICATION_FAILED",
+          "reason": "NetExec password-policy documentation URL failed to load. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/Pennyw0rth/NetExec",
+            "https://www.netexec.wiki/smb-protocol/obtaining-information/password-policy"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://learn.microsoft.com/powershell/module/activedirectory/get-addefaultdomainpasswordpolicy",
+            "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-05",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html",
+            "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-account-lockout"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-06",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview",
+            "https://attack.mitre.org/techniques/T1550/002/"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-07",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-08",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows/security/identity-protection/lsa-protection",
+            "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference?view=o365-worldwide"
+          ]
+        },
+        {
+          "id": "PW-crackmapexec-09",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-non-admin-accounts-dcsync",
+            "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-requirements"
+          ]
+        },
+        {
+          "id": "PW-evil-winrm-02",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/powershell/scripting/learn/remoting/winrmsecurity?view=powershell-7.3",
+            "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+          ]
+        },
+        {
+          "id": "PW-evil-winrm-03",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/security-features?view=powershell-7.7",
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/application-control?view=powershell-7.4"
+          ]
+        },
+        {
+          "id": "PW-impacket-01",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/"
+          ]
+        },
+        {
+          "id": "PW-impacket-02",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/"
+          ]
+        },
+        {
+          "id": "PW-impacket-03",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/service-account-discovery",
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-non-admin-accounts-dcsync"
+          ]
+        },
+        {
+          "id": "PW-impacket-04",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-unconstrained-kerberos"
+          ]
+        },
+        {
+          "id": "PW-impacket-05",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-non-admin-accounts-dcsync"
+          ]
+        },
+        {
+          "id": "PW-impacket-06",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact operation not independently established in this checkpoint; original retained. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [],
+          "review_boundary": "SOURCE_PENDING",
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/fortra/impacket/blob/master/README.md",
+            "https://learn.microsoft.com/powershell/module/activedirectory/get-aduser"
+          ]
+        },
+        {
+          "id": "PW-responder-01",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1557/001/",
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview",
+            "https://attack.mitre.org/software/S0174/"
+          ]
+        },
+        {
+          "id": "PW-responder-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Current installed analyze-mode behavior and network side effects not independently verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://attack.mitre.org/software/S0174/",
+            "https://attack.mitre.org/detectionstrategies/DET0462/"
+          ]
+        },
+        {
+          "id": "PW-responder-03",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking",
+            "https://attack.mitre.org/techniques/T1557/001/"
+          ]
+        },
+        {
+          "id": "PW-smbclient-05",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current SMBMap upstream usage does not list the original uppercase -R option; legacy compatibility not established. Retain original; use owner-side share inventory. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/ShawnDEvans/smbmap"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/ShawnDEvans/smbmap/blob/master/README.md",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
+          ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "PW-bloodhound-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Current SharpHound collector version and exact archive naming option not independently verified.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        }
+      ],
+      "defensive_populated_ids": [
+        "PW-ad-attacks-01",
+        "PW-ad-attacks-02",
+        "PW-crackmapexec-05",
+        "PW-crackmapexec-06",
+        "PW-crackmapexec-07",
+        "PW-crackmapexec-08",
+        "PW-crackmapexec-09",
+        "PW-evil-winrm-02",
+        "PW-evil-winrm-03",
+        "PW-impacket-01",
+        "PW-impacket-02",
+        "PW-impacket-03",
+        "PW-impacket-04",
+        "PW-impacket-05",
+        "PW-responder-01",
+        "PW-responder-03"
+      ],
+      "limited_populated_ids": [
+        "PW-crackmapexec-01",
+        "PW-crackmapexec-02",
+        "PW-crackmapexec-03",
+        "PW-crackmapexec-04",
+        "PW-impacket-06",
+        "PW-responder-02",
+        "PW-smbclient-05"
+      ]
+    },
+    {
+      "id": "W03-C",
+      "title": "Authentication review and security frameworks",
+      "parents": [
+        "PW-hashcat",
+        "PW-hydra",
+        "PW-john",
+        "PW-metasploit",
+        "PW-searchsploit",
+        "PW-shells",
+        "PW-privesc",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "card_ids": [
+        "PW-hashcat-01",
+        "PW-hashcat-02",
+        "PW-hashcat-03",
+        "PW-hashcat-04",
+        "PW-hydra-01",
+        "PW-hydra-02",
+        "PW-hydra-03",
+        "PW-hydra-04",
+        "PW-john-01",
+        "PW-john-02",
+        "PW-john-03",
+        "PW-john-04",
+        "PW-metasploit-01",
+        "PW-metasploit-02",
+        "PW-metasploit-03",
+        "PW-metasploit-04",
+        "PW-metasploit-05",
+        "PW-metasploit-06",
+        "PW-privesc-01",
+        "PW-privesc-02",
+        "PW-privesc-03",
+        "PW-privesc-04",
+        "PW-searchsploit-01",
+        "PW-searchsploit-02",
+        "PW-searchsploit-03",
+        "PW-searchsploit-04",
+        "PW-shells-01",
+        "PW-shells-02",
+        "PW-shells-03",
+        "PW-shells-04",
+        "T08.E01",
+        "T09.E01",
+        "T09.E02",
+        "T10.E01",
+        "T10.E02",
+        "T10.E03",
+        "T10.E04"
+      ],
+      "count": 37,
+      "status": "PARTIAL_REVIEW_MAIN_THREAD",
+      "reviewed_ids": [
+        "PW-privesc-02",
+        "PW-privesc-03",
+        "PW-privesc-04",
+        "PW-searchsploit-01",
+        "PW-searchsploit-02",
+        "PW-searchsploit-03",
+        "PW-searchsploit-04",
+        "T08.E01",
+        "T10.E01",
+        "T10.E02",
+        "T10.E03"
+      ],
+      "verification_failed": [
+        {
+          "id": "PW-hashcat-01",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html",
+            "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+          ]
+        },
+        {
+          "id": "PW-hashcat-02",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/service-account-discovery"
+          ]
+        },
+        {
+          "id": "PW-hashcat-03",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-unconstrained-kerberos"
+          ]
+        },
+        {
+          "id": "PW-hashcat-04",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ]
+        },
+        {
+          "id": "PW-hydra-01",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1110/",
+            "https://attack.mitre.org/detectionstrategies/DET0269/"
+          ]
+        },
+        {
+          "id": "PW-hydra-02",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ]
+        },
+        {
+          "id": "PW-hydra-03",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-account-lockout",
+            "https://attack.mitre.org/techniques/T1110/"
+          ]
+        },
+        {
+          "id": "PW-hydra-04",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/",
+            "https://attack.mitre.org/techniques/T1110/"
+          ]
+        },
+        {
+          "id": "PW-john-01",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ]
+        },
+        {
+          "id": "PW-john-02",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ]
+        },
+        {
+          "id": "PW-john-03",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact installed key-conversion helper compatibility not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://www.openwall.com/john/doc/"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://www.openwall.com/john/"
+          ]
+        },
+        {
+          "id": "PW-john-04",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact installed archive-conversion helper compatibility not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://www.openwall.com/john/doc/"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://www.openwall.com/john/"
+          ]
+        },
+        {
+          "id": "PW-metasploit-01",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://docs.rapid7.com/metasploit/validating-a-vulnerability/"
+          ]
+        },
+        {
+          "id": "PW-metasploit-02",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0269/",
+            "https://attack.mitre.org/detectionstrategies/DET0516/"
+          ]
+        },
+        {
+          "id": "PW-metasploit-03",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference?view=o365-worldwide",
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/application-control?view=powershell-7.4"
+          ]
+        },
+        {
+          "id": "PW-metasploit-04",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1059/004/",
+            "https://attack.mitre.org/detectionstrategies/DET0516/"
+          ]
+        },
+        {
+          "id": "PW-metasploit-05",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0394/"
+          ]
+        },
+        {
+          "id": "PW-metasploit-06",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0394/"
+          ]
+        },
+        {
+          "id": "PW-privesc-01",
+          "status": "REVIEW_PENDING",
+          "reason": "Exact current downloaded script contents and distribution-dependent runtime behavior not reviewed; piping mutable remote content to a shell is unsafe. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/peass-ng/PEASS-ng/releases"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/peass-ng/PEASS-ng/releases"
+          ]
+        },
+        {
+          "id": "PW-shells-01",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1059/004/"
+          ]
+        },
+        {
+          "id": "PW-shells-02",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/techniques/T1059/006/"
+          ]
+        },
+        {
+          "id": "PW-shells-03",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://attack.mitre.org/detectionstrategies/DET0394/",
+            "https://attack.mitre.org/detectionstrategies/DET0516/"
+          ]
+        },
+        {
+          "id": "PW-shells-04",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of exploit execution, remote shells or payload deployment is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/security-features?view=powershell-7.7",
+            "https://learn.microsoft.com/en-us/powershell/scripting/security/application-control?view=powershell-7.4"
+          ]
+        },
+        {
+          "id": "T09.E01",
+          "status": "DEFENSIVE_ONLY",
+          "reason": "Operational enrichment of credential acquisition, reuse or guessing is outside this review's safety boundary; original retained. Defensive documentation populated; exact original operational behavior not validated.",
+          "attempted_sources": [],
+          "review_boundary": "DEFENSIVE_ONLY",
+          "defensive_fields_populated": true,
+          "defensive_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html",
+            "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-account-lockout"
+          ]
+        },
+        {
+          "id": "T09.E02",
+          "status": "REVIEW_PENDING",
+          "reason": "The original attempt-ceiling statement is not established as a hard network-request bound; protocol and retry behavior require review. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/vanhauser-thc/thc-hydra/blob/master/hydra.1"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html",
+            "https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/account-lockout-threshold"
+          ]
+        },
+        {
+          "id": "T10.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "All named platform-specific projects and versions not independently identified. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://docs.rapid7.com/metasploit/managing-metasploit/"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://docs.rapid7.com/metasploit/validating-a-vulnerability/"
+          ]
+        }
+      ],
+      "defensive_populated_ids": [
+        "PW-hashcat-01",
+        "PW-hashcat-02",
+        "PW-hashcat-03",
+        "PW-hashcat-04",
+        "PW-hydra-01",
+        "PW-hydra-02",
+        "PW-hydra-03",
+        "PW-hydra-04",
+        "PW-john-01",
+        "PW-john-02",
+        "PW-metasploit-01",
+        "PW-metasploit-02",
+        "PW-metasploit-03",
+        "PW-metasploit-04",
+        "PW-metasploit-05",
+        "PW-metasploit-06",
+        "PW-shells-01",
+        "PW-shells-02",
+        "PW-shells-03",
+        "PW-shells-04",
+        "T09.E01"
+      ],
+      "limited_populated_ids": [
+        "PW-john-03",
+        "PW-john-04",
+        "PW-privesc-01",
+        "T09.E02",
+        "T10.E04"
+      ]
+    }
+  ],
+  "contract": {
+    "reviewed_fields": [
+      "prerequisites",
+      "expected_output",
+      "error_handling",
+      "alternatives",
+      "warning_flag"
+    ],
+    "evidence_required": true,
+    "failed_cards_excluded_from_reviewed_count": true,
+    "original_commands_immutable": true,
+    "main_merge": false,
+    "deploy": false
+  }
+}

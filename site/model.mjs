@@ -10,6 +10,48 @@ export function assemble(read) {
     for(const v of c.variants){if(byOriginal.has(v.id)||!v.source||!v.rationale||!Number.isInteger(v.source.start)||!Number.isInteger(v.source.end)||v.source.end<v.source.start)throw Error('Variant identity '+v.id);byOriginal.set(v.id,{canonical:c,v});}
   }
   if(byOriginal.size!==495)throw Error('Original identity coverage');
+  const enrichmentFields=['prerequisites','expected_output','error_handling','alternatives'];
+  const enrichmentKeys=[...enrichmentFields,'warning_flag','enrichment_status','enrichment_sources','enrichment_reviewed_on'];
+  const brief=x=>typeof x==='string'&&x.trim()===x&&x.length>0&&x.length<=280;
+  let reviewedCount=0,warningOnlyCount=0,defensiveOnlyCount=0,limitedReviewCount=0;
+  for(const [id,{v}] of byOriginal){
+    const present=enrichmentKeys.some(k=>Object.hasOwn(v,k));
+    if(!present)continue;
+    if(!['card','child'].includes(v.kind)||!integration.phase5)throw Error('Unexpected Phase 5 enrichment '+id);
+    const validSources=Array.isArray(v.enrichment_sources)&&v.enrichment_sources.length>0&&new Set(v.enrichment_sources).size===v.enrichment_sources.length&&v.enrichment_sources.every(x=>typeof x==='string'&&/^https:\/\/[^\s]+$/.test(x));
+    const validWarning=v.warning_flag===null||(brief(v.warning_flag)&&v.warning_flag.startsWith('⚠️ Deprecation Note:'));
+    if(!validSources||!validWarning||!/^\d{4}-\d{2}-\d{2}$/.test(v.enrichment_reviewed_on||''))throw Error('Phase 5 evidence '+id);
+    if(['reviewed','defensive_only','limited_review'].includes(v.enrichment_status)){
+      if(!enrichmentFields.every(k=>brief(v[k])))throw Error('Phase 5 fields '+id);
+      if(v.enrichment_status==='reviewed')reviewedCount++;else if(v.enrichment_status==='defensive_only')defensiveOnlyCount++;else limitedReviewCount++;
+    }else if(v.enrichment_status==='warning_only'){
+      if(v.warning_flag===null||enrichmentFields.some(k=>Object.hasOwn(v,k)))throw Error('Phase 5 warning-only '+id);
+      warningOnlyCount++;
+    }else throw Error('Phase 5 review status '+id);
+  }
+  if(integration.phase5){
+    const p=integration.phase5, total=[...byOriginal.values()].filter(({v})=>['card','child'].includes(v.kind)).length;
+    if(p.version!==1||!['in_progress','complete'].includes(p.status)||!(/^[0-9a-f]{40}$/).test(p.baseline||'')||p.total_cards!==total||p.reviewed_cards!==reviewedCount||p.warning_only_cards!==warningOnlyCount||(p.defensive_only_cards??0)!==defensiveOnlyCount||(p.limited_review_cards??0)!==limitedReviewCount||(p.status==='complete'&&(reviewedCount!==total||warningOnlyCount!==0)))throw Error('Phase 5 completeness');
+  }
+  function appendEnrichment(id,card){
+    const v=byOriginal.get(id)?.v;
+    if(!v?.enrichment_status)return card;
+    const labels=['Prerequisites','Expected output','Error handling','Alternatives'];
+    const lines=enrichmentFields.flatMap((k,i)=>v[k]?[('<div class="phase5-field"><dt>'+labels[i]+'</dt><dd>'+esc(v[k])+'</dd></div>')]:[]);
+    const warning=v.warning_flag?'<p class="phase5-warning"><strong>'+esc(v.warning_flag)+'</strong></p>':'';
+    const scope={
+      reviewed:['Documentation reviewed',''],
+      warning_only:['Warning only','Warning-only review; other fields pending'],
+      defensive_only:['Defensive review','Defensive review only; original command behavior not validated'],
+      limited_review:['Limited review','Limited documentation review; original command compatibility or behavior unresolved']
+    }[v.enrichment_status];
+    const links=v.enrichment_sources.map((url,i)=>'<a href="'+esc(url)+'" rel="noopener noreferrer">Source '+(i+1)+' · '+esc(url.slice(8).split(/[/?#]/)[0])+'</a>').join('');
+    const evidence='<div class="phase5-evidence"><p>Upstream review: <time datetime="'+esc(v.enrichment_reviewed_on)+'">'+esc(v.enrichment_reviewed_on)+'</time></p><div class="phase5-sources">'+links+'</div></div>';
+    const content='<div class="cmd-desc phase5-enrichment" data-review="'+esc(v.enrichment_status)+'">'+warning+'<details class="phase5-details"><summary><span class="phase5-summary-label">Technical details</span><span class="phase5-review-label">'+scope[0]+'</span></summary>'+(lines.length?'<dl class="phase5-fields">'+lines.join('')+'</dl>':'')+evidence+'</details>'+(scope[1]?'<p class="phase5-scope">'+scope[1]+'</p>':'')+'</div>';
+    const i=card.lastIndexOf('</div>');
+    if(i<0)throw Error('Phase 5 card structure '+id);
+    return card.slice(0,i)+content+card.slice(i);
+  }
   function sourceText(g,start,end){
     const s=codexSources[g.file];if(!s||s.blob!==g.blob||s.ref!==g.ref||s.repository!==codex.repository||typeof s.text!=='string')throw Error('Source snapshot '+g.file);
     const lines=s.text.split('\n');
@@ -108,7 +150,7 @@ export function assemble(read) {
       }
     }
     let j=0;
-    const identified=canonical.replace(/<div class="cmd-card"(?=[\s>])/g,()=>{const id=s.cards[j++].id;return '<div class="cmd-card" id="'+id+'" data-canonical-id="'+esc(byOriginal.get(id).canonical.id)+'"';})
+    let identified=canonical.replace(/<div class="cmd-card"(?=[\s>])/g,()=>{const id=s.cards[j++].id;return '<div class="cmd-card" id="'+id+'" data-canonical-id="'+esc(byOriginal.get(id).canonical.id)+'"';})
       .replace(/<button class="cmd-btn" onclick="copyCmd\(this,[\s\S]*?\)">copy<\/button>/g,'<button class="cmd-btn" onclick="copyCard(this)" aria-label="Copy command">copy</button>')
       .replace(/<button class="cmd-btn fav-btn"/g,'<button class="cmd-btn fav-btn" aria-label="Save command to favorites" aria-pressed="false"');
     // Related links are navigational only. Root-relative prefixes are resolved per rendered page.
@@ -119,6 +161,13 @@ export function assemble(read) {
     const neighbors=[manifest.sections[i-1],manifest.sections[i+1]];
     const pager='<nav class="tool-pager" aria-label="Adjacent tools">'+neighbors.map((n,j)=>n?'<a href="../'+esc(n.module)+'#'+esc(n.anchor)+'"><span>'+ (j===0?'Previous tool':'Next tool')+'</span><strong>'+esc(n.title)+'</strong></a>':'<span></span>').join('')+'</nav>';
     extractOriginalCards(identified);
+    for(const item of s.cards){
+      const before=cardHtml[item.id], after=appendEnrichment(item.id,before);
+      if(after!==before){
+        if(!identified.includes(before))throw Error('Phase 5 original card '+item.id);
+        identified=identified.replace(before,()=>after);cardHtml[item.id]=after;
+      }
+    }
     baseToolMarkup.set(s.module,{s,breadcrumb,jumpList,identified,links,pager});
   }
   if(codex.groups.length!==73||codex.groups.reduce((n,g)=>n+g.children.length,0)!==247)throw Error('Codex population');
@@ -145,7 +194,8 @@ export function assemble(read) {
       if(!kind||!value.trim())throw Error('Unparsed source child '+c.id);
       const canonical=byOriginal.get(c.id).canonical,description=intro||context||g.title,label=c.label+' · '+g.title;
       const provenance='<span class="card-provenance">'+esc(c.id)+' · '+(kind==='code'?'Source example':'Procedure / reference text')+' · <a href="'+esc(sourceLink(g,c.start,c.end))+'">Source L'+c.start+'–'+c.end+'</a> · '+canonicalLink(c.id,'../')+'</span>';
-      const card='<div class="cmd-card" id="'+esc(c.id)+'" data-card-id="'+esc(c.id)+'" data-canonical-id="'+esc(canonical.id)+'" data-content-kind="'+kind+'"><div class="cmd-card-header"><span class="cmd-label">'+esc(c.label)+'</span><div class="cmd-actions"><button class="cmd-btn fav-btn" aria-label="Save command to favorites" aria-pressed="false" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCard(this)" aria-label="'+(kind==='code'?'Copy command':'Copy reference text')+'">copy</button></div></div><div class="cmd-body"><div class="cmd-code">'+(kind==='code'?esc(value):inline(value))+'</div><div class="cmd-desc">'+inline(description)+'<br>'+provenance+'</div></div></div>';
+      let card='<div class="cmd-card" id="'+esc(c.id)+'" data-card-id="'+esc(c.id)+'" data-canonical-id="'+esc(canonical.id)+'" data-content-kind="'+kind+'"><div class="cmd-card-header"><span class="cmd-label">'+esc(c.label)+'</span><div class="cmd-actions"><button class="cmd-btn fav-btn" aria-label="Save command to favorites" aria-pressed="false" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCard(this)" aria-label="'+(kind==='code'?'Copy command':'Copy reference text')+'">copy</button></div></div><div class="cmd-body"><div class="cmd-code">'+(kind==='code'?esc(value):inline(value))+'</div><div class="cmd-desc">'+inline(description)+'<br>'+provenance+'</div></div></div>';
+      card=appendEnrichment(c.id,card);
       copyValues[c.id]=value;favoriteValues[c.id]={cmd:value,desc:description,label,cardId:c.id};
       importedCards[c.id]={kind,value,description,groupId:g.id,canonicalId:canonical.id,href:routes.get(c.id)};
       cardHtml[c.id]=card;
