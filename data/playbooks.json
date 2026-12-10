@@ -972,15 +972,20 @@
               ]
             },
             {
-            "id": "acl",
-            "title": "Test AD ACL least-privilege policy",
-            "body": "Compare inherited and explicit ACL permissions on selected approved objects with the delegation policy. Classify excessive rights as configuration risk unless independently validated in a controlled fixture; do not abuse ACLs.",
-            "evidence": "Object/permission/principal matrix and authoritative policy comparison; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
-            "source": "SEC-AD-01 / inspect",
-            "optional": false,
-            "refs": ["PW-bloodhound-01"],
-            "coverageGap": null
-          }
+              "id": "acl",
+              "title": "Test AD ACL least-privilege policy",
+              "body": "Compare inherited and explicit ACL permissions on selected approved objects with the delegation policy. Classify excessive rights as configuration risk unless independently validated in a controlled fixture; do not abuse ACLs.",
+              "evidence": "Object/permission/principal matrix and authoritative policy comparison; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / inspect",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-bloodhound-01",
+                  "canonicalId": "CANON-pw-bloodhound-01-bloodhound-python-linux"
+                }
+              ],
+              "coverageGap": null
+            }
           ]
         },
         {
@@ -1020,15 +1025,24 @@
               "coverageNote": "Kerberoasting/cracking cards exist; operational sequence is not linked."
             },
             {
-            "id": "delegation",
-            "title": "Test Kerberos delegation policy",
-            "body": "Compare delegation settings and privileged authentication policy with the owner-approved tiering design. Separate service authentication from effective resource permissions and classify only settings supported by evidence.",
-            "evidence": "Delegation-policy evidence and affected role inventory; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
-            "source": "SEC-AD-01 / inspect",
-            "optional": false,
-            "refs": ["PW-bloodhound-01", "PW-impacket-03"],
-            "coverageGap": null
-          }
+              "id": "delegation",
+              "title": "Test Kerberos delegation policy",
+              "body": "Compare delegation settings and privileged authentication policy with the owner-approved tiering design. Separate service authentication from effective resource permissions and classify only settings supported by evidence.",
+              "evidence": "Delegation-policy evidence and affected role inventory; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / inspect",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-bloodhound-01",
+                  "canonicalId": "CANON-pw-bloodhound-01-bloodhound-python-linux"
+                },
+                {
+                  "cardId": "PW-impacket-03",
+                  "canonicalId": "CANON-pw-impacket-03-kerberoasting"
+                }
+              ],
+              "coverageGap": null
+            }
           ]
         },
         {
@@ -1246,7 +1260,12 @@
               "evidence": "Assignment/scope matrix and unresolved inheritance; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / inspect",
               "optional": false,
-              "refs": ["P08.E01"],
+              "refs": [
+                {
+                  "cardId": "P08.E01",
+                  "canonicalId": "CANON-p08-e01-aws-profile-identity-example"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1297,7 +1316,12 @@
               "evidence": "Storage policy and approved object-access evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / verify",
               "optional": false,
-              "refs": ["P05.E01"],
+              "refs": [
+                {
+                  "cardId": "P05.E01",
+                  "canonicalId": "CANON-p05-e01-bucket-variable"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1348,7 +1372,16 @@
               "evidence": "Workload identity and isolation matrix with unknowns; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / inspect",
               "optional": false,
-              "refs": ["P08.E01", "P07.E05"],
+              "refs": [
+                {
+                  "cardId": "P08.E01",
+                  "canonicalId": "CANON-p08-e01-aws-profile-identity-example"
+                },
+                {
+                  "cardId": "P07.E05",
+                  "canonicalId": "CANON-p07-e05-compound-write-receipt-cleanup-script"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1382,7 +1415,16 @@
               "evidence": "Audit coverage table, retention and blind spots; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / verify",
               "optional": false,
-              "refs": ["P08.E02", "P11.E01"],
+              "refs": [
+                {
+                  "cardId": "P08.E02",
+                  "canonicalId": "CANON-p08-e02-enumerate-iam-review-note"
+                },
+                {
+                  "cardId": "P11.E01",
+                  "canonicalId": "CANON-p11-e01-exiftool-original"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1836,14 +1878,31 @@
                 }
               ]
             },
-              {
+            {
               "id": "files",
               "title": "Test Linux filesystem and capability policy",
               "body": "Inspect supplied permission and capability inventories for sensitive paths and privileged executables. Distinguish ownership, write permission and actual privileged execution context before identifying a boundary weakness.",
               "evidence": "File/object/permission matrix and intended policy; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
               "optional": false,
-              "refs": ["PW-find-01", "PW-find-02", "PW-find-04", "PW-find-09"],
+              "refs": [
+                {
+                  "cardId": "PW-find-01",
+                  "canonicalId": "CANON-host-suid-inspection"
+                },
+                {
+                  "cardId": "PW-find-02",
+                  "canonicalId": "CANON-pw-find-02-find-writable-dirs"
+                },
+                {
+                  "cardId": "PW-find-04",
+                  "canonicalId": "CANON-host-suid-inspection"
+                },
+                {
+                  "cardId": "PW-find-09",
+                  "canonicalId": "CANON-pw-find-09-check-sudo-rights"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1853,7 +1912,16 @@
               "evidence": "Service-to-identity/path matrix and configuration exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
               "optional": false,
-              "refs": ["PW-find-08", "PW-find-09"],
+              "refs": [
+                {
+                  "cardId": "PW-find-08",
+                  "canonicalId": "CANON-pw-find-08-enumerate-cron-jobs"
+                },
+                {
+                  "cardId": "PW-find-09",
+                  "canonicalId": "CANON-pw-find-09-check-sudo-rights"
+                }
+              ],
               "coverageGap": null
             }
           ]
@@ -1899,7 +1967,16 @@
               "evidence": "Task and local-policy matrix with exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
               "optional": false,
-              "refs": ["PW-crackmapexec-04", "PW-bloodhound-02"],
+              "refs": [
+                {
+                  "cardId": "PW-crackmapexec-04",
+                  "canonicalId": "CANON-pw-crackmapexec-04-password-policy"
+                },
+                {
+                  "cardId": "PW-bloodhound-02",
+                  "canonicalId": "CANON-pw-bloodhound-02-sharphound-windows-target"
+                }
+              ],
               "coverageGap": null
             }
           ]
@@ -2166,7 +2243,16 @@
               "evidence": "Control-layer matrix and expected outcomes; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-WEB-01 / map",
               "optional": false,
-              "refs": ["PW-nikto-01", "PW-ffuf-04"],
+              "refs": [
+                {
+                  "cardId": "PW-nikto-01",
+                  "canonicalId": "CANON-http-scanner-nikto"
+                },
+                {
+                  "cardId": "PW-ffuf-04",
+                  "canonicalId": "CANON-pw-ffuf-04-lfi-parameter-fuzz"
+                }
+              ],
               "coverageGap": null
             },
             {
