@@ -29,28 +29,6 @@ export function validatePlaybooks(data,built){
  }
  return data;
 }
-// Rendering projection: retain source data, never infer reference IDs from strings.
-// A malformed string is unavailable, not an executable or Inspector reference.
-export function preparePlaybooks(source,built){
- const data=JSON.parse(JSON.stringify(source));
- if(!Array.isArray(data?.playbooks))return validatePlaybooks(data,built);
- for(const p of data.playbooks){
-  if(!Array.isArray(p?.phases))return validatePlaybooks(data,built);
-  for(const f of p.phases){
-   if(!Array.isArray(f?.steps))return validatePlaybooks(data,built);
-   for(const s of f.steps){
-    if(!Array.isArray(s?.refs))return validatePlaybooks(data,built);
-    const unavailable=s.refs.filter(r=>typeof r==='string').length;
-    if(!unavailable)continue;
-    s.refs=s.refs.filter(r=>typeof r!=='string');
-    const notice=unavailable+' source reference entr'+(unavailable===1?'y is':'ies are')+' unavailable in the Inspector because the reference schema is invalid.';
-    if(!text(s.coverageGap))s.coverageGap=notice;
-    else s.coverageNote=(text(s.coverageNote)?s.coverageNote+' ':'')+notice;
-   }
-  }
- }
- return validatePlaybooks(data,built);
-}
 function nav(root,mode){return '<nav class="pb-mode-switch" aria-label="PwnRef mode"><a data-mode-link="reference" href="'+root+'index.html"'+(mode==='reference'?' aria-current="page"':'')+'>Reference</a><a data-mode-link="playbooks" href="'+root+'playbooks/index.html"'+(mode==='playbooks'?' aria-current="page"':'')+'>Playbooks</a></nav>'}
 function addShell(html,root,mode){
  return html.replace('<body data-root="'+root+'">','<body data-root="'+root+'" data-mode="'+mode+'">').replace('<div class="search-wrap">',nav(root,mode)+'\n  <div class="search-wrap">').replace('</body>','<script src="'+root+'assets/playbooks.js"></script>\n</body>');
@@ -72,7 +50,7 @@ function workflow(p,entryMap){
 }
 const inspector='<dialog id="pb-inspector" class="pb-inspector" aria-labelledby="pb-inspector-title"><div class="pb-inspector-header"><div><h2 id="pb-inspector-title">Reference inspector</h2><p id="pb-inspector-context"></p></div><button type="button" id="pb-inspector-close" aria-label="Close reference inspector">×</button></div><div id="pb-inspector-card" class="pb-inspector-card"></div><a id="pb-full-reference" class="pb-full-reference" href="../index.html">Open full reference ↗</a></dialog>';
 export function extendPlaybooks(built,read){
- const data=preparePlaybooks(JSON.parse(read('data/playbooks.json')),built),template=read('site/layout.html'),entryMap=new Map(built.entries.map(e=>[e.id,e]));
+ const data=validatePlaybooks(JSON.parse(read('data/playbooks.json')),built),template=read('site/layout.html'),entryMap=new Map(built.entries.map(e=>[e.id,e]));
  for(const [path,html] of [...built.pages])if(path.endsWith('.html')){
   const root=path.includes('/')?'../':'./';built.pages.set(path,addShell(html,root,'reference'));
  }
