@@ -126,7 +126,7 @@
           "steps": [
             {
               "id": "ct",
-              "title": "Review certificate transparency records",
+              "title": "Test certificate inventory completeness",
               "body": "Certificate names can identify historical or alternate deployments but do not prove current ownership. Record issuance context and distinguish wildcard names from concrete hostnames and expired observations.",
               "evidence": "Certificate-derived candidate inventory with dates and duplicate disposition; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Inventory before automation",
@@ -144,7 +144,7 @@
             },
             {
               "id": "names",
-              "title": "Reconcile passive domain sources",
+              "title": "Test passive domain inventory consistency",
               "body": "Compare the owner inventory with independently supplied passive domain records. Differences may indicate historical DNS, provider-hosted aliases or inventory omissions, so preserve provenance instead of assuming each name is current.",
               "evidence": "Normalized names with source and conflicting records flagged; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Inventory before automation",
@@ -166,7 +166,7 @@
             },
             {
               "id": "shodan-censys",
-              "title": "Review Shodan and Censys exposure records",
+              "title": "Test indexed exposure evidence against the asset inventory",
               "body": "Review indexed observations restricted to the authorized organization asset set to compare reported services and collection dates. Historical records are not current vulnerability evidence; reconcile them with owner-confirmed inventory.",
               "evidence": "Indexed service metadata, collection time and approved asset association; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Takeover, public-code and search leads",
@@ -193,7 +193,7 @@
           "steps": [
             {
               "id": "public-code",
-              "title": "Review approved GitHub repository references",
+              "title": "Test repository deployment references for inventory gaps",
               "body": "Public code can identify documented service origins, storage locations or retired deployments missing from inventory. Review only approved repositories; refer possible secret exposure to the owner without testing or retaining credentials.",
               "evidence": "Repository path, commit and redacted non-secret deployment lead with owner disposition; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Takeover, public-code and search leads",
@@ -209,7 +209,7 @@
             },
             {
               "id": "permutations",
-              "title": "Evaluate subdomain naming patterns",
+              "title": "Test naming inventory against approved naming conventions",
               "body": "Compare naming conventions supplied by the owner with the documented inventory to identify omissions. Treat inferred names as hypotheses requiring scope confirmation before resolution or target-facing activity.",
               "evidence": "Owner-reviewed candidate names, provenance and rejected patterns; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Inventory before automation",
@@ -224,7 +224,7 @@
             },
             {
               "id": "dns",
-              "title": "Verify DNS ownership associations",
+              "title": "Test DNS ownership and alias consistency",
               "body": "Resolve approved names and compare records with the owner inventory, distinguishing aliases, shared hosting and CDNs from owned endpoints. A DNS or certificate relationship alone never expands authorized scope.",
               "evidence": "Dated DNS records, address and ownership classification per approved name; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Inventory before automation",
@@ -250,7 +250,7 @@
           "steps": [
             {
               "id": "http",
-              "title": "Review httpx HTTP inventory",
+              "title": "Test HTTP inventory consistency",
               "body": "Reconcile scheme, status, title and redirect observations with the approved URL list. Distinguish unavailable responses, application denial and external redirects; do not follow out-of-scope destinations.",
               "evidence": "Dated scoped HTTP inventory with redirect disposition and unresolved failures; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Focused tools",
@@ -268,7 +268,7 @@
             },
             {
               "id": "certificate",
-              "title": "Inspect transport and certificates",
+              "title": "Test transport identity and certificate validity",
               "body": "Transport metadata helps distinguish expected services behind shared infrastructure. Compare names, validity and protocol observations with documented deployment configuration rather than treating mismatch as proof of ownership.",
               "evidence": "Certificate metadata, expected hostname and mismatch classification; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Inventory before automation",
@@ -286,7 +286,7 @@
             },
             {
               "id": "vhost",
-              "title": "Review virtual-host configuration",
+              "title": "Test approved virtual-host routing boundaries",
               "body": "Compare owner-provided virtual-host mapping with an approved staging fixture to distinguish expected routing from a default response. Treat unfamiliar hostnames as candidates and do not direct unrestricted Host-header wordlists at shared systems.",
               "evidence": "Expected host-to-application mapping and known default-response control; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Focused tools",
@@ -313,7 +313,7 @@
           "steps": [
             {
               "id": "visual",
-              "title": "Review visual inventory and screenshot artifacts",
+              "title": "Test visual inventory completeness",
               "body": "Screenshots differentiate login surfaces, error pages and duplicate deployments but may reveal sensitive information. Review owner-approved images, redact sensitive elements and correlate each with its URL and observation time.",
               "evidence": "Redacted image inventory with title, URL and capture date; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Completion evidence",
@@ -328,7 +328,7 @@
             },
             {
               "id": "history",
-              "title": "Reconcile historical URLs",
+              "title": "Test historical URL reconciliation",
               "body": "Compare approved archived URLs with current application inventory to identify retired routes and coverage omissions. Historical presence is not current reachability, so retain obsolete endpoints separately.",
               "evidence": "Dated historical and current URL sets with disposition; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#URL and input discovery",
@@ -346,7 +346,7 @@
             },
             {
               "id": "service",
-              "title": "Classify service exposure",
+              "title": "Test service exposure against intended deployment",
               "body": "Compare owner-supplied port and application observations with expected architecture. Distinguish protocol labels from verified services and keep version-only vulnerability claims as candidates until configuration is corroborated.",
               "evidence": "Service-to-asset map and explicit evidence level for discrepancies; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "recon.md#Inventory before automation",
@@ -506,7 +506,7 @@
           "steps": [
             {
               "id": "identity-map",
-              "title": "Assess authentication enforcement and bypass risk",
+              "title": "Test authentication enforcement with controlled denial evidence",
               "body": "Map login, recovery, registration and MFA requirements against documented identity policy. Use controlled expected-denial observations and configuration review; exposed forms and client-side changes do not establish an authentication bypass.",
               "evidence": "Authentication-state matrix with expected versus observed decisions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "identity.md#Registration and account identity",
@@ -524,7 +524,7 @@
             },
             {
               "id": "recovery",
-              "title": "Review recovery, MFA and federation boundaries",
+              "title": "Test recovery, MFA and federation security properties",
               "body": "Review reset-token binding, lifetime, reuse restrictions and federation trust against owner documentation. Compare synthetic account lifecycle events and revocation evidence without accessing another person's account.",
               "evidence": "Identity lifecycle evidence and documented policy exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "identity.md#Password recovery and MFA",
@@ -542,7 +542,7 @@
             },
             {
               "id": "federation",
-              "title": "Review session and token lifecycle",
+              "title": "Test session expiry, rotation and revocation",
               "body": "Distinguish token claims, signature validation, session identity and server-side authorization; decoding alone does not prove authenticity. Evaluate controlled expiry, rotation, logout and revocation observations separately from policy.",
               "evidence": "Session lifecycle matrix and redacted revocation results; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "identity.md#Session lifecycle",
@@ -582,7 +582,7 @@
             },
             {
               "id": "state",
-              "title": "Assess object-level enforcement",
+              "title": "Test object-level authorization on synthetic records",
               "body": "Review application access decisions for owner-created synthetic objects and controlled roles. Distinguish actual disclosure or persisted changes from caching, response differences or client-side display.",
               "evidence": "Expected and observed access decisions with independent synthetic state evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "access-logic-api.md#Object and function authorization",
@@ -595,12 +595,16 @@
                 {
                   "cardId": "B02.E02",
                   "canonicalId": "CANON-b02-e02-manual-validation-replay-stop"
+                },
+                {
+                  "cardId": "W14.E03",
+                  "canonicalId": "CANON-w14-e03-protected-state-oracle"
                 }
               ]
             },
             {
               "id": "function",
-              "title": "Review function and field permissions",
+              "title": "Test function and field authorization",
               "body": "Compare documented roles with backend function and field-level decisions on synthetic records. Include bulk actions, nested resources and export metadata because enforcement may differ from the primary interface.",
               "evidence": "Function/field coverage table and corroborated policy exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "access-logic-api.md#Object and function authorization",
@@ -626,7 +630,7 @@
           "steps": [
             {
               "id": "business",
-              "title": "Assess business invariants",
+              "title": "Test documented business invariants",
               "body": "Model entitlement, invitation, order, credit and cancellation transitions against authoritative server state. Use synthetic or sandbox records only; apparent UI success is not proof of unauthorized financial effect.",
               "evidence": "State-transition matrix with before/after evidence and sandbox constraints; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "feature-playbooks.md#F05",
@@ -644,7 +648,7 @@
             },
             {
               "id": "race",
-              "title": "Review idempotency and asynchronous workflows",
+              "title": "Test idempotency and asynchronous state evidence",
               "body": "Identify transaction uniqueness, job ownership and event replay rules from design and controlled observations. Compare expected sequential behavior with approved test records rather than producing repeated side effects or uncontrolled concurrency.",
               "evidence": "Event IDs, expected final state and observed outcome; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "feature-playbooks.md#F06",
@@ -662,7 +666,7 @@
             },
             {
               "id": "rate",
-              "title": "Assess rate-limit and lockout policy",
+              "title": "Test rate-limit and lockout policy coverage",
               "body": "Identify expected limits by identity, endpoint and time window and compare with supplied logs or approved low-volume fixtures. Distinguish throttling from infrastructure errors and stop before disruption.",
               "evidence": "Configured thresholds, redacted observations and documented exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "hunter-workflow.md#H04",
@@ -703,7 +707,7 @@
             },
             {
               "id": "parameter",
-              "title": "Review parameter variation and validation",
+              "title": "Test input validation against documented schema",
               "body": "Use bounded synthetic fixtures to assess type, length, unknown fields and encoding against documented schema. Compare validation and final state instead of equating a response-size difference with a flaw.",
               "evidence": "Baseline and synthetic validation evidence; accepted, ignored and rejected fields classified; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "server-inputs.md#JSON, content types and prototype handling",
@@ -716,12 +720,16 @@
                 {
                   "cardId": "W01.E04",
                   "canonicalId": "CANON-w01-e04-diff"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
                 }
               ]
             },
             {
               "id": "interpret",
-              "title": "Assess SQL injection resistance",
+              "title": "Test SQL injection resistance using controlled evidence",
               "body": "Trace approved source or configuration evidence from server input to data access, checking parameter binding and query construction. Review controlled test results alongside benign controls and distinguish errors or timing variation from proven query-boundary failure.",
               "evidence": "Query-boundary evidence, paired controls and demonstrated or unresolved effect; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "server-inputs.md#Injection families",
@@ -877,7 +885,7 @@
           "steps": [
             {
               "id": "protocols",
-              "title": "Reconcile service inventory",
+              "title": "Test unauthenticated service exposure evidence",
               "body": "Compare owner-provided service observations with expected protocol and segment inventory. A banner cannot establish vulnerability or authentication requirements; record anonymous-access policy and permitted verification boundaries.",
               "evidence": "Host/service/protocol table with expected authentication; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-AD-01 / map",
@@ -895,7 +903,7 @@
             },
             {
               "id": "responder",
-              "title": "Review passive Responder analysis evidence",
+              "title": "Test legacy name-resolution exposure using passive evidence",
               "body": "Evaluate approved passive observation records for LLMNR, NBT-NS and similar legacy name-resolution behavior. Distinguish passive evidence from active poisoning and credential interception, which are excluded from this workflow.",
               "evidence": "Redacted protocol observations, segment and policy correlation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-AD-01 / inspect",
@@ -910,7 +918,7 @@
             },
             {
               "id": "tls",
-              "title": "Review LDAP transport and authentication policy",
+              "title": "Test LDAP transport and authentication policy",
               "body": "Compare LDAP transport, signing and authentication requirements with approved configuration. A connection or certificate does not establish anonymous directory access or credential compromise.",
               "evidence": "TLS and LDAP policy compared with observed configuration; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-AD-01 / inspect",
@@ -936,7 +944,7 @@
           "steps": [
             {
               "id": "graph",
-              "title": "Review BloodHound graph evidence",
+              "title": "Test directory graph evidence against authoritative permissions",
               "body": "Use an owner-approved exported graph or directory inventory to inspect membership, trust and administrative relationship coverage. Validate candidate relationships against authoritative directory policy and record collection limitations.",
               "evidence": "Redacted graph inventory, snapshot age and corroborated versus speculative edges; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-AD-01 / map",
@@ -951,7 +959,7 @@
             },
             {
               "id": "permissions",
-              "title": "Review nested groups and delegated roles",
+              "title": "Test nested-group and delegated permission consistency",
               "body": "Inspect group nesting, tier membership and delegated rights against the intended least-privilege model. Distinguish direct membership, inheritance and effective authorization using approved configuration artifacts.",
               "evidence": "Principal-to-role matrix and owner-reviewed exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-AD-01 / inspect",
@@ -965,7 +973,7 @@
             },
             {
               "id": "acl",
-              "title": "Assess directory ACL boundaries",
+              "title": "Test AD ACL least-privilege policy",
               "body": "Compare inherited and explicit ACL permissions on selected approved objects with the delegation policy. Classify excessive rights as configuration risk unless independently validated in a controlled fixture; do not abuse ACLs.",
               "evidence": "Object/permission/principal matrix and authoritative policy comparison; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-AD-01 / inspect",
@@ -983,17 +991,22 @@
           "steps": [
             {
               "id": "credential",
-              "title": "Review credential exposure controls",
+              "title": "Test credential-exposure controls using redacted evidence",
               "body": "Assess credential storage, rotation, local administrator hygiene and secret-discovery alerts using redacted reports and approved configuration. Do not collect passwords, hashes or tickets, and separate possible exposure from confirmed compromise.",
               "evidence": "Credential-control matrix and redacted configuration or alert references; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-AD-01 / hypothesize",
               "optional": false,
-              "refs": [],
-              "coverageNote": "Credential-harvesting cards exist; acquisition instructions are excluded."
+              "refs": [
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
+                }
+              ],
+              "coverageNote": "Credential-harvesting cards exist; acquisition instructions are excluded. The privacy-contract reference supports redaction and artifact handling only; it is not a dedicated credential or cloud control-testing tool."
             },
             {
               "id": "kerberos",
-              "title": "Review service-account and Kerberos risk",
+              "title": "Test for Kerberoasting risk through service-account policy evidence",
               "body": "Inspect approved SPN inventory, service-account password policy, encryption configuration and assigned privileges for conditions associated with Kerberoasting. Do not request or crack tickets; a risky configuration is not evidence of compromise.",
               "evidence": "Service-account inventory, policy discrepancy and remediation rationale; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-AD-01 / model",
@@ -1008,7 +1021,7 @@
             },
             {
               "id": "delegation",
-              "title": "Review delegation and privileged authentication",
+              "title": "Test Kerberos delegation policy",
               "body": "Compare delegation settings and privileged authentication policy with the owner-approved tiering design. Separate service authentication from effective resource permissions and classify only settings supported by evidence.",
               "evidence": "Delegation-policy evidence and affected role inventory; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-AD-01 / inspect",
@@ -1026,7 +1039,7 @@
           "steps": [
             {
               "id": "boundaries",
-              "title": "Assess effective privilege boundaries",
+              "title": "Test effective privilege-boundary evidence",
               "body": "Compare effective rights and owner-approved local administration records with the intended directory tier. Determine whether the principal has the documented permission rather than treating a graph relationship or group name as proof.",
               "evidence": "Principal, resource, permitted action and authoritative evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-PATH-01 / frame",
@@ -1040,7 +1053,7 @@
             },
             {
               "id": "segmentation",
-              "title": "Review lateral-movement exposure",
+              "title": "Test lateral-movement exposure through segmentation policy evidence",
               "body": "Review firewall policy, remote administration authorization and approved connectivity records to assess tier isolation. Use supplied logs or designated synthetic evidence, not credential reuse or remote execution.",
               "evidence": "Segment policy and observed allow/deny evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-PATH-01 / inspect",
@@ -1056,7 +1069,7 @@
             },
             {
               "id": "path",
-              "title": "Correlate access relationship evidence",
+              "title": "Test access-relationship evidence consistency",
               "body": "Record required identity, network reachability and authorization separately for each candidate relationship. Check whether directory and actual access observations support the same conclusion; keep hypothetical relationships distinct from demonstrated impact.",
               "evidence": "Evidence-edge register with prerequisites, status and missing observations; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-PATH-01 / verify",
@@ -1214,7 +1227,7 @@
           "steps": [
             {
               "id": "aws-iam",
-              "title": "Review AWS IAM and trust policies",
+              "title": "Test AWS IAM least-privilege and trust policy",
               "body": "Compare approved IAM exports, trust policy and permission boundaries against intended least privilege. Distinguish individual statements from effective decisions affected by organization restrictions and resource policy.",
               "evidence": "Policy matrix with inherited and explicit restrictions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / inspect",
@@ -1228,7 +1241,7 @@
             },
             {
               "id": "azure-iam",
-              "title": "Review Azure role assignments",
+              "title": "Test Azure RBAC and privileged-identity policy",
               "body": "Evaluate supplied role assignments, management-group inheritance and privileged identity controls against documented responsibilities. A role label does not establish its effective permission without scope and inheritance context.",
               "evidence": "Assignment/scope matrix and unresolved inheritance; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / inspect",
@@ -1238,7 +1251,7 @@
             },
             {
               "id": "gcp-iam",
-              "title": "Review GCP IAM and service identities",
+              "title": "Test GCP IAM and service-identity policy",
               "body": "Compare project, folder and organization policy exports and service-account roles against expected access. Separate inherited policy from resource-level permissions and never use discovered credentials.",
               "evidence": "Redacted principal/resource/role matrix and exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / inspect",
@@ -1261,7 +1274,7 @@
           "steps": [
             {
               "id": "s3",
-              "title": "Assess AWS storage access",
+              "title": "Test approved AWS storage access policy",
               "body": "Review approved bucket and known-object permission evidence against expected public/private policy. A denied listing does not prove every object private; classify only resources actually examined.",
               "evidence": "Known-object metadata and policy evidence without unrelated object collection; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / verify",
@@ -1279,7 +1292,7 @@
             },
             {
               "id": "azure-storage",
-              "title": "Assess Azure storage policy",
+              "title": "Test Azure storage exposure policy",
               "body": "Review owner-exported container visibility, shared-access policy and network restrictions against data classification. Distinguish intended public content from confidential storage without enumerating unrelated accounts.",
               "evidence": "Storage policy and approved object-access evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / verify",
@@ -1289,7 +1302,7 @@
             },
             {
               "id": "gcp-storage",
-              "title": "Assess GCP and Firebase storage",
+              "title": "Test approved GCP and Firebase storage access policy",
               "body": "Compare approved known-object permissions and storage policy with intended public content and private records. Treat identity context and resource permissions as distinct and retain only redacted metadata.",
               "evidence": "Known-object decision and policy basis; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / verify",
@@ -1315,7 +1328,7 @@
           "steps": [
             {
               "id": "network",
-              "title": "Review ingress and egress policy",
+              "title": "Test ingress and egress policy consistency",
               "body": "Compare supplied security-group, NSG, firewall and routing exports against documented service dependencies. A permitted rule is not proof of reachability, so correlate policy with approved connectivity evidence.",
               "evidence": "Resource/segment policy map and exception status; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / map",
@@ -1330,7 +1343,7 @@
             },
             {
               "id": "workload",
-              "title": "Review workload identity and isolation",
+              "title": "Test workload identity and isolation policy",
               "body": "Inspect configuration exports for service identities, metadata restrictions, container privileges and host mounts. Assess confinement without obtaining metadata credentials or using workload identities for expanded access.",
               "evidence": "Workload identity and isolation matrix with unknowns; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / inspect",
@@ -1340,13 +1353,19 @@
             },
             {
               "id": "pipeline",
-              "title": "Review deployment and secret-handling controls",
+              "title": "Test deployment trust and secret-handling controls",
               "body": "Compare CI/CD role scope, artifact provenance, rotation and approval policies with the deployment trust model. Broad service identity scope is not proof of unauthorized deployment; preserve redacted configuration only.",
               "evidence": "Deployment identity, approved targets and exception register; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / verify",
               "optional": false,
-              "refs": [],
-              "coverageGap": "No dedicated cloud CI/CD trust review card."
+              "refs": [
+                {
+                  "cardId": "R00.E12",
+                  "canonicalId": "CANON-r00-e12-wrapper-and-privacy-contract"
+                }
+              ],
+              "coverageGap": "No dedicated cloud CI/CD trust review card.",
+              "coverageNote": "The privacy-contract reference supports redaction and artifact handling only; it is not a dedicated credential or cloud control-testing tool."
             }
           ]
         },
@@ -1358,7 +1377,7 @@
           "steps": [
             {
               "id": "logging",
-              "title": "Review audit and monitoring coverage",
+              "title": "Test audit and monitoring coverage",
               "body": "Compare provider audit configuration and retention with required control-plane and data-access events. Absence of a record does not establish absence of activity unless collection and time coverage are known.",
               "evidence": "Audit coverage table, retention and blind spots; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / verify",
@@ -1458,7 +1477,7 @@
             },
             {
               "id": "graphql",
-              "title": "Review GraphQL schema and resolver inventory",
+              "title": "Test GraphQL schema and resolver inventory consistency",
               "body": "Use owner-supplied schema or approved schema artifacts to map fields, types, mutations and resolver responsibilities. Distinguish schema visibility from actual object access and record undocumented or restricted fields separately.",
               "evidence": "Schema revision and resolver/field matrix; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "access-logic-api.md#GraphQL",
@@ -1484,7 +1503,7 @@
           "steps": [
             {
               "id": "auth",
-              "title": "Review API key and token contracts",
+              "title": "Test API credential lifecycle and scope policy",
               "body": "Record issuer, audience, scope, expiry, rotation and revocation for owner-created test credentials without retaining values. Compare session and service identity expectations with the documented API authentication contract.",
               "evidence": "Redacted credential-class matrix and lifecycle decisions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "feature-playbooks.md#F02",
@@ -1502,7 +1521,7 @@
             },
             {
               "id": "object",
-              "title": "Assess object and tenant authorization",
+              "title": "Test object and tenant authorization with synthetic evidence",
               "body": "Map controlled object ownership and tenant membership across REST and GraphQL, including nested fields and bulk operations. Compare approved synthetic access evidence with policy and do not infer disclosure from HTTP status.",
               "evidence": "Actor/object/operation matrix and independent state evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "access-logic-api.md#Object and function authorization",
@@ -1515,12 +1534,16 @@
                 {
                   "cardId": "W01.E05",
                   "canonicalId": "CANON-w01-e05-state-comparison"
+                },
+                {
+                  "cardId": "W14.E03",
+                  "canonicalId": "CANON-w14-e03-protected-state-oracle"
                 }
               ]
             },
             {
               "id": "function",
-              "title": "Review function and property permissions",
+              "title": "Test function and property authorization",
               "body": "Compare operation and field permissions with supplied policy and synthetic fixtures. Distinguish schema visibility from authorization to access or change a value, including partially successful GraphQL responses.",
               "evidence": "Field/function control table and resulting state observations; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "access-logic-api.md#Object and function authorization",
@@ -1564,7 +1587,7 @@
             },
             {
               "id": "validation",
-              "title": "Review schema validation behavior",
+              "title": "Test schema validation and resulting state",
               "body": "Compare approved synthetic invalid-type, missing-field and unexpected-property observations with the API contract. Record whether the application rejects, ignores or persists data; response variation alone does not establish incorrect state.",
               "evidence": "Controlled validation results and persisted-state evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "server-inputs.md#JSON, content types and prototype handling",
@@ -1577,12 +1600,16 @@
                 {
                   "cardId": "W01.E05",
                   "canonicalId": "CANON-w01-e05-state-comparison"
+                },
+                {
+                  "cardId": "B01.E02",
+                  "canonicalId": "CANON-b01-e02-baseline-and-comparison"
                 }
               ]
             },
             {
               "id": "methods",
-              "title": "Review method and route consistency",
+              "title": "Test documented method and route policy consistency",
               "body": "Compare documented operation permissions and supplied router configuration across versions, methods and path normalization. Verify that equivalent protected operations follow intended policy rather than assuming equivalent URLs guarantee enforcement.",
               "evidence": "Route/method/version policy map and controlled outcomes; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "access-logic-api.md#Method and route mismatches",
@@ -1608,7 +1635,7 @@
           "steps": [
             {
               "id": "jobs",
-              "title": "Review job and export lifecycle",
+              "title": "Test job and export lifecycle policy",
               "body": "Map submission, status, cancellation and retrieval to the initiating identity and artifact owner. Use synthetic job records or supplied logs to distinguish request acceptance from asynchronous completion.",
               "evidence": "Job ownership and lifecycle evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "feature-playbooks.md#F04",
@@ -1626,7 +1653,7 @@
             },
             {
               "id": "limits",
-              "title": "Review API quotas and GraphQL complexity",
+              "title": "Test API quota and GraphQL complexity policy coverage",
               "body": "Compare per-identity limits, pagination ceilings and complexity policy against approved measurements. Do not generate load or exhaustion conditions; report unobserved behavior as a gap.",
               "evidence": "Configured budgets, supplied logs and exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-WEB-01 / control",
@@ -1641,7 +1668,7 @@
             },
             {
               "id": "integrations",
-              "title": "Review webhook and delegated access",
+              "title": "Test webhook and delegated-authority controls",
               "body": "Assess event authentication, destination ownership, replay controls and scopes with synthetic events or supplied records. Delivery success is not proof of permission to send or read another tenant's data.",
               "evidence": "Event and delegated-authority matrix; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "feature-playbooks.md#F03",
@@ -1797,7 +1824,7 @@
           "steps": [
             {
               "id": "sudo",
-              "title": "Review sudo policy",
+              "title": "Test sudo least-privilege policy",
               "body": "Compare approved account policy and command authorization with least privilege and intended execution identity. Corroborate effective rights without executing privileged actions or composing escalation commands.",
               "evidence": "Redacted sudo policy and authorized-role comparison; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / identify",
@@ -1811,7 +1838,7 @@
             },
             {
               "id": "files",
-              "title": "Review file permissions and capabilities",
+              "title": "Test Linux filesystem and capability policy",
               "body": "Inspect supplied permission and capability inventories for sensitive paths and privileged executables. Distinguish ownership, write permission and actual privileged execution context before identifying a boundary weakness.",
               "evidence": "File/object/permission matrix and intended policy; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
@@ -1821,7 +1848,7 @@
             },
             {
               "id": "services",
-              "title": "Review Linux services and scheduled jobs",
+              "title": "Test Linux service and scheduled-job privilege policy",
               "body": "Compare supplied service and timer definitions, execution identities and file ownership with expected configuration. A writable file alone is not proof of privileged execution; require independent service configuration evidence.",
               "evidence": "Service-to-identity/path matrix and configuration exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
@@ -1839,7 +1866,7 @@
           "steps": [
             {
               "id": "tokens",
-              "title": "Review Windows tokens and account context",
+              "title": "Test Windows effective token and role policy",
               "body": "Compare supplied token privileges, local groups and administrative roles with intended policy. Distinguish membership from enabled privilege and record constrained and elevated process contexts separately.",
               "evidence": "Redacted token/group evidence and expected role; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / identify",
@@ -1853,7 +1880,7 @@
             },
             {
               "id": "windows-services",
-              "title": "Review Windows service configuration",
+              "title": "Test Windows service configuration boundaries",
               "body": "Inspect approved service inventory for execution identities, access controls and executable ownership. Record deprecated inspection utilities separately and do not modify services or execute escalation actions.",
               "evidence": "Service-account and permission comparison with source; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
@@ -1867,7 +1894,7 @@
             },
             {
               "id": "tasks",
-              "title": "Review scheduled tasks and local policy",
+              "title": "Test Windows scheduled-task and local policy",
               "body": "Assess supplied task definitions, run-as identities and delegation against intended boundaries. Separate configuration exceptions from proof that a low-trust identity influences execution.",
               "evidence": "Task and local-policy matrix with exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
@@ -1885,7 +1912,7 @@
           "steps": [
             {
               "id": "routes",
-              "title": "Review routes and network segments",
+              "title": "Test route inventory against approved topology",
               "body": "Compare supplied route tables, interfaces and subnet ownership with approved topology. An address or route does not establish reachability or authorization; preserve the distinction in the evidence model.",
               "evidence": "Host/segment table with approved endpoints; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-PATH-01 / map",
@@ -1900,7 +1927,7 @@
             },
             {
               "id": "pivot",
-              "title": "Assess pivot and segmentation risk",
+              "title": "Test segmentation and pivot-exposure policy evidence",
               "body": "Review approved connectivity evidence and firewall policy for unintended cross-segment access. Evaluate isolation controls without creating tunnels, forwarding traffic or using credentials to move between systems.",
               "evidence": "Policy-to-observation matrix with blocked and hypothetical edges; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-PATH-01 / inspect",
@@ -1916,7 +1943,7 @@
             },
             {
               "id": "access",
-              "title": "Assess demonstrated access impact",
+              "title": "Test access-impact evidence against intended permissions",
               "body": "Compare supplied service access observations with original objectives and effective identity. Distinguish the ability to connect from permission to access sensitive data or execute an action on another host.",
               "evidence": "Evidence-edge table with access type, prerequisites and direct observation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-PATH-01 / verify",
@@ -2086,7 +2113,7 @@
             },
             {
               "id": "fuzz",
-              "title": "Review bounded benign input variation",
+              "title": "Test benign input validation against the documented policy",
               "body": "Use controlled synthetic fixtures to compare type, length and encoding validation with documented policy. Keep intensity within agreed limits, stop on unexpected side effects and classify using independent state evidence.",
               "evidence": "Redacted baseline, synthetic variation and validation decision; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "server-inputs.md#JSON, content types and prototype handling",
@@ -2099,12 +2126,16 @@
                 {
                   "cardId": "R08.E03",
                   "canonicalId": "CANON-r08-e03-method-and-pacing-review"
+                },
+                {
+                  "cardId": "W01.E05",
+                  "canonicalId": "CANON-w01-e05-state-comparison"
                 }
               ]
             },
             {
               "id": "controls",
-              "title": "Review scanner results and false positives",
+              "title": "Test scanner claims against independent evidence",
               "body": "Treat automation results as leads and compare with approved source, configuration or controlled evidence. Distinguish transport errors, generic denials and application-specific behavior before assigning a finding.",
               "evidence": "Candidate register with competing explanations and evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "hunter-workflow.md#H05",
@@ -2130,7 +2161,7 @@
           "steps": [
             {
               "id": "policy",
-              "title": "Map WAF and backend responsibilities",
+              "title": "Test WAF and backend enforcement boundary policy",
               "body": "Review supplied WAF policies, routing and application validation responsibilities to identify the expected enforcement layer. Distinguish blocked traffic from correct backend validation and record unobservable controls.",
               "evidence": "Control-layer matrix and expected outcomes; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-WEB-01 / map",
@@ -2140,7 +2171,7 @@
             },
             {
               "id": "logs",
-              "title": "Review WAF decision evidence",
+              "title": "Test WAF decision evidence against expected policy",
               "body": "Correlate approved benign fixture results with WAF and application logs to determine whether requests were blocked, passed or processed. Avoid evasion attempts and interpret missing logs as unknown unless collection coverage is established.",
               "evidence": "Redacted correlation IDs and per-layer decisions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-WEB-01 / challenge",
@@ -2154,7 +2185,7 @@
             },
             {
               "id": "normalization",
-              "title": "Review parser and normalization consistency",
+              "title": "Test parser and normalization policy consistency",
               "body": "Compare documented edge and backend handling of methods, routes and formats using configuration or supplied synthetic fixtures. Classify differences without developing alternate encodings to evade protection.",
               "evidence": "Parser-policy comparison and canonical representation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "server-inputs.md#HTTP request parsing",
@@ -2180,7 +2211,7 @@
           "steps": [
             {
               "id": "xss",
-              "title": "Review rendering contexts and XSS controls",
+              "title": "Test XSS resistance using approved rendering evidence",
               "body": "Trace approved data flow from input to output context and inspect encoding, sanitization and CSP policy. Use inert synthetic markers or supplied browser evidence to distinguish reflection from script execution; no exploit payloads.",
               "evidence": "Rendering-context matrix and redacted browser evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-WEB-01 / identify",
@@ -2198,7 +2229,7 @@
             },
             {
               "id": "ssrf",
-              "title": "Review server-side URL-fetch boundaries",
+              "title": "Test SSRF resistance using approved fetch-policy evidence",
               "body": "Map approved fetch features, destination validation, redirects and egress policy from source or supplied configuration. Review synthetic callback evidence if authorized and avoid internal-service or metadata probing.",
               "evidence": "Fetch-policy matrix and redacted request correlation; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "server-inputs.md#SSRF",
@@ -2212,7 +2243,7 @@
             },
             {
               "id": "files",
-              "title": "Review upload and import processing",
+              "title": "Test upload and import processing boundaries",
               "body": "Compare documented file type, ownership, processing and rendering rules with approved inert fixtures. Distinguish storage acceptance from execution or access impact without active files or third-party compromise.",
               "evidence": "File-processing state, ownership and rejection evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "feature-playbooks.md#F08",
