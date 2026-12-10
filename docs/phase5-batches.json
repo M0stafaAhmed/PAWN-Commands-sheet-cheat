@@ -301,6 +301,8 @@
       "status": "PARTIAL_REVIEW_MAIN_THREAD",
       "reviewed_ids": [
         "PW-dnsrecon-01",
+        "PW-dnsrecon-02",
+        "PW-dnsrecon-03",
         "PW-dnsrecon-04",
         "PW-dnsrecon-05",
         "R01.E01",
@@ -333,36 +335,13 @@
         "R13.E03",
         "R13.E04",
         "R13.E05",
+        "R13.E08",
         "R13.E09",
         "T11.E01",
-        "T11.E02"
+        "T11.E02",
+        "T17.E01"
       ],
       "verification_failed": [
-        {
-          "id": "PW-dnsrecon-02",
-          "status": "VERIFICATION_FAILED",
-          "reason": "Current upstream README did not establish the exact axfr CLI mode. Limited source-backed fields populated; original operational behavior remains unresolved.",
-          "attempted_sources": [
-            "https://github.com/darkoperator/dnsrecon"
-          ],
-          "limited_fields_populated": true,
-          "limited_sources": [
-            "https://github.com/darkoperator/dnsrecon",
-            "https://github.com/darkoperator/dnsrecon/releases"
-          ]
-        },
-        {
-          "id": "PW-dnsrecon-03",
-          "status": "VERIFICATION_FAILED",
-          "reason": "Exact current mode and wordlist flag combination not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
-          "attempted_sources": [
-            "https://github.com/darkoperator/dnsrecon"
-          ],
-          "limited_fields_populated": true,
-          "limited_sources": [
-            "https://github.com/darkoperator/dnsrecon"
-          ]
-        },
         {
           "id": "R07.E03",
           "status": "VERIFICATION_FAILED",
@@ -404,19 +383,6 @@
           ]
         },
         {
-          "id": "R13.E08",
-          "status": "VERIFICATION_FAILED",
-          "reason": "CLI search documentation fetch failed; exact fields option not verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
-          "attempted_sources": [
-            "https://help.shodan.io/command-line-interface/2-searching",
-            "https://help.shodan.io/command-line-interface/0-installation"
-          ],
-          "limited_fields_populated": true,
-          "limited_sources": [
-            "https://help.shodan.io/command-line-interface/2-search-download"
-          ]
-        },
-        {
           "id": "R13.E10",
           "status": "REVIEW_PENDING",
           "reason": "All listed provider-specific capabilities were not independently verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
@@ -427,18 +393,6 @@
             "https://docs.netlas.io/api-reference/",
             "https://docs.securitytrails.com/docs/overview",
             "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
-          ]
-        },
-        {
-          "id": "T17.E01",
-          "status": "VERIFICATION_FAILED",
-          "reason": "Current upstream documents broader behavior including a zone-transfer attempt; exact Python/flags compatibility not fully checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
-          "attempted_sources": [
-            "https://github.com/rbsec/dnscan"
-          ],
-          "limited_fields_populated": true,
-          "limited_sources": [
-            "https://github.com/rbsec/dnscan"
           ]
         }
       ],
@@ -452,17 +406,71 @@
           ],
           "resolved_on": "2026-12-10",
           "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
+        },
+        {
+          "id": "PW-dnsrecon-03",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact current mode and wordlist flag combination not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/darkoperator/dnsrecon"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/darkoperator/dnsrecon"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary source documentation and implementation reviewed; installed runtime not exercised. Existing original command retained, compatibility caveat documented where applicable."
+        },
+        {
+          "id": "PW-dnsrecon-02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current upstream README did not establish the exact axfr CLI mode. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/darkoperator/dnsrecon"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/darkoperator/dnsrecon",
+            "https://github.com/darkoperator/dnsrecon/releases"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary source documentation and implementation reviewed; installed runtime not exercised. Existing original command retained, compatibility caveat documented where applicable."
+        },
+        {
+          "id": "T17.E01",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current upstream documents broader behavior including a zone-transfer attempt; exact Python/flags compatibility not fully checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/rbsec/dnscan"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/rbsec/dnscan"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary source documentation and implementation reviewed; installed runtime not exercised. Existing original command retained, compatibility caveat documented where applicable."
+        },
+        {
+          "id": "R13.E08",
+          "status": "VERIFICATION_FAILED",
+          "reason": "CLI search documentation fetch failed; exact fields option not verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://help.shodan.io/command-line-interface/2-searching",
+            "https://help.shodan.io/command-line-interface/0-installation"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://help.shodan.io/command-line-interface/2-search-download"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary source documentation and implementation reviewed; installed runtime not exercised. Existing original command retained, compatibility caveat documented where applicable."
         }
       ],
       "limited_populated_ids": [
-        "PW-dnsrecon-02",
-        "PW-dnsrecon-03",
         "R07.E03",
         "R13.E06",
         "R13.E07",
-        "R13.E08",
-        "R13.E10",
-        "T17.E01"
+        "R13.E10"
       ]
     },
     {
@@ -540,6 +548,7 @@
         "PW-ffuf-05",
         "PW-gobuster-01",
         "PW-gobuster-02",
+        "PW-gobuster-03",
         "PW-gobuster-04",
         "PW-nikto-01",
         "PW-nikto-02",
@@ -600,20 +609,6 @@
           ]
         },
         {
-          "id": "PW-gobuster-03",
-          "status": "VERIFICATION_FAILED",
-          "reason": "Current README uses different DNS domain shorthand; exact legacy alias support not established from the attempted CLI source. Limited source-backed fields populated; original operational behavior remains unresolved.",
-          "attempted_sources": [
-            "https://github.com/OJ/gobuster",
-            "https://github.com/OJ/gobuster/blob/master/cli/cmd/dns.go"
-          ],
-          "limited_fields_populated": true,
-          "limited_sources": [
-            "https://github.com/OJ/gobuster/blob/master/README.md",
-            "https://github.com/OJ/gobuster/blob/master/cli/dns/dns.go"
-          ]
-        },
-        {
           "id": "R09.E07",
           "status": "REVIEW_PENDING",
           "reason": "Exact identities and current behavior of both named remote-fetch alternatives not independently established. Limited source-backed fields populated; original operational behavior remains unresolved.",
@@ -649,12 +644,27 @@
           ],
           "resolved_on": "2026-12-10",
           "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "PW-gobuster-03",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Current README uses different DNS domain shorthand; exact legacy alias support not established from the attempted CLI source. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/OJ/gobuster",
+            "https://github.com/OJ/gobuster/blob/master/cli/cmd/dns.go"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/OJ/gobuster/blob/master/README.md",
+            "https://github.com/OJ/gobuster/blob/master/cli/dns/dns.go"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary source documentation and implementation reviewed; installed runtime not exercised. Existing original command retained, compatibility caveat documented where applicable."
         }
       ],
       "limited_populated_ids": [
         "PW-cewl-02",
         "PW-feroxbuster-02",
-        "PW-gobuster-03",
         "R09.E07",
         "T02.E01"
       ]
@@ -924,15 +934,15 @@
         {
           "id": "B01.E03",
           "status": "REVIEW_PENDING",
-          "reason": "LinkDumper and BurpJSFinder exact upstream identities not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "reason": "Burp built-in history and Logger technical behavior verified; exact LinkDumper/BurpJSFinder extension identities remain unconfirmed.",
           "attempted_sources": [
             "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history"
           ],
           "limited_fields_populated": true,
           "limited_sources": [
             "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history",
-            "https://portswigger.net/burp/documentation/desktop/extend-burp/extensions",
-            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+            "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history/filter-settings",
+            "https://portswigger.net/burp/documentation/desktop/tools/logger"
           ]
         },
         {

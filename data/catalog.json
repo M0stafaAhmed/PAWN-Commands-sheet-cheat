@@ -5030,15 +5030,16 @@
             "dns-discovery"
           ],
           "rationale": "Zone Transfer Attempt: Same zone-transfer concept through different tools; not ordinary DNS lookup.",
-          "prerequisites": "Owner authorization and the authoritative DNS configuration for the managed zone.",
-          "expected_output": "An assessment of zone-transfer access policy; upstream documents zone-transfer support.",
-          "error_handling": "The exact original CLI mode and installed version remain unverified; a failed transfer does not prove policy correctness.",
-          "alternatives": "Review authoritative-server transfer ACLs and secondary-server configuration.",
+          "prerequisites": "DNSRecon and its dependencies (current upstream requires Python 3.14+), a DNS zone and reachable authoritative name servers; AXFR uses TCP.",
+          "expected_output": "Attempts a full zone transfer against the zone's name servers. Successful transfers return zone records; denied transfers do not.",
+          "error_handling": "REFUSED means the server declined the query. A timeout means no response arrived within the timeout, not necessarily that transfers are disabled.",
+          "alternatives": "BIND dig supports AXFR queries; DNSRecon's standard enumeration mode returns ordinary DNS records rather than a full zone transfer.",
           "warning_flag": null,
-          "enrichment_status": "limited_review",
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
-            "https://github.com/darkoperator/dnsrecon",
-            "https://github.com/darkoperator/dnsrecon/releases"
+            "https://github.com/darkoperator/dnsrecon/blob/master/README.md",
+            "https://github.com/darkoperator/dnsrecon/blob/master/man/dnsrecon.1",
+            "https://bind9.readthedocs.io/en/v9.20.10/manpages.html"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         },
@@ -5177,14 +5178,21 @@
             "dns-discovery"
           ],
           "rationale": "Subdomain Brute: Shared active DNS wordlist concept; tool and options retained separately.",
-          "prerequisites": "An approved DNS asset inventory and identification of the exact DNSRecon release.",
-          "expected_output": "A comparison of documented DNS records with the owner's inventory; no discovery coverage guarantee.",
-          "error_handling": "The original mode and input combination are unverified for the installed version.",
-          "alternatives": "Use authoritative DNS management exports and reconcile known records.",
+          "prerequisites": "DNSRecon with its Python dependencies (current upstream requires Python 3.14+), a reachable DNS resolver and the readable SecLists wordlist at the path shown.",
+          "expected_output": "Logs DNS record type, hostname and value: IPv4 for A, IPv6 for AAAA, and canonical target for CNAME. Ends with a count of records found.",
+          "error_handling": "A missing or unreadable dictionary is reported as an error. DNS timeouts are not negative answers; wildcard DNS can cause misleading matches or a confirmation prompt.",
+          "alternatives": "Gobuster DNS and dnscan perform wordlist-based DNS discovery; Amass and Subfinder offer other asset-discovery approaches.",
           "warning_flag": null,
-          "enrichment_status": "limited_review",
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
-            "https://github.com/darkoperator/dnsrecon"
+            "https://github.com/darkoperator/dnsrecon/blob/master/README.md",
+            "https://github.com/darkoperator/dnsrecon/blob/master/pyproject.toml",
+            "https://github.com/darkoperator/dnsrecon/blob/master/man/dnsrecon.1",
+            "https://github.com/darkoperator/dnsrecon/blob/master/dnsrecon/cli.py",
+            "https://github.com/OJ/gobuster/blob/master/README.md",
+            "https://github.com/rbsec/dnscan/blob/master/README.md",
+            "https://github.com/owasp-amass/amass/blob/main/README.md",
+            "https://github.com/projectdiscovery/subfinder"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         },
@@ -5209,15 +5217,18 @@
             "dns-discovery"
           ],
           "rationale": "DNS Subdomain Enum: Shared active DNS wordlist concept; tool and options retained separately.",
-          "prerequisites": "Approved DNS asset review and version-matched Gobuster documentation.",
-          "expected_output": "Upstream describes a DNS inventory mode; no exact legacy invocation is certified.",
-          "error_handling": "Current source differs from older syntax; the original alias remains unresolved.",
-          "alternatives": "Compare the owner's authoritative DNS records with the approved asset inventory.",
+          "prerequisites": "Gobuster executable, a readable DNS wordlist and working DNS resolution. Match the command syntax to the installed major version.",
+          "expected_output": "DNS enumeration mode reports candidate subdomains that resolve. Current versions document DNS lookup rather than HTTP virtual-host routing.",
+          "error_handling": "Current upstream DNS CLI defines domain as --domain with -do, not the original -d. The older command may fail with an unknown-flag error. Wildcard DNS affects interpretation.",
+          "alternatives": "DNSRecon or dnscan for DNS enumeration; Subfinder for passive discovery. DNS resolution is distinct from HTTP virtual-host discovery.",
           "warning_flag": null,
-          "enrichment_status": "limited_review",
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
             "https://github.com/OJ/gobuster/blob/master/README.md",
-            "https://github.com/OJ/gobuster/blob/master/cli/dns/dns.go"
+            "https://github.com/OJ/gobuster/blob/master/cli/dns/dns.go",
+            "https://github.com/darkoperator/dnsrecon/blob/master/README.md",
+            "https://github.com/rbsec/dnscan/blob/master/README.md",
+            "https://github.com/projectdiscovery/subfinder"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         },
@@ -5240,14 +5251,18 @@
             "dns-discovery"
           ],
           "rationale": "dnscan wordlist example: Shared active DNS wordlist concept; tool and options retained separately.",
-          "prerequisites": "Approved DNS review scope and an identified dnscan release.",
-          "expected_output": "The upstream project documents DNS discovery; this is not an exhaustive inventory guarantee.",
-          "error_handling": "Original runtime and exact flags remain unverified; do not assume a wordlist bounds every network action.",
-          "alternatives": "Review the authoritative zone and its access policy through the owner.",
+          "prerequisites": "Python 3, dnscan, netaddr 0.7.19+ and dnspython 2.0.0+ per upstream README, plus a readable input wordlist and DNS resolution.",
+          "expected_output": "Prints discovered names and IP addresses. Upstream also attempts zone transfer before ordinary subdomain scanning.",
+          "error_handling": "Missing Python modules cause a startup error. Unanswered lookups and wildcard DNS can make results incomplete or ambiguous.",
+          "alternatives": "DNSRecon and Gobuster DNS perform DNS enumeration; Subfinder provides passive discovery rather than equivalent active queries.",
           "warning_flag": null,
-          "enrichment_status": "limited_review",
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
-            "https://github.com/rbsec/dnscan"
+            "https://github.com/rbsec/dnscan/blob/master/README.md",
+            "https://github.com/rbsec/dnscan/blob/master/dnscan.py",
+            "https://github.com/darkoperator/dnsrecon/blob/master/README.md",
+            "https://github.com/OJ/gobuster/blob/master/README.md",
+            "https://github.com/projectdiscovery/subfinder"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -15070,14 +15085,17 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. shodan CLI",
-          "prerequisites": "Approved asset inventory and a provider account with appropriate access rights.",
-          "expected_output": "Provider documentation describes selectable output properties; records represent indexed observations.",
-          "error_handling": "The exact card invocation and account-specific limits remain unverified; missing results are inconclusive.",
-          "alternatives": "Reconcile provider observations against the owner's current asset register.",
+          "prerequisites": "Shodan CLI from the Python package, a valid initialized API key, network access and an existing writable output directory.",
+          "expected_output": "Returns indexed banner records as rows containing the selected IP address, port and hostname properties; shell redirection writes stdout to the specified file.",
+          "error_handling": "Empty queries, API errors and no matching records produce CLI errors. Indexed data can be stale; no result does not establish absence of a service.",
+          "alternatives": "Shodan web search or the Shodan Python API expose the same indexed dataset; query access depends on account entitlement.",
           "warning_flag": null,
-          "enrichment_status": "limited_review",
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
-            "https://help.shodan.io/command-line-interface/2-search-download"
+            "https://github.com/achillean/shodan-python/blob/master/shodan/__main__.py",
+            "https://help.shodan.io/command-line-interface/0-installation",
+            "https://help.shodan.io/mastery/data_timeline",
+            "https://help.shodan.io/developer-fundamentals/looking-up-ip-info"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -22530,16 +22548,16 @@
             "http-evidence-proxy"
           ],
           "rationale": "Independent original identity; no equivalence established. history/artifact extraction",
-          "prerequisites": "An approved Burp project with in-scope history and controlled handling of sensitive fields.",
-          "expected_output": "A redacted review of observed HTTP history; third-party extensions are not independently verified.",
-          "error_handling": "Extracted references do not establish endpoint reachability; unknown extensions require source review.",
-          "alternatives": "Use Burp's built-in history filters and approved local review.",
+          "prerequisites": "Burp Suite with captured HTTP proxy history; request and response records must exist before history can be searched or filtered.",
+          "expected_output": "History displays recorded URL, method, response status and other HTTP metadata. Filters narrow the displayed rows, not the underlying captured records.",
+          "error_handling": "No matching history entry may mean traffic was not proxied or recorded; a reference in a response is not proof the referenced URL is reachable.",
+          "alternatives": "Burp Proxy HTTP history filters and Burp Logger. LinkDumper and BurpJSFinder identities remain unconfirmed.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
             "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history",
-            "https://portswigger.net/burp/documentation/desktop/extend-burp/extensions",
-            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+            "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history/filter-settings",
+            "https://portswigger.net/burp/documentation/desktop/tools/logger"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -23413,10 +23431,10 @@
     "version": 1,
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
-    "reviewed_cards": 321,
+    "reviewed_cards": 326,
     "warning_only_cards": 0,
     "total_cards": 388,
     "defensive_only_cards": 37,
-    "limited_review_cards": 30
+    "limited_review_cards": 25
   }
 }
