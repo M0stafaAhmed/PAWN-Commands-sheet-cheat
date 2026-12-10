@@ -160,6 +160,7 @@
         "P10.E02",
         "P13.E02",
         "P13.E03",
+        "P13.E04",
         "PW-chisel-01",
         "PW-chisel-02",
         "PW-chisel-03",
@@ -202,18 +203,22 @@
           "attempted_sources": []
         },
         {
-          "id": "P13.E04",
-          "status": "REVIEW_PENDING",
-          "reason": "Nine distinct primary references not all independently checked in this checkpoint.",
-          "attempted_sources": []
-        },
-        {
           "id": "PW-snmpwalk-01",
           "status": "VERIFICATION_FAILED",
           "reason": "Upstream repository reached, but exact input option and installed variant not fully checked.",
           "attempted_sources": [
             "https://github.com/trailofbits/onesixtyone"
           ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "P13.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Nine distinct primary references not all independently checked in this checkpoint.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
         }
       ]
     },
@@ -484,6 +489,7 @@
         "R09.E03",
         "R09.E04",
         "R09.E05",
+        "R09.E06",
         "R10.E01",
         "R10.E02",
         "R10.E03",
@@ -527,15 +533,6 @@
           ]
         },
         {
-          "id": "R09.E06",
-          "status": "VERIFICATION_FAILED",
-          "reason": "Upstream package README confirms URL extraction, but exact CLI output format/argument behavior not reconciled; CLI README retrieval failed.",
-          "attempted_sources": [
-            "https://github.com/BishopFox/jsluice",
-            "https://github.com/BishopFox/jsluice/tree/main/cmd/jsluice"
-          ]
-        },
-        {
           "id": "R09.E07",
           "status": "REVIEW_PENDING",
           "reason": "Exact identities and current behavior of both named remote-fetch alternatives not independently established.",
@@ -549,6 +546,19 @@
             "https://github.com/maurosoria/dirsearch",
             "https://github.com/maurosoria/dirsearch/blob/master/lib/parse/arguments.py"
           ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "R09.E06",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Upstream package README confirms URL extraction, but exact CLI output format/argument behavior not reconciled; CLI README retrieval failed.",
+          "attempted_sources": [
+            "https://github.com/BishopFox/jsluice",
+            "https://github.com/BishopFox/jsluice/tree/main/cmd/jsluice"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
         }
       ]
     },
@@ -627,6 +637,7 @@
         "B07.E01",
         "B07.E02",
         "B07.E03",
+        "B07.E04",
         "B07.E05",
         "B07.E06",
         "W02.E01",
@@ -676,12 +687,16 @@
           "status": "REVIEW_PENDING",
           "reason": "The precise sj executable identity and version-specific help behavior not established.",
           "attempted_sources": []
-        },
+        }
+      ],
+      "resolved_verification": [
         {
           "id": "B07.E04",
           "status": "REVIEW_PENDING",
           "reason": "Actual local browser fixture implementation not inspected; standard browser docs cannot verify project-specific behavior.",
-          "attempted_sources": []
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
         }
       ]
     },
@@ -784,6 +799,7 @@
         "T01.E02",
         "T03.E01",
         "T03.E02",
+        "T03.E03",
         "T05.E01",
         "T06.E01",
         "T06.E02",
@@ -812,12 +828,6 @@
           "attempted_sources": [
             "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history"
           ]
-        },
-        {
-          "id": "T03.E03",
-          "status": "REVIEW_PENDING",
-          "reason": "Browser-profile-specific implementation and cleanup evidence not independently established.",
-          "attempted_sources": []
         },
         {
           "id": "T04.E01",
@@ -854,6 +864,16 @@
             "https://github.com/defparam/smuggler",
             "https://github.com/assetnote/kiterunner"
           ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "T03.E03",
+          "status": "REVIEW_PENDING",
+          "reason": "Browser-profile-specific implementation and cleanup evidence not independently established.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
         }
       ]
     },
@@ -921,10 +941,12 @@
         "P02.E02",
         "P02.E03",
         "P03.E01",
+        "P03.E02",
         "P03.E03",
         "P03.E04",
         "P03.E05",
         "P03.E06",
+        "P03.E08",
         "P03.E09",
         "P03.E10",
         "P03.E11",
@@ -954,21 +976,9 @@
       ],
       "verification_failed": [
         {
-          "id": "P03.E02",
-          "status": "VERIFICATION_FAILED",
-          "reason": "Exact Jenkins route not established from retrieved official documentation.",
-          "attempted_sources": []
-        },
-        {
           "id": "P03.E07",
           "status": "REVIEW_PENDING",
           "reason": "Deployment-dependent Mura route requires vendor or owner evidence.",
-          "attempted_sources": []
-        },
-        {
-          "id": "P03.E08",
-          "status": "VERIFICATION_FAILED",
-          "reason": "Exact phpBB route not established from retrieved official documentation.",
           "attempted_sources": []
         },
         {
@@ -976,6 +986,24 @@
           "status": "REVIEW_PENDING",
           "reason": "Exact enumerate-iam upstream project and version not independently established.",
           "attempted_sources": []
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "P03.E02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact Jenkins route not established from retrieved official documentation.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "P03.E08",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Exact phpBB route not established from retrieved official documentation.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
         }
       ]
     },
@@ -1037,6 +1065,7 @@
       "status": "PARTIAL_REVIEW_MAIN_THREAD",
       "reviewed_ids": [
         "PW-bloodhound-01",
+        "PW-bloodhound-02",
         "PW-evil-winrm-01",
         "PW-ldapsearch-01",
         "PW-ldapsearch-02",
@@ -1065,12 +1094,6 @@
           "reason": "Operational enrichment of credential interception or relay would improve misuse capability; preserve original, restrict new material to defense and remediation.",
           "attempted_sources": [],
           "review_boundary": "DEFENSIVE_ONLY"
-        },
-        {
-          "id": "PW-bloodhound-02",
-          "status": "REVIEW_PENDING",
-          "reason": "Current SharpHound collector version and exact archive naming option not independently verified.",
-          "attempted_sources": []
         },
         {
           "id": "PW-crackmapexec-01",
@@ -1224,6 +1247,16 @@
           "attempted_sources": [
             "https://github.com/ShawnDEvans/smbmap"
           ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "PW-bloodhound-02",
+          "status": "REVIEW_PENDING",
+          "reason": "Current SharpHound collector version and exact archive naming option not independently verified.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
         }
       ]
     },

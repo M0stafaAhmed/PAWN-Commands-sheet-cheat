@@ -146,3 +146,12 @@ Unresolved cards (not counted as reviewed):
 ## Current coverage
 
 307/388 fully populated; 0 warning-only. All initial batches accounted for; unresolved cards remain open. The model completeness gate remains active.
+
+## Verification retry 1 — 2026-12-10
+
+- Recovered seven previously unresolved cards: `R09.E06`, `T03.E03`, `P03.E02`, `P03.E08`, `PW-bloodhound-02`, `P13.E04`, `B07.E04`. Prior failure records retained under `resolved_verification` in the batch manifest.
+- For `P13.E04`, direct Apktool and ExifTool documentation homepages were inaccessible; official project repositories were reachable. Original reading-list URLs retained.
+- For `B07.E04`, read-only inspection of pinned original `assets/browser-probes.html`, blob `da2a7e7856548805b62e40e1e4bcafbcb4928df2`, confirmed initial URL validation and local rendering/user-initiated handlers. No browser execution, no Codex edits and no claim of network containment.
+- `T02.E01` remains unresolved: current upstream README retrieved but did not substantiate the exact max-rate flag. No guessed alternative added.
+
+Current coverage: 314/388 reviewed, 74 unresolved; 37 limited to defensive treatment. Completeness remains false.

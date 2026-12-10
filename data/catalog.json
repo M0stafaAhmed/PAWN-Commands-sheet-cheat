@@ -8710,7 +8710,17 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. SharpHound (Windows Target)"
+          "rationale": "Independent original identity; no equivalence established. SharpHound (Windows Target)",
+          "prerequisites": "An owner-approved directory review and a collector release compatible with the BloodHound instance.",
+          "expected_output": "Directory-relationship collection artifacts, including an archive when the installed collector supports it.",
+          "error_handling": "Graph coverage depends on version and permissions; protect the sensitive archive and do not infer complete visibility.",
+          "alternatives": "Use the directory owner's approved identity-governance inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/SpecterOps/SharpHound"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13725,7 +13735,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. jsluice"
+          "rationale": "Independent original identity; no equivalence established. jsluice",
+          "prerequisites": "jsluice CLI and a readable authorized local JavaScript artifact; private report path.",
+          "expected_output": "Structured URL/path candidate records, with contextual fields where extraction succeeds.",
+          "error_handling": "Static analysis may omit runtime-computed values; a candidate is not proof of a reachable endpoint.",
+          "alternatives": "Use the application's approved local route inventory and source review.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/BishopFox/jsluice/blob/main/cmd/jsluice/README.mkd"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17475,7 +17495,18 @@
             "http-inventory-scanners",
             "metasploit-advisory"
           ],
-          "rationale": "Independent original identity; no equivalence established. Jenkins example"
+          "rationale": "Independent original identity; no equivalence established. Jenkins example",
+          "prerequisites": "Approved Jenkins instance and owner-confirmed deployment context.",
+          "expected_output": "Reference path for the standard Jenkins login page relative to the application base.",
+          "error_handling": "Context paths and authentication configuration can differ; a login page is not evidence of unauthorized access.",
+          "alternatives": "Use the owner's Jenkins configuration and access-policy tests.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.jenkins.io/doc/book/managing/cli/",
+            "https://github.com/jenkinsci/jenkins/blob/master/core/src/main/java/hudson/security/SecurityRealm.java"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17713,7 +17744,18 @@
             "http-inventory-scanners",
             "metasploit-advisory"
           ],
-          "rationale": "Independent original identity; no equivalence established. phpBB example"
+          "rationale": "Independent original identity; no equivalence established. phpBB example",
+          "prerequisites": "Approved phpBB deployment and owner-confirmed application base path.",
+          "expected_output": "Reference path for phpBB's index script relative to its installation.",
+          "error_handling": "Custom routing and installation paths can change its availability; the route alone is not a vulnerability.",
+          "alternatives": "Use the owner's application route inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/phpbb/phpbb/blob/master/phpBB/index.php",
+            "https://github.com/phpbb/phpbb/blob/master/phpBB/language/en/acp/board.php"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20005,7 +20047,25 @@
           "families": [
             "certificate-diagnostics"
           ],
-          "rationale": "Independent original identity; no equivalence established. primary references (file-level)"
+          "rationale": "Independent original identity; no equivalence established. primary references (file-level)",
+          "prerequisites": "Access to the named official project and vendor documentation.",
+          "expected_output": "A reference reading list, not executable commands or runtime results.",
+          "error_handling": "Documentation sites may redirect or be unavailable; project repositories can provide an authoritative alternative, but installed versions still matter.",
+          "alternatives": "Use version-matched vendor manuals and official project repositories.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/wpscanteam/wpscan",
+            "https://docs.aws.amazon.com/cli/latest/reference/s3api/head-object.html",
+            "https://docs.aws.amazon.com/cli/latest/reference/",
+            "https://docs.cloud.google.com/sdk/gcloud/reference/storage",
+            "https://github.com/iBotPeaches/Apktool",
+            "https://github.com/skylot/jadx",
+            "https://github.com/icsharpcode/ILSpy",
+            "https://github.com/microsoft/DevSkim",
+            "https://github.com/exiftool/exiftool"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20290,7 +20350,17 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. isolated profile note"
+          "rationale": "Independent original identity; no equivalence established. isolated profile note",
+          "prerequisites": "A dedicated disposable test-browser profile with no personal data.",
+          "expected_output": "An isolated browsing context and a documented cleanup procedure.",
+          "error_handling": "Removing a Firefox profile from the manager can retain its files; verify cleanup without deleting unrelated profiles.",
+          "alternatives": "Use an approved disposable browser environment.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://support.mozilla.org/en-US/kb/profile-manager-create-remove-switch-firefox-profiles"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -22375,7 +22445,17 @@
           "families": [
             "browser-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. fixture behavior"
+          "rationale": "Independent original identity; no equivalence established. fixture behavior",
+          "prerequisites": "Approved isolated browser fixture, synthetic test data and independently enforced network scope.",
+          "expected_output": "The pinned source uses local text rendering and user-initiated handlers; initial URL validation rejects embedded credentials.",
+          "error_handling": "This is source inspection, not a browser test or proof of network containment; subresources and redirects remain separate concerns.",
+          "alternatives": "Use an approved isolated browser test harness with enforced network policy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/M0stafaAhmed/Codex-Projects/blob/54d10925901c5178587db828777393d3f2f88d83/cybersecurity/penetration-testing/skills/bug-hunt/assets/browser-probes.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -22534,7 +22614,7 @@
     "version": 1,
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
-    "reviewed_cards": 307,
+    "reviewed_cards": 314,
     "warning_only_cards": 0,
     "total_cards": 388
   }
