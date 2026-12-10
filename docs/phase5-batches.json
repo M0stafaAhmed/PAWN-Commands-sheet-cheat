@@ -329,6 +329,7 @@
         "R06.E05",
         "R07.E01",
         "R07.E02",
+        "R07.E03",
         "R07.E04",
         "R13.E01",
         "R13.E02",
@@ -342,19 +343,6 @@
         "T17.E01"
       ],
       "verification_failed": [
-        {
-          "id": "R07.E03",
-          "status": "VERIFICATION_FAILED",
-          "reason": "The consulted current Katana references did not establish the exact redirect-control option; no replacement guessed. Limited source-backed fields populated; original operational behavior remains unresolved.",
-          "attempted_sources": [
-            "https://docs.projectdiscovery.io/opensource/katana/usage",
-            "https://github.com/projectdiscovery/katana"
-          ],
-          "limited_fields_populated": true,
-          "limited_sources": [
-            "https://github.com/projectdiscovery/katana"
-          ]
-        },
         {
           "id": "R13.E06",
           "status": "VERIFICATION_FAILED",
@@ -464,10 +452,24 @@
           ],
           "resolved_on": "2026-12-10",
           "resolution": "Primary source documentation and implementation reviewed; installed runtime not exercised. Existing original command retained, compatibility caveat documented where applicable."
+        },
+        {
+          "id": "R07.E03",
+          "status": "VERIFICATION_FAILED",
+          "reason": "The consulted current Katana references did not establish the exact redirect-control option; no replacement guessed. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://docs.projectdiscovery.io/opensource/katana/usage",
+            "https://github.com/projectdiscovery/katana"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/projectdiscovery/katana"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Current official CLI documentation/source reviewed; exact installed runtime not tested."
         }
       ],
       "limited_populated_ids": [
-        "R07.E03",
         "R13.E06",
         "R13.E07",
         "R13.E10"
@@ -541,6 +543,7 @@
       "reviewed_ids": [
         "PW-cewl-01",
         "PW-feroxbuster-01",
+        "PW-feroxbuster-02",
         "PW-ffuf-01",
         "PW-ffuf-02",
         "PW-ffuf-03",
@@ -595,20 +598,6 @@
           ]
         },
         {
-          "id": "PW-feroxbuster-02",
-          "status": "VERIFICATION_FAILED",
-          "reason": "Detailed current command-line documentation fetch failed; all shown flags not independently checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
-          "attempted_sources": [
-            "https://github.com/epi052/feroxbuster",
-            "https://epi052.github.io/feroxbuster-docs/docs/configuration/command-line/"
-          ],
-          "limited_fields_populated": true,
-          "limited_sources": [
-            "https://github.com/epi052/feroxbuster",
-            "https://github.com/epi052/feroxbuster/blob/main/shell_completions/_feroxbuster"
-          ]
-        },
-        {
           "id": "R09.E07",
           "status": "REVIEW_PENDING",
           "reason": "Exact identities and current behavior of both named remote-fetch alternatives not independently established. Limited source-backed fields populated; original operational behavior remains unresolved.",
@@ -621,15 +610,17 @@
         {
           "id": "T02.E01",
           "status": "VERIFICATION_FAILED",
-          "reason": "Current detailed argument documentation not retrieved; exact flags require further review. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "reason": "Official README and usage docs verify runtime requirements and output context; exact max-rate/max-time implementation for installed release remains unresolved.",
           "attempted_sources": [
             "https://github.com/maurosoria/dirsearch",
             "https://github.com/maurosoria/dirsearch/blob/master/lib/parse/arguments.py"
           ],
           "limited_fields_populated": true,
           "limited_sources": [
+            "https://github.com/maurosoria/dirsearch/blob/master/README.md",
             "https://github.com/maurosoria/dirsearch/blob/master/docs/usage.md",
-            "https://github.com/maurosoria/dirsearch/blob/master/docs/configuration.md"
+            "https://github.com/OJ/gobuster/blob/master/README.md",
+            "https://github.com/epi052/feroxbuster/blob/main/README.md"
           ]
         }
       ],
@@ -660,11 +651,26 @@
           ],
           "resolved_on": "2026-12-10",
           "resolution": "Primary source documentation and implementation reviewed; installed runtime not exercised. Existing original command retained, compatibility caveat documented where applicable."
+        },
+        {
+          "id": "PW-feroxbuster-02",
+          "status": "VERIFICATION_FAILED",
+          "reason": "Detailed current command-line documentation fetch failed; all shown flags not independently checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [
+            "https://github.com/epi052/feroxbuster",
+            "https://epi052.github.io/feroxbuster-docs/docs/configuration/command-line/"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/epi052/feroxbuster",
+            "https://github.com/epi052/feroxbuster/blob/main/shell_completions/_feroxbuster"
+          ],
+          "resolved_on": "2026-12-10",
+          "resolution": "Current official CLI documentation/source reviewed; exact installed runtime not tested."
         }
       ],
       "limited_populated_ids": [
         "PW-cewl-02",
-        "PW-feroxbuster-02",
         "R09.E07",
         "T02.E01"
       ]

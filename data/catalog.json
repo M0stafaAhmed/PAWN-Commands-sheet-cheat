@@ -5460,15 +5460,17 @@
             "path-vhost-discovery"
           ],
           "rationale": "⭐ Deep Recursive Scan: Alternative engines, extensions, recursion, calibration and request constraints differ.",
-          "prerequisites": "Explicitly authorized application review, identified version and approved request budget.",
-          "expected_output": "Upstream describes recursive content discovery; the original flag combination remains unverified.",
-          "error_handling": "Recursive work can be more extensive than a single directory check; stop if scope or budget is uncertain.",
-          "alternatives": "Prefer the owner-maintained route inventory or isolated test fixtures.",
+          "prerequisites": "Feroxbuster executable, reachable HTTP(S) service, readable local wordlist and writable destination for the report.",
+          "expected_output": "Reports discovered HTTP resources and their response status, recursively examines directories within the specified depth and writes results to the output file.",
+          "error_handling": "Connection timeouts mean a response was not received in time. The shown status filter hides 403 and 404 results; absence from the report does not establish that a resource does not exist.",
+          "alternatives": "Gobuster directory mode and dirsearch provide other HTTP content-discovery implementations.",
           "warning_flag": null,
-          "enrichment_status": "limited_review",
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
-            "https://github.com/epi052/feroxbuster",
-            "https://github.com/epi052/feroxbuster/blob/main/shell_completions/_feroxbuster"
+            "https://github.com/epi052/feroxbuster/blob/main/README.md",
+            "https://github.com/epi052/feroxbuster/blob/main/src/parser.rs",
+            "https://github.com/OJ/gobuster/blob/master/README.md",
+            "https://github.com/maurosoria/dirsearch/blob/master/README.md"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         },
@@ -5521,15 +5523,17 @@
             "path-vhost-discovery"
           ],
           "rationale": "dirsearch template: Alternative engines, extensions, recursion, calibration and request constraints differ.",
-          "prerequisites": "An approved application review and a documented request budget matched to the installed dirsearch release.",
-          "expected_output": "Upstream documents web content discovery; exact original rate-control behavior is unresolved.",
-          "error_handling": "Do not infer a hard request ceiling from an unverified flag or a small input list.",
-          "alternatives": "Use owner-provided routes and isolated fixtures with externally enforced limits.",
+          "prerequisites": "dirsearch executable (current upstream requires Python 3.11+), a readable path wordlist, defined BASE/RPS/OUT shell variables and reachable HTTP service.",
+          "expected_output": "Prints HTTP content-discovery results, including matching paths and status codes. Current upstream has asynchronous and synchronous request backends.",
+          "error_handling": "An unreadable wordlist or invalid argument prevents the intended run. A timeout is not an HTTP status code. Exact max-rate and max-time semantics for the installed release remain unverified.",
+          "alternatives": "Gobuster directory mode and Feroxbuster are alternative HTTP content-discovery tools.",
           "warning_flag": null,
           "enrichment_status": "limited_review",
           "enrichment_sources": [
+            "https://github.com/maurosoria/dirsearch/blob/master/README.md",
             "https://github.com/maurosoria/dirsearch/blob/master/docs/usage.md",
-            "https://github.com/maurosoria/dirsearch/blob/master/docs/configuration.md"
+            "https://github.com/OJ/gobuster/blob/master/README.md",
+            "https://github.com/epi052/feroxbuster/blob/main/README.md"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -13883,14 +13887,16 @@
           "provenanceClassification": "REVIEW",
           "families": [],
           "rationale": "Independent original identity; no equivalence established. katana",
-          "prerequisites": "Approved application scope and the installed Katana version.",
-          "expected_output": "The upstream project documents scoped crawling and URL output; exact original invocation is not established.",
-          "error_handling": "Redirect behavior and containment are version-dependent and still unverified.",
-          "alternatives": "Prefer owner-provided route inventories and review crawler scope before any active work.",
+          "prerequisites": "Katana executable, reachable base URL, populated shell variables, valid crawl-scope regex and writable output directory.",
+          "expected_output": "Discovers URLs by crawling linked resources, writes results to the selected file and uses standard crawling unless headless mode is requested.",
+          "error_handling": "A malformed URL or regex prevents a valid crawl. Redirect following is disabled by the displayed option; a URL missing from crawl results may simply be unlinked or out of scope.",
+          "alternatives": "Burp Suite's site map records observed URLs; gospider is another web crawler.",
           "warning_flag": null,
-          "enrichment_status": "limited_review",
+          "enrichment_status": "reviewed",
           "enrichment_sources": [
-            "https://github.com/projectdiscovery/katana"
+            "https://github.com/projectdiscovery/katana/blob/dev/README.md",
+            "https://github.com/jaeles-project/gospider",
+            "https://portswigger.net/burp/documentation/desktop/tools/target/site-map"
           ],
           "enrichment_reviewed_on": "2026-12-10"
         }
@@ -23431,10 +23437,10 @@
     "version": 1,
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
-    "reviewed_cards": 326,
+    "reviewed_cards": 328,
     "warning_only_cards": 0,
     "total_cards": 388,
     "defensive_only_cards": 37,
-    "limited_review_cards": 25
+    "limited_review_cards": 23
   }
 }
