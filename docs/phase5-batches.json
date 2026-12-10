@@ -156,8 +156,10 @@
       "reviewed_ids": [
         "P04.E01",
         "P04.E03",
+        "P04.E04",
         "P10.E01",
         "P10.E02",
+        "P10.E04",
         "P13.E02",
         "P13.E03",
         "P13.E04",
@@ -191,18 +193,6 @@
       ],
       "verification_failed": [
         {
-          "id": "P04.E04",
-          "status": "REVIEW_PENDING",
-          "reason": "Framework-specific proof conditions require an applicable official .NET processing-path source, not a general HTTP reference.",
-          "attempted_sources": []
-        },
-        {
-          "id": "P10.E04",
-          "status": "REVIEW_PENDING",
-          "reason": "Multiple LDAP, authentication and framework references require separate verification.",
-          "attempted_sources": []
-        },
-        {
           "id": "PW-snmpwalk-01",
           "status": "VERIFICATION_FAILED",
           "reason": "Upstream repository reached, but exact input option and installed variant not fully checked.",
@@ -219,6 +209,22 @@
           "attempted_sources": [],
           "resolved_on": "2026-12-10",
           "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+        },
+        {
+          "id": "P04.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Framework-specific proof conditions require an applicable official .NET processing-path source, not a general HTTP reference.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation verified for the original defensive/procedural note only; no command executed."
+        },
+        {
+          "id": "P10.E04",
+          "status": "REVIEW_PENDING",
+          "reason": "Multiple LDAP, authentication and framework references require separate verification.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Primary documentation verified for the original defensive/procedural note only; no command executed."
         }
       ]
     },
@@ -809,6 +815,7 @@
         "T15.E02",
         "T15.E03",
         "T18.E01",
+        "T18.E02",
         "W05.E01",
         "W05.E02",
         "W06.E01",
@@ -852,6 +859,16 @@
           "attempted_sources": [
             "https://github.com/assetnote/kiterunner"
           ]
+        }
+      ],
+      "resolved_verification": [
+        {
+          "id": "T03.E03",
+          "status": "REVIEW_PENDING",
+          "reason": "Browser-profile-specific implementation and cleanup evidence not independently established.",
+          "attempted_sources": [],
+          "resolved_on": "2026-12-10",
+          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
         },
         {
           "id": "T18.E02",
@@ -863,17 +880,9 @@
             "https://github.com/s0md3v/XSStrike/wiki/Usage",
             "https://github.com/defparam/smuggler",
             "https://github.com/assetnote/kiterunner"
-          ]
-        }
-      ],
-      "resolved_verification": [
-        {
-          "id": "T03.E03",
-          "status": "REVIEW_PENDING",
-          "reason": "Browser-profile-specific implementation and cleanup evidence not independently established.",
-          "attempted_sources": [],
+          ],
           "resolved_on": "2026-12-10",
-          "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
+          "resolution": "Primary documentation verified for the original defensive/procedural note only; no command executed."
         }
       ]
     },

@@ -18081,7 +18081,18 @@
             "nmap-service-discovery",
             "http-inventory-scanners"
           ],
-          "rationale": "Independent original identity; no equivalence established. applicability note"
+          "rationale": "Independent original identity; no equivalence established. applicability note",
+          "prerequisites": "Owner-provided, redacted ASP.NET configuration and the applicable framework version for defensive review.",
+          "expected_output": "An applicability decision separating confirmed configuration exposure from an unproven code-execution claim.",
+          "error_handling": "A configuration excerpt does not establish exploitability; effective runtime settings and application behavior remain unverified.",
+          "alternatives": "Review protected configuration and view-state integrity controls with the application owner.",
+          "enrichment_sources": [
+            "https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.machinekeysection?view=netframework-4.8.1",
+            "https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.pagessection.enableviewstatemac?view=netframework-4.8.1"
+          ],
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -19411,7 +19422,22 @@
             "ldap-identity",
             "transfer"
           ],
-          "rationale": "Independent original identity; no equivalence established. protocol and scope note"
+          "rationale": "Independent original identity; no equivalence established. protocol and scope note",
+          "prerequisites": "Explicit authorization for a read-only directory review, approved data scope and a reviewed client configuration.",
+          "expected_output": "A scope record and access-controlled directory evidence; a listening service alone does not demonstrate a vulnerability.",
+          "error_handling": "Access restrictions or signing-policy rejection do not establish service absence or a successful security test.",
+          "alternatives": "Prefer owner-side directory configuration, permissions and signing-policy review over unnecessary active testing.",
+          "enrichment_sources": [
+            "https://ldap3.readthedocs.io/en/latest/searches.html",
+            "https://www.openldap.org/software/man.cgi?query=ldapsearch",
+            "https://learn.microsoft.com/en-us/windows-server/identity/manage-ldap-signing-group-policy",
+            "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/041105d0-e398-4b24-912e-822bd70198f1",
+            "https://github.com/vanhauser-thc/thc-hydra",
+            "https://docs.rapid7.com/metasploit/"
+          ],
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -21597,7 +21623,23 @@
           "href": "sources.html#T18.E02",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. primary references (file-level)"
+          "rationale": "Independent original identity; no equivalence established. primary references (file-level)",
+          "prerequisites": "Access to the seven original project repositories; distinguish upstream documentation from the locally installed version.",
+          "expected_output": "A verified reading list of seven upstream projects, not evidence of successful tool execution or a finding.",
+          "error_handling": "A reachable repository does not prove current maintenance, installed-version compatibility or safe runtime behavior.",
+          "alternatives": "Consult the relevant vendor or project release notes and independently review defensive controls.",
+          "enrichment_sources": [
+            "https://github.com/dolevf/graphw00f",
+            "https://github.com/maurosoria/dirsearch",
+            "https://github.com/epinna/tplmap",
+            "https://github.com/s0md3v/XSStrike",
+            "https://github.com/defparam/smuggler",
+            "https://github.com/vanhauser-thc/thc-hydra",
+            "https://github.com/assetnote/kiterunner"
+          ],
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -22614,7 +22656,7 @@
     "version": 1,
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
-    "reviewed_cards": 314,
+    "reviewed_cards": 317,
     "warning_only_cards": 0,
     "total_cards": 388
   }

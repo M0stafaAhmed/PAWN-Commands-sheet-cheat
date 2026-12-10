@@ -155,3 +155,10 @@ Unresolved cards (not counted as reviewed):
 - `T02.E01` remains unresolved: current upstream README retrieved but did not substantiate the exact max-rate flag. No guessed alternative added.
 
 Current coverage: 314/388 reviewed, 74 unresolved; 37 limited to defensive treatment. Completeness remains false.
+
+## Verification retry 2 — 2026-12-10
+
+- Recovered `P04.E04`, `P10.E04`, and `T18.E02` as documentation-only reviews. Microsoft ASP.NET machine-key/view-state integrity and directory access-control documentation, OpenLDAP/ldap3 manuals, and all seven original project repositories were retrieved. This does not establish any vulnerable processing path, live authorization outcome, installed-version compatibility or tool execution.
+- No new deprecation established; original commands and text unchanged. Prior unresolved statuses retained in the batch manifest's `resolved_verification` history.
+
+Current coverage: 317/388 reviewed, 71 unresolved (18 VERIFICATION_FAILED, 16 ordinary REVIEW_PENDING, 37 DEFENSIVE_ONLY). Completeness remains false.
