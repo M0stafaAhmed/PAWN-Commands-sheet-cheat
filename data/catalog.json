@@ -5426,7 +5426,18 @@
           "families": [
             "http-evidence-proxy"
           ],
-          "rationale": "baseline request: Baseline and one-variable request are separately retained comparison roles, not interchangeable requests."
+          "rationale": "baseline request: Baseline and one-variable request are separately retained comparison roles, not interchangeable requests.",
+          "prerequisites": "Authorized account A, reviewed config and private output directory.",
+          "expected_output": "Response headers and body are stored separately.",
+          "error_handling": "Transfer success does not imply HTTP success or correct authorization.",
+          "alternatives": "Use an application-provided test fixture and record the response.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "W01.E03",
@@ -5446,7 +5457,18 @@
           "families": [
             "http-evidence-proxy"
           ],
-          "rationale": "one-variable request: Baseline and one-variable request are separately retained comparison roles, not interchangeable requests."
+          "rationale": "one-variable request: Baseline and one-variable request are separately retained comparison roles, not interchangeable requests.",
+          "prerequisites": "Authorized account B and the same approved test resource.",
+          "expected_output": "Separate header and body artifacts for the second identity.",
+          "error_handling": "Differences may be intentional account-specific behavior.",
+          "alternatives": "Use a controlled application test fixture.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html",
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -5845,7 +5867,18 @@
           "families": [
             "host-inspection"
           ],
-          "rationale": "⭐ Find SUID Binaries: Same local permission-bit inspection concept; different selection/detail output."
+          "rationale": "⭐ Find SUID Binaries: Same local permission-bit inspection concept; different selection/detail output.",
+          "prerequisites": "GNU find and authorized access to the filesystem.",
+          "expected_output": "Paths of regular files matching the specified set-user-ID mode.",
+          "error_handling": "Discarded diagnostics mean coverage may be incomplete.",
+          "alternatives": "Compare against an administrator-approved permissions inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/find.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-find-04",
@@ -5867,7 +5900,19 @@
           "families": [
             "host-inspection"
           ],
-          "rationale": "SUID Root Files (Detailed): Same local permission-bit inspection concept; different selection/detail output."
+          "rationale": "SUID Root Files (Detailed): Same local permission-bit inspection concept; different selection/detail output.",
+          "prerequisites": "GNU find, xargs and ls on an authorized system.",
+          "expected_output": "A listing of matching paths and their file attributes.",
+          "error_handling": "Default xargs parsing can misinterpret whitespace or quotes in filenames.",
+          "alternatives": "Use the organization's file-permissions inventory for authoritative records.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/find.1.html",
+            "https://man7.org/linux/man-pages/man1/xargs.1.html",
+            "https://man7.org/linux/man-pages/man1/ls.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9381,7 +9426,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Find Writable Dirs"
+          "rationale": "Independent original identity; no equivalence established. Find Writable Dirs",
+          "prerequisites": "GNU find and authorized local filesystem access.",
+          "expected_output": "Directories writable by the current user, not necessarily everyone.",
+          "error_handling": "Suppressed access errors can hide incomplete traversal.",
+          "alternatives": "Review effective permissions with the system administrator.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/find.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9414,7 +9470,18 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. Find Sensitive Files"
+          "rationale": "Independent original identity; no equivalence established. Find Sensitive Files",
+          "prerequisites": "GNU find and authorized local filesystem access.",
+          "expected_output": "Names matching any of the listed patterns; names alone do not prove content.",
+          "error_handling": "Diagnostics are suppressed; treat the inventory as incomplete until validated.",
+          "alternatives": "Use the administrator's approved file inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/find.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9447,7 +9514,18 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. Password Hunt in Web Files"
+          "rationale": "Independent original identity; no equivalence established. Password Hunt in Web Files",
+          "prerequisites": "GNU grep and explicit authorization to review the local application directory.",
+          "expected_output": "Matching text lines; output may contain sensitive information.",
+          "error_handling": "No match does not establish absence of secrets; read errors may be hidden.",
+          "alternatives": "Use an approved secret-scanning review with redacted reporting.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/grep.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9480,7 +9558,18 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. System Credential Hunt"
+          "rationale": "Independent original identity; no equivalence established. System Credential Hunt",
+          "prerequisites": "GNU grep and authorized access to the indicated directories.",
+          "expected_output": "Matching text remaining after the second filter; treat as sensitive.",
+          "error_handling": "Suppressed errors and filtering can omit records; output is not exhaustive.",
+          "alternatives": "Use the organization's approved secret-management audit.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/grep.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9513,7 +9602,19 @@
           "families": [
             "host-inspection"
           ],
-          "rationale": "Independent original identity; no equivalence established. List Real Users"
+          "rationale": "Independent original identity; no equivalence established. List Real Users",
+          "prerequisites": "Readable /etc/passwd, cat and an awk-compatible interpreter.",
+          "expected_output": "Login names whose numeric UID is at least 1000.",
+          "error_handling": "The numeric threshold does not establish human or active account status.",
+          "alternatives": "Use the authoritative account directory and local account policy.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man5/passwd.5.html",
+            "https://www.man7.org/linux/man-pages/man1/gawk.1.html",
+            "https://man7.org/linux/man-pages/man1/cat.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9546,7 +9647,20 @@
           "families": [
             "host-inspection"
           ],
-          "rationale": "Independent original identity; no equivalence established. Enumerate Cron Jobs"
+          "rationale": "Independent original identity; no equivalence established. Enumerate Cron Jobs",
+          "prerequisites": "Authorized local access and the installed cron implementation.",
+          "expected_output": "Current user's crontab and readable scheduling-related files.",
+          "error_handling": "Missing crontab or denied paths do not establish absence of scheduled jobs.",
+          "alternatives": "Use administrator-approved scheduling inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/crontab.1.html",
+            "https://man7.org/linux/man-pages/man5/crontab.5.html",
+            "https://man7.org/linux/man-pages/man1/cat.1.html",
+            "https://man7.org/linux/man-pages/man1/ls.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10731,7 +10845,17 @@
           "href": "sources.html#R00.E01",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. umask"
+          "rationale": "Independent original identity; no equivalence established. umask",
+          "prerequisites": "A shell providing umask.",
+          "expected_output": "Restricts new file permissions; no normal output.",
+          "error_handling": "Existing permissions remain unchanged.",
+          "alternatives": "Review the current creation mask.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10758,7 +10882,17 @@
           "href": "sources.html#R00.E02",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. DOMAIN variable"
+          "rationale": "Independent original identity; no equivalence established. DOMAIN variable",
+          "prerequisites": "A compatible shell and approved domain value.",
+          "expected_output": "Sets DOMAIN; no network operation.",
+          "error_handling": "A placeholder is not an authorized destination.",
+          "alternatives": "Maintain the approved domain in the assessment configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10785,7 +10919,17 @@
           "href": "sources.html#R00.E03",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. BASE variable"
+          "rationale": "Independent original identity; no equivalence established. BASE variable",
+          "prerequisites": "A compatible shell and approved application URL.",
+          "expected_output": "Sets BASE; no request is sent.",
+          "error_handling": "A valid assignment does not validate the destination.",
+          "alternatives": "Use the reviewed application configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10812,7 +10956,17 @@
           "href": "sources.html#R00.E04",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. IP variable"
+          "rationale": "Independent original identity; no equivalence established. IP variable",
+          "prerequisites": "A compatible shell and approved address.",
+          "expected_output": "Sets IP in the current shell.",
+          "error_handling": "Assignment success does not establish reachability.",
+          "alternatives": "Check the address against the asset inventory.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10839,7 +10993,17 @@
           "href": "sources.html#R00.E05",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. OUT variable"
+          "rationale": "Independent original identity; no equivalence established. OUT variable",
+          "prerequisites": "A compatible shell and chosen private workspace path.",
+          "expected_output": "Sets OUT; no directory is created by assignment.",
+          "error_handling": "A relative path depends on the working directory.",
+          "alternatives": "Use a reviewed workspace path.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10866,7 +11030,17 @@
           "href": "sources.html#R00.E06",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. RPS variable"
+          "rationale": "Independent original identity; no equivalence established. RPS variable",
+          "prerequisites": "A compatible shell; a documented assessment rate limit.",
+          "expected_output": "Stores a numeric value of 2.",
+          "error_handling": "Assignment alone imposes no traffic rate limit.",
+          "alternatives": "Use the assessment's approved rate-control mechanism.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10893,7 +11067,17 @@
           "href": "sources.html#R00.E07",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. HTTP_BUDGET variable"
+          "rationale": "Independent original identity; no equivalence established. HTTP_BUDGET variable",
+          "prerequisites": "A compatible shell; approved request budget.",
+          "expected_output": "Stores the value 20.",
+          "error_handling": "No limit is enforced by the assignment itself.",
+          "alternatives": "Maintain a separately verified request ledger.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10920,7 +11104,18 @@
           "href": "sources.html#R00.E08",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. HTTP_PAUSE variable"
+          "rationale": "Independent original identity; no equivalence established. HTTP_PAUSE variable",
+          "prerequisites": "A compatible shell; a numeric pause setting.",
+          "expected_output": "Stores the value 1.",
+          "error_handling": "The assignment itself introduces no delay.",
+          "alternatives": "Use an approved request schedule.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html",
+            "https://man7.org/linux/man-pages/man1/sleep.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10947,7 +11142,17 @@
           "href": "sources.html#R00.E09",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. BH_SENT variable"
+          "rationale": "Independent original identity; no equivalence established. BH_SENT variable",
+          "prerequisites": "A compatible shell; initialize before the session.",
+          "expected_output": "Sets the local counter to zero.",
+          "error_handling": "Reinitialization discards the previous count.",
+          "alternatives": "Keep independent session records.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10974,7 +11179,18 @@
           "href": "sources.html#R00.E10",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. mkdir workspace"
+          "rationale": "Independent original identity; no equivalence established. mkdir workspace",
+          "prerequisites": "OUT set and permission to create the directory.",
+          "expected_output": "Creates missing directories; normally silent.",
+          "error_handling": "An existing directory is accepted without a permission review.",
+          "alternatives": "Use a pre-created restricted workspace.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/mkdir.1.html",
+            "https://man7.org/linux/man-pages/man1/bash.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11001,7 +11217,19 @@
           "href": "sources.html#R00.E11",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. bh_curl compound wrapper"
+          "rationale": "Independent original identity; no equivalence established. bh_curl compound wrapper",
+          "prerequisites": "Review the function locally; Bash-compatible shell and curl required for its intended operation.",
+          "expected_output": "Defining the function produces no HTTP traffic.",
+          "error_handling": "The counter is not a global network limit; version-dependent curl behavior requires separate checks.",
+          "alternatives": "Use individually approved requests with independent accounting.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html",
+            "https://curl.se/docs/manpage.html",
+            "https://man7.org/linux/man-pages/man1/sleep.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11028,7 +11256,18 @@
           "href": "sources.html#R00.E12",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. wrapper and privacy contract"
+          "rationale": "Independent original identity; no equivalence established. wrapper and privacy contract",
+          "prerequisites": "Read the procedure and review the original function implementation.",
+          "expected_output": "A documented scope and privacy checklist; not a command.",
+          "error_handling": "Subshell state changes do not propagate back to the parent; local output may be sensitive.",
+          "alternatives": "Retain a separate authorized request and artifact ledger.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/bash.1.html",
+            "https://curl.se/docs/manpage.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13032,7 +13271,17 @@
           "families": [
             "http-evidence-proxy"
           ],
-          "rationale": "Independent original identity; no equivalence established. private config example"
+          "rationale": "Independent original identity; no equivalence established. private config example",
+          "prerequisites": "A private local curl configuration; use only an authorized test credential.",
+          "expected_output": "A configuration fragment, not a standalone shell command.",
+          "error_handling": "Leaving the placeholder unchanged does not authenticate a request.",
+          "alternatives": "Use the application's approved test-account configuration.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://curl.se/docs/manpage.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13063,7 +13312,17 @@
           "families": [
             "http-evidence-proxy"
           ],
-          "rationale": "Independent original identity; no equivalence established. diff"
+          "rationale": "Independent original identity; no equivalence established. diff",
+          "prerequisites": "Two readable local header files.",
+          "expected_output": "Unified text comparison; status 0 if equal, 1 if different.",
+          "error_handling": "Status 2 indicates a comparison error, not a finding.",
+          "alternatives": "Compare the files using an approved text diff viewer.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/diff.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13094,7 +13353,17 @@
           "families": [
             "http-evidence-proxy"
           ],
-          "rationale": "Independent original identity; no equivalence established. state comparison"
+          "rationale": "Independent original identity; no equivalence established. state comparison",
+          "prerequisites": "Paired responses and the application's expected state model.",
+          "expected_output": "A documented comparison of relevant state.",
+          "error_handling": "HTTP differences alone do not establish an authorization defect.",
+          "alternatives": "Review application-side state and approved test assertions.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/rfc/rfc9110.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -16840,7 +17109,17 @@
           "href": "sources.html#P11.E01",
           "provenanceClassification": "PUBLIC",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. exiftool original"
+          "rationale": "Independent original identity; no equivalence established. exiftool original",
+          "prerequisites": "ExifTool, readable original image and writable evidence directory.",
+          "expected_output": "A JSON record containing metadata found in the image.",
+          "error_handling": "A saved output file alone does not establish successful parsing.",
+          "alternatives": "Use ExifTool's standard text metadata display.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/exiftool/exiftool/blob/master/html/exiftool_pod.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -16867,7 +17146,17 @@
           "href": "sources.html#P11.E02",
           "provenanceClassification": "PUBLIC",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. exiftool transformed"
+          "rationale": "Independent original identity; no equivalence established. exiftool transformed",
+          "prerequisites": "ExifTool and the authorized transformed image.",
+          "expected_output": "JSON metadata for the transformed artifact.",
+          "error_handling": "Missing tags can reflect the transformation or parser limitations.",
+          "alternatives": "Review the transformed artifact using standard ExifTool output.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/exiftool/exiftool/blob/master/html/exiftool_pod.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -16894,7 +17183,17 @@
           "href": "sources.html#P11.E03",
           "provenanceClassification": "PUBLIC",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. diff"
+          "rationale": "Independent original identity; no equivalence established. diff",
+          "prerequisites": "Both locally saved JSON reports.",
+          "expected_output": "A unified textual diff between metadata reports.",
+          "error_handling": "Exit 1 means differences; exit 2 means trouble.",
+          "alternatives": "Use a local structured comparison of the reports.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://man7.org/linux/man-pages/man1/diff.1.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -16921,7 +17220,17 @@
           "href": "sources.html#P11.E04",
           "provenanceClassification": "PUBLIC",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. steghide"
+          "rationale": "Independent original identity; no equivalence established. steghide",
+          "prerequisites": "Steghide and a supported local image; known authorized passphrase only if needed.",
+          "expected_output": "Displays file information and may prompt about embedded content.",
+          "error_handling": "A passphrase failure does not prove absence of hidden data.",
+          "alternatives": "Retain the file for approved offline forensic review.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://manpages.debian.org/trixie/steghide/steghide.1.en.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -16948,7 +17257,17 @@
           "href": "sources.html#P11.E05",
           "provenanceClassification": "PUBLIC",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. private metadata note"
+          "rationale": "Independent original identity; no equivalence established. private metadata note",
+          "prerequisites": "Authorized artifacts and restricted local evidence storage.",
+          "expected_output": "A privacy-reviewed metadata record.",
+          "error_handling": "GPS fields can expose location; avoid unnecessary distribution.",
+          "alternatives": "Use ExifTool locally rather than sharing private originals.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/exiftool/exiftool/blob/master/html/exiftool_pod.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17009,7 +17328,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. apktool"
+          "rationale": "Independent original identity; no equivalence established. apktool",
+          "prerequisites": "Apktool and a readable authorized APK; writable destination.",
+          "expected_output": "Decoded application resources and disassembled content.",
+          "error_handling": "Decoding errors or dropped resources can leave incomplete output.",
+          "alternatives": "Review the APK's resources with approved local tooling.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://apktool.org/docs/cli-parameters/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17040,7 +17369,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. jadx"
+          "rationale": "Independent original identity; no equivalence established. jadx",
+          "prerequisites": "JADX and a readable authorized APK.",
+          "expected_output": "Decompiled output in the specified directory.",
+          "error_handling": "Decompilation may be incomplete; output is not original source.",
+          "alternatives": "Use JADX GUI for local inspection.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/skylot/jadx"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17102,7 +17441,18 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. ilspycmd"
+          "rationale": "Independent original identity; no equivalence established. ilspycmd",
+          "prerequisites": "Compatible ILSpyCmd installation and a readable .NET assembly.",
+          "expected_output": "A decompiled project written to the destination.",
+          "error_handling": "Decompilation is a reconstruction, not proof of original project buildability.",
+          "alternatives": "Inspect the assembly in ILSpy GUI.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/icsharpcode/ILSpy/blob/master/ICSharpCode.ILSpyCmd/README.md?plain=1",
+            "https://github.com/icsharpcode/ILSpy/blob/master/README.md"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17133,7 +17483,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. devskim"
+          "rationale": "Independent original identity; no equivalence established. devskim",
+          "prerequisites": "DevSkim CLI installed.",
+          "expected_output": "Displays help for the analyze subcommand; performs no analysis.",
+          "error_handling": "A missing executable or incompatible version can prevent help display.",
+          "alternatives": "Consult Microsoft's Analyze Command documentation.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://github.com/microsoft/DevSkim/wiki/Analyze-Command"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -17164,7 +17524,20 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. alternatives and reachability caveat"
+          "rationale": "Independent original identity; no equivalence established. alternatives and reachability caveat",
+          "prerequisites": "Authorized local artifact and applicable platform security requirements.",
+          "expected_output": "A review procedure; no executable output.",
+          "error_handling": "Static observations alone do not establish impact.",
+          "alternatives": "Use local MobSF, ILSpy or dotPeek as appropriate.",
+          "warning_flag": null,
+          "enrichment_status": "reviewed",
+          "enrichment_sources": [
+            "https://developer.android.com/privacy-and-security/risks/android-exported",
+            "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+            "https://github.com/icsharpcode/ILSpy/blob/master/README.md",
+            "https://www.jetbrains.com/decompiler/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -19456,7 +19829,7 @@
     "version": 1,
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
-    "reviewed_cards": 19,
+    "reviewed_cards": 54,
     "warning_only_cards": 3,
     "total_cards": 388
   }

@@ -13,3 +13,9 @@ Reviewed 2026-12-10. This checkpoint is not an exhaustive catalog audit. Origina
 - 19/388 cards have all five fields and sources. 3 additional cards have a verified warning only; remaining entries are not represented as reviewed.
 - `warning_flag: null` is used only on the reviewed rows where no deprecation was identified in the consulted documentation. It is not proof of all versions' compatibility.
 - No command was executed; documentation review is separate from runtime validation. The register must be completed before release.
+
+## Wave 1A — review checkpoint (2026-12-10)
+
+- 35 additional cards reviewed; no new deprecation identified in this batch.
+- `P12.E03`: VERIFICATION_FAILED; exact ripgrep behavior still requires review. Original retained.
+- Technical clarification: `PW-find-02` uses current-user writability, not world-writability; `PW-find-04` uses filename-sensitive default xargs parsing. These are not deprecations; originals remain unchanged.
