@@ -195,9 +195,13 @@
         {
           "id": "PW-snmpwalk-01",
           "status": "VERIFICATION_FAILED",
-          "reason": "Upstream repository reached, but exact input option and installed variant not fully checked.",
+          "reason": "Upstream repository reached, but exact input option and installed variant not fully checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/trailofbits/onesixtyone"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://www.rfc-editor.org/info/rfc3512/"
           ]
         }
       ],
@@ -226,6 +230,9 @@
           "resolved_on": "2026-12-10",
           "resolution": "Primary documentation verified for the original defensive/procedural note only; no command executed."
         }
+      ],
+      "limited_populated_ids": [
+        "PW-snmpwalk-01"
       ]
     },
     {
@@ -334,65 +341,103 @@
         {
           "id": "PW-dnsrecon-02",
           "status": "VERIFICATION_FAILED",
-          "reason": "Current upstream README did not establish the exact axfr CLI mode.",
+          "reason": "Current upstream README did not establish the exact axfr CLI mode. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/darkoperator/dnsrecon"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/darkoperator/dnsrecon",
+            "https://github.com/darkoperator/dnsrecon/releases"
           ]
         },
         {
           "id": "PW-dnsrecon-03",
           "status": "VERIFICATION_FAILED",
-          "reason": "Exact current mode and wordlist flag combination not established.",
+          "reason": "Exact current mode and wordlist flag combination not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
+            "https://github.com/darkoperator/dnsrecon"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
             "https://github.com/darkoperator/dnsrecon"
           ]
         },
         {
           "id": "R07.E03",
           "status": "VERIFICATION_FAILED",
-          "reason": "The consulted current Katana references did not establish the exact redirect-control option; no replacement guessed.",
+          "reason": "The consulted current Katana references did not establish the exact redirect-control option; no replacement guessed. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://docs.projectdiscovery.io/opensource/katana/usage",
+            "https://github.com/projectdiscovery/katana"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
             "https://github.com/projectdiscovery/katana"
           ]
         },
         {
           "id": "R13.E06",
           "status": "VERIFICATION_FAILED",
-          "reason": "Official Google help established site: but not the exact inurl: operator.",
+          "reason": "Official Google help established site: but not the exact inurl: operator. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://support.google.com/websearch/answer/2466433",
             "https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://developers.google.com/search/docs/monitor-debug/search-operators",
+            "https://support.google.com/websearch/answer/2466433?gl=us&hl=en"
           ]
         },
         {
           "id": "R13.E07",
           "status": "VERIFICATION_FAILED",
-          "reason": "Official Google help documents filetype: but did not establish ext: as a supported alias.",
+          "reason": "Official Google help documents filetype: but did not establish ext: as a supported alias. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://support.google.com/websearch/answer/2466433"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://developers.google.com/search/docs/monitor-debug/search-operators",
+            "https://support.google.com/websearch/answer/2466433?gl=us&hl=en"
           ]
         },
         {
           "id": "R13.E08",
           "status": "VERIFICATION_FAILED",
-          "reason": "CLI search documentation fetch failed; exact fields option not verified.",
+          "reason": "CLI search documentation fetch failed; exact fields option not verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://help.shodan.io/command-line-interface/2-searching",
             "https://help.shodan.io/command-line-interface/0-installation"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://help.shodan.io/command-line-interface/2-search-download"
           ]
         },
         {
           "id": "R13.E10",
           "status": "REVIEW_PENDING",
-          "reason": "All listed provider-specific capabilities were not independently verified.",
-          "attempted_sources": []
+          "reason": "All listed provider-specific capabilities were not independently verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://docs.censys.com/docs/platform-historical-data",
+            "https://docs.netlas.io/api-reference/",
+            "https://docs.securitytrails.com/docs/overview",
+            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+          ]
         },
         {
           "id": "T17.E01",
           "status": "VERIFICATION_FAILED",
-          "reason": "Current upstream documents broader behavior including a zone-transfer attempt; exact Python/flags compatibility not fully checked.",
+          "reason": "Current upstream documents broader behavior including a zone-transfer attempt; exact Python/flags compatibility not fully checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
+            "https://github.com/rbsec/dnscan"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
             "https://github.com/rbsec/dnscan"
           ]
         }
@@ -408,6 +453,16 @@
           "resolved_on": "2026-12-10",
           "resolution": "Primary documentation or current source reviewed; documentation-only scope, installed release/runtime not tested."
         }
+      ],
+      "limited_populated_ids": [
+        "PW-dnsrecon-02",
+        "PW-dnsrecon-03",
+        "R07.E03",
+        "R13.E06",
+        "R13.E07",
+        "R13.E08",
+        "R13.E10",
+        "T17.E01"
       ]
     },
     {
@@ -519,43 +574,67 @@
         {
           "id": "PW-cewl-02",
           "status": "VERIFICATION_FAILED",
-          "reason": "Exact current --stdout behavior and bundled rule-file path not fully established by consulted upstream sources.",
+          "reason": "Exact current --stdout behavior and bundled rule-file path not fully established by consulted upstream sources. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/digininja/CeWL",
             "https://hashcat.net/wiki/doku.php?id=rule_based_attack"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/digininja/CeWL",
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
           ]
         },
         {
           "id": "PW-feroxbuster-02",
           "status": "VERIFICATION_FAILED",
-          "reason": "Detailed current command-line documentation fetch failed; all shown flags not independently checked.",
+          "reason": "Detailed current command-line documentation fetch failed; all shown flags not independently checked. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/epi052/feroxbuster",
             "https://epi052.github.io/feroxbuster-docs/docs/configuration/command-line/"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/epi052/feroxbuster",
+            "https://github.com/epi052/feroxbuster/blob/main/shell_completions/_feroxbuster"
           ]
         },
         {
           "id": "PW-gobuster-03",
           "status": "VERIFICATION_FAILED",
-          "reason": "Current README uses different DNS domain shorthand; exact legacy alias support not established from the attempted CLI source.",
+          "reason": "Current README uses different DNS domain shorthand; exact legacy alias support not established from the attempted CLI source. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/OJ/gobuster",
             "https://github.com/OJ/gobuster/blob/master/cli/cmd/dns.go"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/OJ/gobuster/blob/master/README.md",
+            "https://github.com/OJ/gobuster/blob/master/cli/dns/dns.go"
           ]
         },
         {
           "id": "R09.E07",
           "status": "REVIEW_PENDING",
-          "reason": "Exact identities and current behavior of both named remote-fetch alternatives not independently established.",
-          "attempted_sources": []
+          "reason": "Exact identities and current behavior of both named remote-fetch alternatives not independently established. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+          ]
         },
         {
           "id": "T02.E01",
           "status": "VERIFICATION_FAILED",
-          "reason": "Current detailed argument documentation not retrieved; exact flags require further review.",
+          "reason": "Current detailed argument documentation not retrieved; exact flags require further review. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/maurosoria/dirsearch",
             "https://github.com/maurosoria/dirsearch/blob/master/lib/parse/arguments.py"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/maurosoria/dirsearch/blob/master/docs/usage.md",
+            "https://github.com/maurosoria/dirsearch/blob/master/docs/configuration.md"
           ]
         }
       ],
@@ -571,6 +650,13 @@
           "resolved_on": "2026-12-10",
           "resolution": "Upstream or pinned original-source documentation recovered; no live runtime execution."
         }
+      ],
+      "limited_populated_ids": [
+        "PW-cewl-02",
+        "PW-feroxbuster-02",
+        "PW-gobuster-03",
+        "R09.E07",
+        "T02.E01"
       ]
     },
     {
@@ -838,36 +924,54 @@
         {
           "id": "B01.E03",
           "status": "REVIEW_PENDING",
-          "reason": "LinkDumper and BurpJSFinder exact upstream identities not established.",
+          "reason": "LinkDumper and BurpJSFinder exact upstream identities not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history",
+            "https://portswigger.net/burp/documentation/desktop/extend-burp/extensions",
+            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
           ]
         },
         {
           "id": "T04.E01",
           "status": "VERIFICATION_FAILED",
-          "reason": "Upstream project reached; exact Python 3 runtime compatibility remains unresolved.",
+          "reason": "Upstream project reached; exact Python 3 runtime compatibility remains unresolved. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
+            "https://github.com/epinna/tplmap"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
             "https://github.com/epinna/tplmap"
           ]
         },
         {
           "id": "T05.E02",
           "status": "REVIEW_PENDING",
-          "reason": "All named alternative projects and behavior not independently checked. GUI variant verified discontinued; original CLI repository unavailable. Warning-only; excluded from full count.",
+          "reason": "All named alternative projects and behavior not independently checked. GUI variant verified discontinued; original CLI repository unavailable. Warning-only; excluded from full count. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/s0md3v/XSStrike/wiki/Usage",
             "https://github.com/s0md3v/XSStrike",
             "https://github.com/epsylon/xsser",
             "https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md",
             "https://github.com/shawarkhanethicalhacker/BruteXSS"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md"
           ]
         },
         {
           "id": "T15.E04",
           "status": "REVIEW_PENDING",
-          "reason": "Installed version, forwarded-header behavior and external timeout contract not verified.",
+          "reason": "Installed version, forwarded-header behavior and external timeout contract not verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
+            "https://github.com/assetnote/kiterunner"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
             "https://github.com/assetnote/kiterunner"
           ]
         }
@@ -895,6 +999,12 @@
           "resolved_on": "2026-12-10",
           "resolution": "Primary documentation verified for the original defensive/procedural note only; no command executed."
         }
+      ],
+      "limited_populated_ids": [
+        "B01.E03",
+        "T04.E01",
+        "T05.E02",
+        "T15.E04"
       ]
     },
     {
@@ -1133,35 +1243,57 @@
         {
           "id": "PW-crackmapexec-01",
           "status": "VERIFICATION_FAILED",
-          "reason": "NetExec upstream identifies its lineage; exact current SMB sweep behavior not checked against an accessible protocol manual.",
+          "reason": "NetExec upstream identifies its lineage; exact current SMB sweep behavior not checked against an accessible protocol manual. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/Pennyw0rth/NetExec"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://github.com/Pennyw0rth/NetExec/releases",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
           ]
         },
         {
           "id": "PW-crackmapexec-02",
           "status": "VERIFICATION_FAILED",
-          "reason": "NetExec share-information documentation URL failed to load.",
+          "reason": "NetExec share-information documentation URL failed to load. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/Pennyw0rth/NetExec",
             "https://www.netexec.wiki/smb-protocol/obtaining-information/enumerate-shares"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
           ]
         },
         {
           "id": "PW-crackmapexec-03",
           "status": "REVIEW_PENDING",
-          "reason": "Exact user-inventory option and behavior not verified from current protocol docs.",
+          "reason": "Exact user-inventory option and behavior not verified from current protocol docs. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/Pennyw0rth/NetExec"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://learn.microsoft.com/powershell/module/activedirectory/get-aduser"
           ]
         },
         {
           "id": "PW-crackmapexec-04",
           "status": "VERIFICATION_FAILED",
-          "reason": "NetExec password-policy documentation URL failed to load.",
+          "reason": "NetExec password-policy documentation URL failed to load. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/Pennyw0rth/NetExec",
             "https://www.netexec.wiki/smb-protocol/obtaining-information/password-policy"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://learn.microsoft.com/powershell/module/activedirectory/get-addefaultdomainpasswordpolicy",
+            "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies"
           ]
         },
         {
@@ -1306,9 +1438,14 @@
         {
           "id": "PW-impacket-06",
           "status": "REVIEW_PENDING",
-          "reason": "Exact operation not independently established in this checkpoint; original retained.",
+          "reason": "Exact operation not independently established in this checkpoint; original retained. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [],
-          "review_boundary": "SOURCE_PENDING"
+          "review_boundary": "SOURCE_PENDING",
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/fortra/impacket/blob/master/README.md",
+            "https://learn.microsoft.com/powershell/module/activedirectory/get-aduser"
+          ]
         },
         {
           "id": "PW-responder-01",
@@ -1326,8 +1463,13 @@
         {
           "id": "PW-responder-02",
           "status": "REVIEW_PENDING",
-          "reason": "Current installed analyze-mode behavior and network side effects not independently verified.",
-          "attempted_sources": []
+          "reason": "Current installed analyze-mode behavior and network side effects not independently verified. Limited source-backed fields populated; original operational behavior remains unresolved.",
+          "attempted_sources": [],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://attack.mitre.org/software/S0174/",
+            "https://attack.mitre.org/detectionstrategies/DET0462/"
+          ]
         },
         {
           "id": "PW-responder-03",
@@ -1344,9 +1486,14 @@
         {
           "id": "PW-smbclient-05",
           "status": "VERIFICATION_FAILED",
-          "reason": "Current SMBMap upstream usage does not list the original uppercase -R option; legacy compatibility not established. Retain original; use owner-side share inventory.",
+          "reason": "Current SMBMap upstream usage does not list the original uppercase -R option; legacy compatibility not established. Retain original; use owner-side share inventory. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/ShawnDEvans/smbmap"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://github.com/ShawnDEvans/smbmap/blob/master/README.md",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
           ]
         }
       ],
@@ -1377,6 +1524,15 @@
         "PW-impacket-05",
         "PW-responder-01",
         "PW-responder-03"
+      ],
+      "limited_populated_ids": [
+        "PW-crackmapexec-01",
+        "PW-crackmapexec-02",
+        "PW-crackmapexec-03",
+        "PW-crackmapexec-04",
+        "PW-impacket-06",
+        "PW-responder-02",
+        "PW-smbclient-05"
       ]
     },
     {
@@ -1566,17 +1722,25 @@
         {
           "id": "PW-john-03",
           "status": "REVIEW_PENDING",
-          "reason": "Exact installed key-conversion helper compatibility not established.",
+          "reason": "Exact installed key-conversion helper compatibility not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://www.openwall.com/john/doc/"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://www.openwall.com/john/"
           ]
         },
         {
           "id": "PW-john-04",
           "status": "REVIEW_PENDING",
-          "reason": "Exact installed archive-conversion helper compatibility not established.",
+          "reason": "Exact installed archive-conversion helper compatibility not established. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://www.openwall.com/john/doc/"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://www.openwall.com/john/"
           ]
         },
         {
@@ -1651,8 +1815,12 @@
         {
           "id": "PW-privesc-01",
           "status": "REVIEW_PENDING",
-          "reason": "Exact current downloaded script contents and distribution-dependent runtime behavior not reviewed; piping mutable remote content to a shell is unsafe.",
+          "reason": "Exact current downloaded script contents and distribution-dependent runtime behavior not reviewed; piping mutable remote content to a shell is unsafe. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
+            "https://github.com/peass-ng/PEASS-ng/releases"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
             "https://github.com/peass-ng/PEASS-ng/releases"
           ]
         },
@@ -1717,17 +1885,26 @@
         {
           "id": "T09.E02",
           "status": "REVIEW_PENDING",
-          "reason": "The original attempt-ceiling statement is not established as a hard network-request bound; protocol and retry behavior require review.",
+          "reason": "The original attempt-ceiling statement is not established as a hard network-request bound; protocol and retry behavior require review. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://github.com/vanhauser-thc/thc-hydra/blob/master/hydra.1"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html",
+            "https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/account-lockout-threshold"
           ]
         },
         {
           "id": "T10.E04",
           "status": "REVIEW_PENDING",
-          "reason": "All named platform-specific projects and versions not independently identified.",
+          "reason": "All named platform-specific projects and versions not independently identified. Limited source-backed fields populated; original operational behavior remains unresolved.",
           "attempted_sources": [
             "https://docs.rapid7.com/metasploit/managing-metasploit/"
+          ],
+          "limited_fields_populated": true,
+          "limited_sources": [
+            "https://docs.rapid7.com/metasploit/validating-a-vulnerability/"
           ]
         }
       ],
@@ -1753,6 +1930,13 @@
         "PW-shells-03",
         "PW-shells-04",
         "T09.E01"
+      ],
+      "limited_populated_ids": [
+        "PW-john-03",
+        "PW-john-04",
+        "PW-privesc-01",
+        "T09.E02",
+        "T10.E04"
       ]
     }
   ],

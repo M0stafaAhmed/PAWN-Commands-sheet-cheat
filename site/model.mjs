@@ -13,7 +13,7 @@ export function assemble(read) {
   const enrichmentFields=['prerequisites','expected_output','error_handling','alternatives'];
   const enrichmentKeys=[...enrichmentFields,'warning_flag','enrichment_status','enrichment_sources','enrichment_reviewed_on'];
   const brief=x=>typeof x==='string'&&x.trim()===x&&x.length>0&&x.length<=280;
-  let reviewedCount=0,warningOnlyCount=0,defensiveOnlyCount=0;
+  let reviewedCount=0,warningOnlyCount=0,defensiveOnlyCount=0,limitedReviewCount=0;
   for(const [id,{v}] of byOriginal){
     const present=enrichmentKeys.some(k=>Object.hasOwn(v,k));
     if(!present)continue;
@@ -21,9 +21,9 @@ export function assemble(read) {
     const validSources=Array.isArray(v.enrichment_sources)&&v.enrichment_sources.length>0&&new Set(v.enrichment_sources).size===v.enrichment_sources.length&&v.enrichment_sources.every(x=>typeof x==='string'&&/^https:\/\/[^\s]+$/.test(x));
     const validWarning=v.warning_flag===null||(brief(v.warning_flag)&&v.warning_flag.startsWith('⚠️ Deprecation Note:'));
     if(!validSources||!validWarning||!/^\d{4}-\d{2}-\d{2}$/.test(v.enrichment_reviewed_on||''))throw Error('Phase 5 evidence '+id);
-    if(['reviewed','defensive_only'].includes(v.enrichment_status)){
+    if(['reviewed','defensive_only','limited_review'].includes(v.enrichment_status)){
       if(!enrichmentFields.every(k=>brief(v[k])))throw Error('Phase 5 fields '+id);
-      if(v.enrichment_status==='reviewed')reviewedCount++;else defensiveOnlyCount++;
+      if(v.enrichment_status==='reviewed')reviewedCount++;else if(v.enrichment_status==='defensive_only')defensiveOnlyCount++;else limitedReviewCount++;
     }else if(v.enrichment_status==='warning_only'){
       if(v.warning_flag===null||enrichmentFields.some(k=>Object.hasOwn(v,k)))throw Error('Phase 5 warning-only '+id);
       warningOnlyCount++;
@@ -31,7 +31,7 @@ export function assemble(read) {
   }
   if(integration.phase5){
     const p=integration.phase5, total=[...byOriginal.values()].filter(({v})=>['card','child'].includes(v.kind)).length;
-    if(p.version!==1||!['in_progress','complete'].includes(p.status)||!(/^[0-9a-f]{40}$/).test(p.baseline||'')||p.total_cards!==total||p.reviewed_cards!==reviewedCount||p.warning_only_cards!==warningOnlyCount||(p.defensive_only_cards??0)!==defensiveOnlyCount||(p.status==='complete'&&(reviewedCount!==total||warningOnlyCount!==0)))throw Error('Phase 5 completeness');
+    if(p.version!==1||!['in_progress','complete'].includes(p.status)||!(/^[0-9a-f]{40}$/).test(p.baseline||'')||p.total_cards!==total||p.reviewed_cards!==reviewedCount||p.warning_only_cards!==warningOnlyCount||(p.defensive_only_cards??0)!==defensiveOnlyCount||(p.limited_review_cards??0)!==limitedReviewCount||(p.status==='complete'&&(reviewedCount!==total||warningOnlyCount!==0)))throw Error('Phase 5 completeness');
   }
   function appendEnrichment(id,card){
     const v=byOriginal.get(id)?.v;
@@ -40,7 +40,7 @@ export function assemble(read) {
     const lines=enrichmentFields.flatMap((k,i)=>v[k]?[('<li><strong>'+labels[i]+':</strong> '+esc(v[k])+'</li>')]:[]);
     const warning=v.warning_flag?'<p class="phase5-warning"><strong>'+esc(v.warning_flag)+'</strong></p>':'';
     const links=v.enrichment_sources.map((url,i)=>'<a href="'+esc(url)+'" rel="noopener noreferrer">Source '+(i+1)+'</a>').join(' · ');
-    const content='<div class="cmd-desc phase5-enrichment">'+warning+(lines.length?'<ul>'+lines.join('')+'</ul>':'')+'<p>Upstream review: '+esc(v.enrichment_reviewed_on)+' · '+links+(v.enrichment_status==='warning_only'?' · Warning-only review; other fields pending':v.enrichment_status==='defensive_only'?' · Defensive review only; original command behavior not validated':'')+'</p></div>';
+    const content='<div class="cmd-desc phase5-enrichment">'+warning+(lines.length?'<ul>'+lines.join('')+'</ul>':'')+'<p>Upstream review: '+esc(v.enrichment_reviewed_on)+' · '+links+(v.enrichment_status==='warning_only'?' · Warning-only review; other fields pending':v.enrichment_status==='defensive_only'?' · Defensive review only; original command behavior not validated':v.enrichment_status==='limited_review'?' · Limited documentation review; original command compatibility or behavior unresolved':'')+'</p></div>';
     const i=card.lastIndexOf('</div>');
     if(i<0)throw Error('Phase 5 card structure '+id);
     return card.slice(0,i)+content+card.slice(i);

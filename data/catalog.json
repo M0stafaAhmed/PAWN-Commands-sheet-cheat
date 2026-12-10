@@ -5029,7 +5029,18 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Zone Transfer Attempt: Same zone-transfer concept through different tools; not ordinary DNS lookup."
+          "rationale": "Zone Transfer Attempt: Same zone-transfer concept through different tools; not ordinary DNS lookup.",
+          "prerequisites": "Owner authorization and the authoritative DNS configuration for the managed zone.",
+          "expected_output": "An assessment of zone-transfer access policy; upstream documents zone-transfer support.",
+          "error_handling": "The exact original CLI mode and installed version remain unverified; a failed transfer does not prove policy correctness.",
+          "alternatives": "Review authoritative-server transfer ACLs and secondary-server configuration.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/darkoperator/dnsrecon",
+            "https://github.com/darkoperator/dnsrecon/releases"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-dnsrecon-04",
@@ -5165,7 +5176,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "Subdomain Brute: Shared active DNS wordlist concept; tool and options retained separately."
+          "rationale": "Subdomain Brute: Shared active DNS wordlist concept; tool and options retained separately.",
+          "prerequisites": "An approved DNS asset inventory and identification of the exact DNSRecon release.",
+          "expected_output": "A comparison of documented DNS records with the owner's inventory; no discovery coverage guarantee.",
+          "error_handling": "The original mode and input combination are unverified for the installed version.",
+          "alternatives": "Use authoritative DNS management exports and reconcile known records.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/darkoperator/dnsrecon"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "PW-gobuster-03",
@@ -5187,7 +5208,18 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "DNS Subdomain Enum: Shared active DNS wordlist concept; tool and options retained separately."
+          "rationale": "DNS Subdomain Enum: Shared active DNS wordlist concept; tool and options retained separately.",
+          "prerequisites": "Approved DNS asset review and version-matched Gobuster documentation.",
+          "expected_output": "Upstream describes a DNS inventory mode; no exact legacy invocation is certified.",
+          "error_handling": "Current source differs from older syntax; the original alias remains unresolved.",
+          "alternatives": "Compare the owner's authoritative DNS records with the approved asset inventory.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/OJ/gobuster/blob/master/README.md",
+            "https://github.com/OJ/gobuster/blob/master/cli/dns/dns.go"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "T17.E01",
@@ -5207,7 +5239,17 @@
           "families": [
             "dns-discovery"
           ],
-          "rationale": "dnscan wordlist example: Shared active DNS wordlist concept; tool and options retained separately."
+          "rationale": "dnscan wordlist example: Shared active DNS wordlist concept; tool and options retained separately.",
+          "prerequisites": "Approved DNS review scope and an identified dnscan release.",
+          "expected_output": "The upstream project documents DNS discovery; this is not an exhaustive inventory guarantee.",
+          "error_handling": "Original runtime and exact flags remain unverified; do not assume a wordlist bounds every network action.",
+          "alternatives": "Review the authoritative zone and its access policy through the owner.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/rbsec/dnscan"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -5402,7 +5444,18 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "⭐ Deep Recursive Scan: Alternative engines, extensions, recursion, calibration and request constraints differ."
+          "rationale": "⭐ Deep Recursive Scan: Alternative engines, extensions, recursion, calibration and request constraints differ.",
+          "prerequisites": "Explicitly authorized application review, identified version and approved request budget.",
+          "expected_output": "Upstream describes recursive content discovery; the original flag combination remains unverified.",
+          "error_handling": "Recursive work can be more extensive than a single directory check; stop if scope or budget is uncertain.",
+          "alternatives": "Prefer the owner-maintained route inventory or isolated test fixtures.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/epi052/feroxbuster",
+            "https://github.com/epi052/feroxbuster/blob/main/shell_completions/_feroxbuster"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         },
         {
           "id": "R10.E02",
@@ -5452,7 +5505,18 @@
           "families": [
             "path-vhost-discovery"
           ],
-          "rationale": "dirsearch template: Alternative engines, extensions, recursion, calibration and request constraints differ."
+          "rationale": "dirsearch template: Alternative engines, extensions, recursion, calibration and request constraints differ.",
+          "prerequisites": "An approved application review and a documented request budget matched to the installed dirsearch release.",
+          "expected_output": "Upstream documents web content discovery; exact original rate-control behavior is unresolved.",
+          "error_handling": "Do not infer a hard request ceiling from an unverified flag or a small input list.",
+          "alternatives": "Use owner-provided routes and isolated fixtures with externally enforced limits.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/maurosoria/dirsearch/blob/master/docs/usage.md",
+            "https://github.com/maurosoria/dirsearch/blob/master/docs/configuration.md"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7663,7 +7727,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Recursive Share List"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Recursive Share List",
+          "prerequisites": "Authorized share inventory and an identified SMBMap release.",
+          "expected_output": "A review of managed share configuration; exact recursive output is unverified.",
+          "error_handling": "The consulted current upstream usage did not establish the legacy uppercase option.",
+          "alternatives": "Use owner-side SMB share and access-policy reporting.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/ShawnDEvans/smbmap/blob/master/README.md",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -7911,7 +7986,17 @@
           "favorite": true,
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Community String Brute"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Community String Brute",
+          "prerequisites": "Owner-side SNMP configuration review and an approved network-management inventory.",
+          "expected_output": "A report of configured SNMP security settings and obsolete community-based access.",
+          "error_handling": "Exact original utility options remain unverified; absence of a response is not evidence of secure configuration.",
+          "alternatives": "Prefer authenticated and encrypted SNMPv3 management and disable unnecessary legacy access.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://www.rfc-editor.org/info/rfc3512/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -8319,7 +8404,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Analyze Mode (Passive)"
+          "rationale": "Independent original identity; no equivalence established. Analyze Mode (Passive)",
+          "prerequisites": "Approved network monitoring and identified Responder version.",
+          "expected_output": "A defensive record of name-resolution and authentication-related telemetry.",
+          "error_handling": "The passive label is not a verified guarantee of no network effects; do not run an unreviewed mode.",
+          "alternatives": "Use approved passive network monitoring and endpoint detection.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://attack.mitre.org/software/S0174/",
+            "https://attack.mitre.org/detectionstrategies/DET0462/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -8414,7 +8510,19 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Subnet SMB Sweep"
+          "rationale": "Independent original identity; no equivalence established. Subnet SMB Sweep",
+          "prerequisites": "Owner-side SMB asset inventory and an identified release of the original tool.",
+          "expected_output": "A report of managed SMB service exposure; current NetExec lineage is documented.",
+          "error_handling": "Exact original sweep behavior remains unverified; unmanaged hosts stay unknown.",
+          "alternatives": "Use approved configuration-management records and SMB administration inventory.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://github.com/Pennyw0rth/NetExec/releases",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -8443,7 +8551,18 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. List Shares"
+          "rationale": "Independent original identity; no equivalence established. List Shares",
+          "prerequisites": "Approved share inventory and administrative access to the managed servers.",
+          "expected_output": "A record of configured SMB shares from owner-side administration.",
+          "error_handling": "The original protocol-specific tool output is unverified; missing entries do not prove absence.",
+          "alternatives": "Use native SMB share administration and reconcile access policy.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://learn.microsoft.com/en-us/powershell/module/smbshare/get-smbshare"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -8476,7 +8595,18 @@
           "families": [
             "ldap-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. Enumerate Users"
+          "rationale": "Independent original identity; no equivalence established. Enumerate Users",
+          "prerequisites": "Owner-approved directory account inventory and appropriate access permissions.",
+          "expected_output": "A controlled administrative account inventory, not a verified result of the original tool.",
+          "error_handling": "The exact original option and access-dependent output remain unresolved.",
+          "alternatives": "Use the directory owner's native account-management reporting.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://learn.microsoft.com/powershell/module/activedirectory/get-aduser"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -8505,7 +8635,19 @@
           "favorite": true,
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Password Policy"
+          "rationale": "Independent original identity; no equivalence established. Password Policy",
+          "prerequisites": "Authorized access to domain password-policy records.",
+          "expected_output": "A policy report distinguishing domain defaults and account-specific policies.",
+          "error_handling": "The exact original tool behavior is unverified; a default policy need not be effective for every account.",
+          "alternatives": "Use native AD policy reporting and fine-grained policy review.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/Pennyw0rth/NetExec/blob/main/README.md",
+            "https://learn.microsoft.com/powershell/module/activedirectory/get-addefaultdomainpasswordpolicy",
+            "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9740,7 +9882,17 @@
           "families": [
             "authentication-verifier"
           ],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Crack SSH Key Passphrase"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Crack SSH Key Passphrase",
+          "prerequisites": "Owner-authorized key-protection review and secure custody of private key material.",
+          "expected_output": "A documented key-management assessment; exact helper compatibility is not established.",
+          "error_handling": "An unsupported format or conversion failure does not imply that a key is adequately protected.",
+          "alternatives": "Review key storage and rotation with the credential owner; do not recover passphrases.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://www.openwall.com/john/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -9773,7 +9925,17 @@
           "families": [
             "authentication-verifier"
           ],
-          "rationale": "Independent original identity; no equivalence established. Crack ZIP Password"
+          "rationale": "Independent original identity; no equivalence established. Crack ZIP Password",
+          "prerequisites": "Owner-authorized archive-protection review and protected handling of archive contents.",
+          "expected_output": "A documented archive-protection assessment; original helper compatibility remains unknown.",
+          "error_handling": "A parsing failure or unsupported format does not establish archive security.",
+          "alternatives": "Use approved archive creation, access controls and key-recovery procedures.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://www.openwall.com/john/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -10174,7 +10336,18 @@
           "families": [
             "ldap-identity"
           ],
-          "rationale": "Independent original identity; no equivalence established. SID/User Enumeration"
+          "rationale": "Independent original identity; no equivalence established. SID/User Enumeration",
+          "prerequisites": "Approved directory identity review and version-matched Impacket documentation.",
+          "expected_output": "A controlled review of owner-supplied identity records; no original command result is certified.",
+          "error_handling": "Exact original operation and authorization-dependent output remain unverified.",
+          "alternatives": "Use native directory administration and approved account records.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/fortra/impacket/blob/master/README.md",
+            "https://learn.microsoft.com/powershell/module/activedirectory/get-aduser"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11441,7 +11614,18 @@
           "families": [
             "authentication-verifier"
           ],
-          "rationale": "Independent original identity; no equivalence established. CeWL + Rules Combo"
+          "rationale": "Independent original identity; no equivalence established. CeWL + Rules Combo",
+          "prerequisites": "Approved local text fixture and password-policy review documentation.",
+          "expected_output": "A documented review of whether public text could contain organization-specific sensitive terms.",
+          "error_handling": "The original stdout behavior and bundled rule-file path remain unverified.",
+          "alternatives": "Use controlled synthetic fixtures and review password blocklists rather than generating attack inputs.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/digininja/CeWL",
+            "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -11661,7 +11845,17 @@
           "favorite": true,
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. ⭐ Run LinPEAS"
+          "rationale": "Independent original identity; no equivalence established. ⭐ Run LinPEAS",
+          "prerequisites": "Approved host assessment, trusted release provenance and owner-side configuration evidence.",
+          "expected_output": "A Linux configuration review; neither the mutable download nor the claimed detection rate is certified.",
+          "error_handling": "Avoid treating unreviewed remote script execution or a scanner's silence as proof of safety.",
+          "alternatives": "Review pinned artifacts and use approved local configuration inventory.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/peass-ng/PEASS-ng/releases"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -13673,7 +13867,17 @@
           "href": "sources.html#R07.E03",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. katana"
+          "rationale": "Independent original identity; no equivalence established. katana",
+          "prerequisites": "Approved application scope and the installed Katana version.",
+          "expected_output": "The upstream project documents scoped crawling and URL output; exact original invocation is not established.",
+          "error_handling": "Redirect behavior and containment are version-dependent and still unverified.",
+          "alternatives": "Prefer owner-provided route inventories and review crawler scope before any active work.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/projectdiscovery/katana"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14157,7 +14361,17 @@
           "families": [
             "artifact-secret-triage"
           ],
-          "rationale": "Independent original identity; no equivalence established. remote-fetch alternative note"
+          "rationale": "Independent original identity; no equivalence established. remote-fetch alternative note",
+          "prerequisites": "Owner-approved local source artifacts and a documented secrets-handling policy.",
+          "expected_output": "A redacted review of potentially sensitive code artifacts.",
+          "error_handling": "The two named remote-fetch tools are not uniquely verified; do not upload private code to unknown services.",
+          "alternatives": "Use approved local code review and the organization's secrets-management process.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14779,7 +14993,18 @@
           "href": "sources.html#R13.E06",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Google query 1"
+          "rationale": "Independent original identity; no equivalence established. Google query 1",
+          "prerequisites": "An owner-approved public indexing review and a documented search scope.",
+          "expected_output": "Indexed search results only, which may be incomplete or stale.",
+          "error_handling": "The exact original operator is not established by consulted Google documentation.",
+          "alternatives": "Use Google's documented indexing diagnostics and Search Console for owned properties.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://developers.google.com/search/docs/monitor-debug/search-operators",
+            "https://support.google.com/websearch/answer/2466433?gl=us&hl=en"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14806,7 +15031,18 @@
           "href": "sources.html#R13.E07",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. Google query 2"
+          "rationale": "Independent original identity; no equivalence established. Google query 2",
+          "prerequisites": "An approved indexing review and the official Google search-operator reference.",
+          "expected_output": "Search results limited by the provider's documented indexing behavior.",
+          "error_handling": "The original alias remains unverified; an empty result does not establish absence.",
+          "alternatives": "Use supported Search Console and published search-operator documentation.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://developers.google.com/search/docs/monitor-debug/search-operators",
+            "https://support.google.com/websearch/answer/2466433?gl=us&hl=en"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14833,7 +15069,17 @@
           "href": "sources.html#R13.E08",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. shodan CLI"
+          "rationale": "Independent original identity; no equivalence established. shodan CLI",
+          "prerequisites": "Approved asset inventory and a provider account with appropriate access rights.",
+          "expected_output": "Provider documentation describes selectable output properties; records represent indexed observations.",
+          "error_handling": "The exact card invocation and account-specific limits remain unverified; missing results are inconclusive.",
+          "alternatives": "Reconcile provider observations against the owner's current asset register.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://help.shodan.io/command-line-interface/2-search-download"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -14897,7 +15143,20 @@
           "href": "sources.html#R13.E10",
           "provenanceClassification": "REVIEW",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. provider alternatives"
+          "rationale": "Independent original identity; no equivalence established. provider alternatives",
+          "prerequisites": "An approved provider account, protected API credentials and owner asset scope.",
+          "expected_output": "Historical or indexed observations where supported by the provider and subscription.",
+          "error_handling": "Provider coverage, entitlements and all named services have not been independently reconciled.",
+          "alternatives": "Use the relevant provider's official documentation and the organization's asset inventory.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://docs.censys.com/docs/platform-historical-data",
+            "https://docs.netlas.io/api-reference/",
+            "https://docs.securitytrails.com/docs/overview",
+            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20852,7 +21111,17 @@
           "href": "sources.html#T04.E01",
           "provenanceClassification": "HOLD",
           "families": [],
-          "rationale": "Independent original identity; no equivalence established. tplmap invocation"
+          "rationale": "Independent original identity; no equivalence established. tplmap invocation",
+          "prerequisites": "Owner-approved source review and an identified template engine/runtime.",
+          "expected_output": "A documented template-safety assessment; the upstream tool's Python compatibility is unresolved.",
+          "error_handling": "A tool finding does not establish application exploitability, and runtime failures are inconclusive.",
+          "alternatives": "Review template rendering and input handling through the application's source and controlled tests.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/epinna/tplmap"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -20956,11 +21225,15 @@
           ],
           "rationale": "Independent original identity; no equivalence established. alternative tool note",
           "warning_flag": "⚠️ Deprecation Note: Rajesh Majumdar's BruteXSS GUI project explicitly states it is discontinued. The status of Shawar Khan's original CLI remains unverified.",
-          "enrichment_status": "warning_only",
+          "enrichment_status": "limited_review",
           "enrichment_sources": [
             "https://github.com/rajeshmajumdar/BruteXSS/blob/master/README.md"
           ],
-          "enrichment_reviewed_on": "2026-12-10"
+          "enrichment_reviewed_on": "2026-12-10",
+          "prerequisites": "Identify the exact project and release before any approved web-security review.",
+          "expected_output": "A documented decision about supported review methods; not evidence of an XSS finding.",
+          "error_handling": "The original CLI project remains unverified; the discontinued GUI is a distinct variant.",
+          "alternatives": "Use maintained code review and controlled output-encoding regression tests."
         }
       ]
     },
@@ -21306,7 +21579,18 @@
           "families": [
             "authentication-verifier"
           ],
-          "rationale": "Independent original identity; no equivalence established. attempt ceiling/protocol note"
+          "rationale": "Independent original identity; no equivalence established. attempt ceiling/protocol note",
+          "prerequisites": "Owner-approved authentication-control requirements and documented lockout safeguards.",
+          "expected_output": "An assessment of throttling and lockout policy against approved test criteria.",
+          "error_handling": "A file's line count is not verified as a hard network-attempt ceiling; stop on unexpected failures.",
+          "alternatives": "Use identity-provider policy and audit evidence rather than unverified attempt assumptions.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://pages.nist.gov/800-63-4/sp800-63b.html",
+            "https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/account-lockout-threshold"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -21409,7 +21693,17 @@
           "families": [
             "metasploit-advisory"
           ],
-          "rationale": "Independent original identity; no equivalence established. module/tool review note"
+          "rationale": "Independent original identity; no equivalence established. module/tool review note",
+          "prerequisites": "Version-specific vendor advisories, approved scope and a reviewed tool identity.",
+          "expected_output": "A documented vulnerability applicability and remediation decision.",
+          "error_handling": "The named third-party project identities and versions are not all established; no exploitation claim is supported.",
+          "alternatives": "Prefer vendor advisories and non-exploit validation approved by the asset owner.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://docs.rapid7.com/metasploit/validating-a-vulnerability/"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -21913,7 +22207,17 @@
           "families": [
             "api-schema-wordlists"
           ],
-          "rationale": "Independent original identity; no equivalence established. compatibility and external ceiling note"
+          "rationale": "Independent original identity; no equivalence established. compatibility and external ceiling note",
+          "prerequisites": "Approved local fixture, installed Kiterunner version and independently enforced execution boundary.",
+          "expected_output": "A record of configured test constraints; no hard per-request bound or header behavior is certified.",
+          "error_handling": "The installed release's forwarded-header behavior remains unverified; stop when constraints cannot be established.",
+          "alternatives": "Prefer local API specification review and externally bounded test fixtures.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://github.com/assetnote/kiterunner"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -22225,7 +22529,19 @@
           "families": [
             "http-evidence-proxy"
           ],
-          "rationale": "Independent original identity; no equivalence established. history/artifact extraction"
+          "rationale": "Independent original identity; no equivalence established. history/artifact extraction",
+          "prerequisites": "An approved Burp project with in-scope history and controlled handling of sensitive fields.",
+          "expected_output": "A redacted review of observed HTTP history; third-party extensions are not independently verified.",
+          "error_handling": "Extracted references do not establish endpoint reachability; unknown extensions require source review.",
+          "alternatives": "Use Burp's built-in history filters and approved local review.",
+          "warning_flag": null,
+          "enrichment_status": "limited_review",
+          "enrichment_sources": [
+            "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history",
+            "https://portswigger.net/burp/documentation/desktop/extend-burp/extensions",
+            "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+          ],
+          "enrichment_reviewed_on": "2026-12-10"
         }
       ]
     },
@@ -23098,8 +23414,9 @@
     "status": "in_progress",
     "baseline": "22320c830e2fb7b3e78815e7e11f098978268462",
     "reviewed_cards": 321,
-    "warning_only_cards": 1,
+    "warning_only_cards": 0,
     "total_cards": 388,
-    "defensive_only_cards": 37
+    "defensive_only_cards": 37,
+    "limited_review_cards": 30
   }
 }

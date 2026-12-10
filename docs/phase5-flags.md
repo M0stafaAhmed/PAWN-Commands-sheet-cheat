@@ -183,3 +183,9 @@ Current coverage: 321/388 reviewed, 67 unresolved (17 VERIFICATION_FAILED, 13 or
 - `defensive_only` is a distinct enrichment status; the renderer identifies this scope and the strict completion gate still requires all 388 fully reviewed. The existing batch failure records are retained and marked `defensive_fields_populated` rather than counted as fully reviewed.
 - No new tool/flag deprecation asserted for these cards. A null warning means none established in this defensive scope; not a compatibility claim.
 - Coverage: 321 fully reviewed + 37 defensive-only = 358 cards with all five fields; 1 warning-only; 29 without enrichment. 67 not fully reviewed, including the 37 defensive-only. Full regression deferred until expansion is finished per owner instruction.
+
+## Remaining-card documentation expansion — 2026-12-10
+
+- All 30 remaining ordinary gaps now contain the five requested fields with `limited_review` scope. Fields distinguish documented behavior, defensive review, and unresolved original command/version compatibility; no guessed flag replacements or runtime outcomes. The earlier BruteXSS GUI warning remains visible and the original CLI identity gap remains open.
+- Sources include current upstream repositories, Google/Shodan/provider documentation, PortSwigger, NIST, Microsoft, OWASP and the SNMP management RFC. Some exact original tool identities, modes, versions and flags are still unresolved; references establish the limited added context only, not full operational verification.
+- Current population: 388/388 cards with all five fields (321 reviewed, 37 defensive-only, 30 limited-review, zero warning-only). No new deprecation warning established. The strict all-operational-reviewed gate remains unmet and `phase5.status` remains `in_progress`. Full regression deferred until expansion is finished, per owner request.
