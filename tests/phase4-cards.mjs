@@ -93,3 +93,10 @@ for(const prefix of ['','search-','inspector-']){
  assert.deepEqual(got,[fixtureText]);
 }
 console.log('PASS neutral multiline clipboard formatting: three card contexts');
+// Check the actual source-to-registry boundary, not only transport of a synthetic multiline value.
+const headerCard=b.cardHtml['PW-whatweb-02'];
+const headerDisplay=headerCard.match(/<div class="cmd-code">([\s\S]*?)<\/div>/)[1];
+const headerText=headerDisplay.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+assert.equal(headerText.split('\n').length,3);
+assert.equal(b.copyValues['PW-whatweb-02'],headerText);
+console.log('PASS HTTP Headers: actual displayed three-line block matches registered clipboard value');

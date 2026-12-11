@@ -131,6 +131,13 @@ export function assemble(read) {
       const rawCopy=chunk.match(/<button class="cmd-btn" onclick="copyCmd\(this,([\s\S]*?)\)">copy<\/button>/)?.[1];
       if(rawCopy===undefined)throw Error('Clipboard source missing '+item.id);
       copyValues[item.id]=decodeCopy(rawCopy);
+      // The reviewed HTTP Headers card's legacy copy literal omits its second displayed example.
+      // Keep the original source and favorite identity intact; use its existing plain-text block for Copy.
+      if(item.id==='PW-whatweb-02'){
+        const displayed=chunk.match(/<div class="cmd-code">([\s\S]*?)<\/div>/)?.[1];
+        if(typeof displayed!=='string'||/<[^>]+>/.test(displayed)||displayed.split('\n').length!==3)throw Error('HTTP Headers display format changed');
+        copyValues[item.id]=attr(displayed);
+      }
       const text=terms+' '+label+' '+code+' '+desc+' '+(key?attr(key):'')+' '+copyValues[item.id];
       entries.push({id:item.id,title:label+' · '+s.title,href:route+'#'+item.id,search:text,source:{file:manifest.file,start:item.start,end:item.end}});
       if(item.favorite){
