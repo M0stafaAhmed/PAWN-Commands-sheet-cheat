@@ -63,3 +63,5 @@ for(const q of ['alpha','(beta) [x]','$5','&lt;','missing','[','']){
 assert(api.searchTextParts(mixed,'alpha').filter(p=>p.match).length===2,'case-insensitive matches');
 assert(api.searchTextParts(mixed,'[x]').filter(p=>p.match).length===1,'literal punctuation');
 console.log('PASS search highlighting: literal matching and unchanged text');
+assert(first.dataset.icon==='book'&&compact.children[1].children[0].dataset.icon==='phase','visual glyph metadata preserves route and phase identity');
+console.log('PASS navigation HUD metadata');

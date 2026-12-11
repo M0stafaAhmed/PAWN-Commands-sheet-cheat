@@ -725,3 +725,61 @@ mark.search-match{background:var(--accent-bright);color:var(--ink);border-radius
  .pb-library-card::before,.pb-tile-pulse,.pb-tile-status i,.pb-tile-node-halo{animation:none!important}
  .pb-library-card,.pb-tile-node-ring,.pb-library-card .pb-primary span{transition:none!important}
 }
+/* Nebula fades to zero on every edge: no rectangular hero boundary. */
+.pb-library-hero{border-bottom:0}
+.pb-library-hero::before{
+ inset:-20px -16px -12px;
+ background:radial-gradient(ellipse at 36% 45%,rgba(139,92,246,.16) 0%,rgba(139,92,246,.055) 35%,transparent 67%);
+ mask-image:radial-gradient(ellipse at center,#000 18%,transparent 72%);
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 18%,transparent 72%);
+}
+.pb-library-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+/* Shared navigation HUD, identical geometry and behavior in both modes. */
+.sidebar-rail{
+ position:relative;isolation:isolate;border-right-color:transparent;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--accent-dim) 45%,var(--bg2)),var(--bg2) 32%,color-mix(in srgb,var(--bg2) 80%,transparent));
+}
+.sidebar-rail::after{content:'';position:absolute;top:0;bottom:0;right:0;width:1px;background:linear-gradient(180deg,var(--accent-border),var(--border-subtle) 35%,transparent 96%);pointer-events:none}
+.sidebar-compact{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-dim) 20%,transparent),transparent 36%);scrollbar-color:var(--accent-border) transparent}
+.rail-control,.sidebar-compact-item{
+ position:relative;isolation:isolate;border:1px solid transparent;border-radius:10px;
+ color:var(--text-muted);transition:color .18s,background .18s,border-color .18s;
+}
+.rail-control::before,.sidebar-compact-item::before{
+ content:'';position:absolute;inset:3px;z-index:-1;pointer-events:none;
+ background:linear-gradient(var(--accent-border),var(--accent-border)) left top/7px 1px no-repeat,
+ linear-gradient(var(--accent-border),var(--accent-border)) left top/1px 7px no-repeat,
+ linear-gradient(var(--accent-border),var(--accent-border)) right bottom/7px 1px no-repeat,
+ linear-gradient(var(--accent-border),var(--accent-border)) right bottom/1px 7px no-repeat;
+ opacity:.5;transition:opacity .2s;
+}
+.rail-control svg,.sidebar-compact-item svg{transition:filter .18s,transform .18s;stroke-width:1.55}
+.rail-control:hover,.rail-control:focus-visible,.sidebar-compact-item:hover,.sidebar-compact-item:focus-visible{
+ background:color-mix(in srgb,var(--accent-dim) 70%,transparent);border-color:var(--accent-border);color:var(--accent-bright);
+}
+.rail-control:hover::before,.rail-control:focus-visible::before,.sidebar-compact-item:hover::before,.sidebar-compact-item:focus-visible::before{opacity:1}
+.rail-control:hover svg,.sidebar-compact-item:hover svg,.sidebar-compact-item:focus-visible svg{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent-bright) 70%,transparent))}
+#sidebar-pin{background:linear-gradient(145deg,var(--accent-dim),var(--bg2));border-color:var(--accent-border)}
+#sidebar-pin[aria-expanded=true]{color:var(--accent-bright);border-color:var(--accent-bright)}
+body[data-mode=reference] .sidebar-rail a:nth-of-type(1),
+body[data-mode=playbooks] .sidebar-rail a:nth-of-type(2),
+.sidebar-compact-item.active,.sidebar-compact-item[aria-current]{
+ color:var(--accent-bright);border-color:var(--accent-border);
+ background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--accent) 25%,transparent),var(--accent-dim));
+}
+body[data-mode=reference] .sidebar-rail a:nth-of-type(1)::after,
+body[data-mode=playbooks] .sidebar-rail a:nth-of-type(2)::after,
+.sidebar-compact-item.active::after,.sidebar-compact-item[aria-current]::after{
+ content:'';position:absolute;left:0;top:11px;bottom:11px;width:2px;border-radius:2px;background:var(--accent-bright);box-shadow:0 0 7px var(--accent-bright);
+ animation:nav-beacon 3s ease-in-out infinite;pointer-events:none;
+}
+@keyframes nav-beacon{50%{opacity:.55}}
+.sidebar-compact-group+.sidebar-compact-group{border-top:0;position:relative}
+.sidebar-compact-group+.sidebar-compact-group::before{content:'';position:absolute;top:0;left:4px;right:4px;height:1px;background:linear-gradient(90deg,transparent,var(--accent-border),transparent)}
+.sidebar-content .sidebar-category{color:var(--accent-bright)}
+.sidebar-content .sidebar-item.active,.sidebar-content .sidebar-item[aria-current]{background:linear-gradient(90deg,var(--accent-dim),transparent);border-left-color:var(--accent-bright)}
+.sidebar-content .sidebar-item .dot{border-radius:1px;transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){
+ .rail-control,.sidebar-compact-item,.rail-control svg,.sidebar-compact-item svg{transition:none!important}
+ .rail-control::after,.sidebar-compact-item::after{animation:none!important}
+}

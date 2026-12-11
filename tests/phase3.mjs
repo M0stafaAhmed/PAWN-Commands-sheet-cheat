@@ -54,3 +54,9 @@ const navIds=[...b.manifest.sections.map(s=>s.anchor),...Object.keys(b.placement
 assert.equal(navIds.length,55);for(const id of navIds)assert(icons[iconKeys[id]],id+' navigation icon');
 for(const [path,html] of b.pages)if(path.endsWith('.html'))assert(html.includes('id="sidebar-compact"'),path+' compact column');
 console.log('PASS navigation icon coverage: '+navIds.length+' reference destinations');
+const hud=read('site/layout.html');
+assert.equal((hud.match(/class="rail-control"/g)||[]).length,3);
+assert(hud.includes('M3 8V4h18v16H3v-4')&&hud.includes('M3 6l5-3')&&hud.includes('M4 6h16v14H4z'));
+assert.equal(new Set(['external-recon','web-application','active-directory','cloud-infrastructure','api-testing','host-network','bug-bounty-web'].map(id=>icons[iconKeys[id]])).size,7);
+assert(css.includes('mask-image:radial-gradient(ellipse at center,#000 18%,transparent 72%)'));
+console.log('PASS navigation HUD: master glyphs, seven distinct mission glyphs and radial hero fade');
