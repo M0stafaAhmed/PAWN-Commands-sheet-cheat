@@ -61,21 +61,20 @@ assert.equal(new Set(['external-recon','web-application','active-directory','clo
 assert(css.includes('mask-image:radial-gradient(ellipse at center,#000 18%,transparent 72%)'));
 console.log('PASS navigation HUD: master glyphs, seven distinct mission glyphs and radial hero fade');
 
+
 const themeSource=ui.slice(ui.indexOf('const THEME_MOTION='),ui.indexOf('function initAppearance()'));
-const geometry=new Function(themeSource+'\nreturn {themeStars,themeSparkle,themeMaskSvg,THEME_MOTION};')();
+const geometry=new Function(themeSource+'\nreturn {themeStars,themeClip,themeKeyframes,THEME_MOTION};')();
 for(const [w,h] of [[320,720],[390,844],[1440,900],[2560,1080]]){
- const stars=geometry.themeStars(w,h);assert.equal(stars.length,15);
- assert.equal(new Set(stars.map(s=>s.x+','+s.y)).size,15);
- assert(stars.every(s=>s.x>0&&s.x<w&&s.y>0&&s.y<h&&s.delay<.27));
+ const stars=geometry.themeStars(w,h);assert.equal(stars.length,15);assert.equal(new Set(stars.map(s=>s.x+','+s.y)).size,15);
+ assert(stars.every(s=>s.x>0&&s.x<w&&s.y>0&&s.y<h));
  for(let y=0;y<=h;y+=h/20)for(let x=0;x<=w;x+=w/20)assert(stars.some(s=>Math.hypot(s.x-x,s.y-y)<=.30*s.radius));
  for(const target of ['light','dark']){
-  const first=geometry.themeMaskSvg(target,w,h,0),middle=geometry.themeMaskSvg(target,w,h,.5),last=geometry.themeMaskSvg(target,w,h,1);
-  assert(!first.includes('<path')&&!first.includes('<rect'));assert(middle.includes('<path')&&!/NaN|Infinity/.test(middle));assert(last.includes('<rect width="'+w+'" height="'+h+'" fill="white"'));
-  if(target==='light'){assert(middle.includes(' Q'));assert(!middle.includes('<circle'))}
-  else assert.equal((middle.match(/<path/g)||[]).length,3);
+  const frames=geometry.themeKeyframes(target,w,h);assert.equal(frames.length,37);assert.equal(frames[0].offset,0);assert.equal(frames.at(-1).offset,1);assert.notEqual(frames[0].clipPath,frames.at(-1).clipPath);
+  assert(frames.every(f=>f.clipPath.startsWith('path("')&&!/NaN|Infinity/.test(f.clipPath)));
+  const topology=s=>s.match(/[MLHQCVZ]/g).join('');assert(frames.every(f=>topology(f.clipPath)===topology(frames[0].clipPath)));
+  if(target==='light')assert.equal((frames[18].clipPath.match(/ Q/g)||[]).length,92);else assert.equal((frames[18].clipPath.match(/ C/g)||[]).length,8);
  }
 }
-assert.equal(geometry.THEME_MOTION.light,1600);assert.equal(geometry.THEME_MOTION.dark,1450);
-assert(css.includes('mask-image:var(--pwnref-theme-mask)')&&css.includes('animation:pwnref-snapshot-hold 3000ms'));
-assert(luminance(tokenSets[1].bg)<luminance('#f5f1f9'));
-console.log('PASS celestial themes: muted palette, 15 distributed sparkle masks, three wave layers, four viewport coverage checks');
+assert.equal(geometry.THEME_MOTION.light,1800);assert.equal(geometry.THEME_MOTION.dark,1600);
+assert(css.includes('clip-path:var(--pwnref-theme-clip,none)'));assert(luminance(tokenSets[1].bg)<luminance('#f5f1f9'));
+console.log('PASS celestial themes: native clip-path keyframe topology, four viewport coverage checks, muted palette');

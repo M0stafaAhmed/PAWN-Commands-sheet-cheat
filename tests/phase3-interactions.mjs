@@ -66,22 +66,26 @@ console.log('PASS search highlighting: literal matching and unchanged text');
 assert(first.dataset.icon==='book'&&compact.children[1].children[0].dataset.icon==='phase','visual glyph metadata preserves route and phase identity');
 console.log('PASS navigation HUD metadata');
 
+
 async function testCelestialLifecycle(){
  const source=ui.slice(ui.indexOf('const THEME_MOTION='),ui.indexOf('function initAppearance()'));
  const attrs={},style=new Map(),control={setAttribute(k,v){attrs[k]=v},removeAttribute(k){delete attrs[k]}};
- const root={dataset:{theme:'dark'},style:{setProperty:(k,v)=>style.set(k,v),removeProperty:k=>style.delete(k)}};
- let frames=[],clock=0,applies=[],skips=0,fail=false,reduced=false;
+ let pending=[],calls=[],applies=[],skips=0,fail=false,reduced=false,removed=0;
+ const animate=(frames,opts)=>{calls.push({frames,opts});let resolve;const finished=new Promise(r=>resolve=r);pending.push(resolve);return{finished,cancel(){resolve()}}};
+ const root={dataset:{theme:'dark'},style:{setProperty:(k,v)=>style.set(k,v),removeProperty:k=>style.delete(k)},animate};
  const win={innerWidth:390,innerHeight:844,CSS:{supports:()=>true}};
- const doc={hidden:false,startViewTransition(fn){fn();return {ready:fail?Promise.reject(Error('snapshot failed')):Promise.resolve(),finished:Promise.resolve(),skipTransition(){skips++}}}};
- const factory=new Function('window','document','requestAnimationFrame','cancelAnimationFrame','setTimeout','clearTimeout',source+'\nreturn createThemeSwitcher;')(win,doc,fn=>{frames.push(fn);return frames.length},()=>{},()=>1,()=>{});
+ const doc={hidden:false,body:{append(){}},createElement(){return{style:{},setAttribute(){},animate,remove(){removed++}}},startViewTransition(fn){fn();return {ready:fail?Promise.reject(Error('snapshot failed')):Promise.resolve(),finished:Promise.resolve(),skipTransition(){skips++}}}};
+ const factory=new Function('window','document',source+'\nreturn createThemeSwitcher;')(win,doc);
  const choose=factory(root,control,target=>{root.dataset.theme=target;applies.push(target)},()=>reduced);
  const first=choose('light');assert(await choose('dark')===false,'busy guard');await Promise.resolve();
- while(frames.length){const cb=frames.shift();cb(clock);clock+=200}
- assert(await first===true&&root.dataset.theme==='light'&&applies.length===1&&skips===1&&!attrs['aria-busy']&&!style.size&&!root.dataset.themeTransitioning,'normal reveal cleanup');
+ assert(calls.length===1&&calls[0].opts.pseudoElement==='::view-transition-new(root)'&&calls[0].frames.length===37,'native snapshot keyframes');
+ pending.shift()();assert(await first===true&&root.dataset.theme==='light'&&applies.length===1&&skips===1&&!attrs['aria-busy']&&!style.size&&!root.dataset.themeTransitioning,'normal reveal cleanup');
  fail=true;await choose('dark');assert(root.dataset.theme==='dark'&&skips===2&&!style.size&&!root.dataset.themeTransitioning,'failed snapshot recovery');
  reduced=true;await choose('light');assert(root.dataset.theme==='light'&&applies.length===3&&!style.size,'reduced motion direct switch');
- reduced=false;delete doc.startViewTransition;await choose('dark');assert(root.dataset.theme==='dark'&&applies.length===4&&!style.size,'unsupported browser fallback');
- console.log('PASS celestial theme lifecycle: busy guard, completion, snapshot failure, reduced motion and fallback');
+ reduced=false;delete doc.startViewTransition;const fallback=choose('dark');
+ assert(root.dataset.theme==='light'&&calls.at(-1).frames.length===37,'fallback animates before committing');
+ pending.shift()();await Promise.resolve();assert(root.dataset.theme==='dark','fallback commit after curtain');
+ pending.shift()();await fallback;assert(removed===1&&!attrs['aria-busy']&&applies.length===4,'fallback cleanup');
+ console.log('PASS celestial theme lifecycle: native animation, busy guard, failure, reduced motion and animated fallback');
 }
-
 await testCelestialLifecycle();

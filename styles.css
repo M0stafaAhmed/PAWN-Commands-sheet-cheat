@@ -797,9 +797,9 @@ body[data-mode=playbooks] .sidebar-rail a:nth-of-type(2)::after,
 :root[data-theme-transitioning]::view-transition-old(root){animation:none;z-index:1;opacity:1}
 :root[data-theme-transitioning]::view-transition-new(root){
  z-index:2;animation:pwnref-snapshot-hold 3000ms linear both;
- mask-image:var(--pwnref-theme-mask);-webkit-mask-image:var(--pwnref-theme-mask);
- mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;mask-mode:alpha;
+ clip-path:var(--pwnref-theme-clip,none);
 }
 @keyframes pwnref-snapshot-hold{from,to{opacity:1}}
 :root[data-theme-transitioning] *{transition-duration:0s!important}
 :root[data-theme-transitioning] .theme-toggle{cursor:progress}
+.theme-motion-fallback{position:fixed;inset:0;z-index:2147483647;pointer-events:none}

@@ -278,89 +278,79 @@ function followReferenceFragment(){
 }
 
 /* Celestial theme geometry: actual sparkle shapes and a three-layer night curtain. */
-const THEME_MOTION={light:1600,dark:1450};
+
+/* Native clip-path animation of the next theme snapshot. */
+const THEME_MOTION={light:1800,dark:1600};
 function themeEase(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 function themeStars(w,h){
  const cols=w>=h?5:3,rows=w>=h?3:5,cw=w/cols,ch=h/rows;
- const radius=2.7*Math.hypot(cw,ch);
- return Array.from({length:cols*rows},(_,i)=>({x:(i%cols+.5+Math.sin(i*2.31)*.16)*cw,y:(Math.floor(i/cols)+.5+Math.cos(i*1.77)*.14)*ch,radius,delay:(i*7%15)/15*.26}));
+ return Array.from({length:cols*rows},(_,i)=>({x:(i%cols+.5+Math.sin(i*2.31)*.23)*cw,y:(Math.floor(i/cols)+.5+Math.cos(i*1.77)*.21)*ch,radius:3.5*Math.hypot(cw,ch),delay:(i*7%15)/15*.29}));
 }
 function themeSparkle(x,y,r){
  const n=v=>Number(v.toFixed(2)),q=.12*r;
  return 'M'+n(x)+' '+n(y-r)+' Q'+n(x+q)+' '+n(y-q)+' '+n(x+r)+' '+n(y)+' Q'+n(x+q)+' '+n(y+q)+' '+n(x)+' '+n(y+r)+' Q'+n(x-q)+' '+n(y+q)+' '+n(x-r)+' '+n(y)+' Q'+n(x-q)+' '+n(y-q)+' '+n(x)+' '+n(y-r)+'Z';
 }
-function themeWave(w,h,t,lead){
- const p=themeEase(t),edge=-h*.23+p*h*1.55+lead;
- const y=x=>edge+(x/w-.5)*h*.18+Math.sin(x/w*Math.PI*3+p*Math.PI*2)*h*.037;
- const points=Array.from({length:17},(_,i)=>[w-w*i/16,y(w-w*i/16)]);
- return 'M0 0 H'+w+' L'+w+' '+points[0][1].toFixed(2)+' '+points.slice(1).map(([x,v])=>'L'+x.toFixed(2)+' '+v.toFixed(2)).join(' ')+' Z';
-}
-function themeMaskSvg(target,w,h,t){
- w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));
- let body='';
- if(t>=1)body='<rect width="'+w+'" height="'+h+'" fill="white"/>';
- else if(t>0&&target==='light'){
-  body=themeStars(w,h).map((s,i)=>{
-   const p=themeEase((t-s.delay)/.69);if(p<=0)return '';
-   const r=Math.max(1,p*s.radius),companion=themeEase((t-s.delay-.055)/.62)*s.radius*.42;
-   return '<path fill="white" d="'+themeSparkle(s.x,s.y,r)+'"/>'+ (companion>0&&i%2===0?'<path fill="white" d="'+themeSparkle(s.x+w*.035,s.y-h*.045,companion)+'"/>':'');
-  }).join('');
- }else if(t>0){
-  // The three wave edges remain above the viewport at the start.
-  body=[.12,.34,1].map((opacity,i)=>'<path fill="white" opacity="'+opacity+'" d="'+themeWave(w,h,t,(2-i)*h*.035)+'"/>').join('');
+function themeWave(w,h,t){
+ const p=themeEase(t),edge=-h*.28+p*h*1.62;
+ const y=x=>edge+(x/w-.5)*h*.22+Math.sin(x/w*Math.PI*3+p*Math.PI*2)*h*.055;
+ let d='M0 0 H'+w+' L'+w+' '+y(w).toFixed(2);
+ for(let i=0;i<8;i++){
+  const a=w*(1-i/8),b=w*(1-(i+1)/8),c=a+(b-a)/3,e=a+2*(b-a)/3;
+  d+=' C'+c.toFixed(2)+' '+y(c).toFixed(2)+' '+e.toFixed(2)+' '+y(e).toFixed(2)+' '+b.toFixed(2)+' '+y(b).toFixed(2);
  }
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'+body+'</svg>';
+ return d+' Z';
 }
-function themeMaskValue(target,w,h,t){return 'url("data:image/svg+xml,'+encodeURIComponent(themeMaskSvg(target,w,h,t))+'")'}
-function runThemeFrames(root,target,reduced){
- return new Promise((resolve,reject)=>{
-  let frame=0,start=null,ended=false,timer=0;
-  const finish=error=>{if(ended)return;ended=true;cancelAnimationFrame(frame);clearTimeout(timer);if(error)reject(error);else resolve()};
-  function tick(now){
-   if(ended)return;
-   try{
-    if(start===null)start=now;
-    const t=reduced()||document.hidden?1:Math.min(1,(now-start)/THEME_MOTION[target]);
-    root.style.setProperty('--pwnref-theme-mask',themeMaskValue(target,window.innerWidth,window.innerHeight,t));
-    if(t>=1)finish();else frame=requestAnimationFrame(tick);
-   }catch(error){finish(error)}
-  }
-  timer=setTimeout(()=>finish(new Error('Theme motion timeout')),THEME_MOTION[target]+1000);
-  frame=requestAnimationFrame(tick);
- });
+function themeClip(target,w,h,t){
+ w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));
+ const d=target==='light'?themeStars(w,h).map((s,i)=>{
+  const r=.01+themeEase((t-s.delay)/.70)*s.radius;
+  const companion=.01+themeEase((t-s.delay-.065)/.65)*s.radius*.36;
+  return themeSparkle(s.x,s.y,r)+(i%2===0?' '+themeSparkle(s.x+w*.035,s.y-h*.045,companion):'');
+ }).join(' '):themeWave(w,h,t);
+ return 'path("'+d+'")';
 }
+function themeKeyframes(target,w,h){return Array.from({length:37},(_,i)=>({offset:i/36,clipPath:themeClip(target,w,h,i/36)}))}
 function createThemeSwitcher(root,control,apply,reduced){
  let busy=false;
  return async function switchTheme(target){
   if(busy||root.dataset.theme===target)return false;
-  if(reduced()||document.hidden||typeof document.startViewTransition!=='function'||!window.CSS?.supports?.('mask-image','url("data:image/svg+xml,%3Csvg/%3E")')){
-   apply(target);
-   if(!reduced()&&!document.hidden&&typeof root.animate==='function'){try{root.animate([{opacity:.88},{opacity:1}],{duration:320,easing:'ease-out'})}catch(_){}}
-   return true;
-  }
-  busy=true;let transition,applied=false;
+  if(reduced()||document.hidden||typeof root.animate!=='function'||!window.CSS?.supports?.('clip-path',themeClip(target,10,10,0))){apply(target);return true}
+  busy=true;let transition,animation,overlay,applied=false;
   const commit=()=>{if(!applied){applied=true;apply(target)}};
+  const frames=()=>themeKeyframes(target,window.innerWidth,window.innerHeight),duration=THEME_MOTION[target];
+  async function fallback(){
+   if(reduced()||document.hidden||!document.createElement||!document.body?.append){commit();return}
+   overlay=document.createElement('div');overlay.className='theme-motion-fallback';overlay.setAttribute('aria-hidden','true');
+   overlay.style.background=target==='light'?'#ded8e8':'#0b0618';
+   overlay.style.clipPath=themeClip(target,window.innerWidth,window.innerHeight,0);
+   if(typeof overlay.animate!=='function'){commit();return}
+   document.body.append(overlay);
+   animation=overlay.animate(frames(),{duration,fill:'both',easing:'linear'});
+   await animation.finished;commit();
+   overlay.style.clipPath='none';animation.cancel();
+   animation=overlay.animate([{opacity:1},{opacity:0}],{duration:220,fill:'both',easing:'ease-out'});
+   await animation.finished;
+  }
   root.dataset.themeTransitioning=target;control.setAttribute('aria-busy','true');
   try{
-   root.style.setProperty('--pwnref-theme-mask',themeMaskValue(target,window.innerWidth,window.innerHeight,0));
-   transition=document.startViewTransition(commit);
-   await transition.ready;
-   await runThemeFrames(root,target,reduced);
-   // Reveal is now full; remove the holding snapshot instead of waiting for its safety timeout.
-   transition.skipTransition();
-   await transition.finished;
+   if(typeof document.startViewTransition==='function'){
+    root.style.setProperty('--pwnref-theme-clip',themeClip(target,window.innerWidth,window.innerHeight,0));
+    transition=document.startViewTransition(commit);await transition.ready;
+    animation=root.animate(frames(),{duration,fill:'both',easing:'linear',pseudoElement:'::view-transition-new(root)'});
+    await animation.finished;transition.skipTransition();await transition.finished;
+   }else await fallback();
   }catch(_){
-   if(transition){try{transition.skipTransition()}catch(_){}}
+   if(transition){try{transition.skipTransition();await transition.finished}catch(_){}}
+   if(!applied){try{await fallback()}catch(_){}}
    commit();
-   if(transition){try{await transition.finished}catch(_){}}
   }finally{
-   delete root.dataset.themeTransitioning;root.style.removeProperty('--pwnref-theme-mask');
+   try{animation?.cancel()}catch(_){}
+   overlay?.remove?.();delete root.dataset.themeTransitioning;root.style?.removeProperty('--pwnref-theme-clip');
    control.removeAttribute('aria-busy');busy=false;
   }
   return true;
  };
 }
-
 function initAppearance(){
  const root=document.documentElement,theme=document.getElementById('theme-toggle'),top=document.getElementById('back-to-top');
  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
