@@ -102,3 +102,11 @@ for(const target of ['light','dark'])for(const p of [-1,-.5,0,.25,.5,.74,1]){
 assert(css.includes('.layout{display:flex;padding-top:var(--header-h);min-height:100vh;position:relative;z-index:1}'));
 assert(css.includes('.theme-celestial-preview,.theme-celestial-trace{position:fixed;inset:0;width:100%;height:100%;pointer-events:none'));
 console.log('PASS celestial immersion: background stacking, translucent fills, stroke-only trace and identical geometry');
+for(const target of ['light','dark'])for(const p of [-.5,0,.5,.74,1]){
+ const back=immersion.themePreviewSvg(target,1440,900,p),front=immersion.themeTraceSvg(target,1440,900,p);
+ assert(back.includes('fill="'+(target==='light'?'#e2d1ff':'#24103e')+'"'));
+ assert(back.includes('stroke="'+(target==='light'?'#eadcff':'#a77ae9')+'"'));
+ assert(front.includes('stroke="'+(target==='light'?'#eadcff':'#a77ae9')+'"'));
+ assert(back.includes('fill-opacity="0.22"')&&front.includes('stroke-opacity=".16"'));
+}
+console.log('PASS celestial color tuning: brighter stars, deeper purple curtain, existing opacity ceiling');

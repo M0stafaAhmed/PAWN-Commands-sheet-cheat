@@ -313,12 +313,12 @@ function themeKeyframes(target,w,h){return Array.from({length:37},(_,i)=>({offse
 
 const THEME_HANDOFF=.74;
 function themePreviewSvg(target,w,h,t){
- const color=target==='light'?'#b69afa':'#402653',edge=target==='light'?'#b69afa':'#916be0';
+ const color=target==='light'?'#e2d1ff':'#24103e',edge=target==='light'?'#eadcff':'#a77ae9';
  const d=themeClip(target,w,h,t).slice(6,-2);
- return '<path d="'+d+'" fill="'+color+'" fill-opacity="'+(target==='light'?.22:.10)+'" stroke="'+edge+'" stroke-opacity=".65" stroke-width="'+Math.max(0,1.5*(1-t))*themeEase(t+1)+'"/>';
+ return '<path d="'+d+'" fill="'+color+'" fill-opacity="'+(target==='light'?.22:.22)+'" stroke="'+edge+'" stroke-opacity=".65" stroke-width="'+Math.max(0,1.5*(1-t))*themeEase(t+1)+'"/>';
 }
 function themeTraceSvg(target,w,h,t){
- const d=themeClip(target,w,h,t).slice(6,-2),edge=target==='light'?'#b69afa':'#916be0';
+ const d=themeClip(target,w,h,t).slice(6,-2),edge=target==='light'?'#eadcff':'#a77ae9';
  return '<path d="'+d+'" fill="none" stroke="'+edge+'" stroke-opacity=".16" stroke-width="'+Math.max(0,1.5*(1-t))*themeEase(t+1)+'"/>';
 }
 function createThemeSwitcher(root,control,apply,reduced){
