@@ -284,15 +284,15 @@ const THEME_MOTION={light:1800,dark:1600};
 function themeEase(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 function themeStars(w,h){
  const cols=w>=h?5:3,rows=w>=h?3:5,cw=w/cols,ch=h/rows;
- return Array.from({length:cols*rows},(_,i)=>({x:(i%cols+.5+Math.sin(i*2.31)*.23)*cw,y:(Math.floor(i/cols)+.5+Math.cos(i*1.77)*.21)*ch,radius:3.5*Math.hypot(cw,ch),delay:(i*7%15)/15*.29}));
+ return Array.from({length:cols*rows},(_,i)=>({x:(i%cols+.5+Math.sin(i*2.31)*.23)*cw,y:(Math.floor(i/cols)+.5+Math.cos(i*1.77)*.21)*ch,radius:3.5*Math.hypot(cw,ch),preview:.14*Math.hypot(cw,ch),delay:(i*7%15)/15*.22}));
 }
 function themeSparkle(x,y,r){
  const n=v=>Number(v.toFixed(2)),q=.12*r;
  return 'M'+n(x)+' '+n(y-r)+' Q'+n(x+q)+' '+n(y-q)+' '+n(x+r)+' '+n(y)+' Q'+n(x+q)+' '+n(y+q)+' '+n(x)+' '+n(y+r)+' Q'+n(x-q)+' '+n(y+q)+' '+n(x-r)+' '+n(y)+' Q'+n(x-q)+' '+n(y-q)+' '+n(x)+' '+n(y-r)+'Z';
 }
 function themeWave(w,h,t){
- const p=themeEase(t),edge=-h*.28+p*h*1.62;
- const y=x=>edge+(x/w-.5)*h*.22+Math.sin(x/w*Math.PI*3+p*Math.PI*2)*h*.055;
+ const p=themeEase(t),edge=h*.075+p*h*1.30;
+ const y=x=>edge+(x/w-.5)*h*.09+Math.sin(x/w*Math.PI*3+p*Math.PI*2)*h*.028;
  let d='M0 0 H'+w+' L'+w+' '+y(w).toFixed(2);
  for(let i=0;i<8;i++){
   const a=w*(1-i/8),b=w*(1-(i+1)/8),c=a+(b-a)/3,e=a+2*(b-a)/3;
@@ -303,50 +303,75 @@ function themeWave(w,h,t){
 function themeClip(target,w,h,t){
  w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));
  const d=target==='light'?themeStars(w,h).map((s,i)=>{
-  const r=.01+themeEase((t-s.delay)/.70)*s.radius;
-  const companion=.01+themeEase((t-s.delay-.065)/.65)*s.radius*.36;
+  const r=s.preview+(s.radius-s.preview)*themeEase((t-s.delay)/.78);
+  const companion=s.preview*.35+(s.radius*.36-s.preview*.35)*themeEase((t-s.delay-.055)/.72);
   return themeSparkle(s.x,s.y,r)+(i%2===0?' '+themeSparkle(s.x+w*.035,s.y-h*.045,companion):'');
  }).join(' '):themeWave(w,h,t);
  return 'path("'+d+'")';
 }
 function themeKeyframes(target,w,h){return Array.from({length:37},(_,i)=>({offset:i/36,clipPath:themeClip(target,w,h,i/36)}))}
+
+function themePreviewSvg(target,w,h,t){
+ const color=target==='light'?'#ded8e8':'#0b0618',edge=target==='light'?'#b69afa':'#916be0';
+ const d=themeClip(target,w,h,t).slice(6,-2);
+ return '<path d="'+d+'" fill="'+color+'" stroke="'+edge+'" stroke-width="'+Math.max(0,1.5*(1-t))+'"/>';
+}
 function createThemeSwitcher(root,control,apply,reduced){
- let busy=false;
- return async function switchTheme(target){
-  if(busy||root.dataset.theme===target)return false;
-  if(reduced()||document.hidden||typeof root.animate!=='function'||!window.CSS?.supports?.('clip-path',themeClip(target,10,10,0))){apply(target);return true}
-  busy=true;let transition,animation,overlay,applied=false;
-  const commit=()=>{if(!applied){applied=true;apply(target)}};
-  const frames=()=>themeKeyframes(target,window.innerWidth,window.innerHeight),duration=THEME_MOTION[target];
-  async function fallback(){
-   if(reduced()||document.hidden||!document.createElement||!document.body?.append){commit();return}
-   overlay=document.createElement('div');overlay.className='theme-motion-fallback';overlay.setAttribute('aria-hidden','true');
-   overlay.style.background=target==='light'?'#ded8e8':'#0b0618';
-   overlay.style.clipPath=themeClip(target,window.innerWidth,window.innerHeight,0);
-   if(typeof overlay.animate!=='function'){commit();return}
-   document.body.append(overlay);
-   animation=overlay.animate(frames(),{duration,fill:'both',easing:'linear'});
-   await animation.finished;commit();
-   overlay.style.clipPath='none';animation.cancel();
-   animation=overlay.animate([{opacity:1},{opacity:0}],{duration:220,fill:'both',easing:'ease-out'});
-   await animation.finished;
+ let busy=false,suppressed=false,layer=null,previewing=false;
+ const next=()=>root.dataset.theme==='light'?'dark':'light';
+ const size=()=>[Math.max(1,window.innerWidth),Math.max(1,window.innerHeight)];
+ const canDraw=()=>typeof document.createElementNS==='function'&&typeof document.body?.append==='function';
+ function draw(target,t){
+  if(!canDraw())return false;
+  if(!layer){
+   layer=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   layer.setAttribute('class','theme-celestial-preview');layer.setAttribute('aria-hidden','true');layer.setAttribute('focusable','false');layer.setAttribute('preserveAspectRatio','none');document.body.append(layer);
   }
-  root.dataset.themeTransitioning=target;control.setAttribute('aria-busy','true');
+  const [w,h]=size();layer.setAttribute('viewBox','0 0 '+w+' '+h);layer.innerHTML=themePreviewSvg(target,w,h,t);return true;
+ }
+ function clear(){layer?.remove();layer=null;previewing=false}
+ function show(){if(busy||suppressed)return;previewing=draw(next(),0)}
+ function leave(){if(busy)return;suppressed=false;clear();control.removeAttribute('data-reveal-suppressed')}
+ control.addEventListener?.('pointerenter',e=>{if(e.pointerType!=='touch')show()});
+ control.addEventListener?.('pointerleave',leave);
+ control.addEventListener?.('focus',()=>{if(control.matches?.(':focus-visible'))show()});
+ control.addEventListener?.('blur',leave);
+ window.addEventListener?.('resize',()=>{if(previewing&&!busy)show()});
+ function cover(target){
+  if(!draw(target,0))return Promise.resolve();
+  layer.setAttribute('data-expanding','');
+  return new Promise(resolve=>{
+   let start=null,frame=0,done=false,timer=0;
+   const finish=()=>{if(done)return;done=true;cancelAnimationFrame(frame);clearTimeout(timer);const [w,h]=size();if(layer)layer.innerHTML='<rect width="'+w+'" height="'+h+'" fill="'+(target==='light'?'#ded8e8':'#0b0618')+'"/>';resolve()};
+   const tick=now=>{if(done)return;if(start===null)start=now;const t=reduced()||document.hidden?1:Math.min(1,(now-start)/THEME_MOTION[target]);if(t>=1)finish();else{draw(target,t);frame=requestAnimationFrame(tick)}};
+   timer=setTimeout(finish,THEME_MOTION[target]+500);frame=requestAnimationFrame(tick);
+  });
+ }
+ return async function choose(target){
+  if(busy||root.dataset.theme===target)return false;
+  const native=typeof document.startViewTransition==='function'&&typeof root.animate==='function'&&window.CSS?.supports?.('clip-path',themeClip(target,10,10,0));
+  const previous=root.dataset.theme;
+  suppressed=true;control.setAttribute('data-reveal-suppressed','');
+  if(reduced()||document.hidden||(!native&&!canDraw())){clear();apply(target);if(!control.matches?.(':hover')&&!control.matches?.(':focus-visible'))leave();return true}
+  busy=true;let transition,animation,committed=false;
+  const commit=()=>{if(!committed){committed=true;apply(target)}};
+  async function fallback(){await cover(target);commit();if(layer&&typeof layer.animate==='function'&&!reduced()){animation=layer.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',fill:'both'});await animation.finished}}
+  root.dataset.themeTransitioning='';control.setAttribute('aria-busy','true');
   try{
-   if(typeof document.startViewTransition==='function'){
-    root.style.setProperty('--pwnref-theme-clip',themeClip(target,window.innerWidth,window.innerHeight,0));
+   if(native){
+    clear();const [w,h]=size();
     transition=document.startViewTransition(commit);await transition.ready;
-    animation=root.animate(frames(),{duration,fill:'both',easing:'linear',pseudoElement:'::view-transition-new(root)'});
-    await animation.finished;transition.skipTransition();await transition.finished;
+    animation=root.animate(themeKeyframes(target,w,h),{duration:THEME_MOTION[target],easing:'linear',fill:'both',pseudoElement:'::view-transition-new(root)'});
+    await animation.finished;await transition.finished;
    }else await fallback();
   }catch(_){
    if(transition){try{transition.skipTransition();await transition.finished}catch(_){}}
-   if(!applied){try{await fallback()}catch(_){}}
-   commit();
+   if(committed){apply(previous);committed=false}
+   try{await fallback()}catch(_){commit()}
   }finally{
    try{animation?.cancel()}catch(_){}
-   overlay?.remove?.();delete root.dataset.themeTransitioning;root.style?.removeProperty('--pwnref-theme-clip');
-   control.removeAttribute('aria-busy');busy=false;
+   clear();delete root.dataset.themeTransitioning;control.removeAttribute('aria-busy');busy=false;
+   if(!control.matches?.(':hover')&&!control.matches?.(':focus-visible'))leave();
   }
   return true;
  };

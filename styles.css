@@ -790,16 +790,16 @@ body[data-mode=playbooks] .sidebar-rail a:nth-of-type(2)::after,
 :root[data-theme=light] .pb-mission-dock progress::-moz-progress-bar{background:linear-gradient(100deg,#69449e,#9a79c2,#69449e);background-size:200% 100%}
 :root[data-theme=light] .pb-mission-dock[data-complete=true] progress::-webkit-progress-value{background:var(--success)}
 :root[data-theme=light] .pb-mission-dock[data-complete=true] progress::-moz-progress-bar{background:var(--success)}
-:root[data-theme-transitioning]::view-transition-group(root){animation:none}
-:root[data-theme-transitioning]::view-transition-image-pair(root){isolation:isolate}
+
+/* Fieldbook snapshot contract: no competing CSS animation or dynamic image mask. */
 :root[data-theme-transitioning]::view-transition-old(root),
-:root[data-theme-transitioning]::view-transition-new(root){mix-blend-mode:normal}
-:root[data-theme-transitioning]::view-transition-old(root){animation:none;z-index:1;opacity:1}
-:root[data-theme-transitioning]::view-transition-new(root){
- z-index:2;animation:pwnref-snapshot-hold 3000ms linear both;
- clip-path:var(--pwnref-theme-clip,none);
-}
-@keyframes pwnref-snapshot-hold{from,to{opacity:1}}
+:root[data-theme-transitioning]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+:root[data-theme-transitioning]::view-transition-old(root){z-index:1}
+:root[data-theme-transitioning]::view-transition-new(root){z-index:2}
+:root[data-theme-transitioning]::view-transition-group(root){animation:none}
 :root[data-theme-transitioning] *{transition-duration:0s!important}
 :root[data-theme-transitioning] .theme-toggle{cursor:progress}
-.theme-motion-fallback{position:fixed;inset:0;z-index:2147483647;pointer-events:none}
+.theme-celestial-preview{position:fixed;inset:0;width:100%;height:100%;z-index:2147483646;pointer-events:none;overflow:hidden;opacity:.88;animation:celestial-preview-in 180ms ease-out both}
+.theme-celestial-preview[data-expanding]{opacity:1;animation:none}
+@keyframes celestial-preview-in{from{opacity:0}to{opacity:.88}}
+@media(prefers-reduced-motion:reduce){.theme-celestial-preview{animation:none}}

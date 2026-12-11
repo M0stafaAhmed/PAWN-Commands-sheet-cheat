@@ -67,25 +67,26 @@ assert(first.dataset.icon==='book'&&compact.children[1].children[0].dataset.icon
 console.log('PASS navigation HUD metadata');
 
 
+
 async function testCelestialLifecycle(){
  const source=ui.slice(ui.indexOf('const THEME_MOTION='),ui.indexOf('function initAppearance()'));
- const attrs={},style=new Map(),control={setAttribute(k,v){attrs[k]=v},removeAttribute(k){delete attrs[k]}};
- let pending=[],calls=[],applies=[],skips=0,fail=false,reduced=false,removed=0;
- const animate=(frames,opts)=>{calls.push({frames,opts});let resolve;const finished=new Promise(r=>resolve=r);pending.push(resolve);return{finished,cancel(){resolve()}}};
- const root={dataset:{theme:'dark'},style:{setProperty:(k,v)=>style.set(k,v),removeProperty:k=>style.delete(k)},animate};
+ const attrs={},events={},control={setAttribute(k,v){attrs[k]=v},removeAttribute(k){delete attrs[k]},addEventListener(k,v){events[k]=v},matches(){return false}};
+ let calls=[],applies=[],fail=false,reduced=false,layer=null,clock=0,skips=0;
+ const animate=(frames,opts)=>{calls.push({frames,opts});return{finished:Promise.resolve(),cancel(){}}};
+ const root={dataset:{theme:'dark'},animate};
  const win={innerWidth:390,innerHeight:844,CSS:{supports:()=>true}};
- const doc={hidden:false,body:{append(){}},createElement(){return{style:{},setAttribute(){},animate,remove(){removed++}}},startViewTransition(fn){fn();return {ready:fail?Promise.reject(Error('snapshot failed')):Promise.resolve(),finished:Promise.resolve(),skipTransition(){skips++}}}};
- const factory=new Function('window','document',source+'\nreturn createThemeSwitcher;')(win,doc);
+ const doc={hidden:false,body:{append(n){layer=n}},createElementNS(){return{innerHTML:'',setAttribute(){},animate,remove(){layer=null}}},startViewTransition(fn){fn();return{ready:fail?Promise.reject(Error('snapshot failed')):Promise.resolve(),finished:Promise.resolve(),skipTransition(){skips++}}}};
+ const raf=fn=>{Promise.resolve().then(()=>fn(clock+=200));return clock+1};
+ const factory=new Function('window','document','requestAnimationFrame','cancelAnimationFrame','setTimeout','clearTimeout',source+'\nreturn createThemeSwitcher;')(win,doc,raf,()=>{},()=>1,()=>{});
  const choose=factory(root,control,target=>{root.dataset.theme=target;applies.push(target)},()=>reduced);
- const first=choose('light');assert(await choose('dark')===false,'busy guard');await Promise.resolve();
- assert(calls.length===1&&calls[0].opts.pseudoElement==='::view-transition-new(root)'&&calls[0].frames.length===37,'native snapshot keyframes');
- pending.shift()();assert(await first===true&&root.dataset.theme==='light'&&applies.length===1&&skips===1&&!attrs['aria-busy']&&!style.size&&!root.dataset.themeTransitioning,'normal reveal cleanup');
- fail=true;await choose('dark');assert(root.dataset.theme==='dark'&&skips===2&&!style.size&&!root.dataset.themeTransitioning,'failed snapshot recovery');
- reduced=true;await choose('light');assert(root.dataset.theme==='light'&&applies.length===3&&!style.size,'reduced motion direct switch');
- reduced=false;delete doc.startViewTransition;const fallback=choose('dark');
- assert(root.dataset.theme==='light'&&calls.at(-1).frames.length===37,'fallback animates before committing');
- pending.shift()();await Promise.resolve();assert(root.dataset.theme==='dark','fallback commit after curtain');
- pending.shift()();await fallback;assert(removed===1&&!attrs['aria-busy']&&applies.length===4,'fallback cleanup');
- console.log('PASS celestial theme lifecycle: native animation, busy guard, failure, reduced motion and animated fallback');
+ events.pointerenter({pointerType:'mouse'});assert(layer&&layer.innerHTML.includes('#ded8e8')&&root.dataset.theme==='dark','light preview does not change theme');
+ events.pointerleave();assert(layer===null,'leave clears preview');
+ events.pointerenter({pointerType:'mouse'});const first=choose('light');assert(await choose('dark')===false,'busy guard');await first;
+ assert(root.dataset.theme==='light'&&applies.length===1&&calls[0].opts.pseudoElement==='::view-transition-new(root)'&&!attrs['aria-busy']&&layer===null,'Fieldbook native lifecycle');
+ events.pointerenter({pointerType:'mouse'});assert(layer&&layer.innerHTML.includes('#0b0618'),'dark curtain preview');events.pointerleave();
+ fail=true;await choose('dark');assert(root.dataset.theme==='dark'&&skips===1&&layer===null&&!attrs['aria-busy'],'snapshot failure replays visible cover');
+ reduced=true;events.pointerenter({pointerType:'mouse'});assert(layer!==null,'reduced motion static preview');await choose('light');assert(root.dataset.theme==='light'&&layer===null,'reduced motion direct switch');
+ reduced=false;events.pointerleave();delete doc.startViewTransition;await choose('dark');assert(root.dataset.theme==='dark'&&layer===null&&!attrs['aria-busy'],'unsupported snapshot uses SVG cover and cleanup');
+ console.log('PASS celestial theme lifecycle: hover previews, native snapshot, busy guard, animated failure recovery, reduced motion and fallback');
 }
 await testCelestialLifecycle();
