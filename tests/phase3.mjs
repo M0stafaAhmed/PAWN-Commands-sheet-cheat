@@ -56,10 +56,20 @@ for(const [path,html] of b.pages)if(path.endsWith('.html'))assert(html.includes(
 console.log('PASS navigation icon coverage: '+navIds.length+' reference destinations');
 const hud=read('site/layout.html');
 assert.equal((hud.match(/class="rail-control"/g)||[]).length,3);
-assert(hud.includes('M3 8V4h18v16H3v-4')&&hud.includes('M3 6l5-3')&&hud.includes('M4 6h16v14H4z'));
+assert(hud.includes('M3 8V4h18v16H3v-4')&&hud.includes('M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10M3 15v5M21 15v5')&&hud.includes('M4 6h16v14H4z'));
 assert.equal(new Set(['external-recon','web-application','active-directory','cloud-infrastructure','api-testing','host-network','bug-bounty-web'].map(id=>icons[iconKeys[id]])).size,7);
 assert(css.includes('mask-image:radial-gradient(ellipse at center,#000 18%,transparent 72%)'));
-console.log('PASS navigation HUD: master glyphs, seven distinct mission glyphs and radial hero fade');
+assert.equal((hud.match(/id="rail-reference-home"/g)||[]).length,1);
+assert(hud.includes('id="rail-reference-home" href="{{ROOT}}index.html" aria-label="Reference home" title="Reference home"'));
+assert(css.includes('body[data-mode=reference] .sidebar-content > .sidebar-home{display:none}'));
+assert(hud.includes('<a class="sidebar-home" href="{{ROOT}}index.html">⌂ Reference home</a>'));
+for(const [path,html] of b.pages)if(path.endsWith('.html')){
+ const home=html.match(/id="rail-reference-home" href="([^"]+)"/);
+ assert(home,path+': persistent master Home');
+ const resolved=new URL(home[1],new URL(path,'https://example.test/'));
+ assert.equal(resolved.pathname,'/index.html',path+': correct global Home destination');
+}
+console.log('PASS navigation HUD: master Home, root/nested destination parity, reference-only duplicate suppression and existing glyphs');
 
 
 const themeSource=ui.slice(ui.indexOf('const THEME_MOTION='),ui.indexOf('function initAppearance()'));

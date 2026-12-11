@@ -66,32 +66,21 @@ console.log('PASS search highlighting: literal matching and unchanged text');
 assert(first.dataset.icon==='book'&&compact.children[1].children[0].dataset.icon==='phase','visual glyph metadata preserves route and phase identity');
 console.log('PASS navigation HUD metadata');
 
-/* Standalone Reference home is mirrored first, without entering the tool scroll-spy. */
-const home=sourceLink('../index.html','⌂ Reference home');
+/* Global Home belongs to the master rail, not contextual groups. */
+const home=sourceLink('../index.html','Reference home');
 let onHome=false;
 navDoc.body={dataset:{mode:'reference'}};
-content.querySelector=s=>s==='a.sidebar-home'?home:null;
+navDoc.getElementById=id=>({"sidebar-content":content,"sidebar-compact":compact,"rail-reference-home":home})[id];
 navDoc.querySelector=s=>s==='.reference-overview'&&onHome?overview:null;
-for(const [href,current] of [['../index.html',false],['./index.html',true]]){
- home.setAttribute('href',href);onHome=current;
+for(const [mode,current,href] of [['reference',false,'../index.html'],['reference',true,'./index.html'],['playbooks',false,'../index.html'],['reference',false,'../index.html']]){
+ navDoc.body.dataset.mode=mode;onHome=current;home.setAttribute('href',href);
  navApi.initCompactNavigation();
- const homeLink=compact.children[0].children[0];
- assert(compact.children.length===3&&compact.children.flatMap(x=>x.children).length===4,'home plus original groups');
- assert(homeLink.getAttribute('href')===href&&homeLink.getAttribute('aria-label')==='Reference home'&&homeLink.getAttribute('title')==='Reference home','home route and accessible name');
- assert((homeLink.getAttribute('aria-current')==='page')===current&&homeLink.classList.contains('active')===current,'home exact-page active state');
- assert(homeLink.dataset.icon==='home'&&!homeLink.dataset.target&&homeLink.children[0].children[0].getAttribute('d').includes('l9-8'),'house glyph excluded from tool scroll-spy');
- navApi.initCompactNavigation();
- assert(compact.children.length===3,'home rebuild is idempotent');
+ assert(compact.children.length===2&&compact.children.flatMap(x=>x.children).length===3,'context groups only; no compact Home duplicate');
+ assert(home.getAttribute('href')===href,'master Home destination unchanged');
+ assert((home.getAttribute('aria-current')==='page')===current,'master Home exact-page aria-current');
+ navApi.initCompactNavigation();assert(compact.children.flatMap(x=>x.children).length===3,'rebuild idempotent');
 }
-navDoc.body.dataset.mode='playbooks';navApi.initCompactNavigation();
-assert(compact.children.length===2,'playbook compact navigation unchanged');
-navDoc.body.dataset.mode='reference';content.querySelector=()=>null;navApi.initCompactNavigation();
-assert(compact.children.length===2,'missing home does not break existing links');
-console.log('PASS compact Reference home: root/nested routes, exact-page state, idempotence and mode isolation');
-
-
-
-
+console.log('PASS master Reference home: exact-page state, preserved route, no child duplicate and mode isolation');
 
 async function testCelestialLifecycle(){
  const source=ui.slice(ui.indexOf('const THEME_MOTION='),ui.indexOf('function initAppearance()'));

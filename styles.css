@@ -385,6 +385,8 @@ body { font-size:15px; line-height:1.65; }
 .pb-mode-switch a { line-height:1.3; }
 .sidebar { padding:16px 8px; }
 .sidebar-home { margin-inline:4px; }
+/* Reference Home belongs to the persistent master rail. Preserve the shared Playbook library hook. */
+body[data-mode=reference] .sidebar-content > .sidebar-home{display:none}
 .sidebar-category { padding-inline:10px; line-height:1.4; }
 .sidebar-item { border-radius:0 7px 7px 0; margin-right:3px; line-height:1.45; overflow-wrap:anywhere; }
 .main { padding-inline:var(--ui-space); }
