@@ -50,3 +50,6 @@ Owner accepted the working animation but reported that opaque mid-transition cov
 
 ## Celestial color tuning
 Owner requested a darker purple curtain and slightly brighter stars without restoring obstruction. Changed only rendering colors and raised the night background tint from .10 to .22, within the existing .22 ceiling. Stars retain .22 fill alpha; foreground stays stroke-only at .16. Geometry, controller, timings, layering, handoff, and CSS unchanged. Tests verify colors and bounded opacity across frames. Thinking: ART-DESIGN-01, SW-TEST-01. Browser appearance requires owner review.
+
+## Compact Reference home hotfix
+Owner approved one dedicated house icon at the top of the Reference child column directly on main. Mirror the standalone existing home anchor, including its relative href, with accessible name and title, exact-page active state based on the existing Reference overview marker, and no tool scroll-spy target. Reuse existing HUD and group divider styles; master rail, Playbooks, pin state, keyboard handler and content unchanged. Tests cover root and nested routes, active state, idempotence, missing home and mode isolation. Thinking: ART-DESIGN-01, SW-ARCH-01, SW-TEST-01. Browser appearance remains owner-review.

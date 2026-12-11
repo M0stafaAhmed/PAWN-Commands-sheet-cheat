@@ -22,6 +22,21 @@ function initCompactNavigation(){
  const content=document.getElementById('sidebar-content'),rail=document.getElementById('sidebar-compact');
  if(!content||!rail)return;
  rail.replaceChildren();
+ // The standalone Reference home link is outside the grouped tool destinations.
+ if(document.body?.dataset.mode==='reference'){
+  const home=content.querySelector('a.sidebar-home');
+  if(home){
+   const group=document.createElement('div');group.className='sidebar-compact-group';
+   const link=document.createElement('a');link.className='sidebar-compact-item';
+   link.dataset.icon='home';
+   link.setAttribute('href',home.getAttribute('href'));
+   link.setAttribute('aria-label','Reference home');link.setAttribute('title','Reference home');
+   if(document.querySelector('.reference-overview')){link.setAttribute('aria-current','page');link.classList.add('active')}
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   for(const [k,v] of Object.entries({viewBox:'0 0 24 24',width:'23',height:'23',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10M3 15v5M21 15v5');svg.append(path);link.append(svg);group.append(link);rail.append(group);
+  }
+ }
  // Derive the compact view from the already-rendered navigation, not a second route registry.
  for(const group of content.querySelectorAll('.sidebar-items,.pb-sidebar-books,.pb-sidebar-phases')){
   const section=document.createElement('div');section.className='sidebar-compact-group';
