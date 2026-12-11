@@ -41,7 +41,23 @@ function playbookShell(template,content,title,data,p){
  html=addShell(html,'../','playbooks').replace('Skip to reference','Skip to playbook').replace('aria-label="Reference navigation"','aria-label="Playbook navigation"').replace('<a class="sidebar-home" href="../index.html">⌂ Reference home</a>',linkList(data,p)).replace('aria-label="Search all PwnRef entries"','aria-label="Find playbooks"').replace('placeholder="Search commands, flags, tools..."','placeholder="Find playbooks..."');
  return html;
 }
-function library(data){return '<section class="pb-library"><div class="overview-kicker"><span class="signal-dot"></span> METHODOLOGIES &amp; PLAYBOOKS</div><h1>Choose your workflow.</h1><p class="pb-lead">Follow a methodology at your own pace. Existing PwnRef cards stay one click away.</p><div class="pb-library-grid">'+data.playbooks.map(p=>'<article class="pb-library-card" data-book-search="'+esc([p.title,p.summary,...p.tags].join(' ').toLowerCase())+'" data-book="'+p.id+'" data-revision="'+p.revision+'" data-required="'+required(p)+'" data-step-ids="'+esc(JSON.stringify(p.phases.flatMap(f=>f.steps).filter(s=>!s.optional).map(s=>s.id)))+'"><div class="pb-tags">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><h2><a href="'+href(p)+'">'+esc(p.title)+'</a></h2><p>'+esc(p.summary)+'</p><div class="pb-library-meta">'+p.phases.length+' phases · '+required(p)+' required steps</div><progress max="'+required(p)+'" value="0" aria-label="Playbook progress"></progress><p class="pb-library-progress">Not started</p><a class="pb-primary" href="'+href(p)+'">Open playbook <span aria-hidden="true">→</span></a></article>').join('')+'</div><p id="pb-empty" hidden>No matching playbooks.</p></section>';}
+
+function libraryOrbit(p){
+ const n=p.phases.length, xs=p.phases.map((_,i)=>24+i*272/Math.max(1,n-1)),ys=p.phases.map((_,i)=>i%2?33:24);
+ const phases=p.phases.map((f,i)=>{
+  const x=xs[i],y=ys[i],ids=f.steps.filter(s=>!s.optional).map(s=>s.id);
+  return '<g class="pb-tile-phase" data-tile-phase="'+esc(JSON.stringify(ids))+'" data-visual-state="pending"><circle class="pb-tile-node-halo" cx="'+x+'" cy="'+y+'" r="13"/><circle class="pb-tile-node-core" cx="'+x+'" cy="'+y+'" r="9"/><circle class="pb-tile-node-ring" cx="'+x+'" cy="'+y+'" r="11" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 '+x+' '+y+')"/><text x="'+x+'" y="'+(y+3)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+ }).join('');
+ const trails=xs.slice(1).map((x,i)=>{
+  const d='M'+xs[i]+' '+ys[i]+' Q'+((xs[i]+x)/2)+' '+(i%2?48:8)+' '+x+' '+ys[i+1];
+  return '<g class="pb-tile-trajectory" data-visual-state="pending"><path class="pb-tile-track" d="'+d+'"/><path class="pb-tile-pulse" d="'+d+'" pathLength="100"/></g>';
+ }).join('');
+ return '<svg viewBox="0 0 320 57" fill="none" focusable="false">'+trails+phases+'</svg>';
+}
+function library(data){
+ return '<section class="pb-library"><div class="pb-library-hero"><div class="overview-kicker"><span class="signal-dot"></span> METHODOLOGIES &amp; PLAYBOOKS</div><h1>Choose your workflow.</h1><p class="pb-lead">Follow a methodology at your own pace. Existing PwnRef cards stay one click away.</p><div class="pb-library-telemetry" aria-label="Library progress"><span><strong data-library-complete>0</strong> / '+data.playbooks.length+' completed</span><span><strong data-library-active>0</strong> in progress</span></div></div><div class="pb-library-grid">'+data.playbooks.map((p,i)=>'<article class="pb-library-card" data-library-state="pending" data-book-search="'+esc([p.title,p.summary,...p.tags].join(' ').toLowerCase())+'" data-book="'+p.id+'" data-revision="'+p.revision+'" data-required="'+required(p)+'" data-step-ids="'+esc(JSON.stringify(p.phases.flatMap(f=>f.steps).filter(s=>!s.optional).map(s=>s.id)))+'"><div class="pb-tile-heading"><span class="pb-tile-status"><i aria-hidden="true"></i><span data-tile-status>Not started</span></span><span class="pb-tile-serial" aria-hidden="true">TRACK '+String(i+1).padStart(2,'0')+'</span></div><div class="pb-tags">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><h2><a href="'+href(p)+'">'+esc(p.title)+'</a></h2><p>'+esc(p.summary)+'</p><div class="pb-library-meta">'+p.phases.length+' phases · '+required(p)+' required steps</div><div class="pb-tile-orbit" aria-hidden="true">'+libraryOrbit(p)+'</div><div class="pb-tile-meter"><progress max="'+required(p)+'" value="0" aria-label="Playbook progress"></progress><div class="pb-tile-readout"><p class="pb-library-progress">Not started</p><span data-tile-percent aria-hidden="true">0%</span></div></div><a class="pb-primary" href="'+href(p)+'">Open playbook <span aria-hidden="true">→</span></a></article>').join('')+'</div><p id="pb-empty" hidden>No matching playbooks.</p></section>';
+}
+
 function workflow(p,entryMap){
  const total=required(p),stepCount=p.phases.flatMap(f=>f.steps).length;
  const connections=p.phases.slice(1).map((_,i)=>{

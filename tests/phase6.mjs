@@ -67,3 +67,27 @@ for(const a of ['pending','partial','complete'])for(const c of ['pending','parti
 assert.equal(api.pbPercent(3,18),17);assert.equal(api.pbPercent(0,18),0);assert.equal(api.pbPercent(18,18),100);
 assert(read('styles.css').includes('.pb-mission-dock{position:sticky;'));
 console.log('PASS mission dock: seven shared layouts, orbital geometry counts, nine connection-state combinations and percentage boundaries');
+
+const lib=b.pages.get('playbooks/index.html');
+assert.equal((lib.match(/data-library-state="pending"/g)||[]).length,data.playbooks.length);
+assert.equal((lib.match(/data-tile-phase=/g)||[]).length,data.playbooks.reduce((n,p)=>n+p.phases.length,0));
+assert.equal((lib.match(/class="pb-tile-trajectory"/g)||[]).length,data.playbooks.reduce((n,p)=>n+p.phases.length-1,0));
+assert(lib.includes('data-library-complete')&&lib.includes('data-library-active'));
+const makeNode=()=>({textContent:'',value:0,dataset:{},firstChild:{textContent:''},setAttribute(k,v){this[k]=v}});
+const fakeCard=()=>{
+ const nodes=Object.fromEntries(['progress','.pb-library-progress','[data-tile-percent]','[data-tile-status]','.pb-primary'].map(k=>[k,makeNode()]));
+ const phases=[['a','b'],['c']].map(ids=>{const node=makeNode(),ring=makeNode();node.dataset.tilePhase=JSON.stringify(ids);node.querySelector=()=>ring;node.ring=ring;return node});
+ const seg=makeNode();
+ return {dataset:{book:'fixture',revision:'1',stepIds:'["a","b","c"]'},nodes,phases,seg,querySelector:k=>nodes[k],querySelectorAll:k=>k==='[data-tile-phase]'?phases:[seg]};
+};
+const tile=fakeCard(),counts={'[data-library-complete]':makeNode(),'[data-library-active]':makeNode()};
+const renderLib=new Function('document','window',browser+'\nreturn pbLibraryProgress;')({addEventListener(){},querySelectorAll:()=>[tile],querySelector:k=>counts[k]},{localStorage:storage});
+for(const [done,state,percent,cta,complete,active] of [[[],'pending','0%','Open playbook ',0,0],[['b'],'partial','33%','Resume playbook ',0,1],[['a','b','c'],'complete','100%','Reopen playbook ',1,0],[[],'pending','0%','Open playbook ',0,0]]){
+ api.pbWrite(storage,'pwnref-progress-v1:fixture',{revision:1,done});renderLib();
+ assert.equal(tile.dataset.libraryState,state);assert.equal(tile.nodes['[data-tile-percent]'].textContent,percent);
+ assert.equal(tile.nodes['.pb-primary'].firstChild.textContent,cta);
+ assert.equal(counts['[data-library-complete]'].textContent,String(complete));assert.equal(counts['[data-library-active]'].textContent,String(active));
+ assert.equal(tile.phases[0].dataset.visualState,done.includes('a')&&done.includes('b')?'complete':done.includes('b')?'partial':'pending');
+ assert.equal(tile.seg.dataset.visualState,state);
+}
+console.log('PASS library mission tiles: all seven layouts, phase geometry, saved progress states and reset');

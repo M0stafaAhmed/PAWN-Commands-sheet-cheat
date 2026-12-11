@@ -65,13 +65,26 @@ function pbSearch(){
  if(lib){const s=pbStorage('sessionStorage'),q=pbRead(s,'pwnref-playbook-filter');if(typeof q==='string'){input.value=q;pbFilter(q);try{s.removeItem('pwnref-playbook-filter')}catch(_){}}}
 }
 function pbLibraryProgress(){
- const storage=pbStorage('localStorage');
+ const storage=pbStorage('localStorage');let completed=0,active=0;
  for(const card of document.querySelectorAll('[data-book]')){
-  const ids=JSON.parse(card.dataset.stepIds),done=pbNormalize(pbRead(storage,PB_PROGRESS+card.dataset.book),Number(card.dataset.revision),ids),count=pbRequiredProgress(done,ids);
+  const ids=JSON.parse(card.dataset.stepIds),done=pbNormalize(pbRead(storage,PB_PROGRESS+card.dataset.book),Number(card.dataset.revision),ids),count=pbRequiredProgress(done,ids),state=pbPhaseState(count,ids.length);
+  card.dataset.libraryState=state;
+  if(state==='complete')completed++;else if(state==='partial')active++;
   card.querySelector('progress').value=count;
   card.querySelector('.pb-library-progress').textContent=count?count+' / '+ids.length+' required steps':'Not started';
-  card.querySelector('.pb-primary').firstChild.textContent=count?'Resume playbook ':'Open playbook ';
+  card.querySelector('[data-tile-percent]').textContent=pbPercent(count,ids.length)+'%';
+  card.querySelector('[data-tile-status]').textContent=state==='complete'?'Completed':state==='partial'?'In progress':'Not started';
+  card.querySelector('.pb-primary').firstChild.textContent=state==='complete'?'Reopen playbook ':state==='partial'?'Resume playbook ':'Open playbook ';
+  const states=[];
+  for(const node of card.querySelectorAll('[data-tile-phase]')){
+   const required=JSON.parse(node.dataset.tilePhase),n=pbRequiredProgress(done,required),phase=pbPhaseState(n,required.length);
+   states.push(phase);node.dataset.visualState=phase;
+   node.querySelector('.pb-tile-node-ring').setAttribute('stroke-dasharray',(required.length?100*n/required.length:100)+' 100');
+  }
+  card.querySelectorAll('.pb-tile-trajectory').forEach((segment,i)=>{segment.dataset.visualState=pbConnectionState(states[i],states[i+1])});
  }
+ const completeLabel=document.querySelector('[data-library-complete]'),activeLabel=document.querySelector('[data-library-active]');
+ if(completeLabel)completeLabel.textContent=String(completed);if(activeLabel)activeLabel.textContent=String(active);
 }
 function pbPhaseState(count,total){return count===total?'complete':count>0?'partial':'pending'}
 function pbConnectionState(a,b){return a==='complete'&&b==='complete'?'complete':a!=='pending'||b!=='pending'?'partial':'pending'}
