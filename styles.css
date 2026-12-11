@@ -540,3 +540,55 @@ body[data-mode=reference] .sidebar-rail a:nth-of-type(1),body[data-mode=playbook
 @media(max-width:900px){
  .sidebar-compact{display:none!important}
 }
+/* Interaction polish: visible keyboard focus, text highlights and a larger return affordance. */
+:where(a,button,input,summary):focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px}
+.sidebar-item:focus-visible,.sidebar-compact-item:focus-visible{outline-offset:-3px}
+mark.search-match{background:var(--accent-bright);color:var(--ink);border-radius:2px;padding:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:root[data-theme=light] mark.search-match{background:#e2d3fb;color:#281443}
+.pb-back{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 19px;gap:8px;background:var(--bg2);border:1px solid var(--accent-border);border-radius:10px;font-size:15px;font-weight:650;text-decoration:none;line-height:1.45}
+.pb-back:hover{background:var(--accent-dim);color:var(--text);text-decoration:none}
+/* Nonmodal desktop inspector: visual focus without disabling the underlying workflow. */
+@media(min-width:901px){
+ body.pb-inspector-active::after{content:'';position:fixed;inset:var(--header-h) 0 0 0;background:rgba(5,2,14,.52);z-index:154;pointer-events:none;animation:pb-veil .2s ease-out}
+ :root[data-theme=light] body.pb-inspector-active::after{background:rgba(55,40,76,.26)}
+}
+@keyframes pb-veil{from{opacity:0}to{opacity:1}}
+.pb-inspector[open]{box-shadow:-18px 0 50px #0006;border-left:1px solid var(--accent-bright)}
+.pb-inspector :focus-visible{outline-offset:2px}
+/* Orbital workflow visuals. Status remains advisory; no navigation or completion rules change. */
+.pb-phase-nav{isolation:isolate;align-items:flex-start}
+.pb-phase-nav svg{left:0;top:12px;width:100%;height:16px;overflow:visible}
+.pb-connection{stroke:var(--accent-border);stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round;animation:pb-signal-flow 5s linear infinite}
+.pb-connection[data-visual-state=partial]{stroke:var(--accent-bright);stroke-dasharray:5 5;animation-duration:2s}
+.pb-connection[data-visual-state=complete]{stroke:var(--success);stroke-dasharray:none;animation:none}
+@keyframes pb-signal-flow{to{stroke-dashoffset:-40}}
+.pb-node{position:relative;transition:background .25s,border-color .25s,box-shadow .25s;box-shadow:0 0 0 4px var(--bg)}
+.pb-phase-nav a[data-visual-state=partial] .pb-node{border-color:var(--accent-bright);background:var(--accent-dim);animation:pb-orbit-pulse 2.8s ease-in-out infinite}
+.pb-phase-nav a[data-visual-state=complete] .pb-node{border-color:var(--success);box-shadow:0 0 0 4px var(--bg),0 0 14px color-mix(in srgb,var(--success) 35%,transparent)}
+@keyframes pb-orbit-pulse{50%{box-shadow:0 0 0 4px var(--bg),0 0 16px color-mix(in srgb,var(--accent-bright) 50%,transparent)}}
+.pb-progress-box progress,.pb-library progress{height:12px;border-radius:99px}
+.pb-progress-box progress::-webkit-progress-value,.pb-library progress::-webkit-progress-value{background:linear-gradient(100deg,var(--accent),var(--accent-bright),var(--accent));background-size:220% 100%;animation:pb-meter 3.2s linear infinite;transition:width .45s cubic-bezier(.2,.75,.25,1)}
+.pb-progress-box progress::-moz-progress-bar,.pb-library progress::-moz-progress-bar{background:linear-gradient(100deg,var(--accent),var(--accent-bright),var(--accent));background-size:220% 100%;animation:pb-meter 3.2s linear infinite}
+@keyframes pb-meter{to{background-position:220% 0}}
+.pb-timeline{gap:34px}
+.pb-phase{position:relative;transition:border-color .25s,box-shadow .25s}
+.pb-phase:not(:last-child)::after{content:'';position:absolute;left:27px;top:100%;height:34px;width:2px;background:repeating-linear-gradient(to bottom,var(--accent-border) 0 5px,transparent 5px 10px);background-size:2px 20px;animation:pb-vertical-flow 2s linear infinite;pointer-events:none}
+.pb-phase[data-visual-state=complete]:has(+.pb-phase[data-visual-state=complete])::after{background:var(--success);animation:none}
+@keyframes pb-vertical-flow{to{background-position:0 20px}}
+.pb-phase[data-visual-state=partial]{border-color:var(--accent-border)}
+.pb-phase[data-visual-state=complete]{border-color:color-mix(in srgb,var(--success) 55%,var(--border))}
+.pb-step{position:relative;transition:border-color .2s,background .2s}
+.pb-step::before{content:'';position:absolute;top:27px;left:-19px;width:18px;height:1px;background:var(--accent-border);pointer-events:none}
+.pb-step.pb-done::before{background:var(--success);box-shadow:0 0 7px var(--success)}
+.pb-gate-icon{display:inline-block;transition:color .25s,filter .25s}
+.pb-gate.pb-met .pb-gate-icon{filter:drop-shadow(0 0 6px var(--success));animation:pb-checkpoint 2.8s ease-in-out infinite}
+@keyframes pb-checkpoint{50%{filter:drop-shadow(0 0 11px var(--success))}}
+.pb-ref span[aria-hidden=true]{display:inline-block;transition:transform .2s}
+.pb-ref:hover span[aria-hidden=true],.pb-ref:focus-visible span[aria-hidden=true]{transform:translate(2px,-2px)}
+@media(max-width:740px){
+ .pb-phase:not(:last-child)::after{left:18px}
+ .pb-step::before{left:-11px;width:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pb-connection,.pb-node,.pb-phase::after,.pb-gate-icon,.pb-progress-box progress::-webkit-progress-value,.pb-library progress::-webkit-progress-value,.pb-progress-box progress::-moz-progress-bar,.pb-library progress::-moz-progress-bar{animation:none!important;transition:none!important}
+}

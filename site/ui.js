@@ -119,7 +119,7 @@ function copyCard(btn) {
   const id=card?.dataset?.cardId||card?.id;
   const value=window.PWNREF_DATA.copyValues[id];
   if(typeof value!=='string'){showToast('⚠','Command unavailable');return;}
-  copyCmd(btn,value,Boolean(window.PWNREF_DATA.favoriteValues?.[id]?.cardId));
+  copyCmd(btn,value,true);
 }
 function copyCmd(btn, text, literal=false) {
   const decoded = literal?text:text
@@ -289,6 +289,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const reference=document.body.dataset?.mode!=='playbooks';
  if(reference)buildSidebar();
  initCompactNavigation();
+ sidebarKeyboard();
  if(reference){initScrollSpy();initSearch()}updateFavCount();syncFavButtons();initPanels();initAppearance();
  followReferenceFragment();window.addEventListener('hashchange',followReferenceFragment);
  const refreshFavorites=()=>{favorites=loadFavorites();updateFavCount();syncFavButtons();renderFavList()};

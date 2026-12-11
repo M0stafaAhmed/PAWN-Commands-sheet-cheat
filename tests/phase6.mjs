@@ -35,7 +35,7 @@ for(const p of data.playbooks){
 const bad=structuredClone(data);bad.playbooks[0].phases[0].steps[0].refs[0].canonicalId='invalid';assert.throws(()=>validatePlaybooks(bad,b),/Broken playbook reference/);
 const uncovered=structuredClone(data);uncovered.playbooks[0].phases[0].steps[0].refs=[];assert.throws(()=>validatePlaybooks(uncovered,b),/Missing depth or coverage/);
 const duplicate=structuredClone(data);duplicate.playbooks[0].phases[0].steps.push(duplicate.playbooks[0].phases[0].steps[0]);assert.throws(()=>validatePlaybooks(duplicate,b),/Invalid step/);
-const browser=read('site/playbooks.js');const api=new Function('document',browser+'\nreturn {pbRead,pbWrite,pbNormalize,pbRequiredProgress};')({addEventListener(){}});
+const browser=read('site/playbooks.js');const api=new Function('document',browser+'\nreturn {pbRead,pbWrite,pbNormalize,pbRequiredProgress,pbPhaseState};')({addEventListener(){}});
 const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
 assert(api.pbWrite(storage,'book',{revision:1,done:['a','a','b','missing']}));assert.deepEqual(api.pbNormalize(api.pbRead(storage,'book'),1,['a','b']),['a','b']);
 assert.deepEqual(api.pbNormalize(api.pbRead(storage,'book'),2,['a','b']),[]);assert.deepEqual(api.pbNormalize({revision:1,done:'bad'},1,['a']),[]);assert.equal(api.pbRequiredProgress(['a','optional'],['a','b']),1);
@@ -52,3 +52,7 @@ const iconPaths=new Function('window',read('site/navigation.js')+'\nreturn SIDEB
 for(const p of data.playbooks)assert(iconPaths[iconKeys[p.id]],p.id+' playbook icon');
 for(const path of ['playbooks/index.html',...data.playbooks.map(p=>'playbooks/'+p.id+'.html')])assert(b.pages.get(path).includes('id="sidebar-compact"'));
 console.log('PASS compact playbook navigation: 7 track icons and shared child column');
+assert.equal(api.pbPhaseState(0,3),'pending');assert.equal(api.pbPhaseState(1,3),'partial');assert.equal(api.pbPhaseState(3,3),'complete');assert.equal(api.pbPhaseState(0,0),'complete');
+for(const p of data.playbooks){const html=b.pages.get('playbooks/'+p.id+'.html');assert.equal((html.match(/class="pb-connection"/g)||[]).length,p.phases.length-1);assert(html.includes('aria-live="polite"'))}
+assert(browser.includes("classList.add('pb-inspector-active')")&&browser.includes("classList.remove('pb-inspector-active')"));
+console.log('PASS playbook presentation: phase state oracle, SVG connector count and inspector focus lifecycle');

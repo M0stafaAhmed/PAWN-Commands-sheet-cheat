@@ -7,12 +7,12 @@ const nodes=Object.fromEntries(["starfield","sidebar","sidebar-content","sidebar
 const header=node(),sidebarToggle=node(),sidebarLink=node("a"),favClose=node("button"),other=node(),sections=[node(),node()],overview=node(),divider=node();
 nodes.sidebar.querySelector=()=>sidebarLink;nodes["fav-panel"].querySelector=()=>favClose;nodes["fav-panel"].querySelectorAll=()=>[favClose,other];nodes.sidebar.querySelectorAll=()=>[sidebarLink,other];
 const root={dataset:{theme:"dark"}},body=node();body.dataset.root="./";
-doc=Object.assign(ev(),{documentElement:root,body,hidden:false,activeElement:sidebarToggle,getElementById:id=>nodes[id]??null,querySelector:s=>({".header":header,".sidebar-toggle":sidebarToggle,"#global-results a":nodes["global-results"].children[1]?.children[0]?.children[0]})[s]??null,querySelectorAll:s=>s===".tool-section"?sections:s===".reference-overview,.cat-divider"?[overview,divider]:s==="#global-results a"?nodes["global-results"].children[1]?.children.map(n=>n.children[0])||[]:[],createElement:node,dispatchEvent:e=>doc.fire(e.type,e)});
+doc=Object.assign(ev(),{documentElement:root,body,hidden:false,activeElement:sidebarToggle,getElementById:id=>nodes[id]??null,querySelector:s=>({".header":header,".sidebar-toggle":sidebarToggle,"#global-results a":nodes["global-results"].children[1]?.children[0]?.children[0]})[s]??null,querySelectorAll:s=>s===".tool-section"?sections:s===".reference-overview,.cat-divider"?[overview,divider]:s==="#global-results a, #global-results button, #global-results summary"?nodes["global-results"].children[1]?.children.map(n=>n.children[0])||[]:[],createElement:node,dispatchEvent:e=>doc.fire(e.type,e)});
 const motion=Object.assign(ev(),{matches:true}),window=Object.assign(ev(),{innerWidth:390,innerHeight:844,scrollY:0,matchMedia:()=>motion,scrollTo:v=>window.lastScroll=v,PWNREF_DATA:{entries:[{id:"PW-nmap",title:"Nmap",href:"tools/nmap.html#nmap",search:"nmap scan"},{id:"R14",title:"Related",href:"sources.html#R14",search:"nmap service"},{id:"x",title:"Unrelated",href:"x.html",search:"other"}],copyValues:{}}});
 let calls=0,arcPositions=[],frames=new Map(),frameid=0;nodes.starfield.getContext=()=>({clearRect(){calls=0;arcPositions=[]},beginPath(){},arc(x,y){calls++;arcPositions.push([x,y])},fill(){}});const raf=f=>{frames.set(++frameid,f);return frameid},cancel=i=>frames.delete(i);
 const storage=new Map([["pwnref-stars","off"]]),localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
 let timers=new Map(),timerid=0;const setTimeout=f=>{timers.set(++timerid,f);return timerid},clearTimeout=i=>timers.delete(i);
-const api=new Function("window","document","localStorage","requestAnimationFrame","cancelAnimationFrame","Event","setTimeout","clearTimeout","navigator",ui+"\n"+search+"\nreturn {initAppearance,initPanels,openPanel,closeAll,toggleSidebar,initSearch,performSearch,findEntries};")(window,doc,localStorage,raf,cancel,function Event(type){this.type=type},setTimeout,clearTimeout,{});
+const api=new Function("window","document","localStorage","requestAnimationFrame","cancelAnimationFrame","Event","setTimeout","clearTimeout","navigator",ui+"\n"+search+"\nreturn {initAppearance,initPanels,openPanel,closeAll,toggleSidebar,initSearch,performSearch,findEntries,searchTextParts};")(window,doc,localStorage,raf,cancel,function Event(type){this.type=type},setTimeout,clearTimeout,{});
 assert(calls===320&&frames.size===1,"always animate despite obsolete off preference and reduced motion");const before=JSON.stringify(arcPositions);const [id,cb]=[...frames][0];frames.delete(id);cb();assert(calls===320&&frames.size===1&&JSON.stringify(arcPositions)!==before,"stars move");
 // A star near the pointer must be displaced radially beyond its tiny natural drift.
 const step=()=>{const [id,cb]=[...frames][0];frames.delete(id);cb()};
@@ -55,3 +55,11 @@ const first=compact.children[0].children[0];assert(first.getAttribute("href")===
 assert(compact.children[1].children[0].children[0].children[1].textContent==="1","phase number icon");
 navApi.initCompactNavigation();assert(compact.children.flatMap(x=>x.children).length===3,"rebuild idempotent");
 console.log("PASS compact navigation: 4 mirror assertions");
+const mixed='Alpha (beta) [x] $5 &lt;\nALPHA';
+for(const q of ['alpha','(beta) [x]','$5','&lt;','missing','[','']){
+ const parts=api.searchTextParts(mixed,q);
+ assert(parts.map(p=>p.text).join('')===mixed,'highlight preserves text '+q);
+}
+assert(api.searchTextParts(mixed,'alpha').filter(p=>p.match).length===2,'case-insensitive matches');
+assert(api.searchTextParts(mixed,'[x]').filter(p=>p.match).length===1,'literal punctuation');
+console.log('PASS search highlighting: literal matching and unchanged text');

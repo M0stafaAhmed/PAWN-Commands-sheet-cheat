@@ -85,3 +85,11 @@ for(const section of b.manifest.sections){
 }
 assert.equal(originalWrappers,141);
 console.log('PASS original card markup: '+originalWrappers+' clean wrappers, unchanged displayed code/descriptions');
+// Neutral multiline clipboard fixture: preserve the registry string exactly, independently of favorite metadata.
+const fixtureText='first line\n  second line\t"quoted" &lt; &amp;\nthird line\n';
+for(const prefix of ['','search-','inspector-']){
+ const got=[],button={...fakeBtn,closest:()=>({id:prefix+'fixture',dataset:{cardId:'fixture'}})};
+ new Function('window','navigator','document','showToast','setTimeout','button',copy+'\ncopyCard(button);')({PWNREF_DATA:{copyValues:{fixture:fixtureText},favoriteValues:{}}},{clipboard:{writeText:v=>{got.push(v);return Promise.resolve()}}},{},()=>{},()=>{},button);
+ assert.deepEqual(got,[fixtureText]);
+}
+console.log('PASS neutral multiline clipboard formatting: three card contexts');

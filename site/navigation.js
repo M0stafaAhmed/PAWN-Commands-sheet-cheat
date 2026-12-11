@@ -64,3 +64,14 @@ function initScrollSpy(){
  const observer=new IntersectionObserver(records=>{for(const record of records)if(record.isIntersecting)mark(record.target.id)},{rootMargin:'-110px 0px -55% 0px',threshold:0});
  sections.forEach(s=>observer.observe(s));
 }
+function sidebarKeyboard(){
+ const sidebar=document.getElementById('sidebar');if(!sidebar)return;
+ sidebar.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  const group=e.target?.closest?.('.sidebar-compact,.sidebar-content,.sidebar-rail');if(!group)return;
+  const links=[...group.querySelectorAll('a[href],button,summary')].filter(n=>!n.disabled&&n.getClientRects().length);
+  const i=links.indexOf(document.activeElement);if(i<0||!links.length)return;
+  const next=e.key==='Home'?0:e.key==='End'?links.length-1:Math.max(0,Math.min(links.length-1,i+(e.key==='ArrowDown'?1:-1)));
+  e.preventDefault();links[next].focus();
+ });
+}
