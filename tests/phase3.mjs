@@ -76,7 +76,7 @@ for(const [w,h] of [[320,720],[390,844],[1440,900],[2560,1080]]){
  }
 }
 assert.equal(geometry.THEME_MOTION.light,1800);assert.equal(geometry.THEME_MOTION.dark,1600);
-assert(css.includes('.theme-celestial-preview{')&&!css.includes('::view-transition-new(root)'));assert(luminance(tokenSets[1].bg)<luminance('#f5f1f9'));
+assert(css.includes('.theme-celestial-preview{z-index:0}')&&css.includes('.theme-celestial-trace{z-index:110}')&&!css.includes('::view-transition-new(root)'));assert(luminance(tokenSets[1].bg)<luminance('#f5f1f9'));
 console.log('PASS celestial themes: native clip-path keyframe topology, four viewport coverage checks, muted palette');
 const previewGeometry=new Function(themeSource+'\nreturn {themePreviewSvg,themeClip,themeStars};')();
 for(const target of ['light','dark'])for(const [w,h] of [[390,844],[1440,900]]){
@@ -90,3 +90,15 @@ for(const target of ['light','dark'])for(const [w,h] of [[390,844],[1440,900]]){
  assert.notEqual(early,mid);assert.notEqual(mid,hover);
 }
 console.log('PASS animated hover geometry: both directions, two viewport sizes');
+const immersion=new Function(themeSource+'\nreturn {themePreviewSvg,themeTraceSvg,THEME_HANDOFF};')();
+assert(immersion.THEME_HANDOFF>0&&immersion.THEME_HANDOFF<1);
+for(const target of ['light','dark'])for(const p of [-1,-.5,0,.25,.5,.74,1]){
+ const back=immersion.themePreviewSvg(target,1440,900,p),front=immersion.themeTraceSvg(target,1440,900,p);
+ assert(Number(back.match(/fill-opacity="([^"]+)"/)[1])<=.22);
+ assert(front.includes('fill="none"')&&Number(front.match(/stroke-opacity="([^"]+)"/)[1])<=.16);
+ assert(!back.includes('<rect')&&!front.includes('<rect'));
+ assert.equal(back.match(/d="([^"]+)"/)[1],front.match(/d="([^"]+)"/)[1]);
+}
+assert(css.includes('.layout{display:flex;padding-top:var(--header-h);min-height:100vh;position:relative;z-index:1}'));
+assert(css.includes('.theme-celestial-preview,.theme-celestial-trace{position:fixed;inset:0;width:100%;height:100%;pointer-events:none'));
+console.log('PASS celestial immersion: background stacking, translucent fills, stroke-only trace and identical geometry');

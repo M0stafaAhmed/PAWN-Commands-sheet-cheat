@@ -72,25 +72,26 @@ console.log('PASS navigation HUD metadata');
 async function testCelestialLifecycle(){
  const source=ui.slice(ui.indexOf('const THEME_MOTION='),ui.indexOf('function initAppearance()'));
  const attrs={},events={},control={setAttribute(k,v){attrs[k]=v},removeAttribute(k){delete attrs[k]},addEventListener(k,v){events[k]=v},matches(){return false}};
- let layer=null,clock=0,applies=[],reduced=true,queue=new Map(),id=0;
+ let layer=null,trace=null,clock=0,applies=[],reduced=true,queue=new Map(),id=0;
  const root={dataset:{theme:'dark'}},win={innerWidth:390,innerHeight:844};
- const doc={hidden:false,body:{append(n){layer=n}},createElementNS(){return{style:{},innerHTML:'',setAttribute(){},remove(){layer=null}}}};
+ const doc={hidden:false,body:{append(n){if(n.kind==='theme-celestial-preview')layer=n;else trace=n}},createElementNS(){return{style:{},innerHTML:'',setAttribute(k,v){if(k==='class')this.kind=v},remove(){if(this===layer)layer=null;if(this===trace)trace=null}}}};
  const raf=fn=>{queue.set(++id,fn);return id},cancel=k=>queue.delete(k);
- const step=()=>{const batch=[...queue];queue.clear();clock+=100;for(const [,fn] of batch)fn(clock)};
+ const step=()=>{const batch=[...queue];queue.clear();clock+=100;for(const [,fn] of batch)fn(clock);if(layer){assert(trace&&trace.innerHTML.includes('fill="none"')&&!layer.innerHTML.includes('<rect')&&Number(layer.innerHTML.match(/fill-opacity="([^"]+)"/)[1])<=.22,'every frame is non-opaque with paired trace')}};
  const factory=new Function('window','document','requestAnimationFrame','cancelAnimationFrame','setTimeout','clearTimeout',source+'\nreturn createThemeSwitcher;')(win,doc,raf,cancel,()=>1,()=>{});
  const choose=factory(root,control,target=>{root.dataset.theme=target;applies.push(target)},()=>reduced);
  for(const target of ['light','dark']){
   events.pointerenter({pointerType:'mouse'});const first=layer.innerHTML;step();step();assert(layer.innerHTML!==first,'hover grows in real frame sequence');
   for(let i=0;i<6;i++)step();
   const preview=layer.innerHTML,previous=root.dataset.theme;
-  events.pointerleave();for(let i=0;i<6;i++)step();assert(layer===null,'leave retracts and removes layer');
+  events.pointerleave();for(let i=0;i<6;i++)step();assert(layer===null&&trace===null,'leave retracts and removes both layers');
   events.pointerenter({pointerType:'mouse'});for(let i=0;i<7;i++)step();
   const transition=choose(target);assert(await choose(previous)===false,'busy guard');step();step();step();
   assert(layer.innerHTML!==preview&&root.dataset.theme===previous,'click expands before committing');
-  for(let i=0;i<30;i++)step();await Promise.resolve();assert(root.dataset.theme===target&&layer!==null,'commit under full cover');
-  for(let i=0;i<6;i++)step();assert(await transition===true&&layer===null&&!attrs['aria-busy']&&!root.dataset.themeTransitioning,'fade cleanup');
+  for(let i=0;i<13;i++)step();assert(root.dataset.theme===target&&layer!==null&&trace!==null,'theme committed while motion continues');
+  for(let i=0;i<17;i++)step();await Promise.resolve();assert(root.dataset.theme===target&&layer!==null,'motion ends without solid cover');
+  for(let i=0;i<6;i++)step();assert(await transition===true&&layer===null&&trace===null&&!attrs['aria-busy']&&!root.dataset.themeTransitioning,'fade cleanup');
  }
  assert(applies.join(',')==='light,dark','exactly one theme commit each direction');
- console.log('PASS celestial theme lifecycle: animated hover, retraction, continuous click expansion, commit under cover, cleanup and explicit motion');
+ console.log('PASS celestial theme lifecycle: animated hover, retraction, continuous click expansion, non-obstructive palette handoff, both-layer cleanup and explicit motion');
 }
 await testCelestialLifecycle();

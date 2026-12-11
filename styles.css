@@ -791,7 +791,10 @@ body[data-mode=playbooks] .sidebar-rail a:nth-of-type(2)::after,
 :root[data-theme=light] .pb-mission-dock[data-complete=true] progress::-webkit-progress-value{background:var(--success)}
 :root[data-theme=light] .pb-mission-dock[data-complete=true] progress::-moz-progress-bar{background:var(--success)}
 
-/* User-triggered theme motion is driven by one SVG frame clock, independent of snapshot support. */
+/* Celestial immersion: live layout at z-index 1 stays above translucent background motion. */
 :root[data-theme-transitioning] *{transition-duration:0s!important}
 :root[data-theme-transitioning] .theme-toggle{cursor:progress}
-.theme-celestial-preview{position:fixed;inset:0;width:100%;height:100%;z-index:2147483646;pointer-events:none;overflow:hidden}
+.theme-celestial-preview,.theme-celestial-trace{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.theme-celestial-preview{z-index:0}
+.theme-celestial-trace{z-index:110}
+.theme-celestial-preview path,.theme-celestial-trace path{pointer-events:none}

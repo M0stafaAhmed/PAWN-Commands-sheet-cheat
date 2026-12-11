@@ -311,22 +311,33 @@ function themeClip(target,w,h,t){
 }
 function themeKeyframes(target,w,h){return Array.from({length:37},(_,i)=>({offset:i/36,clipPath:themeClip(target,w,h,i/36)}))}
 
+const THEME_HANDOFF=.74;
 function themePreviewSvg(target,w,h,t){
- const color=target==='light'?'#ded8e8':'#0b0618',edge=target==='light'?'#b69afa':'#916be0';
+ const color=target==='light'?'#b69afa':'#402653',edge=target==='light'?'#b69afa':'#916be0';
  const d=themeClip(target,w,h,t).slice(6,-2);
- return '<path d="'+d+'" fill="'+color+'" stroke="'+edge+'" stroke-width="'+Math.max(0,1.5*(1-t))*themeEase(t+1)+'"/>';
+ return '<path d="'+d+'" fill="'+color+'" fill-opacity="'+(target==='light'?.22:.10)+'" stroke="'+edge+'" stroke-opacity=".65" stroke-width="'+Math.max(0,1.5*(1-t))*themeEase(t+1)+'"/>';
+}
+function themeTraceSvg(target,w,h,t){
+ const d=themeClip(target,w,h,t).slice(6,-2),edge=target==='light'?'#b69afa':'#916be0';
+ return '<path d="'+d+'" fill="none" stroke="'+edge+'" stroke-opacity=".16" stroke-width="'+Math.max(0,1.5*(1-t))*themeEase(t+1)+'"/>';
 }
 function createThemeSwitcher(root,control,apply,reduced){
- let busy=false,suppressed=false,layer=null,progress=-1,target=null,frame=0,timer=0,serial=0;
+ let busy=false,suppressed=false,layer=null,trace=null,progress=-1,target=null,frame=0,timer=0,serial=0;
  const next=()=>root.dataset.theme==='light'?'dark':'light';
  const size=()=>[Math.max(1,window.innerWidth),Math.max(1,window.innerHeight)];
  const canDraw=()=>typeof document.createElementNS==='function'&&typeof document.body?.append==='function';
  function stop(){serial++;cancelAnimationFrame(frame);clearTimeout(timer)}
- function clear(){stop();layer?.remove();layer=null;progress=-1;target=null}
+ function clear(){stop();layer?.remove();trace?.remove();layer=trace=null;progress=-1;target=null}
  function draw(value){
   progress=value;
-  if(!layer){layer=document.createElementNS('http://www.w3.org/2000/svg','svg');layer.setAttribute('class','theme-celestial-preview');layer.setAttribute('aria-hidden','true');layer.setAttribute('focusable','false');layer.setAttribute('preserveAspectRatio','none');document.body.append(layer)}
-  const [w,h]=size();layer.setAttribute('viewBox','0 0 '+w+' '+h);layer.innerHTML=themePreviewSvg(target,w,h,value);layer.style.opacity='1';
+  if(!layer){
+   const make=kind=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class',kind);svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('preserveAspectRatio','none');document.body.append(svg);return svg};
+   layer=make('theme-celestial-preview');trace=make('theme-celestial-trace');
+  }
+  const [w,h]=size(),box='0 0 '+w+' '+h;
+  layer.setAttribute('viewBox',box);trace.setAttribute('viewBox',box);
+  layer.innerHTML=themePreviewSvg(target,w,h,value);trace.innerHTML=themeTraceSvg(target,w,h,value);
+  layer.style.opacity=trace.style.opacity='1';
  }
  function animate(from,to,ms,render,done){
   stop();const id=serial;let start=null;
@@ -346,10 +357,12 @@ function createThemeSwitcher(root,control,apply,reduced){
   busy=true;root.dataset.themeTransitioning='';control.setAttribute('aria-busy','true');
   try{
    target=value;if(progress<0&&!layer)progress=0;draw(progress);
-   await new Promise(resolve=>animate(progress,1,THEME_MOTION[value],draw,resolve));
-   const [w,h]=size();layer.innerHTML='<rect width="'+w+'" height="'+h+'" fill="'+(value==='light'?'#ded8e8':'#0b0618')+'"/>';
-   apply(value);
-   await new Promise(resolve=>animate(1,0,300,v=>{if(layer)layer.style.opacity=String(v)},resolve));
+   // Keep the live interface visible: switch the palette once, while the same geometry continues.
+   let committed=false;
+   const handoff=()=>{if(!committed){committed=true;apply(value)}};
+   await new Promise(resolve=>animate(progress,1,THEME_MOTION[value],p=>{draw(p);if(p>=THEME_HANDOFF)handoff()},resolve));
+   handoff();
+   await new Promise(resolve=>animate(1,0,300,v=>{if(layer)layer.style.opacity=trace.style.opacity=String(v)},resolve));
   }finally{clear();delete root.dataset.themeTransitioning;control.removeAttribute('aria-busy');busy=false;if(!control.matches?.(':hover')&&!control.matches?.(':focus-visible'))leave()}
   return true;
  };
