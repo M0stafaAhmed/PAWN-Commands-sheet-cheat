@@ -76,7 +76,7 @@ for(const [w,h] of [[320,720],[390,844],[1440,900],[2560,1080]]){
  }
 }
 assert.equal(geometry.THEME_MOTION.light,1800);assert.equal(geometry.THEME_MOTION.dark,1600);
-assert(css.includes('animation:none;mix-blend-mode:normal')&&css.includes('.theme-celestial-preview{')&&!css.includes('pwnref-snapshot-hold'));assert(luminance(tokenSets[1].bg)<luminance('#f5f1f9'));
+assert(css.includes('.theme-celestial-preview{')&&!css.includes('::view-transition-new(root)'));assert(luminance(tokenSets[1].bg)<luminance('#f5f1f9'));
 console.log('PASS celestial themes: native clip-path keyframe topology, four viewport coverage checks, muted palette');
 const previewGeometry=new Function(themeSource+'\nreturn {themePreviewSvg,themeClip,themeStars};')();
 for(const target of ['light','dark'])for(const [w,h] of [[390,844],[1440,900]]){
@@ -84,4 +84,9 @@ for(const target of ['light','dark'])for(const [w,h] of [[390,844],[1440,900]]){
  assert.notEqual(previewGeometry.themeClip(target,w,h,0),previewGeometry.themeClip(target,w,h,1));
 }
 assert(previewGeometry.themeStars(1440,900).every(s=>s.preview>0&&s.preview<s.radius*.1));
-console.log('PASS celestial hover geometry and Fieldbook snapshot CSS');
+console.log('PASS celestial hover geometry and shared SVG frame geometry');
+for(const target of ['light','dark'])for(const [w,h] of [[390,844],[1440,900]]){
+ const early=previewGeometry.themePreviewSvg(target,w,h,-1),mid=previewGeometry.themePreviewSvg(target,w,h,-.5),hover=previewGeometry.themePreviewSvg(target,w,h,0);
+ assert.notEqual(early,mid);assert.notEqual(mid,hover);
+}
+console.log('PASS animated hover geometry: both directions, two viewport sizes');

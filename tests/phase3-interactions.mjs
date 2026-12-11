@@ -68,25 +68,29 @@ console.log('PASS navigation HUD metadata');
 
 
 
+
 async function testCelestialLifecycle(){
  const source=ui.slice(ui.indexOf('const THEME_MOTION='),ui.indexOf('function initAppearance()'));
  const attrs={},events={},control={setAttribute(k,v){attrs[k]=v},removeAttribute(k){delete attrs[k]},addEventListener(k,v){events[k]=v},matches(){return false}};
- let calls=[],applies=[],fail=false,reduced=false,layer=null,clock=0,skips=0;
- const animate=(frames,opts)=>{calls.push({frames,opts});return{finished:Promise.resolve(),cancel(){}}};
- const root={dataset:{theme:'dark'},animate};
- const win={innerWidth:390,innerHeight:844,CSS:{supports:()=>true}};
- const doc={hidden:false,body:{append(n){layer=n}},createElementNS(){return{innerHTML:'',setAttribute(){},animate,remove(){layer=null}}},startViewTransition(fn){fn();return{ready:fail?Promise.reject(Error('snapshot failed')):Promise.resolve(),finished:Promise.resolve(),skipTransition(){skips++}}}};
- const raf=fn=>{Promise.resolve().then(()=>fn(clock+=200));return clock+1};
- const factory=new Function('window','document','requestAnimationFrame','cancelAnimationFrame','setTimeout','clearTimeout',source+'\nreturn createThemeSwitcher;')(win,doc,raf,()=>{},()=>1,()=>{});
+ let layer=null,clock=0,applies=[],reduced=true,queue=new Map(),id=0;
+ const root={dataset:{theme:'dark'}},win={innerWidth:390,innerHeight:844};
+ const doc={hidden:false,body:{append(n){layer=n}},createElementNS(){return{style:{},innerHTML:'',setAttribute(){},remove(){layer=null}}}};
+ const raf=fn=>{queue.set(++id,fn);return id},cancel=k=>queue.delete(k);
+ const step=()=>{const batch=[...queue];queue.clear();clock+=100;for(const [,fn] of batch)fn(clock)};
+ const factory=new Function('window','document','requestAnimationFrame','cancelAnimationFrame','setTimeout','clearTimeout',source+'\nreturn createThemeSwitcher;')(win,doc,raf,cancel,()=>1,()=>{});
  const choose=factory(root,control,target=>{root.dataset.theme=target;applies.push(target)},()=>reduced);
- events.pointerenter({pointerType:'mouse'});assert(layer&&layer.innerHTML.includes('#ded8e8')&&root.dataset.theme==='dark','light preview does not change theme');
- events.pointerleave();assert(layer===null,'leave clears preview');
- events.pointerenter({pointerType:'mouse'});const first=choose('light');assert(await choose('dark')===false,'busy guard');await first;
- assert(root.dataset.theme==='light'&&applies.length===1&&calls[0].opts.pseudoElement==='::view-transition-new(root)'&&!attrs['aria-busy']&&layer===null,'Fieldbook native lifecycle');
- events.pointerenter({pointerType:'mouse'});assert(layer&&layer.innerHTML.includes('#0b0618'),'dark curtain preview');events.pointerleave();
- fail=true;await choose('dark');assert(root.dataset.theme==='dark'&&skips===1&&layer===null&&!attrs['aria-busy'],'snapshot failure replays visible cover');
- reduced=true;events.pointerenter({pointerType:'mouse'});assert(layer!==null,'reduced motion static preview');await choose('light');assert(root.dataset.theme==='light'&&layer===null,'reduced motion direct switch');
- reduced=false;events.pointerleave();delete doc.startViewTransition;await choose('dark');assert(root.dataset.theme==='dark'&&layer===null&&!attrs['aria-busy'],'unsupported snapshot uses SVG cover and cleanup');
- console.log('PASS celestial theme lifecycle: hover previews, native snapshot, busy guard, animated failure recovery, reduced motion and fallback');
+ for(const target of ['light','dark']){
+  events.pointerenter({pointerType:'mouse'});const first=layer.innerHTML;step();step();assert(layer.innerHTML!==first,'hover grows in real frame sequence');
+  for(let i=0;i<6;i++)step();
+  const preview=layer.innerHTML,previous=root.dataset.theme;
+  events.pointerleave();for(let i=0;i<6;i++)step();assert(layer===null,'leave retracts and removes layer');
+  events.pointerenter({pointerType:'mouse'});for(let i=0;i<7;i++)step();
+  const transition=choose(target);assert(await choose(previous)===false,'busy guard');step();step();step();
+  assert(layer.innerHTML!==preview&&root.dataset.theme===previous,'click expands before committing');
+  for(let i=0;i<30;i++)step();await Promise.resolve();assert(root.dataset.theme===target&&layer!==null,'commit under full cover');
+  for(let i=0;i<6;i++)step();assert(await transition===true&&layer===null&&!attrs['aria-busy']&&!root.dataset.themeTransitioning,'fade cleanup');
+ }
+ assert(applies.join(',')==='light,dark','exactly one theme commit each direction');
+ console.log('PASS celestial theme lifecycle: animated hover, retraction, continuous click expansion, commit under cover, cleanup and explicit motion');
 }
 await testCelestialLifecycle();
