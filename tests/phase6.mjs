@@ -35,7 +35,7 @@ for(const p of data.playbooks){
 const bad=structuredClone(data);bad.playbooks[0].phases[0].steps[0].refs[0].canonicalId='invalid';assert.throws(()=>validatePlaybooks(bad,b),/Broken playbook reference/);
 const uncovered=structuredClone(data);uncovered.playbooks[0].phases[0].steps[0].refs=[];assert.throws(()=>validatePlaybooks(uncovered,b),/Missing depth or coverage/);
 const duplicate=structuredClone(data);duplicate.playbooks[0].phases[0].steps.push(duplicate.playbooks[0].phases[0].steps[0]);assert.throws(()=>validatePlaybooks(duplicate,b),/Invalid step/);
-const browser=read('site/playbooks.js');const api=new Function('document',browser+'\nreturn {pbRead,pbWrite,pbNormalize,pbRequiredProgress,pbPhaseState};')({addEventListener(){}});
+const browser=read('site/playbooks.js');const api=new Function('document',browser+'\nreturn {pbRead,pbWrite,pbNormalize,pbRequiredProgress,pbPhaseState,pbConnectionState,pbPercent};')({addEventListener(){}});
 const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
 assert(api.pbWrite(storage,'book',{revision:1,done:['a','a','b','missing']}));assert.deepEqual(api.pbNormalize(api.pbRead(storage,'book'),1,['a','b']),['a','b']);
 assert.deepEqual(api.pbNormalize(api.pbRead(storage,'book'),2,['a','b']),[]);assert.deepEqual(api.pbNormalize({revision:1,done:'bad'},1,['a']),[]);assert.equal(api.pbRequiredProgress(['a','optional'],['a','b']),1);
@@ -56,3 +56,14 @@ assert.equal(api.pbPhaseState(0,3),'pending');assert.equal(api.pbPhaseState(1,3)
 for(const p of data.playbooks){const html=b.pages.get('playbooks/'+p.id+'.html');assert.equal((html.match(/class="pb-connection"/g)||[]).length,p.phases.length-1);assert(html.includes('aria-live="polite"'))}
 assert(browser.includes("classList.add('pb-inspector-active')")&&browser.includes("classList.remove('pb-inspector-active')"));
 console.log('PASS playbook presentation: phase state oracle, SVG connector count and inspector focus lifecycle');
+for(const p of data.playbooks){
+ const html=b.pages.get('playbooks/'+p.id+'.html');
+ assert.equal((html.match(/class="pb-mission-dock"/g)||[]).length,1);
+ assert.equal((html.match(/class="pb-orbit-tracer"/g)||[]).length,p.phases.length-1);
+ assert.equal((html.match(/class="pb-node-satellite"/g)||[]).length,p.phases.length);
+ assert(html.indexOf('class="pb-mission-dock"')<html.indexOf('class="pb-timeline"'));
+}
+for(const a of ['pending','partial','complete'])for(const c of ['pending','partial','complete'])assert.equal(api.pbConnectionState(a,c),a==='complete'&&c==='complete'?'complete':a==='pending'&&c==='pending'?'pending':'partial');
+assert.equal(api.pbPercent(3,18),17);assert.equal(api.pbPercent(0,18),0);assert.equal(api.pbPercent(18,18),100);
+assert(read('styles.css').includes('.pb-mission-dock{position:sticky;'));
+console.log('PASS mission dock: seven shared layouts, orbital geometry counts, nine connection-state combinations and percentage boundaries');

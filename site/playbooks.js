@@ -74,6 +74,8 @@ function pbLibraryProgress(){
  }
 }
 function pbPhaseState(count,total){return count===total?'complete':count>0?'partial':'pending'}
+function pbConnectionState(a,b){return a==='complete'&&b==='complete'?'complete':a!=='pending'||b!=='pending'?'partial':'pending'}
+function pbPercent(count,total){return total>0?Math.round(Math.max(0,Math.min(count,total))*100/total):100}
 function pbChecklist(){
  const work=document.querySelector('[data-playbook]');if(!work)return;
  const storage=pbStorage('localStorage'),key=PB_PROGRESS+work.dataset.playbook,rev=Number(work.dataset.revision),boxes=[...work.querySelectorAll('[data-step]')],valid=boxes.map(b=>b.dataset.step),required=boxes.filter(b=>!b.hasAttribute('data-optional')).map(b=>b.dataset.step);
@@ -82,6 +84,7 @@ function pbChecklist(){
   for(const box of boxes){box.checked=done.includes(box.dataset.step);box.closest('.pb-step').classList.toggle('pb-done',box.checked)}
   const count=pbRequiredProgress(done,required);
   document.getElementById('pb-progress').value=count;document.getElementById('pb-progress-text').textContent=count+' / '+required.length+' required steps';
+  const dock=work.querySelector('.pb-mission-dock');if(dock){dock.dataset.complete=String(count===required.length);document.getElementById('pb-mission-percent').textContent=pbPercent(count,required.length)+'%'}
   const states=[];
   for(const phase of work.querySelectorAll('[data-phase]')){
    const all=[...phase.querySelectorAll('[data-step]:not([data-optional])')],n=all.filter(b=>b.checked).length,met=n===all.length;
@@ -89,10 +92,10 @@ function pbChecklist(){
    phase.querySelector('[data-gate]').classList.toggle('pb-met',met);
    phase.querySelector('[data-gate-status]').textContent=met?'All required steps completed':'Not all required steps completed';
    const state=pbPhaseState(n,all.length);states.push(state);phase.dataset.visualState=state;
-   const node=work.querySelector('[data-phase-link="'+phase.dataset.phase+'"]');if(node){node.classList.toggle('pb-met',met);node.dataset.visualState=state}
+   const node=work.querySelector('[data-phase-link="'+phase.dataset.phase+'"]');if(node){node.classList.toggle('pb-met',met);node.dataset.visualState=state;node.dataset.progress=n+'/'+all.length;node.style.setProperty('--pb-phase-progress',(all.length?n/all.length:1)*360+'deg')}
   
   }
-  work.querySelectorAll('.pb-connection').forEach((segment,i)=>{segment.dataset.visualState=states[i]==='complete'&&states[i+1]==='complete'?'complete':states[i]!=='pending'||states[i+1]!=='pending'?'partial':'pending'});
+  work.querySelectorAll('.pb-orbit-segment').forEach((segment,i)=>{const state=pbConnectionState(states[i],states[i+1]);segment.dataset.visualState=state;segment.querySelector('.pb-connection').dataset.visualState=state});
  }
  function save(){const ok=pbWrite(storage,key,{revision:rev,done});document.getElementById('pb-storage-note').textContent=ok?'':'Progress not saved on this device';render()}
  for(const box of boxes)box.addEventListener('change',()=>{done=box.checked?[...new Set([...done,box.dataset.step])]:done.filter(x=>x!==box.dataset.step);save()});
@@ -133,8 +136,13 @@ function pbInspector(){
  full.addEventListener('click',()=>pbRemember());
  mobile.addEventListener('change',()=>{if(!panel.open)return;const top=window.scrollY;panel.close();document.body.classList.toggle('pb-modal',mobile.matches);if(mobile.matches)panel.showModal();else panel.show();close.focus({preventScroll:true});window.scrollTo({top,behavior:'instant'})});
 }
+function pbMissionDock(){
+ const dock=document.querySelector('.pb-mission-dock');if(!dock)return;
+ const update=()=>document.documentElement.style.setProperty('--pb-dock-h',Math.ceil(dock.getBoundingClientRect().height)+'px');
+ update();if('ResizeObserver' in window)new ResizeObserver(update).observe(dock);else window.addEventListener('resize',update);
+}
 function initPlaybookNavigation(){
- pbSearch();pbChecklist();pbLibraryProgress();pbInspector();
+ pbSearch();pbChecklist();pbLibraryProgress();pbInspector();pbMissionDock();
  window.addEventListener('storage',e=>{if(e.key?.startsWith(PB_PROGRESS)||e.key===null)pbLibraryProgress()});
 }
 document.addEventListener('DOMContentLoaded',()=>{

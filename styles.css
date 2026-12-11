@@ -592,3 +592,70 @@ mark.search-match{background:var(--accent-bright);color:var(--ink);border-radius
 @media(prefers-reduced-motion:reduce){
  .pb-connection,.pb-node,.pb-phase::after,.pb-gate-icon,.pb-progress-box progress::-webkit-progress-value,.pb-library progress::-webkit-progress-value,.pb-progress-box progress::-moz-progress-bar,.pb-library progress::-moz-progress-bar{animation:none!important;transition:none!important}
 }
+/* Mission control: sticky telemetry, orbital trajectories and state-driven motion. */
+:root{--pb-dock-h:0px}
+.pb-mission-dock{position:sticky;top:calc(var(--header-h) + 6px);z-index:20;margin:18px 0 28px;padding:12px 14px 10px;border:1px solid var(--accent-border);border-radius:16px;background:var(--bg2);box-shadow:0 12px 35px #0004;min-width:0}
+.pb-mission-dock .pb-progress-box{background:transparent;border:0;padding:0;gap:6px 12px;box-shadow:none}
+.pb-mission-dock .pb-progress-box>div{align-items:center;justify-content:flex-start;gap:8px 12px;font-size:13px}
+.pb-mission-label{display:inline-flex;align-items:center;gap:6px;font:600 10px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--accent-bright)}
+.pb-mission-beacon{width:7px;height:7px;border-radius:50%;background:var(--accent-bright);box-shadow:0 0 8px var(--accent-bright);animation:pb-beacon 2s ease-in-out infinite}
+@keyframes pb-beacon{50%{opacity:.45;box-shadow:0 0 2px var(--accent-bright)}}
+#pb-mission-percent{margin-left:auto;font:700 16px/1.2 'JetBrains Mono',monospace;color:var(--accent-bright);font-variant-numeric:tabular-nums}
+.pb-mission-dock #pb-reset{min-height:40px;font-size:12px}
+.pb-mission-dock progress{height:13px;appearance:none;box-shadow:inset 0 0 8px #0004}
+.pb-mission-dock progress::-webkit-progress-value{background:linear-gradient(100deg,#7650bd,#b69afa,#f4ddff,#8d61de,#7650bd);background-size:250% 100%;animation:pb-meter 2.4s linear infinite;box-shadow:0 0 14px var(--accent)}
+.pb-mission-dock progress::-moz-progress-bar{background:linear-gradient(100deg,#7650bd,#f4ddff,#8d61de);background-size:200% 100%;animation:pb-meter 2.4s linear infinite}
+.pb-mission-dock[data-complete=true] progress::-webkit-progress-value{background:var(--success);animation:none}
+.pb-mission-dock[data-complete=true] progress::-moz-progress-bar{background:var(--success);animation:none}
+.pb-mission-dock[data-complete=true] .pb-mission-beacon{background:var(--success);animation:none}
+.pb-mission-dock .pb-phase-nav{margin:14px 0 0;gap:0;padding:0;align-items:flex-start;overflow:visible}
+.pb-mission-dock .pb-phase-nav>svg{display:block;position:absolute;left:0;top:0;width:100%;height:60px;overflow:visible;z-index:-1}
+.pb-orbit-segment .pb-connection{stroke:var(--accent-border);stroke-width:1.5;stroke-dasharray:none;animation:none;opacity:.8}
+.pb-orbit-segment[data-visual-state=partial] .pb-connection{stroke:var(--accent-bright);opacity:.8}
+.pb-orbit-segment[data-visual-state=complete] .pb-connection{stroke:var(--success);opacity:1}
+.pb-orbit-tracer{stroke:var(--accent-bright);stroke-width:3;stroke-dasharray:5 95;stroke-linecap:round;animation:pb-travel 4.5s linear infinite;filter:drop-shadow(0 0 4px var(--accent-bright));opacity:.55}
+.pb-orbit-segment:nth-child(2n) .pb-orbit-tracer{animation-delay:-1.6s}
+.pb-orbit-segment[data-visual-state=partial] .pb-orbit-tracer{animation-duration:1.9s;opacity:1;stroke-width:4}
+.pb-orbit-segment[data-visual-state=complete] .pb-orbit-tracer{stroke:var(--success);filter:drop-shadow(0 0 4px var(--success));opacity:.8}
+@keyframes pb-travel{to{stroke-dashoffset:-100}}
+.pb-mission-dock .pb-phase-nav a{gap:6px;min-width:0;flex:1 1 0;padding:5px 3px;font-size:11px}
+.pb-mission-dock .pb-node{width:50px;height:50px;flex:none;position:relative;border:1px solid var(--accent-border);background:radial-gradient(circle at 32% 24%,var(--accent-dim),var(--bg2) 72%);box-shadow:0 0 0 3px var(--bg2);isolation:isolate;animation:none}
+.pb-node-number{position:relative;z-index:2;font:700 15px/1 'JetBrains Mono',monospace}
+.pb-node-orbit{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from -90deg,var(--accent-bright) var(--pb-phase-progress,0deg),var(--border-subtle) 0);mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);pointer-events:none}
+.pb-node-satellite{position:absolute;inset:-7px;border-radius:50%;border:1px dashed var(--accent-border);pointer-events:none;animation:pb-revolve 12s linear infinite}
+.pb-node-satellite::after{content:'';position:absolute;top:-2px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--accent-bright);box-shadow:0 0 8px var(--accent-bright)}
+@keyframes pb-revolve{to{transform:rotate(360deg)}}
+.pb-mission-dock a[data-visual-state=partial] .pb-node{border-color:var(--accent-bright);box-shadow:0 0 0 3px var(--bg2),0 0 18px var(--accent-border)}
+.pb-mission-dock a[data-visual-state=partial] .pb-node-satellite{animation-duration:2.6s;border-color:var(--accent-bright)}
+.pb-mission-dock a[data-visual-state=complete] .pb-node{border-color:var(--success);color:var(--success);box-shadow:0 0 0 3px var(--bg2),0 0 14px var(--success);animation:pb-arrival .6s ease-out}
+.pb-mission-dock a[data-visual-state=complete] .pb-node-orbit{background:var(--success)}
+.pb-mission-dock a[data-visual-state=complete] .pb-node-satellite{border-color:var(--success);animation-duration:8s}
+.pb-mission-dock a[data-visual-state=complete] .pb-node-satellite::after{background:var(--success);box-shadow:0 0 8px var(--success)}
+@keyframes pb-arrival{0%{transform:scale(.9);box-shadow:0 0 0 3px var(--bg2)}50%{transform:scale(1.08);box-shadow:0 0 25px var(--success)}100%{transform:scale(1)}}
+.pb-phase[id],.pb-step[id]{scroll-margin-top:calc(var(--pb-dock-h) + 18px)}
+.pb-gate.pb-met{transition:background .3s,border-color .3s}
+.pb-phase[data-visual-state=complete] .pb-gate-icon{animation:pb-arrival .6s ease-out,pb-checkpoint 2.8s .6s ease-in-out infinite}
+@media(max-width:900px){
+ .pb-mission-dock{padding:9px 10px;top:var(--header-h);margin-bottom:18px;border-radius:12px}
+ .pb-mission-dock .pb-progress-box{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}
+ .pb-mission-dock .pb-progress-box>div{grid-column:1;grid-row:1;font-size:11px}
+ .pb-mission-dock .pb-progress-box progress{grid-column:1;grid-row:2}
+ .pb-mission-dock .pb-progress-box button{grid-column:2;grid-row:1/3;font-size:11px;padding:5px 8px}
+ .pb-mission-label{display:none}
+ #pb-mission-percent{font-size:12px}
+ .pb-mission-dock .pb-phase-nav{overflow-x:auto;padding:4px 2px 5px;margin-top:10px}
+ .pb-mission-dock .pb-phase-nav>svg{display:none}
+ .pb-mission-dock .pb-phase-nav a{flex:0 0 78px;font-size:10px}
+ .pb-mission-dock .pb-node{width:38px;height:38px}
+ .pb-node-satellite{inset:-4px}
+}
+@media(max-height:600px) and (max-width:900px){
+ .pb-mission-dock .pb-phase-nav a>span:last-child{max-height:2.8em;overflow:auto}
+ .pb-mission-dock .pb-node{width:30px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pb-mission-beacon,.pb-orbit-tracer,.pb-node-satellite,.pb-mission-dock .pb-node,.pb-phase[data-visual-state=complete] .pb-gate-icon{animation:none!important}
+ .pb-orbit-tracer{display:none}
+ .pb-mission-dock progress::-webkit-progress-value{animation:none!important}
+ .pb-mission-dock progress::-moz-progress-bar{animation:none!important}
+}
