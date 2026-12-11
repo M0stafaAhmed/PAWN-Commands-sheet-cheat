@@ -65,3 +65,23 @@ assert(api.searchTextParts(mixed,'[x]').filter(p=>p.match).length===1,'literal p
 console.log('PASS search highlighting: literal matching and unchanged text');
 assert(first.dataset.icon==='book'&&compact.children[1].children[0].dataset.icon==='phase','visual glyph metadata preserves route and phase identity');
 console.log('PASS navigation HUD metadata');
+
+async function testCelestialLifecycle(){
+ const source=ui.slice(ui.indexOf('const THEME_MOTION='),ui.indexOf('function initAppearance()'));
+ const attrs={},style=new Map(),control={setAttribute(k,v){attrs[k]=v},removeAttribute(k){delete attrs[k]}};
+ const root={dataset:{theme:'dark'},style:{setProperty:(k,v)=>style.set(k,v),removeProperty:k=>style.delete(k)}};
+ let frames=[],clock=0,applies=[],skips=0,fail=false,reduced=false;
+ const win={innerWidth:390,innerHeight:844,CSS:{supports:()=>true}};
+ const doc={hidden:false,startViewTransition(fn){fn();return {ready:fail?Promise.reject(Error('snapshot failed')):Promise.resolve(),finished:Promise.resolve(),skipTransition(){skips++}}}};
+ const factory=new Function('window','document','requestAnimationFrame','cancelAnimationFrame','setTimeout','clearTimeout',source+'\nreturn createThemeSwitcher;')(win,doc,fn=>{frames.push(fn);return frames.length},()=>{},()=>1,()=>{});
+ const choose=factory(root,control,target=>{root.dataset.theme=target;applies.push(target)},()=>reduced);
+ const first=choose('light');assert(await choose('dark')===false,'busy guard');await Promise.resolve();
+ while(frames.length){const cb=frames.shift();cb(clock);clock+=200}
+ assert(await first===true&&root.dataset.theme==='light'&&applies.length===1&&skips===1&&!attrs['aria-busy']&&!style.size&&!root.dataset.themeTransitioning,'normal reveal cleanup');
+ fail=true;await choose('dark');assert(root.dataset.theme==='dark'&&skips===2&&!style.size&&!root.dataset.themeTransitioning,'failed snapshot recovery');
+ reduced=true;await choose('light');assert(root.dataset.theme==='light'&&applies.length===3&&!style.size,'reduced motion direct switch');
+ reduced=false;delete doc.startViewTransition;await choose('dark');assert(root.dataset.theme==='dark'&&applies.length===4&&!style.size,'unsupported browser fallback');
+ console.log('PASS celestial theme lifecycle: busy guard, completion, snapshot failure, reduced motion and fallback');
+}
+
+await testCelestialLifecycle();

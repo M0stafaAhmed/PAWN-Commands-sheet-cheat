@@ -183,7 +183,7 @@ a:hover{color:var(--text);text-decoration:underline}
 
 /* Phase 3 — retain violet identity, starfield and luminous hover treatment. */
 :root{--header-h:72px;--sidebar-w:268px;--bg:#0b0618;--bg2:#130a26;--bg3:#1a0d33;--text:#f3effb;--text-muted:#c5bad7;--text-dim:#aa9dbf;--accent:#b69afa;--accent-bright:#d3b7ff;--accent-border:#665087;--border:#49365f;--border-subtle:#38294b;--accent-dim:#302047;--control:#8470a2;--ink:#171024;--code:#eadbff;--flag:#a9c8ff;--value:#a8e7be;--string:#ffe4a2;--command:#ffb8e0;--success:#83dfae;--warning:#ffd17a;--danger:#ffb0bb;--info:#9ddcf7;--panel:rgba(19,10,38,.84);--code-bg:#160e26;--header-bg:rgba(11,6,24,.9);--shadow:0 8px 28px #08051255}
-:root[data-theme=light]{--bg:#f5f1f9;--bg2:#fffaff;--bg3:#eae2f2;--text:#292137;--text-muted:#554660;--text-dim:#675574;--accent:#6540a5;--accent-bright:#56328c;--accent-border:#a48abf;--border:#c7b7d7;--border-subtle:#ddd2e7;--accent-dim:#ece2f8;--control:#8b729f;--ink:#fffaff;--code:#402653;--flag:#24528d;--value:#21653e;--string:#79520a;--command:#8d316b;--success:#21653e;--warning:#79520a;--danger:#9b3444;--info:#245e85;--panel:rgba(255,250,255,.95);--code-bg:#f0e9f7;--header-bg:rgba(245,241,249,.97);--shadow:0 8px 28px #40305218}
+:root[data-theme=light]{--bg:#ded8e8;--bg2:#e8e2ee;--bg3:#d5cde0;--text:#30253f;--text-muted:#51455e;--text-dim:#5c4b69;--accent:#69449e;--accent-bright:#56328c;--accent-border:#9279ae;--border:#b2a3c2;--border-subtle:#c6bad3;--accent-dim:#d7cbe8;--control:#77628e;--ink:#e8e2ee;--code:#402653;--flag:#234b83;--value:#205c38;--string:#6b4708;--command:#812b60;--success:#21653e;--warning:#6b4708;--danger:#8b293d;--info:#205575;--panel:rgba(232,226,238,.95);--code-bg:#d5cde0;--header-bg:rgba(222,216,232,.97);--shadow:0 8px 28px #40305218}
 [hidden]{display:none!important}
 body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
 html{scroll-padding-top:calc(var(--header-h) + 20px)}
@@ -269,8 +269,8 @@ html,body{min-width:0}
 .catalog-group:hover{border-color:var(--accent-border)}
 .catalog-group h2{line-height:1.6;overflow-wrap:anywhere}
 .catalog-group a{line-height:1.5}
-:root[data-theme=light] .reference-overview{background:rgba(255,250,255,.46)}
-:root[data-theme=light] .catalog-group{background:rgba(255,250,255,.82)}
+:root[data-theme=light] .reference-overview{background:rgba(232,226,238,.46)}
+:root[data-theme=light] .catalog-group{background:rgba(232,226,238,.82)}
 #starfield{pointer-events:none}
 @media(max-width:900px){.main{width:100%;margin-left:0}}
 @media(max-width:420px){.reference-overview{padding:16px}.reference-overview h1{font-size:clamp(24px,7.2vw,30px)}.overview-stats{gap:10px 16px}}
@@ -372,8 +372,8 @@ html,body{min-width:0}
   --ui-line:var(--border);
 }
 :root[data-theme=light] {
-  --ui-surface:rgba(255,250,255,.92);
-  --ui-elevated:#fffaff;
+  --ui-surface:rgba(232,226,238,.92);
+  --ui-elevated:#e8e2ee;
 }
 body { font-size:15px; line-height:1.65; }
 .header { border-bottom-color:var(--ui-line); box-shadow:0 4px 20px rgba(0,0,0,.08); }
@@ -668,7 +668,7 @@ mark.search-match{background:var(--accent-bright);color:var(--ink);border-radius
 }
 .pb-mission-dock::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 50% 0,rgba(139,92,246,.14),transparent 66%);mask-image:linear-gradient(#000,transparent);border-inline:1px solid color-mix(in srgb,var(--accent) 20%,transparent)}
 .pb-mission-dock::after{content:'';position:absolute;bottom:0;left:8%;right:8%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--accent-border),transparent);opacity:.55}
-:root[data-theme=light] .pb-mission-dock{background:linear-gradient(180deg,rgba(250,247,255,.94),rgba(250,247,255,.72) 65%,rgba(250,247,255,.45));box-shadow:0 -1px 16px rgba(72,40,112,.09)}
+:root[data-theme=light] .pb-mission-dock{background:linear-gradient(180deg,rgba(222,216,232,.94),rgba(222,216,232,.72) 65%,rgba(222,216,232,.45));box-shadow:0 -1px 16px rgba(72,40,112,.09)}
 /* Orbital mission library. */
 .pb-library-hero{position:relative;isolation:isolate;padding:12px 0 22px;margin-bottom:18px;border-bottom:1px solid var(--border-subtle)}
 .pb-library-hero::before{content:'';position:absolute;inset:-12px -12px 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 0,rgba(139,92,246,.19),transparent 70%)}
@@ -783,3 +783,23 @@ body[data-mode=playbooks] .sidebar-rail a:nth-of-type(2)::after,
  .rail-control,.sidebar-compact-item,.rail-control svg,.sidebar-compact-item svg{transition:none!important}
  .rail-control::after,.sidebar-compact-item::after{animation:none!important}
 }
+/* Lunar Dawn / celestial snapshot transitions. */
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light] .pb-mission-dock progress::-webkit-progress-value{background:linear-gradient(100deg,#69449e,#9a79c2,#69449e);background-size:250% 100%}
+:root[data-theme=light] .pb-mission-dock progress::-moz-progress-bar{background:linear-gradient(100deg,#69449e,#9a79c2,#69449e);background-size:200% 100%}
+:root[data-theme=light] .pb-mission-dock[data-complete=true] progress::-webkit-progress-value{background:var(--success)}
+:root[data-theme=light] .pb-mission-dock[data-complete=true] progress::-moz-progress-bar{background:var(--success)}
+:root[data-theme-transitioning]::view-transition-group(root){animation:none}
+:root[data-theme-transitioning]::view-transition-image-pair(root){isolation:isolate}
+:root[data-theme-transitioning]::view-transition-old(root),
+:root[data-theme-transitioning]::view-transition-new(root){mix-blend-mode:normal}
+:root[data-theme-transitioning]::view-transition-old(root){animation:none;z-index:1;opacity:1}
+:root[data-theme-transitioning]::view-transition-new(root){
+ z-index:2;animation:pwnref-snapshot-hold 3000ms linear both;
+ mask-image:var(--pwnref-theme-mask);-webkit-mask-image:var(--pwnref-theme-mask);
+ mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;mask-mode:alpha;
+}
+@keyframes pwnref-snapshot-hold{from,to{opacity:1}}
+:root[data-theme-transitioning] *{transition-duration:0s!important}
+:root[data-theme-transitioning] .theme-toggle{cursor:progress}
