@@ -24,7 +24,7 @@ function registerCrtpCards(built,read){
  const payload=parseCatalogAsset(built.pages.get('assets/catalog.js'));
  built.crtpRegistry=new Map();
  for(const card of data.cards){
-  if(!/^CRTP-(?:\\d{2}|ENV-\\d{2})$/.test(card.id)||ids.has(card.id)||!/^CANON-crtp-[a-z0-9-]+$/.test(card.canonicalId)||canon.has(card.canonicalId)||!['report','environment'].includes(card.context)||!['code','procedure'].includes(card.kind)||!text(card.title)||!text(card.label)||!text(card.description)||!text(card.code)||!card.source||sourceBlobs.get(card.source.file)!==card.source.blob||!text(card.source.anchor)||!card.technicalDetails||!CRTP_CARD_FIELDS.every(k=>text(card.technicalDetails[k])))throw Error('Invalid CRTP card '+card.id);
+  if(!/^CRTP-(?:\d{2}|ENV-\d{2})$/.test(card.id)||ids.has(card.id)||!/^CANON-crtp-[a-z0-9-]+$/.test(card.canonicalId)||canon.has(card.canonicalId)||!['report','environment'].includes(card.context)||!['code','procedure'].includes(card.kind)||!text(card.title)||!text(card.label)||!text(card.description)||!text(card.code)||!card.source||sourceBlobs.get(card.source.file)!==card.source.blob||!text(card.source.anchor)||!card.technicalDetails||!CRTP_CARD_FIELDS.every(k=>text(card.technicalDetails[k])))throw Error('Invalid CRTP card '+card.id);
   if(card.context==='report')report.add(card.finding);
   ids.add(card.id);canon.add(card.canonicalId);built.crtpRegistry.set(card.id,card.canonicalId);
   const html=crtpCardHtml(card),href=(card.context==='report'?'playbooks/crtp-active-directory-lab-report.html':'playbooks/crtp-active-directory-lab-environment.html')+'#'+card.id;
