@@ -29,10 +29,10 @@
       "impact": "",
       "remediation": "",
       "technicalDetails": {
-        "prerequisites": "Use the isolated CRTP lab state defined for Tooling & PowerShell bypass.",
-        "expected_output": "Why: Execution Policy blocks script files, AMSI scans script content for known-malicious signatures, and the download cradle avoids writing flagged files to disk where on-disk AV would catch them. See 03-recon-and-powershell-bypass.html for every bypass method in depth.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# Load a tool in memory from Kali (nothing touches disk):"
+        "prerequisites": "A low-privileged WS-01 foothold plus reachability to the Kali web server hosting the PowerShell tooling used by the lab.",
+        "expected_output": "Execution Policy is bypassed for the current process, the AMSI state is altered as shown, and PowerView loads into memory from Kali.",
+        "error_handling": "If the in-memory load fails, verify the current PowerShell process, Kali HTTP reachability and the exact lab URL before changing the sequence.",
+        "alternatives": "Stage the same tools locally instead of using the download cradle, or use the Kali-side Impacket/NetExec/BloodHound equivalents listed by the source."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -54,10 +54,10 @@
       "impact": "",
       "remediation": "You can't stop authenticated reads; detect mass LDAP/SharpHound collection, tier the admin model, and minimise excessive ACLs so the graph has no short paths.",
       "technicalDetails": {
-        "prerequisites": "Phase 1 · do this first — every later attack is chosen from what you find here. — Any authenticated user can read the bulk of Active Directory. Before exploiting anything, map users, groups, computers, ACLs, delegation, SPNs and trusts so you know the shortest path to Domain Admin.",
-        "expected_output": "Expected lab result: DomainSID : S-1-5-21-...                     (dollarcorp) | Kerberoastable : svc-web, svc-sql | AS-REP         : aspreuser | Unconstrained  : SRV-01 | Constrained    : svc-sql -> CIFS/dc-child | ACL (studentuser): GenericAll -> appadmin, GenericWrite -> WS-01 | Trusts: moneycorp.local (ParentChild), eurocorp.local (Forest)",
-        "error_handling": "Why: BloodHound turns the raw ACL/session data into a graph — mark studentuser as \"Owned\" and run \"Shortest Path to Domain Admins\" to see the studentuser → appadmin → DCSync chain visually.",
-        "alternatives": "# Or from Kali:"
+        "prerequisites": "Authenticated access as dollarcorp\\studentuser with DNS/DC reachability to DC-CHILD.",
+        "expected_output": "Domain SID, DC, roastable users, delegation, interesting ACLs and trusts are enumerated; BloodHound collection produces the dcorp dataset/graph.",
+        "error_handling": "If results are incomplete, confirm the active domain context, DNS/DC selection and the studentuser identity before interpreting a missing edge as absence.",
+        "alternatives": "Use SharpHound on WS-01 or bloodhound-python from Kali; both source paths are preserved."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -79,10 +79,10 @@
       "impact": "SYSTEM on WS-01 → dump local secrets, the machine account, and any cached credentials; begin lateral movement.",
       "remediation": "Quote every service binPath ; remove write access from intervening directories; run services as least-privilege accounts.",
       "technicalDetails": {
-        "prerequisites": "Phase 1 · Target: WS-01 · Result: SYSTEM on WS-01 — The service LabVulnSvc has an unquoted ImagePath with a space ( C:\\Lab Apps\\Vuln Service\\svc.exe ) and a writable intervening folder. Windows, parsing an unquoted path with spaces, tries C:\\Lab Apps\\Vuln.exe before the real binary — and you can write there.",
-        "expected_output": "Expected lab result: [*] Checking for unquoted service paths... | ServiceName  : LabVulnSvc | Path         : C:\\Lab Apps\\Vuln Service\\svc.exe | ModifiablePath : C:\\Lab Apps   (BUILTIN\\Users -> write)",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "Step by step: the service runs as SYSTEM. Because the path is unquoted, SYSTEM launches C:\\Lab Apps\\Vuln.exe (your payload) instead of the real binary, running your command with SYSTEM rights — adding your user to local Administrators."
+        "prerequisites": "LabVulnSvc must run as SYSTEM, its ImagePath must be unquoted, and the intervening C:\\Lab Apps directory must be writable by the foothold user.",
+        "expected_output": "PowerUp flags the modifiable unquoted path; triggering the service executes C:\\Lab Apps\\Vuln.exe and studentuser appears in local Administrators.",
+        "error_handling": "If the payload does not execute, re-check the writable path, service account, exact ImagePath and whether the service was actually restarted or auto-started.",
+        "alternatives": "Trigger the service directly or allow the lab's auto-start/reboot path to execute the same planted binary location."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -104,10 +104,10 @@
       "impact": "Recovers svc-web cleartext ( Summer2026 ) — reusable creds and a stepping stone to delegation abuse.",
       "remediation": "Use 25+ char managed passwords or (g)MSAs for SPN accounts; enforce AES; alert on RC4 TGS requests (event 4769).",
       "technicalDetails": {
-        "prerequisites": "Phase 2 · Target: svc-web (SPN HTTP/srv-01) · crackable password — Any user can request a Kerberos service ticket (TGS) for any account that has an SPN. The ticket is encrypted with the service account's password hash, so you can crack it offline to recover the cleartext.",
-        "expected_output": "Impact/result: Recovers svc-web cleartext ( Summer2026 ) — reusable creds and a stepping stone to delegation abuse.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# Windows (Rubeus) - request & extract the hash: · # Crack it offline on Kali: · # Alternative - from Kali, no Windows needed:"
+        "prerequisites": "An authenticated domain user and the svc-web SPN HTTP/srv-01.dollarcorp.moneycorp.local.",
+        "expected_output": "A Kerberos TGS hash for svc-web is captured and hashcat mode 13100 recovers the lab password Summer2026.",
+        "error_handling": "If cracking fails, confirm the captured hash format, mode 13100 and that the requested account is the documented RC4 Kerberoast target.",
+        "alternatives": "Request with Rubeus on Windows or impacket-GetUserSPNs from Kali."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -129,10 +129,10 @@
       "impact": "Recovers aspreuser credentials for reuse.",
       "remediation": "Never disable pre-auth; strong passwords; alert on AS-REQ with pre-auth=0 (event 4768).",
       "technicalDetails": {
-        "prerequisites": "Phase 2 · Target: aspreuser (pre-auth disabled) — Accounts with \"Do not require Kerberos pre-authentication\" set will hand out an AS-REP encrypted with the user's key to anyone who asks — crackable offline, no credentials needed.",
-        "expected_output": "Impact/result: Recovers aspreuser credentials for reuse.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# Windows: · # Kali alternative (also discovers vulnerable users):"
+        "prerequisites": "The target account must have Kerberos pre-authentication disabled; the lab target is aspreuser.",
+        "expected_output": "An AS-REP hash is returned and hashcat mode 18200 recovers the lab password Spring2026.",
+        "error_handling": "If no hash is returned, confirm DONT_REQ_PREAUTH on aspreuser, the DC address and the users list supplied to the Kali path.",
+        "alternatives": "Use Rubeus asreproast on Windows or impacket-GetNPUsers from Kali."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -154,10 +154,10 @@
       "impact": "ACL control of appadmin → DCSync → krbtgt hash → Golden Ticket → Domain Admin , then Enterprise Admin. Full domain/forest compromise.",
       "remediation": "Audit and remove non-tier-0 write ACLs on privileged objects ( Find-InterestingDomainAcl ); restrict replication rights to DCs only; alert on DsGetNCChanges from non-DC principals and on password resets of sensitive accounts.",
       "technicalDetails": {
-        "prerequisites": "Phase 3 · This is the main road to DCSync — This finding chains three abuses: (1) an abusable ACL — studentuser holds GenericAll over the appadmin user object, so you can reset its password; (2) you then authenticate as appadmin (get/inject its TGT); (3) appadmin holds DCSync (replication) rights , so you dump any account's hash — including krbtgt .",
-        "expected_output": "Impact/result: ACL control of appadmin → DCSync → krbtgt hash → Golden Ticket → Domain Admin , then Enterprise Admin. Full domain/forest compromise.",
-        "error_handling": "Why: you don't know the target name in advance — this reveals it. The ObjectDN in the result (e.g. CN=Application Admin,CN=Users,… ) is how you learn which object you control. It also shows GenericWrite → WS-01 (the RBCD path, §9).",
-        "alternatives": "Why: GenericAll = full control, so you can overwrite appadmin's password. (Stealthier alternative: set a temporary SPN on appadmin and Kerberoast it instead of resetting.)"
+        "prerequisites": "studentuser must hold GenericAll over appadmin, and appadmin must retain the planted directory-replication rights used later for DCSync.",
+        "expected_output": "The chain resolves appadmin, changes or otherwise controls the account, authenticates as appadmin, DCSyncs krbtgt and forges a working Domain Admin Golden Ticket.",
+        "error_handling": "GetNCChanges 0x20f7 (8439) means the DCSync request is still running under the wrong identity; re-establish the appadmin TGT/session before retrying.",
+        "alternatives": "Instead of resetting appadmin, the source notes a temporary-SPN Kerberoast option; authentication can use Rubeus /ptt, runas /netonly, or explicit Impacket credentials."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -179,10 +179,10 @@
       "impact": "Local admin on WS-01 → LSASS dump / lateral movement.",
       "remediation": "Restrict LAPS read to tier-0 admins; audit readers of ms-Mcs-AdmPwd .",
       "technicalDetails": {
-        "prerequisites": "Phase 3 · Alternate route to local admin on WS-01 — LAPS stores each machine's randomized local-admin password in AD ( ms-Mcs-AdmPwd ). studentuser has delegated read on the Workstations OU, so it can read WS-01's local Administrator password.",
-        "expected_output": "Impact/result: Local admin on WS-01 → LSASS dump / lateral movement.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# From Kali:"
+        "prerequisites": "studentuser must have ReadProperty over WS-01's LAPS password attribute.",
+        "expected_output": "The ms-Mcs-AdmPwd value for WS-01 is returned, yielding the documented local Administrator password for the lab.",
+        "error_handling": "If the attribute is absent, verify the ACL against WS-01 and that the lab is using the legacy ms-Mcs-AdmPwd attribute shown in the source.",
+        "alternatives": "Read with PowerView from Windows or NetExec LDAP with the laps module from Kali."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -204,10 +204,10 @@
       "impact": "Immediate Domain Admin on dollarcorp.",
       "remediation": "On this box Get-ADServiceAccount fails (no RSAT), GMSAPasswordReader.exe and a plain [ADSI] bind return \"An operations error occurred\" , DSInternals is not installed, and MD4 was removed from CNG on Server 2022. The working method below reads the blob over a sealed LDAP bind with explicit credentials and decodes it with a self-contained MD4.",
       "technicalDetails": {
-        "prerequisites": "Phase 3 · Fast path straight to DA — The gMSA gmsa-web$ allows studentuser to retrieve its managed password, and gmsa-web$ is a member of Domain Admins . Retrieving its hash = instant DA.",
-        "expected_output": "Impact/result: Immediate Domain Admin on dollarcorp.",
-        "error_handling": "Why: asktgt /ptt injects a Domain Admin ticket for gmsa-web$ . Run it in an interactive session &mdash; over WinRM, /ptt fails with Error 1312 (no logon session) even though the TGT request itself succeeds.",
-        "alternatives": "# Kali alternative (reads + decodes in one step; avoids all of the above):"
+        "prerequisites": "studentuser must be allowed to retrieve gmsa-web$'s managed password, and gmsa-web$ must be a Domain Admin as planted in the lab.",
+        "expected_output": "The managed-password blob is read over sealed LDAP, decoded to the NT hash, and used to obtain/inject a gMSA TGT that grants DA-level access.",
+        "error_handling": "A plain/ambient LDAP bind can return 'An operations error occurred'; use the sealed explicit-credential bind. Rubeus /ptt over WinRM can fail with Error 1312, so inject from an interactive session.",
+        "alternatives": "Decode with DSInternals when available or the source's self-contained MD4 path; the Kali nxc LDAP gMSA path performs read/decode in one step."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -229,10 +229,10 @@
       "impact": "Local admin / code execution on all computers in the OU.",
       "remediation": "Restrict GPO-edit delegation to tier-0; monitor GPO version/file changes.",
       "technicalDetails": {
-        "prerequisites": "Phase 3 · Target: GPO linked to the Workstations OU (WS-01) — studentuser has edit rights over the GPO Lab-Workstation-Policy , which is linked to the OU containing WS-01. Editing the GPO pushes code / local-admin membership to every computer in scope.",
-        "expected_output": "Impact/result: Local admin / code execution on all computers in the OU.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "Use the alternate Windows/Kali path preserved in the same CRTP finding when present; otherwise keep the source sequence unchanged."
+        "prerequisites": "studentuser must have edit rights over Lab-Workstation-Policy and that GPO must remain linked to the Workstations OU containing WS-01.",
+        "expected_output": "SharpGPOAbuse writes the local-admin change and the policy refresh makes studentuser a local administrator on the targeted workstation(s).",
+        "error_handling": "If the effect is missing, resolve the GPO GUID to its display name, confirm the OU link and verify that the policy refresh reached WS-01.",
+        "alternatives": "Force gpupdate on the target or wait for normal Group Policy refresh after applying the same GPO modification."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -254,10 +254,10 @@
       "impact": "SYSTEM on WS-01 via impersonation.",
       "remediation": "Remove write rights on computer objects; monitor the RBCD attribute.",
       "technicalDetails": {
-        "prerequisites": "Phase 3 · studentuser has GenericWrite over WS-01 — With GenericWrite on the WS-01 computer object you can set msDS-AllowedToActOnBehalfOfOtherIdentity to an account you control, then use S4U to impersonate any user (e.g. Administrator) to WS-01.",
-        "expected_output": "Impact/result: SYSTEM on WS-01 via impersonation.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# 3) S4U - get a ticket to WS-01 as Administrator:"
+        "prerequisites": "studentuser must retain GenericWrite over the WS-01 computer object and be able to create/control the fakepc$ machine account used by the lab.",
+        "expected_output": "WS-01's RBCD attribute trusts fakepc$, and S4U yields a CIFS service ticket for Administrator to WS-01, enabling privileged file access.",
+        "error_handling": "If S4U fails, re-check the RBCD attribute, fakepc$ credentials/hash, target SPN and the exact host identity used in the ticket request.",
+        "alternatives": "Keep the source's Powermad + PowerView + Rubeus sequence; it is the documented lab path for this finding."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -279,10 +279,10 @@
       "impact": "Code execution on other hosts; reach the box holding the DA session.",
       "remediation": "LAPS (unique local passwords), Credential Guard, deny workstation-to-workstation SMB/WinRM.",
       "technicalDetails": {
-        "prerequisites": "Phase 4 · Move from WS-01 to SRV-01 — Reuse recovered passwords/hashes/tickets to execute on other hosts — Pass-the-Hash, Over-Pass-the-Hash, Pass-the-Ticket.",
-        "expected_output": "Impact/result: Code execution on other hosts; reach the box holding the DA session.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# Pass-the-Hash from Kali:"
+        "prerequisites": "A password, NTLM hash or Kerberos ticket recovered from an earlier CRTP step, plus network reachability to the target host.",
+        "expected_output": "The reused credential material produces an authenticated remote execution context on the intended host.",
+        "error_handling": "A valid credential is not sufficient by itself; verify local-admin rights, the remote service/protocol being used and the target host before treating a denied session as a bad secret.",
+        "alternatives": "Use Over-Pass-the-Hash with Rubeus, Impacket wmiexec, Evil-WinRM, or NetExec as shown by the source."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -304,10 +304,10 @@
       "impact": "Domain Admin credentials → DCSync / full domain.",
       "remediation": "Credential Guard, LSA protection (RunAsPPL), no interactive DA logons on member servers.",
       "technicalDetails": {
-        "prerequisites": "Phase 4 · srvadmin (Domain Admin) has a live session on SRV-01 — SRV-01 runs a logon session as srvadmin , a Domain Admin. Once you are local admin on SRV-01, dump LSASS to recover its credentials.",
-        "expected_output": "Impact/result: Domain Admin credentials → DCSync / full domain.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# or:"
+        "prerequisites": "Local administrative control of SRV-01 while the planted srvadmin Domain Admin logon session is present.",
+        "expected_output": "SafetyKatz/Mimikatz reads LSASS credential material for the logged-on srvadmin session, yielding reusable DA material in the lab.",
+        "error_handling": "If srvadmin material is absent, first confirm the Domain Admin session is actually on SRV-01 and that the credential-dump process has the required local elevation.",
+        "alternatives": "Use SafetyKatz or Invoke-Mimikatz; both source commands request sekurlsa::logonpasswords."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -329,10 +329,10 @@
       "impact": "Domain controller identity → full domain compromise.",
       "remediation": "Avoid unconstrained delegation; mark DAs \"sensitive, cannot be delegated\"; disable Print Spooler on DCs.",
       "technicalDetails": {
-        "prerequisites": "Phase 5 · SRV-01 has unconstrained delegation — A host with unconstrained delegation caches the TGT of anyone who authenticates to it. Coerce the DC to authenticate to SRV-01 (MS-RPRN \"printer bug\"), capture DC-CHILD$ 's TGT, then act as the DC.",
-        "expected_output": "Impact/result: Domain controller identity → full domain compromise.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "Why: monitor harvests tickets that land on SRV-01; SpoolSample forces DC-CHILD's computer account to connect (printer RPC), leaving its TGT on SRV-01; injecting it lets you impersonate the DC. Kali: printerbug.py / PetitPotam."
+        "prerequisites": "SRV-01 must be the planted unconstrained-delegation host, you need local admin there, and DC-CHILD must be coercible through the lab's printer/RPC path.",
+        "expected_output": "Rubeus monitoring captures the DC-CHILD$ TGT after coercion; injecting that ticket lets the operator act as the DC and continue to DCSync.",
+        "error_handling": "If no ticket arrives, verify unconstrained delegation, the monitoring session, spooler/RPC coercion reachability and that DC-CHILD actually authenticated to SRV-01.",
+        "alternatives": "The source names printerbug.py / PetitPotam as Kali-side coercion alternatives to SpoolSample."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -354,10 +354,10 @@
       "impact": "Administrator access to the DC (file system, and via LDAP → DCSync).",
       "remediation": "Prefer RBCD; mark sensitive accounts non-delegatable; avoid protocol transition.",
       "technicalDetails": {
-        "prerequisites": "Phase 5 · svc-sql → CIFS/DC-CHILD (protocol transition) — Having compromised svc-sql (via Kerberoast), you can abuse its constrained delegation to CIFS/DC-CHILD with protocol transition to obtain a ticket to the DC as any user.",
-        "expected_output": "Impact/result: Administrator access to the DC (file system, and via LDAP → DCSync).",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "Why: S4U2Self gets a ticket to svc-sql as Administrator , S4U2Proxy forwards it to the allowed SPN; /altservice lets you request other services (HOST/LDAP → enables DCSync) from the same ticket. Kali: impacket-getST -spn CIFS/dc-child... -impersonate Administrator ."
+        "prerequisites": "svc-sql must be compromised and retain TrustedToAuth/constrained delegation to CIFS/DC-CHILD as configured by the lab.",
+        "expected_output": "S4U2Self/S4U2Proxy returns a service ticket impersonating Administrator to the allowed DC service, and the injected ticket grants the documented access.",
+        "error_handling": "If the ticket is rejected, verify msDS-AllowedToDelegateTo, the svc-sql hash, the requested SPN/altservice and the target DC name.",
+        "alternatives": "Use Rubeus on Windows or impacket-getST with -impersonate Administrator from Kali."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -379,10 +379,10 @@
       "impact": "All domain hashes → Golden Ticket → permanent domain dominance.",
       "remediation": "Restrict replication rights to DCs only; alert on DsGetNCChanges from non-DC principals.",
       "technicalDetails": {
-        "prerequisites": "Phase 6 · appadmin holds replication rights — Accounts with Replicating Directory Changes (All) can ask a DC to replicate secrets — including the krbtgt hash that enables Golden Tickets. You reached appadmin via §5.",
-        "expected_output": "Impact/result: All domain hashes → Golden Ticket → permanent domain dominance.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# Kali alternative:"
+        "prerequisites": "The active identity must hold the directory replication rights demonstrated earlier in the chain; appadmin is the intended lab principal.",
+        "expected_output": "DCSync returns the requested krbtgt/Administrator secret material without an interactive shell on the DC.",
+        "error_handling": "If replication is denied, verify Replicating Directory Changes rights and the active credential/TGT context before troubleshooting the DC itself.",
+        "alternatives": "Use Invoke-Mimikatz lsadump::dcsync or impacket-secretsdump -just-dc."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -404,10 +404,10 @@
       "impact": "Arbitrary identity, long-lived, DA-equivalent access.",
       "remediation": "Reset krbtgt twice; rotate service/computer passwords; behavioural ticket detection.",
       "technicalDetails": {
-        "prerequisites": "Phase 7 · forged Kerberos tickets — With the krbtgt hash (Golden) or a service/computer hash (Silver) you forge Kerberos tickets for any identity. Diamond is a stealthier Golden variant that modifies a real TGT.",
-        "expected_output": "Impact/result: Arbitrary identity, long-lived, DA-equivalent access.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# Kali: impacket-ticketer -nthash <krbtgt> -domain-sid <sid> -domain dollarcorp.moneycorp.local Administrator"
+        "prerequisites": "Golden requires krbtgt material and the domain SID; Silver requires the target service/computer key; Diamond requires the krbtgt AES key plus a real TGT path.",
+        "expected_output": "The forged or modified ticket is injected and grants the intended domain-wide or service-specific lab access for the selected variant.",
+        "error_handling": "If access fails, inspect the ticket with klist and re-check SID, key/enctype, target SPN/service and the identity embedded in the ticket.",
+        "alternatives": "Use the Golden, Silver and Diamond variants as distinct exercises; the source also shows Impacket ticketer for the Golden-ticket path."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -429,10 +429,10 @@
       "impact": "",
       "remediation": "Monitor DC LSASS tampering, DSRM logon behaviour, SSP registration, and AdminSDHolder/domain-root ACL changes.",
       "technicalDetails": {
-        "prerequisites": "Phase 7 · durable backdoors (with DA)",
-        "expected_output": "Why each: Skeleton Key lets any account log in with a master password; DSRM gives a local-DC backdoor; memssp logs credentials; AdminSDHolder re-grants your rights every hour even if removed; the DCSync ACE lets a normal user pull hashes forever.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "Use the alternate Windows/Kali path preserved in the same CRTP finding when present; otherwise keep the source sequence unchanged."
+        "prerequisites": "Domain Admin-equivalent access in the isolated lab before applying any persistence mechanism.",
+        "expected_output": "The chosen mechanism produces the documented durable privileged state: Skeleton Key, DSRM access, SSP credential logging, AdminSDHolder reapplication or persistent DCSync rights.",
+        "error_handling": "Each technique changes different domain/DC state; validate the exact mechanism independently and do not assume one technique proves another succeeded.",
+        "alternatives": "The five source techniques are alternatives to one another and can be exercised separately according to the lab state."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -454,10 +454,10 @@
       "impact": "Enterprise Admin across the entire forest.",
       "remediation": "Treat the forest as one security boundary; protect every domain's krbtgt; enable SID filtering where supported.",
       "technicalDetails": {
-        "prerequisites": "Phase 8 · dollarcorp DA → Enterprise Admin on moneycorp — Inside one forest, SID filtering is not applied between parent and child. Forge a Golden Ticket in dollarcorp and inject the Enterprise Admins SID ( -519 ) into SID history — the root DC honours it.",
-        "expected_output": "Impact/result: Enterprise Admin across the entire forest.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "Why: /sids: -519 adds Enterprise Admins to the forged ticket's SID history; because intra-forest trust doesn't filter it, you gain EA over the whole forest. Kali: impacket-ticketer ... -extra-sid -519 ."
+        "prerequisites": "Control of the dollarcorp krbtgt material, both child/root domain SIDs and the parent-child trust within the same forest.",
+        "expected_output": "A Golden Ticket carrying the root Enterprise Admins SID grants forest-root access and allows the documented moneycorp DCSync operation.",
+        "error_handling": "If root access fails, verify the root SID with RID 519, the child krbtgt key, the injected ticket context and that the trust is the documented intra-forest parent-child relationship.",
+        "alternatives": "The source notes impacket-ticketer with an extra SID as the Kali equivalent to the Mimikatz SID-history ticket."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -479,10 +479,10 @@
       "impact": "Authenticated access into the trusting forest; control of eurocorp accounts.",
       "remediation": "Selective authentication on trusts; audit foreign security principals and cross-forest ACLs; strong SPN passwords in every forest.",
       "technicalDetails": {
-        "prerequisites": "Phase 9 · two-way forest trust; svc-euro, EuroResources, cross-forest ACL — A forest trust links moneycorp and eurocorp. SID filtering applies across forests (so arbitrary SID-history injection is blocked), but you can still abuse the trust key, Kerberoast across it, and use seeded foreign access.",
-        "expected_output": "Impact/result: Authenticated access into the trusting forest; control of eurocorp accounts.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# Kali: impacket-GetUserSPNs eurocorp.local/studentuser:'Passw0rd@123' -target-domain eurocorp.local -dc-ip 192.168.56.7 -request"
+        "prerequisites": "Enterprise/root-domain control sufficient for the trust-key path, plus the planted two-way moneycorp↔eurocorp forest trust and seeded eurocorp relationships.",
+        "expected_output": "At least one documented path yields eurocorp access/control: inter-realm trust-ticket use, cross-forest Kerberoasting, or the foreign-principal/GenericAll route.",
+        "error_handling": "Do not treat intra-forest SID-history behavior as valid across the forest trust; the source explicitly notes forest SID filtering and uses different trust-abuse paths.",
+        "alternatives": "Use the trust-key ticket path, cross-forest svc-euro Kerberoast, or the seeded foreign-principal/ACL route as separate alternatives."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
@@ -504,10 +504,10 @@
       "impact": "Code execution on the SQL host and across trusted DB links.",
       "remediation": "Disable xp_cmdshell ; least-privilege SQL service accounts; remove unnecessary linked servers.",
       "technicalDetails": {
-        "prerequisites": "Phase 10 · SRV-01\\SQLEXPRESS (xp_cmdshell + links) — SRV-01 runs SQL with xp_cmdshell enabled, giving OS command execution, and linked servers allow query execution across instances.",
-        "expected_output": "Impact/result: Code execution on the SQL host and across trusted DB links.",
-        "error_handling": "If the expected lab state is not reached, re-run this finding's enumeration block and confirm the documented identity, host and Kerberos/session context before continuing.",
-        "alternatives": "# Kali: · impacket-mssqlclient dollarcorp/studentuser:'Passw0rd@123'@192.168.56.21 -windows-auth"
+        "prerequisites": "Authenticated access to SRV-01\\SQLEXPRESS with the lab's xp_cmdshell/linked-server configuration intact.",
+        "expected_output": "PowerUpSQL or mssqlclient enumerates the SQL instance/links and the supplied query executes OS commands under the SQL service context, including across the linked-server path.",
+        "error_handling": "If execution fails, verify Windows authentication, the instance name, xp_cmdshell state and the linked-server relationship before changing the command sequence.",
+        "alternatives": "Use PowerUpSQL from Windows or Impacket mssqlclient from Kali; both source paths are preserved."
       },
       "source": {
         "file": "data/crtp/04-crtp-detailed-report.html",
