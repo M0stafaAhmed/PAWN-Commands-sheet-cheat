@@ -5,50 +5,51 @@ Base: `d81253375d14876c05e4d4ca049d4bdc09b8be5d`
 
 ## Placement
 
-The owner-provided CRTP data is preserved and integrated in three layers:
+The owner-provided CRTP material is integrated as native PwnRef content while the original uploads remain preserved.
 
-1. **Verbatim source context**
-   - `data/crtp/04-crtp-detailed-report.html` — full attack walkthrough.
-   - `data/crtp/05-infra-and-accounts.html` — forest/host/account/password/trust reference.
-2. **Operational playbook**
-   - `data/playbooks.json` → `crtp-active-directory-lab`.
+1. **Authoritative source snapshots**
+   - `data/crtp/04-crtp-detailed-report.html` — full offensive Active Directory walkthrough.
+   - `data/crtp/05-infra-and-accounts.html` — lab topology, accounts, credentials, trusts and ACL context.
+2. **Native PwnRef card model**
+   - `data/crtp/cards.json`
+   - 26 source-backed cards total.
+   - 20 attack-path cards: `CRTP-00` through `CRTP-19`, one for every walkthrough finding.
+   - 6 environment/reference cards: `CRTP-ENV-01` through `CRTP-ENV-06`.
+   - Every card has the normal PwnRef title/description/code-body contract, Copy and Star metadata, and the four Technical details fields: Prerequisites, Expected output, Error handling and Alternatives.
+   - The offensive command text comes from the owner source; the native model does not replace exploitation, credential access, ticket forgery or persistence content with defensive substitutes.
+3. **Reference-mode integration**
+   - `tools/crtp-active-directory-lab.html` — canonical native reference page containing all 26 cards.
+   - The CRTP topic is registered under the Active Directory navigation group.
+   - All cards are registered in `PWNREF_DATA.entries`, `copyValues`, `favoriteValues` and `cardHtml`, so normal search, Copy, Star/favorites and inspector reuse work like existing PwnRef cards.
+4. **Operational playbook**
+   - `data/playbooks.json` → `crtp-active-directory-lab`, revision 2.
    - 8 phases, 20 required steps.
-   - 24 placements of existing PwnRef reference cards where the current catalog genuinely matches.
-   - Explicit coverage gaps preserve the source report as the authority when PwnRef has no matching card.
-3. **Generated PwnRef context pages**
-   - `playbooks/crtp-active-directory-lab.html` — the operational checklist/playbook.
-   - `playbooks/crtp-active-directory-lab-report.html` — PwnRef-styled rendering of the full source walkthrough.
-   - `playbooks/crtp-active-directory-lab-environment.html` — PwnRef-styled rendering of the lab topology/accounts source.
+   - Every step now links first to its corresponding native CRTP card, one-to-one from `CRTP-00` through `CRTP-19`.
+   - Existing PwnRef card references remain alongside the CRTP card where they genuinely match.
+5. **Playbook context pages**
+   - `playbooks/crtp-active-directory-lab.html` — operational checklist/playbook.
+   - `playbooks/crtp-active-directory-lab-report.html` — the 20 attack-path cards rendered in native PwnRef form.
+   - `playbooks/crtp-active-directory-lab-environment.html` — the 6 environment/reference cards rendered in native PwnRef form.
 
-The generated context pages use the exact source body from the preserved HTML; they do not rewrite the offensive commands, attack sequence, impact text or remediation text.
+The context pages no longer embed the original HTML document body as a parallel design. They render the source-derived native cards while the original HTML remains preserved under `data/crtp/`.
 
 ## Integration code
 
-- `site/playbooks.mjs` validates the eighth playbook, renders source-backed context pages, adds context links and keeps the existing card inspector contract.
-- `site/playbooks.js` accepts the new playbook/context routes for state restoration.
-- `site/navigation.js` gives the CRTP track a compact-navigation icon.
-- `styles.css` adapts the original CRTP body classes into the current PwnRef theme without changing source content.
-- `tests/phase6.mjs` checks the 20-step track, the two context pages, exact source-body inclusion, route generation and existing playbook/card invariants.
+- `site/playbooks.mjs` validates/registers the CRTP card dataset, adds the cards to the global PwnRef registry, renders the reference/context pages and extends playbook validation to the CRTP canonical IDs.
+- `site/playbooks.js` accepts the CRTP playbook/context routes for state restoration.
+- `site/navigation.js` supplies the CRTP track/reference icon mapping.
+- `styles.css` keeps the normal PwnRef card contract and adds only layout tuning for long CRTP command bodies.
+- `tests/phase6.mjs` verifies all 26 cards, Copy/Star metadata, Technical details, global search/navigation registration, one-to-one playbook mapping, preserved pre-existing PwnRef cards and preserved raw owner sources.
 
-## Verification
+## Source-parity verification — 2026-12-16
 
-Vercel preview deployment `dpl_6Ztp3jpcjLhegM57rtiR5Eu3M418` built branch commit `020373cf1a31594dbe688eef73aebea2e7d301db` successfully.
-
-Observed build checks include:
-- CRTP integration: 20-step offensive lab playbook and two exact source-backed context pages.
-- Phase 6: 8 playbooks plus source-backed CRTP context pages.
-- Compact navigation: 8 track icons.
-- Existing Phase 2–5 identity, card, clipboard, navigation and preservation checks passed.
-- Generated output: 69 files.
-
-The preview deployment is READY. Generic web retrieval of the preview was unavailable, so native browser interaction/visual acceptance is not claimed here.
-
-
-## Current source-parity verification — 2026-12-16
-
-The two owner uploads were re-read in full and compared directly with the branch copies before delivery:
+The two owner uploads were re-read in full and compared directly with the preserved branch copies:
 
 - `04-crtp-detailed-report.html`: exact text equality; 708 rendered source lines, zero differing lines.
 - `05-infra-and-accounts.html`: exact text equality; 210 rendered source lines, zero differing lines.
 
-This verifies that the branch preserves the uploaded offensive walkthrough and lab-context text. The generated context pages still wrap only the source `<body>` content in the PwnRef shell; they do not substitute defensive commands or rewrite the attack sequence.
+The raw source therefore remains available unchanged even though the website-facing presentation is now molded into PwnRef's native card scheme.
+
+## Verification status
+
+The current implementation requires a successful branch preview build before it is considered ready for owner review. Production promotion and merge to `main` remain separate owner actions.
