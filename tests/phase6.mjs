@@ -4,10 +4,16 @@ import {assemble} from '../site/model.mjs';
 import {extendPlaybooks,validatePlaybooks} from '../site/playbooks.mjs';
 const read=p=>readFileSync(p,'utf8'),b=assemble(read),data=JSON.parse(read('data/playbooks.json'));
 const original=new Map(b.pages),copy=JSON.stringify(b.copyValues),fav=JSON.stringify(b.favoriteValues),cards=JSON.stringify(b.cardHtml);
+const originalCopy=JSON.parse(copy),originalFav=JSON.parse(fav),originalCards=JSON.parse(cards),crtpData=JSON.parse(read('data/crtp/cards.json'));
 assert.equal(data.playbooks.length,8);assert(data.playbooks.every(p=>p.phases.flatMap(f=>f.steps).length>=15));
-validatePlaybooks(data,b);extendPlaybooks(b,read);
-const contextPageCount=data.playbooks.reduce((n,p)=>n+(p.contextPages?.length||0),0);assert.equal(b.pages.size,original.size+1+data.playbooks.length+contextPageCount);
-assert.equal(JSON.stringify(b.copyValues),copy);assert.equal(JSON.stringify(b.favoriteValues),fav);assert.equal(JSON.stringify(b.cardHtml),cards);
+extendPlaybooks(b,read);validatePlaybooks(data,b);
+const contextPageCount=data.playbooks.reduce((n,p)=>n+(p.contextPages?.length||0),0);assert.equal(b.pages.size,original.size+1+data.playbooks.length+contextPageCount+1);
+for(const [id,value] of Object.entries(originalCopy))assert.equal(b.copyValues[id],value,'original copy '+id);
+for(const [id,value] of Object.entries(originalFav))assert.deepEqual(b.favoriteValues[id],value,'original favorite '+id);
+for(const [id,value] of Object.entries(originalCards))assert.equal(b.cardHtml[id],value,'original card '+id);
+assert.equal(Object.keys(b.copyValues).length,Object.keys(originalCopy).length+crtpData.cards.length);
+assert.equal(Object.keys(b.favoriteValues).length,Object.keys(originalFav).length+crtpData.cards.length);
+assert.equal(Object.keys(b.cardHtml).length,Object.keys(originalCards).length+crtpData.cards.length);
 for(const [path,html] of original)if(path.endsWith('.html')){
  const next=b.pages.get(path);assert(next.includes('data-mode="reference"'));assert(next.includes('data-mode-link="playbooks"'));assert(next.includes('data-mode-link="reference"'));
  assert.equal(next.replace(' data-mode="reference"','').replace(/<nav class="pb-mode-switch"[^]*?<\/nav>\n  /,'').replace(/<script src="[^"]*assets\/playbooks\.js"><\/script>\n/,''),html,path);
@@ -42,17 +48,29 @@ assert.deepEqual(api.pbNormalize(api.pbRead(storage,'book'),2,['a','b']),[]);ass
 assert.equal(api.pbWrite(null,'book',{}),false);assert.equal(api.pbRead(null,'book'),null);
 assert(browser.includes('panel.showModal()')&&browser.includes('panel.show()')&&browser.includes('preventScroll:true'));
 const crtp=data.playbooks.find(p=>p.id==='crtp-active-directory-lab');
-assert(crtp&&crtp.phases.flatMap(f=>f.steps).length===20&&crtp.contextPages?.length===2);
-const sourceBody=source=>source.match(/<body>\s*<div class="wrap">([\s\S]*)<\/div>\s*<\/body>/i)?.[1]?.trim();
-for(const c of crtp.contextPages){
- const route='playbooks/'+c.route,html=b.pages.get(route),source=read(c.sourceFile),body=sourceBody(source);
- assert(html&&body&&html.includes(body),route+' exact source body');
- assert(html.includes('data-mode="playbooks"')&&html.includes('SOURCE PRESERVED'),route+' shell');
+assert(crtp&&crtp.revision===2&&crtp.phases.flatMap(f=>f.steps).length===20&&crtp.contextPages?.length===2);
+assert.equal(crtpData.cards.length,26);assert.equal(crtpData.cards.filter(c=>c.context==='report').length,20);assert.equal(crtpData.cards.filter(c=>c.context==='environment').length,6);
+const reportPage=b.pages.get('playbooks/crtp-active-directory-lab-report.html'),environmentPage=b.pages.get('playbooks/crtp-active-directory-lab-environment.html'),referencePage=b.pages.get('tools/crtp-active-directory-lab.html');
+assert(reportPage?.includes('NATIVE PWNREF CARDS')&&environmentPage?.includes('NATIVE PWNREF CARDS'));
+assert.equal((reportPage.match(/class="cmd-card crtp-native-card"/g)||[]).length,20);
+assert.equal((environmentPage.match(/class="cmd-card crtp-native-card"/g)||[]).length,6);
+assert.equal((referencePage.match(/class="cmd-card crtp-native-card"/g)||[]).length,26);
+assert(referencePage.includes('data-mode="reference"')&&referencePage.includes('CRTP Active Directory Lab'));
+for(const card of crtpData.cards){
+ const html=b.cardHtml[card.id];assert(html,card.id+' registered');
+ assert.equal(b.copyValues[card.id],card.code,card.id+' copy value');
+ assert.deepEqual(b.favoriteValues[card.id],{cmd:card.code,desc:card.description,label:card.label,cardId:card.id},card.id+' favorite');
+ assert(html.includes('data-card-id="'+card.id+'"')&&html.includes('onclick="toggleFav(this)"')&&html.includes('onclick="copyCard(this)"'),card.id+' native actions');
+ assert(html.includes('phase5-details')&&html.includes('Technical details')&&html.includes('Prerequisites')&&html.includes('Expected output')&&html.includes('Error handling')&&html.includes('Alternatives'),card.id+' technical details');
+ const page=card.context==='report'?reportPage:environmentPage;assert(page.includes('id="'+card.id+'"'),card.id+' context placement');
 }
-assert(b.pages.get('playbooks/crtp-active-directory-lab-report.html').includes('Golden / Silver / Diamond'));
-assert(b.pages.get('playbooks/crtp-active-directory-lab-environment.html').includes('All accounts &amp; passwords'));
-console.log('PASS CRTP integration: 20-step offensive lab playbook and two exact source-backed context pages');
-console.log('PASS Phase 6: 8 playbooks plus source-backed CRTP context pages, depth and coverage disclosure, canonical reference integrity, unchanged original reference content, progress-state oracles, advisory navigation');
+for(const step of crtp.phases.flatMap(f=>f.steps))assert(/^CRTP-/.test(step.refs[0].cardId)&&/^CANON-crtp-/.test(step.refs[0].canonicalId),step.id+' native CRTP reference');
+const catalogRaw=b.pages.get('assets/catalog.js').trim(),catalog=JSON.parse(catalogRaw.slice('window.PWNREF_DATA='.length,-1));
+assert(crtpData.cards.every(c=>catalog.entries.some(e=>e.id===c.id)&&catalog.copyValues[c.id]===c.code&&catalog.cardHtml[c.id]),'CRTP global search/copy registration');
+assert(catalog.navigation.find(x=>x.label==='Active Directory')?.items.some(x=>x.id==='crtp-active-directory-lab'),'CRTP reference navigation');
+assert(read('data/crtp/04-crtp-detailed-report.html').includes('Golden / Silver / Diamond')&&read('data/crtp/05-infra-and-accounts.html').includes('All accounts &amp; passwords'),'raw owner sources remain preserved');
+console.log('PASS CRTP native integration: 26 source-backed cards, Copy/Star metadata, Technical details, global search/navigation, 20-step playbook mapping and preserved raw sources');
+console.log('PASS Phase 6: 8 playbooks plus native CRTP reference/context pages, canonical reference integrity, unchanged pre-existing PwnRef cards and advisory navigation');
 
 // Route restoration must accept every registered playbook and reject an unknown route.
 const route=new Function('document','window','location',browser+'\nreturn pbRoute;')({addEventListener(){},body:{dataset:{root:'../'}}},{PWNREF_DATA:{entries:[]}},new URL('https://example.test/playbooks/index.html'));
