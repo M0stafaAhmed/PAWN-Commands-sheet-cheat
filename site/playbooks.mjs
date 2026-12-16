@@ -2,9 +2,53 @@
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const safeId=s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s);
 const text=s=>typeof s==='string'&&s.trim().length>0;
+const CRTP_CARD_FIELDS=['prerequisites','expected_output','error_handling','alternatives'];
+function crtpTechnicalDetails(card){
+ const labels={prerequisites:'Prerequisites',expected_output:'Expected output',error_handling:'Error handling',alternatives:'Alternatives'};
+ const rows=CRTP_CARD_FIELDS.map(k=>'<div class="phase5-field"><dt>'+labels[k]+'</dt><dd>'+esc(card.technicalDetails[k])+'</dd></div>').join('');
+ return '<div class="cmd-desc phase5-enrichment"><details class="phase5-details"><summary><span class="phase5-summary-label">Technical details</span></summary><dl class="phase5-fields">'+rows+'</dl></details></div>';
+}
+function crtpCardHtml(card){
+ const context=(card.meta?'<p class="crtp-card-meta">'+esc(card.meta)+'</p>':'')+(card.impact?'<div class="alert alert-danger crtp-card-impact"><span class="alert-icon" aria-hidden="true">◆</span><div><strong>Impact</strong><br>'+esc(card.impact)+'</div></div>':'')+(card.remediation?'<div class="alert alert-tip crtp-card-remediation"><span class="alert-icon" aria-hidden="true">◇</span><div><strong>Remediation</strong><br>'+esc(card.remediation)+'</div></div>':'');
+ return '<div class="cmd-card crtp-native-card" id="'+esc(card.id)+'" data-card-id="'+esc(card.id)+'" data-canonical-id="'+esc(card.canonicalId)+'" data-content-kind="'+esc(card.kind)+'"><div class="cmd-card-header"><span class="cmd-label">'+esc(card.label)+'</span><div class="cmd-actions"><button class="cmd-btn fav-btn" aria-label="Save command to favorites" aria-pressed="false" onclick="toggleFav(this)">★</button><button class="cmd-btn" onclick="copyCard(this)" aria-label="'+(card.kind==='code'?'Copy command':'Copy reference text')+'">copy</button></div></div><div class="cmd-body"><div class="cmd-code">'+esc(card.code)+'</div><div class="cmd-desc">'+esc(card.description)+'</div>'+context+crtpTechnicalDetails(card)+'</div></div>';
+}
+function parseCatalogAsset(raw){
+ const prefix='window.PWNREF_DATA=';if(typeof raw!=='string'||!raw.startsWith(prefix)||!raw.trimEnd().endsWith(';'))throw Error('Catalog asset shape');
+ return JSON.parse(raw.trim().slice(prefix.length,-1));
+}
+function serializeCatalogAsset(data){return 'window.PWNREF_DATA='+JSON.stringify(data).replace(/</g,'\\u003c')+';\n'}
+function registerCrtpCards(built,read){
+ const data=JSON.parse(read('data/crtp/cards.json'));
+ if(data.version!==1||data.id!=='crtp-active-directory-lab'||data.referenceRoute!=='tools/crtp-active-directory-lab.html'||!Array.isArray(data.cards)||data.cards.length!==26)throw Error('CRTP card dataset');
+ const sourceBlobs=new Map((data.sourceFiles||[]).map(x=>[x.file,x.blob])),ids=new Set(),canon=new Set(),report=new Set();
+ const payload=parseCatalogAsset(built.pages.get('assets/catalog.js'));
+ built.crtpRegistry=new Map();
+ for(const card of data.cards){
+  if(!/^CRTP-(?:\\d{2}|ENV-\\d{2})$/.test(card.id)||ids.has(card.id)||!/^CANON-crtp-[a-z0-9-]+$/.test(card.canonicalId)||canon.has(card.canonicalId)||!['report','environment'].includes(card.context)||!['code','procedure'].includes(card.kind)||!text(card.title)||!text(card.label)||!text(card.description)||!text(card.code)||!card.source||sourceBlobs.get(card.source.file)!==card.source.blob||!text(card.source.anchor)||!card.technicalDetails||!CRTP_CARD_FIELDS.every(k=>text(card.technicalDetails[k])))throw Error('Invalid CRTP card '+card.id);
+  if(card.context==='report')report.add(card.finding);
+  ids.add(card.id);canon.add(card.canonicalId);built.crtpRegistry.set(card.id,card.canonicalId);
+  const html=crtpCardHtml(card),href=(card.context==='report'?'playbooks/crtp-active-directory-lab-report.html':'playbooks/crtp-active-directory-lab-environment.html')+'#'+card.id;
+  built.cardHtml[card.id]=html;built.copyValues[card.id]=card.code;built.favoriteValues[card.id]={cmd:card.code,desc:card.description,label:card.label,cardId:card.id};
+  const entry={id:card.id,title:card.title+' · CRTP Lab',href,search:[data.title,card.context,card.finding,card.title,card.description,card.code,...Object.values(card.technicalDetails)].join(' '),source:{file:card.source.file,start:1,end:1}};
+  built.entries.push(entry);payload.entries.push(entry);payload.copyValues[card.id]=card.code;payload.favoriteValues[card.id]=built.favoriteValues[card.id];payload.cardHtml[card.id]=html;
+ }
+ const expected=['prep',...Array.from({length:19},(_,i)=>'f'+(i+1))];if(expected.some(x=>!report.has(x))||report.size!==20)throw Error('CRTP report coverage');
+ const category=payload.navigation.find(x=>x.label==='Active Directory');if(!category)throw Error('CRTP navigation category');
+ if(!category.items.some(x=>x.id==='crtp-active-directory-lab'))category.items.push({id:'crtp-active-directory-lab',label:'CRTP Active Directory Lab',href:data.referenceRoute+'#crtp-active-directory-lab',newTopic:true});
+ built.pages.set('assets/catalog.js',serializeCatalogAsset(payload));
+ return data;
+}
+function crtpCardsSection(cards,title,lead){
+ return '<section class="crtp-native-section"><div class="section-header"><div class="section-icon">⌘</div><div class="section-title-wrap"><div class="section-cat">Active Directory · CRTP Lab</div><h2 class="section-title">'+esc(title)+'</h2><p class="section-desc">'+esc(lead)+'</p></div></div><div class="card-grid crtp-native-grid">'+cards.map(crtpCardHtml).join('')+'</div></section>';
+}
+function crtpReferencePage(template,data){
+ const report=data.cards.filter(c=>c.context==='report'),environment=data.cards.filter(c=>c.context==='environment');
+ const content='<section class="tool-section" id="crtp-active-directory-lab" data-category="Active Directory"><nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Reference home</a><span aria-hidden="true">/</span><span>Active Directory</span><span aria-hidden="true">/</span><span aria-current="page">CRTP Active Directory Lab</span></nav><div class="section-header"><div class="section-icon">♜</div><div class="section-title-wrap"><div class="section-cat">Active Directory · Owner lab</div><h1 class="section-title">CRTP Active Directory Lab</h1><p class="section-desc">Native PwnRef cards derived from the preserved CRTP walkthrough and lab-environment sources. Offensive commands and attack order remain intact.</p></div></div>'+crtpCardsSection(report,'Full attack path','Twenty source-backed cards, one for every walkthrough finding from tooling through SQL trust abuse.')+crtpCardsSection(environment,'Infrastructure & accounts','Copyable lab topology, credential, trust and directory-reference cards from the infrastructure source.')+'</section>';
+ return addShell(template.replace('{{CONTENT}}',()=>content).replaceAll('{{ROOT}}','../').replace('{{TITLE}}','CRTP Active Directory Lab — PwnRef'),'../','reference');
+}
 export function validatePlaybooks(data,built){
  if(data.version!==1||!Array.isArray(data.playbooks)||data.playbooks.length!==8||['external-recon','web-application','active-directory','cloud-infrastructure','api-testing','host-network','bug-bounty-web','crtp-active-directory-lab'].some(id=>!data.playbooks.some(p=>p.id===id)))throw Error('Phase 6 library count');
- const registry=new Map(built.integration.canonicalEntries.flatMap(c=>c.variants.map(v=>[v.id,c.id])));
+ const registry=new Map(built.integration.canonicalEntries.flatMap(c=>c.variants.map(v=>[v.id,c.id])));for(const [id,canonical] of built.crtpRegistry||[])registry.set(id,canonical);
  const entries=new Map(built.entries.map(e=>[e.id,e]));
  const books=new Set();
  for(const p of data.playbooks){
@@ -82,17 +126,19 @@ function crtpSourceBody(source,path){
  if(!match)throw Error('CRTP source body '+path);
  return match[1].trim();
 }
-function contextPage(template,data,p,c,source){
- const body=crtpSourceBody(source,c.sourceFile);
- const content='<section class="crtp-context-page" data-crtp-context="'+esc(c.id)+'"><div class="pb-workspace-head"><a class="pb-back" href="./'+esc(href(p))+'">← '+esc(p.title)+'</a><div class="overview-kicker">CRTP LAB CONTEXT · SOURCE PRESERVED</div><h1>'+esc(c.title)+'</h1><p class="pb-lead">This page renders the owner-provided isolated-lab source inside PwnRef without rewriting its offensive walkthrough content.</p></div><div class="crtp-context">'+body+'</div></section>';
+function contextPage(template,data,p,c,source,crtp){
+ const cards=crtp.cards.filter(card=>card.context===(c.id==='attack-report'?'report':'environment'));
+ if(!cards.length)throw Error('CRTP context cards '+c.id);
+ const content='<section class="crtp-context-page" data-crtp-context="'+esc(c.id)+'"><div class="pb-workspace-head"><a class="pb-back" href="./'+esc(href(p))+'">← '+esc(p.title)+'</a><div class="overview-kicker">CRTP LAB CONTEXT · NATIVE PWNREF CARDS</div><h1>'+esc(c.title)+'</h1><p class="pb-lead">The owner source is preserved under data/crtp; this view molds it into the normal PwnRef card, Copy/Star and Technical details scheme without changing the offensive commands.</p></div>'+crtpCardsSection(cards,c.title,c.id==='attack-report'?'Full source attack path rendered as twenty native PwnRef cards.':'Lab topology, credentials, trusts and directory data rendered as native PwnRef reference cards.')+'</section>';
  return playbookShell(template,content,c.title,data,p);
 }
 const inspector='<dialog id="pb-inspector" class="pb-inspector" aria-labelledby="pb-inspector-title"><div class="pb-inspector-header"><div><h2 id="pb-inspector-title">Reference inspector</h2><p id="pb-inspector-context"></p></div><button type="button" id="pb-inspector-close" aria-label="Close reference inspector">×</button></div><div id="pb-inspector-card" class="pb-inspector-card"></div><a id="pb-full-reference" class="pb-full-reference" href="../index.html">Open full reference ↗</a></dialog>';
 export function extendPlaybooks(built,read){
- const data=validatePlaybooks(JSON.parse(read('data/playbooks.json')),built),template=read('site/layout.html'),entryMap=new Map(built.entries.map(e=>[e.id,e]));
+ const template=read('site/layout.html'),crtp=registerCrtpCards(built,read),data=validatePlaybooks(JSON.parse(read('data/playbooks.json')),built),entryMap=new Map(built.entries.map(e=>[e.id,e]));
  for(const [path,html] of [...built.pages])if(path.endsWith('.html')){
   const root=path.includes('/')?'../':'./';built.pages.set(path,addShell(html,root,'reference'));
  }
+ built.pages.set(crtp.referenceRoute,crtpReferencePage(template,crtp));
  built.pages.set('playbooks/index.html',playbookShell(template,library(data),'Playbooks',data));
  for(const p of data.playbooks){
   let html=playbookShell(template,workflow(p,entryMap),p.title,data,p);
@@ -101,7 +147,7 @@ export function extendPlaybooks(built,read){
   for(const c of p.contextPages||[]){
    const source=read(c.sourceFile);
    if(!source.includes('<title>CRTP Lab')||!source.includes('isolated lab'))throw Error('CRTP source verification '+c.sourceFile);
-   built.pages.set('playbooks/'+c.route,contextPage(template,data,p,c,source));
+   built.pages.set('playbooks/'+c.route,contextPage(template,data,p,c,source,crtp));
   }
  }
  return built;
