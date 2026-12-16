@@ -4,9 +4,9 @@ import {assemble} from '../site/model.mjs';
 import {extendPlaybooks,validatePlaybooks} from '../site/playbooks.mjs';
 const read=p=>readFileSync(p,'utf8'),b=assemble(read),data=JSON.parse(read('data/playbooks.json'));
 const original=new Map(b.pages),copy=JSON.stringify(b.copyValues),fav=JSON.stringify(b.favoriteValues),cards=JSON.stringify(b.cardHtml);
-assert.equal(data.playbooks.length,7);assert(data.playbooks.every(p=>p.phases.flatMap(f=>f.steps).length>=15));
+assert.equal(data.playbooks.length,8);assert(data.playbooks.every(p=>p.phases.flatMap(f=>f.steps).length>=15));
 validatePlaybooks(data,b);extendPlaybooks(b,read);
-assert.equal(b.pages.size,original.size+1+data.playbooks.length);
+const contextPageCount=data.playbooks.reduce((n,p)=>n+(p.contextPages?.length||0),0);assert.equal(b.pages.size,original.size+1+data.playbooks.length+contextPageCount);
 assert.equal(JSON.stringify(b.copyValues),copy);assert.equal(JSON.stringify(b.favoriteValues),fav);assert.equal(JSON.stringify(b.cardHtml),cards);
 for(const [path,html] of original)if(path.endsWith('.html')){
  const next=b.pages.get(path);assert(next.includes('data-mode="reference"'));assert(next.includes('data-mode-link="playbooks"'));assert(next.includes('data-mode-link="reference"'));
@@ -41,7 +41,18 @@ assert(api.pbWrite(storage,'book',{revision:1,done:['a','a','b','missing']}));as
 assert.deepEqual(api.pbNormalize(api.pbRead(storage,'book'),2,['a','b']),[]);assert.deepEqual(api.pbNormalize({revision:1,done:'bad'},1,['a']),[]);assert.equal(api.pbRequiredProgress(['a','optional'],['a','b']),1);
 assert.equal(api.pbWrite(null,'book',{}),false);assert.equal(api.pbRead(null,'book'),null);
 assert(browser.includes('panel.showModal()')&&browser.includes('panel.show()')&&browser.includes('preventScroll:true'));
-console.log('PASS Phase 6: 7 playbooks, 8 additive pages, depth and coverage disclosure, canonical reference integrity, unchanged original reference content, progress-state oracles, advisory navigation');
+const crtp=data.playbooks.find(p=>p.id==='crtp-active-directory-lab');
+assert(crtp&&crtp.phases.flatMap(f=>f.steps).length===20&&crtp.contextPages?.length===2);
+const sourceBody=source=>source.match(/<body>\s*<div class="wrap">([\s\S]*)<\/div>\s*<\/body>/i)?.[1]?.trim();
+for(const c of crtp.contextPages){
+ const route='playbooks/'+c.route,html=b.pages.get(route),source=read(c.sourceFile),body=sourceBody(source);
+ assert(html&&body&&html.includes(body),route+' exact source body');
+ assert(html.includes('data-mode="playbooks"')&&html.includes('SOURCE PRESERVED'),route+' shell');
+}
+assert(b.pages.get('playbooks/crtp-active-directory-lab-report.html').includes('Golden / Silver / Diamond'));
+assert(b.pages.get('playbooks/crtp-active-directory-lab-environment.html').includes('All accounts &amp; passwords'));
+console.log('PASS CRTP integration: 20-step offensive lab playbook and two exact source-backed context pages');
+console.log('PASS Phase 6: 8 playbooks plus source-backed CRTP context pages, depth and coverage disclosure, canonical reference integrity, unchanged original reference content, progress-state oracles, advisory navigation');
 
 // Route restoration must accept every registered playbook and reject an unknown route.
 const route=new Function('document','window','location',browser+'\nreturn pbRoute;')({addEventListener(){},body:{dataset:{root:'../'}}},{PWNREF_DATA:{entries:[]}},new URL('https://example.test/playbooks/index.html'));
@@ -51,7 +62,7 @@ const iconKeys=new Function('window',read('site/navigation.js')+'\nreturn SIDEBA
 const iconPaths=new Function('window',read('site/navigation.js')+'\nreturn SIDEBAR_ICON_PATHS;')({PWNREF_DATA:{navigation:[]}});
 for(const p of data.playbooks)assert(iconPaths[iconKeys[p.id]],p.id+' playbook icon');
 for(const path of ['playbooks/index.html',...data.playbooks.map(p=>'playbooks/'+p.id+'.html')])assert(b.pages.get(path).includes('id="sidebar-compact"'));
-console.log('PASS compact playbook navigation: 7 track icons and shared child column');
+console.log('PASS compact playbook navigation: 8 track icons and shared child column');
 assert.equal(api.pbPhaseState(0,3),'pending');assert.equal(api.pbPhaseState(1,3),'partial');assert.equal(api.pbPhaseState(3,3),'complete');assert.equal(api.pbPhaseState(0,0),'complete');
 for(const p of data.playbooks){const html=b.pages.get('playbooks/'+p.id+'.html');assert.equal((html.match(/class="pb-connection"/g)||[]).length,p.phases.length-1);assert(html.includes('aria-live="polite"'))}
 assert(browser.includes("classList.add('pb-inspector-active')")&&browser.includes("classList.remove('pb-inspector-active')"));
@@ -66,7 +77,7 @@ for(const p of data.playbooks){
 for(const a of ['pending','partial','complete'])for(const c of ['pending','partial','complete'])assert.equal(api.pbConnectionState(a,c),a==='complete'&&c==='complete'?'complete':a==='pending'&&c==='pending'?'pending':'partial');
 assert.equal(api.pbPercent(3,18),17);assert.equal(api.pbPercent(0,18),0);assert.equal(api.pbPercent(18,18),100);
 assert(read('styles.css').includes('.pb-mission-dock{position:sticky;'));
-console.log('PASS mission dock: seven shared layouts, orbital geometry counts, nine connection-state combinations and percentage boundaries');
+console.log('PASS mission dock: eight shared layouts, orbital geometry counts, nine connection-state combinations and percentage boundaries');
 
 const lib=b.pages.get('playbooks/index.html');
 assert.equal((lib.match(/data-library-state="pending"/g)||[]).length,data.playbooks.length);
@@ -90,4 +101,4 @@ for(const [done,state,percent,cta,complete,active] of [[[],'pending','0%','Open 
  assert.equal(tile.phases[0].dataset.visualState,done.includes('a')&&done.includes('b')?'complete':done.includes('b')?'partial':'pending');
  assert.equal(tile.seg.dataset.visualState,state);
 }
-console.log('PASS library mission tiles: all seven layouts, phase geometry, saved progress states and reset');
+console.log('PASS library mission tiles: all eight layouts, phase geometry, saved progress states and reset');
