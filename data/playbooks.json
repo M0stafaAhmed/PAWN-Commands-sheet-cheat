@@ -2406,7 +2406,7 @@
     },
     {
       "id": "crtp-active-directory-lab",
-      "revision": 1,
+      "revision": 2,
       "title": "CRTP Active Directory Lab — Full Attack Path",
       "summary": "Run the owner-provided isolated CRTP lab from a low-privileged foothold through Active Directory enumeration, privilege escalation, credential attacks, delegation abuse, domain dominance, forest traversal and SQL trust abuse while keeping the original walkthrough and lab map in context.",
       "tags": [
@@ -2448,6 +2448,10 @@
               "optional": false,
               "refs": [
                 {
+                  "cardId": "CRTP-00",
+                  "canonicalId": "CANON-crtp-00-tooling-powershell-bypass"
+                },
+                {
                   "cardId": "PW-scp-01",
                   "canonicalId": "CANON-pw-scp-01-python-http-server"
                 },
@@ -2465,6 +2469,10 @@
               "source": "04-crtp-detailed-report.html#f1",
               "optional": false,
               "refs": [
+                {
+                  "cardId": "CRTP-01",
+                  "canonicalId": "CANON-crtp-01-domain-enumeration"
+                },
                 {
                   "cardId": "PW-bloodhound-01",
                   "canonicalId": "CANON-pw-bloodhound-01-bloodhound-python-linux"
@@ -2487,6 +2495,10 @@
               "source": "04-crtp-detailed-report.html#f2",
               "optional": false,
               "refs": [
+                {
+                  "cardId": "CRTP-02",
+                  "canonicalId": "CANON-crtp-02-local-privilege-escalation-unquoted-service-path"
+                },
                 {
                   "cardId": "PW-privesc-03",
                   "canonicalId": "CANON-pw-privesc-03-run-winpeas"
@@ -2514,6 +2526,10 @@
               "optional": false,
               "refs": [
                 {
+                  "cardId": "CRTP-03",
+                  "canonicalId": "CANON-crtp-03-kerberoasting-svc-web"
+                },
+                {
                   "cardId": "PW-impacket-03",
                   "canonicalId": "CANON-pw-impacket-03-kerberoasting"
                 },
@@ -2531,6 +2547,10 @@
               "source": "04-crtp-detailed-report.html#f4",
               "optional": false,
               "refs": [
+                {
+                  "cardId": "CRTP-04",
+                  "canonicalId": "CANON-crtp-04-as-rep-roasting-aspreuser"
+                },
                 {
                   "cardId": "PW-impacket-04",
                   "canonicalId": "CANON-pw-impacket-04-as-rep-roasting"
@@ -2558,11 +2578,14 @@
               "optional": false,
               "refs": [
                 {
+                  "cardId": "CRTP-05",
+                  "canonicalId": "CANON-crtp-05-acl-abuse-genericall-over-appadmin"
+                },
+                {
                   "cardId": "PW-impacket-05",
                   "canonicalId": "CANON-pw-impacket-05-secretsdump-dcsync"
                 }
-              ],
-              "coverageNote": "PwnRef has a DCSync reference card but no dedicated PowerView GenericAll/password-reset card; the owner source page remains the authoritative command context."
+              ]
             },
             {
               "id": "laps-read",
@@ -2571,8 +2594,12 @@
               "evidence": "Record the delegated read permission and successful retrieval of the WS-01 lab LAPS value; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f6",
               "optional": false,
-              "refs": [],
-              "coverageGap": "No dedicated LAPS read card exists in the current PwnRef catalog; use the preserved CRTP source page for the exact lab commands."
+              "refs": [
+                {
+                  "cardId": "CRTP-06",
+                  "canonicalId": "CANON-crtp-06-laps-password-read-ws-01"
+                }
+              ]
             },
             {
               "id": "gmsa-read",
@@ -2581,8 +2608,12 @@
               "evidence": "Record the gMSA membership/reader evidence and the recovered lab credential material that proves the DA path; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f7",
               "optional": false,
-              "refs": [],
-              "coverageGap": "No dedicated gMSA managed-password card exists in the current PwnRef catalog; the preserved source contains the tested lab procedure."
+              "refs": [
+                {
+                  "cardId": "CRTP-07",
+                  "canonicalId": "CANON-crtp-07-gmsa-password-read-domain-admin"
+                }
+              ]
             },
             {
               "id": "gpo-abuse",
@@ -2591,8 +2622,12 @@
               "evidence": "Capture the writable GPO relationship, applied change and resulting privilege effect in the isolated lab; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f8",
               "optional": false,
-              "refs": [],
-              "coverageGap": "No dedicated GPO abuse card exists in the current PwnRef catalog; the exact lab procedure remains in the CRTP report page."
+              "refs": [
+                {
+                  "cardId": "CRTP-08",
+                  "canonicalId": "CANON-crtp-08-gpo-abuse-lab-workstation-policy"
+                }
+              ]
             },
             {
               "id": "rbcd",
@@ -2601,8 +2636,12 @@
               "evidence": "Record the GenericWrite edge, delegation attribute state and successful lab service access under the impersonated context; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f9",
               "optional": false,
-              "refs": [],
-              "coverageGap": "No dedicated RBCD/Powermad/S4U card exists in the current PwnRef catalog; use the owner-provided report for the exact sequence."
+              "refs": [
+                {
+                  "cardId": "CRTP-09",
+                  "canonicalId": "CANON-crtp-09-resource-based-constrained-delegation-rbcd"
+                }
+              ]
             }
           ]
         },
@@ -2620,6 +2659,10 @@
               "source": "04-crtp-detailed-report.html#f10",
               "optional": false,
               "refs": [
+                {
+                  "cardId": "CRTP-10",
+                  "canonicalId": "CANON-crtp-10-lateral-movement"
+                },
                 {
                   "cardId": "PW-impacket-01",
                   "canonicalId": "CANON-pw-impacket-01-psexec-shell"
@@ -2655,6 +2698,10 @@
               "optional": false,
               "refs": [
                 {
+                  "cardId": "CRTP-11",
+                  "canonicalId": "CANON-crtp-11-credential-theft-steal-the-da-session-on-srv-01"
+                },
+                {
                   "cardId": "PW-crackmapexec-08",
                   "canonicalId": "CANON-pw-crackmapexec-08-dump-sam-hashes"
                 },
@@ -2662,8 +2709,7 @@
                   "cardId": "PW-crackmapexec-09",
                   "canonicalId": "CANON-pw-crackmapexec-09-dump-ntds-domain-admin"
                 }
-              ],
-              "coverageNote": "Existing cards cover credential dumping primitives; the exact LSASS/Mimikatz DA-session path is preserved in the CRTP source report."
+              ]
             }
           ]
         },
@@ -2680,8 +2726,12 @@
               "evidence": "Record the unconstrained-delegation setting, captured lab ticket context and successful privileged reuse; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f12",
               "optional": false,
-              "refs": [],
-              "coverageGap": "No dedicated unconstrained-delegation/Rubeus capture card exists in the current catalog; the source report contains the complete lab procedure."
+              "refs": [
+                {
+                  "cardId": "CRTP-12",
+                  "canonicalId": "CANON-crtp-12-unconstrained-delegation-printer-bug"
+                }
+              ]
             },
             {
               "id": "constrained-delegation",
@@ -2690,8 +2740,12 @@
               "evidence": "Record the TrustedToAuth/delegation configuration and successful S4U-derived lab service access; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f13",
               "optional": false,
-              "refs": [],
-              "coverageGap": "No dedicated constrained-delegation/S4U card exists in the current catalog; preserve and use the original CRTP commands."
+              "refs": [
+                {
+                  "cardId": "CRTP-13",
+                  "canonicalId": "CANON-crtp-13-constrained-delegation-s4u-svc-sql"
+                }
+              ]
             }
           ]
         },
@@ -2710,6 +2764,10 @@
               "optional": false,
               "refs": [
                 {
+                  "cardId": "CRTP-14",
+                  "canonicalId": "CANON-crtp-14-dcsync"
+                },
+                {
                   "cardId": "PW-impacket-05",
                   "canonicalId": "CANON-pw-impacket-05-secretsdump-dcsync"
                 },
@@ -2726,8 +2784,12 @@
               "evidence": "Capture the forged ticket state and the specific lab resource access that proves each tested ticket path; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f15",
               "optional": false,
-              "refs": [],
-              "coverageGap": "The current catalog has no dedicated Golden/Silver/Diamond Ticket card; the source report is retained intact as the operational reference."
+              "refs": [
+                {
+                  "cardId": "CRTP-15",
+                  "canonicalId": "CANON-crtp-15-golden-silver-diamond-tickets"
+                }
+              ]
             },
             {
               "id": "domain-persistence",
@@ -2736,8 +2798,12 @@
               "evidence": "Record the persistence mechanism actually applied, the changed lab state and the subsequent privileged access proof; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f16",
               "optional": false,
-              "refs": [],
-              "coverageGap": "No dedicated AD persistence cards currently map to these Mimikatz/AdminSDHolder techniques; use the preserved report commands."
+              "refs": [
+                {
+                  "cardId": "CRTP-16",
+                  "canonicalId": "CANON-crtp-16-domain-persistence"
+                }
+              ]
             }
           ]
         },
@@ -2754,8 +2820,12 @@
               "evidence": "Record the child/root SID material, forged lab ticket and successful forest-root privileged access; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f17",
               "optional": false,
-              "refs": [],
-              "coverageGap": "No dedicated child-to-parent SID-history ticket card exists in the current catalog; the source walkthrough remains authoritative."
+              "refs": [
+                {
+                  "cardId": "CRTP-17",
+                  "canonicalId": "CANON-crtp-17-cross-domain-child-parent-sid-history"
+                }
+              ]
             },
             {
               "id": "cross-forest",
@@ -2766,6 +2836,10 @@
               "optional": false,
               "refs": [
                 {
+                  "cardId": "CRTP-18",
+                  "canonicalId": "CANON-crtp-18-cross-forest-moneycorp-eurocorp"
+                },
+                {
                   "cardId": "PW-impacket-03",
                   "canonicalId": "CANON-pw-impacket-03-kerberoasting"
                 },
@@ -2773,8 +2847,7 @@
                   "cardId": "PW-hashcat-02",
                   "canonicalId": "CANON-pw-hashcat-02-crack-kerberoast-hashes"
                 }
-              ],
-              "coverageNote": "The catalog covers Kerberoasting, while trust-key forgery and cross-forest ACL takeover remain source-page procedures."
+              ]
             }
           ]
         },
@@ -2791,8 +2864,12 @@
               "evidence": "Capture the SQL instance/link enumeration and the resulting lab OS-command execution identity; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
               "source": "04-crtp-detailed-report.html#f19",
               "optional": false,
-              "refs": [],
-              "coverageGap": "Existing SQLMap cards cover injection rather than trusted SQL administration/linked-server abuse, so no misleading reference is attached; use the preserved source report."
+              "refs": [
+                {
+                  "cardId": "CRTP-19",
+                  "canonicalId": "CANON-crtp-19-sql-server-trust-abuse"
+                }
+              ]
             }
           ]
         }
