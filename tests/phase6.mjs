@@ -51,25 +51,35 @@ const crtp=data.playbooks.find(p=>p.id==='crtp-active-directory-lab');
 assert(crtp&&crtp.revision===2&&crtp.phases.flatMap(f=>f.steps).length===20&&crtp.contextPages?.length===2);
 assert.equal(crtpData.cards.length,26);assert.equal(crtpData.cards.filter(c=>c.context==='report').length,20);assert.equal(crtpData.cards.filter(c=>c.context==='environment').length,6);
 const reportPage=b.pages.get('playbooks/crtp-active-directory-lab-report.html'),environmentPage=b.pages.get('playbooks/crtp-active-directory-lab-environment.html'),referencePage=b.pages.get('tools/crtp-active-directory-lab.html');
-assert(reportPage?.includes('NATIVE PWNREF CARDS')&&environmentPage?.includes('NATIVE PWNREF CARDS'));
-assert.equal((reportPage.match(/class="cmd-card crtp-native-card"/g)||[]).length,20);
-assert.equal((environmentPage.match(/class="cmd-card crtp-native-card"/g)||[]).length,6);
-assert.equal((referencePage.match(/class="cmd-card crtp-native-card"/g)||[]).length,26);
-assert(referencePage.includes('data-mode="reference"')&&referencePage.includes('CRTP Active Directory Lab'));
+assert(!reportPage?.includes('NATIVE PWNREF CARDS')&&!environmentPage?.includes('NATIVE PWNREF CARDS'),'no integration-status labels in CRTP content');
+assert.equal((reportPage.match(/class="cmd-card crtp-native-card/g)||[]).length,20);
+assert.equal((environmentPage.match(/class="cmd-card crtp-native-card/g)||[]).length,6);
+assert.equal((referencePage.match(/class="cmd-card crtp-native-card/g)||[]).length,26);
+assert(referencePage.includes('data-mode="reference"')&&referencePage.includes('dollarcorp.moneycorp.local — Full Attack Report'));
+const reportSource=read('data/crtp/04-crtp-detailed-report.html'),environmentSource=read('data/crtp/05-infra-and-accounts.html');
+assert(reportPage.includes('viewBox="0 0 1040 150"')&&reportPage.includes('studentuser')&&reportPage.includes('DCSync')&&reportPage.includes('cross-forest'),'report attack-path SVG restored');
+assert(referencePage.includes('viewBox="0 0 1040 150"'),'reference attack-path SVG restored');
+assert(environmentPage.includes('viewBox="0 0 1000 690"')&&environmentPage.includes('parent-child trust (two-way)')&&environmentPage.includes('forest trust (two-way)'),'forest topology SVG restored');
+assert(environmentPage.includes('<table>')&&environmentPage.includes('Role / why it matters')&&environmentPage.includes('Privileged group membership'),'environment tables restored');
+assert(reportSource.includes('viewBox="0 0 1040 150"')&&environmentSource.includes('viewBox="0 0 1000 690"'),'visuals originate in preserved sources');
 for(const card of crtpData.cards){
  const html=b.cardHtml[card.id];assert(html,card.id+' registered');
  assert.equal(b.copyValues[card.id],card.code,card.id+' copy value');
  assert.deepEqual(b.favoriteValues[card.id],{cmd:card.code,desc:card.description,label:card.label,cardId:card.id},card.id+' favorite');
  assert(html.includes('data-card-id="'+card.id+'"')&&html.includes('onclick="toggleFav(this)"')&&html.includes('onclick="copyCard(this)"'),card.id+' native actions');
  assert(html.includes('phase5-details')&&html.includes('Technical details')&&html.includes('Prerequisites')&&html.includes('Expected output')&&html.includes('Error handling')&&html.includes('Alternatives'),card.id+' technical details');
+ assert(html.includes('crtp-visual crtp-visual-walkthrough'),card.id+' visual explanation');
  const page=card.context==='report'?reportPage:environmentPage;assert(page.includes('id="'+card.id+'"'),card.id+' context placement');
 }
+assert(b.cardHtml['CRTP-01'].includes('Expected result (this lab)')&&b.cardHtml['CRTP-01'].includes('class="out"'),'report expected-output panel retained');
+assert(b.cardHtml['CRTP-05'].includes('Enumeration — 1)')&&b.cardHtml['CRTP-05'].includes('Exploitation — 6)'),'multi-stage attack explanation retained');
+assert(b.cardHtml['CRTP-ENV-01'].includes('viewBox="0 0 1000 690"')&&b.cardHtml['CRTP-ENV-02'].includes('Role / why it matters'),'environment visuals live inside native cards');
 for(const step of crtp.phases.flatMap(f=>f.steps))assert(/^CRTP-/.test(step.refs[0].cardId)&&/^CANON-crtp-/.test(step.refs[0].canonicalId),step.id+' native CRTP reference');
 const catalogRaw=b.pages.get('assets/catalog.js').trim(),catalog=JSON.parse(catalogRaw.slice('window.PWNREF_DATA='.length,-1));
 assert(crtpData.cards.every(c=>catalog.entries.some(e=>e.id===c.id)&&catalog.copyValues[c.id]===c.code&&catalog.cardHtml[c.id]),'CRTP global search/copy registration');
 assert(catalog.navigation.find(x=>x.label==='Active Directory')?.items.some(x=>x.id==='crtp-active-directory-lab'),'CRTP reference navigation');
 assert(read('data/crtp/04-crtp-detailed-report.html').includes('Golden / Silver / Diamond')&&read('data/crtp/05-infra-and-accounts.html').includes('All accounts &amp; passwords'),'raw owner sources remain preserved');
-console.log('PASS CRTP native integration: 26 source-backed cards, Copy/Star metadata, Technical details, global search/navigation, 20-step playbook mapping and preserved raw sources');
+console.log('PASS CRTP native integration: 26 source-backed cards, restored SVG/table/callout visuals, Copy/Star metadata, Technical details, global search/navigation, 20-step playbook mapping and preserved raw sources');
 console.log('PASS Phase 6: 8 playbooks plus native CRTP reference/context pages, canonical reference integrity, unchanged pre-existing PwnRef cards and advisory navigation');
 
 // Route restoration must accept every registered playbook and reject an unknown route.
