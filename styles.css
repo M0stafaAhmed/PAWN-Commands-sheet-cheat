@@ -831,3 +831,13 @@ body[data-mode=playbooks] .sidebar-rail a:nth-of-type(2)::after,
 .crtp-context .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;color:var(--text-muted);font-size:13px}.crtp-context .legend span{display:inline-flex;align-items:center;gap:7px}.crtp-context .sw{width:13px;height:13px;border-radius:4px;display:inline-block}.crtp-context .dom{font-weight:700;color:var(--accent-bright);margin:18px 0 2px}.crtp-context .pw{font-family:'JetBrains Mono',monospace;color:var(--warning)}
 .crtp-context footer{margin-top:40px;color:var(--text-muted);font-size:13px;text-align:center;border-top:1px solid var(--border);padding-top:18px}
 @media(max-width:700px){.crtp-context .toc{columns:1}.crtp-context .finding,.crtp-context .card{padding-left:14px;padding-right:14px}.crtp-context svg{min-width:760px}.pb-context-links{grid-template-columns:1fr}}
+
+
+/* CRTP native cards — same PwnRef command-card contract, optimized for long AD lab procedures. */
+.crtp-native-section{margin:30px 0 54px}.crtp-native-section>.section-header{margin-bottom:20px}
+.crtp-native-grid{grid-template-columns:minmax(0,1fr)}
+.crtp-native-card .cmd-code{white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+.crtp-card-meta{margin:10px 0;color:var(--text-dim);font-size:12px;font-family:'JetBrains Mono',monospace}
+.crtp-native-card .crtp-card-impact,.crtp-native-card .crtp-card-remediation{margin-top:12px}
+.crtp-native-card .phase5-enrichment{margin-top:12px}
+@media(max-width:700px){.crtp-native-card .cmd-code{font-size:12px}.crtp-native-section{margin-top:22px}}
