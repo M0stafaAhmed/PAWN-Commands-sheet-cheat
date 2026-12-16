@@ -52,4 +52,13 @@ The raw source therefore remains available unchanged even though the website-fac
 
 ## Verification status
 
-The current implementation requires a successful branch preview build before it is considered ready for owner review. Production promotion and merge to `main` remain separate owner actions.
+Verified implementation commit: `650f620638212a0b50e56dc084fc5d9204f0f7b4`.
+
+Vercel preview deployment `dpl_xcfHgJhpCVhoSBnNELApbbVgWJzb` reached `READY` and built the exact implementation commit. Observed checks include:
+
+- `PASS CRTP native integration: 26 source-backed cards, Copy/Star metadata, Technical details, global search/navigation, 20-step playbook mapping and preserved raw sources`.
+- `PASS Phase 6: 8 playbooks plus native CRTP reference/context pages, canonical reference integrity, unchanged pre-existing PwnRef cards and advisory navigation`.
+- Existing Phase 2–5 identity, original-card, clipboard, navigation, theme and preservation checks remained green.
+- Generated output: 70 files; global search index now contains 978 entries.
+
+Production promotion and merge to `main` remain separate owner actions.
