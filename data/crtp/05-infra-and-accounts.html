@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRTP Lab — Infrastructure &amp; Accounts</title>
+<style>
+  :root{
+    --bg:#0e1320; --panel:#161d2e; --panel2:#1b2438; --border:#2b3550;
+    --text:#dfe6f2; --muted:#96a2ba; --accent:#5b8def; --radius:12px;
+    --mono:'SF Mono',Consolas,'Roboto Mono',monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 20px 80px}
+  header.hero{border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(180deg,#1822360a,#161d2e);padding:26px;margin-bottom:22px}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--border);background:#12233f;border-radius:999px;padding:3px 10px;margin-bottom:10px;letter-spacing:.4px}
+  h1{margin:0 0 6px;font-size:27px;font-weight:600}
+  header.hero p{margin:0;color:var(--muted)}
+  h2{font-size:20px;font-weight:600;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  code{font-family:var(--mono);background:#1d2740;color:#a8c7ff;padding:1.5px 6px;border-radius:5px;font-size:13px}
+  .svgbox{background:var(--code,#0b0f1a);border:1px solid var(--border);border-radius:var(--radius);padding:14px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px}
+  th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  tr:hover td{background:#182136}
+  .dom{font-size:13px;color:#cfc7f7;font-weight:600;margin:18px 0 2px}
+  .pw{font-family:var(--mono);color:#ffd27a}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:13px;height:13px;border-radius:4px;display:inline-block}
+  .note{border-left:3px solid #e0a53a;background:#241f10;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px}
+  footer{margin-top:46px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--border);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="tag">CRTP LAB · INFRASTRUCTURE MAP &amp; CREDENTIALS</div>
+  <h1>Forest, domains, hosts &amp; accounts</h1>
+  <p>Two forests connected by a two-way trust: <code>moneycorp.local</code> (with child domain <code>dollarcorp</code>) and <code>eurocorp.local</code>. Diagram first, then full account/password tables.</p>
+</header>
+
+<div class="svgbox">
+<svg viewBox="0 0 1000 690" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#9aa6bd" stroke-width="1.6" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <!-- moneycorp forest -->
+  <rect x="24" y="22" width="628" height="636" rx="12" fill="none" stroke="#3a4560" stroke-dasharray="6 5"/>
+  <text x="40" y="44" fill="#c9d2e0" font-size="14" font-weight="600">Forest root · moneycorp.local</text>
+
+  <rect x="48" y="58" width="258" height="58" rx="8" fill="#241f4d" stroke="#8b7ff0"/>
+  <text x="177" y="82" text-anchor="middle" fill="#cfc7f7" font-size="14" font-weight="600">DC-ROOT</text>
+  <text x="177" y="101" text-anchor="middle" fill="#a99ff0" font-size="12">192.168.56.6 · moneycorp.local</text>
+
+  <rect x="326" y="58" width="300" height="58" rx="8" fill="#161d2e" stroke="#2b3550"/>
+  <text x="476" y="82" text-anchor="middle" fill="#dfe6f2" font-size="13" font-weight="600">Administrator — Enterprise Admin</text>
+  <text x="476" y="101" text-anchor="middle" fill="#96a2ba" font-size="12">pw: TESTtest1234</text>
+
+  <!-- parent-child trust -->
+  <line x1="177" y1="116" x2="177" y2="140" stroke="#9aa6bd" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="192" y="131" fill="#c9d2e0" font-size="11">parent-child trust (two-way)</text>
+
+  <!-- child domain -->
+  <rect x="48" y="140" width="578" height="500" rx="10" fill="none" stroke="#3a4560" stroke-dasharray="6 5"/>
+  <text x="64" y="162" fill="#c9d2e0" font-size="13.5" font-weight="600">Child domain · dollarcorp.moneycorp.local</text>
+
+  <rect x="68" y="176" width="256" height="52" rx="8" fill="#241f4d" stroke="#8b7ff0"/>
+  <text x="196" y="197" text-anchor="middle" fill="#cfc7f7" font-size="13.5" font-weight="600">DC-CHILD</text>
+  <text x="196" y="215" text-anchor="middle" fill="#a99ff0" font-size="12">.5 · DNS · child DA</text>
+
+  <rect x="68" y="238" width="256" height="52" rx="8" fill="#123a33" stroke="#1d9e75"/>
+  <text x="196" y="259" text-anchor="middle" fill="#7fe3c4" font-size="13.5" font-weight="600">SRV-01</text>
+  <text x="196" y="277" text-anchor="middle" fill="#5cc9a4" font-size="12">.21 · SQL + unconstrained deleg</text>
+
+  <rect x="68" y="300" width="256" height="52" rx="8" fill="#123a33" stroke="#1d9e75"/>
+  <text x="196" y="321" text-anchor="middle" fill="#7fe3c4" font-size="13.5" font-weight="600">WS-01</text>
+  <text x="196" y="339" text-anchor="middle" fill="#5cc9a4" font-size="12">.20 · foothold (studentuser)</text>
+
+  <!-- key accounts box -->
+  <rect x="344" y="176" width="262" height="258" rx="8" fill="#101827" stroke="#2b3550"/>
+  <text x="358" y="196" fill="#c9d2e0" font-size="12.5" font-weight="600">Key accounts (dollarcorp)</text>
+  <g font-size="12" fill="#b9c3d6">
+    <text x="358" y="218">studentuser — low-priv foothold</text>
+    <text x="358" y="240">appadmin — holds DCSync rights</text>
+    <text x="358" y="262">svc-web — SPN (Kerberoast)</text>
+    <text x="358" y="284">svc-sql — constrained delegation</text>
+    <text x="358" y="306">aspreuser — AS-REP roastable</text>
+    <text x="358" y="328" fill="#ff9f9e">srvadmin — Domain Admin</text>
+    <text x="358" y="350" fill="#ff9f9e">gmsa-web$ — gMSA, Domain Admin</text>
+    <text x="358" y="372" fill="#8fb4ff">+ 24 employee users</text>
+    <text x="358" y="394" fill="#8fb4ff">groups: Domain Admins, IT←Helpdesk,</text>
+    <text x="358" y="412" fill="#8fb4ff">SQLAdmins, Finance, HR, Developers…</text>
+  </g>
+
+  <rect x="68" y="446" width="538" height="44" rx="8" fill="#101827" stroke="#2b3550"/>
+  <text x="337" y="466" text-anchor="middle" fill="#c9d2e0" font-size="12.5" font-weight="600">WS-01 local Administrator (LAPS)</text>
+  <text x="337" y="483" text-anchor="middle" fill="#ffd27a" font-size="12">ms-Mcs-AdmPwd = L@psP@ss123!</text>
+
+  <rect x="68" y="502" width="538" height="44" rx="8" fill="#101827" stroke="#2b3550"/>
+  <text x="337" y="522" text-anchor="middle" fill="#c9d2e0" font-size="12.5" font-weight="600">Planted attack surface</text>
+  <text x="337" y="539" text-anchor="middle" fill="#96a2ba" font-size="11.5">Kerberoast · AS-REP · uncon/con/RBCD deleg · ACL · DCSync · GPO · gMSA · LAPS</text>
+
+  <rect x="68" y="558" width="538" height="44" rx="8" fill="#101827" stroke="#2b3550"/>
+  <text x="337" y="578" text-anchor="middle" fill="#c9d2e0" font-size="12.5" font-weight="600">DSRM (all DCs)</text>
+  <text x="337" y="595" text-anchor="middle" fill="#ffd27a" font-size="12">SafeMode#2026!</text>
+
+  <!-- eurocorp forest -->
+  <rect x="676" y="120" width="300" height="320" rx="12" fill="none" stroke="#3a4560" stroke-dasharray="6 5"/>
+  <text x="692" y="142" fill="#c9d2e0" font-size="14" font-weight="600">Forest (trust) · eurocorp.local</text>
+
+  <rect x="700" y="156" width="252" height="52" rx="8" fill="#241f4d" stroke="#8b7ff0"/>
+  <text x="826" y="177" text-anchor="middle" fill="#cfc7f7" font-size="13.5" font-weight="600">DC-FOREST</text>
+  <text x="826" y="195" text-anchor="middle" fill="#a99ff0" font-size="12">.7 · eurocorp.local DA</text>
+
+  <rect x="700" y="220" width="252" height="48" rx="8" fill="#161d2e" stroke="#2b3550"/>
+  <text x="826" y="240" text-anchor="middle" fill="#dfe6f2" font-size="12.5" font-weight="600">Administrator</text>
+  <text x="826" y="257" text-anchor="middle" fill="#96a2ba" font-size="12">pw: TESTtest1234</text>
+
+  <rect x="700" y="280" width="252" height="48" rx="8" fill="#101827" stroke="#2b3550"/>
+  <text x="826" y="300" text-anchor="middle" fill="#dfe6f2" font-size="12.5" font-weight="600">svc-euro — SPN (cross-forest roast)</text>
+  <text x="826" y="317" text-anchor="middle" fill="#ffd27a" font-size="12">pw: Winter2026</text>
+
+  <rect x="700" y="340" width="252" height="56" rx="8" fill="#101827" stroke="#2b3550"/>
+  <text x="826" y="360" text-anchor="middle" fill="#dfe6f2" font-size="12.5" font-weight="600">EuroResources (group)</text>
+  <text x="826" y="378" text-anchor="middle" fill="#8fb4ff" font-size="12">foreign member:</text>
+  <text x="826" y="392" text-anchor="middle" fill="#8fb4ff" font-size="12">dollarcorp\studentuser</text>
+
+  <!-- forest trust -->
+  <line x1="652" y1="200" x2="676" y2="200" stroke="#9aa6bd" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="520" y="192" fill="#c9d2e0" font-size="11">forest trust (two-way)</text>
+</svg>
+</div>
+<div class="legend">
+  <span><span class="sw" style="background:#8b7ff0"></span>Domain controller</span>
+  <span><span class="sw" style="background:#3fd0a8"></span>Member / workstation</span>
+  <span><span class="sw" style="background:#5b8def"></span>Groups / normal users</span>
+  <span><span class="sw" style="background:#e2504f"></span>Domain Admin accounts</span>
+</div>
+
+<h2>All accounts &amp; passwords</h2>
+
+<div class="dom">dollarcorp.moneycorp.local (child — your operating domain)</div>
+<table>
+  <thead><tr><th>Account</th><th>Password</th><th>Role / why it matters</th></tr></thead>
+  <tbody>
+    <tr><td><code>dollarcorp\Administrator</code></td><td class="pw">TESTtest1234</td><td>Domain Admin (the goal for this domain)</td></tr>
+    <tr><td><code>dollarcorp\studentuser</code></td><td class="pw">Passw0rd@123</td><td><strong>Your foothold</strong> — low-priv; GenericAll over appadmin, GenericWrite over WS-01, LAPS read, GPO edit, foreign member of eurocorp\EuroResources</td></tr>
+    <tr><td><code>dollarcorp\appadmin</code></td><td class="pw">Winter2026</td><td>Mid-tier target — holds domain replication rights → <strong>DCSync</strong> (reached via studentuser's GenericAll)</td></tr>
+    <tr><td><code>dollarcorp\svc-web</code></td><td class="pw">Summer2026</td><td>Kerberoastable — SPN <code>HTTP/srv-01.dollarcorp.moneycorp.local</code></td></tr>
+    <tr><td><code>dollarcorp\svc-sql</code></td><td class="pw">Autumn2026</td><td>Constrained delegation to <code>CIFS/DC-CHILD</code> — SPN <code>MSSQLSvc/srv-01:1433</code> (also Kerberoastable)</td></tr>
+    <tr><td><code>dollarcorp\aspreuser</code></td><td class="pw">Spring2026</td><td>AS-REP roastable (pre-auth disabled)</td></tr>
+    <tr><td><code>dollarcorp\srvadmin</code></td><td class="pw">SrvAdmin#2026!</td><td><strong>Domain Admin</strong> — a live session runs on SRV-01 (steal via LSASS)</td></tr>
+    <tr><td><code>dollarcorp\gmsa-web$</code></td><td class="pw">(managed / auto)</td><td><strong>gMSA, Domain Admin</strong> — password retrievable by studentuser (<code>ReadGMSAPassword</code>)</td></tr>
+    <tr><td><code>WS-01\Administrator</code> (local)</td><td class="pw">L@psP@ss123!</td><td>LAPS-managed local admin on WS-01 (<code>ms-Mcs-AdmPwd</code>), readable by studentuser</td></tr>
+    <tr><td><code>dollarcorp\krbtgt</code></td><td class="pw">(service account)</td><td>Hash recovered via DCSync → Golden Tickets</td></tr>
+  </tbody>
+</table>
+
+<div class="dom">moneycorp.local (forest root)</div>
+<table>
+  <thead><tr><th>Account</th><th>Password</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><code>moneycorp\Administrator</code></td><td class="pw">TESTtest1234</td><td>Enterprise Admin / forest-root Domain Admin (final goal — reached via SID-history from dollarcorp)</td></tr>
+    <tr><td><code>moneycorp\krbtgt</code></td><td class="pw">(service account)</td><td>Root-domain krbtgt</td></tr>
+  </tbody>
+</table>
+
+<div class="dom">eurocorp.local (trusting forest)</div>
+<table>
+  <thead><tr><th>Account</th><th>Password</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><code>eurocorp\Administrator</code></td><td class="pw">TESTtest1234</td><td>Forest Domain Admin</td></tr>
+    <tr><td><code>eurocorp\svc-euro</code></td><td class="pw">Winter2026</td><td>Cross-forest Kerberoastable — SPN <code>MSSQLSvc/dc-forest.eurocorp.local:1433</code>; studentuser has GenericAll over it</td></tr>
+  </tbody>
+</table>
+
+<div class="dom">24 employee users (dollarcorp — directory realism + BloodHound ACL edges)</div>
+<table>
+  <thead><tr><th>Password (all)</th><th>Accounts</th></tr></thead>
+  <tbody>
+    <tr><td class="pw">Passw0rd@Emp1</td><td><code>jgarcia</code>, <code>mpatel</code>, <code>achen</code>, <code>lkim</code>, <code>rsingh</code>, <code>tnguyen</code>, <code>sokoro</code>, <code>dkumar</code>, <code>bmuller</code>, <code>fsilva</code>, <code>ktanaka</code>, <code>yoram</code>, <code>pdubois</code>, <code>nrossi</code>, <code>emorales</code>, <code>hkhan</code>, <code>vpetrov</code>, <code>czhang</code>, <code>ojafari</code>, <code>wschmidt</code>, <code>aivanova</code>, <code>gmensah</code>, <code>rgomez</code>, <code>tandersson</code></td></tr>
+  </tbody>
+</table>
+<div class="note">ACL edges among employees: <code>Helpdesk</code> (members jgarcia, mpatel) is nested into <code>IT</code>; <code>Helpdesk → GenericAll → IT</code>; <code>jgarcia → WriteDacl → lkim</code>; <code>achen</code> ∈ <code>SQLAdmins</code>.</div>
+
+<h2>Privileged group membership</h2>
+<table>
+  <thead><tr><th>Group</th><th>Domain</th><th>Members</th></tr></thead>
+  <tbody>
+    <tr><td>Domain Admins</td><td>dollarcorp</td><td><code>Administrator</code>, <code>srvadmin</code>, <code>gmsa-web$</code></td></tr>
+    <tr><td>Enterprise Admins</td><td>moneycorp</td><td><code>Administrator</code></td></tr>
+    <tr><td>EuroResources</td><td>eurocorp</td><td><code>dollarcorp\studentuser</code> (foreign security principal)</td></tr>
+    <tr><td>IT ← Helpdesk</td><td>dollarcorp</td><td>Helpdesk nested in IT; Helpdesk: jgarcia, mpatel</td></tr>
+    <tr><td>SQLAdmins</td><td>dollarcorp</td><td>achen</td></tr>
+  </tbody>
+</table>
+
+<div class="note"><strong>Note on changed passwords during attacks:</strong> <code>appadmin</code> starts as <code>Winter2026</code>; the ACL-abuse walkthrough resets it to <code>Newp@ss123!</code>. Service passwords are deliberately weak so Kerberoast/AS-REP cracking works. All values come from <code>vmware/00-Lab-Config.ps1</code> — edit there to change them.</div>
+
+<footer>CRTP lab · infrastructure &amp; accounts reference · isolated lab use only</footer>
+</div>
+</body>
+</html>
