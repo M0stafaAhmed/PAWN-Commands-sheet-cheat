@@ -2,7 +2,7 @@
 
 Status: the original seven methodology tracks remain the previously reviewed bounded assessment library. This branch adds an eighth owner-provided **CRTP isolated-lab operational track** without converting its offensive content into defensive material. No merge to `main` is authorized by this branch implementation alone.
 
-Baseline for the current branch: `main` at `d81253375d14876c05e4d4ca049d4bdc09b8be5d`. Catalog remains unchanged. The original seven tracks keep their pinned Codex provenance. CRTP content is sourced from the owner-provided files preserved at `data/crtp/04-crtp-detailed-report.html` and `data/crtp/05-infra-and-accounts.html`, and rendered as source-backed companion pages. Existing reference cards remain unchanged; the CRTP playbook links only matching catalog cards and uses explicit coverage gaps where no matching card exists.
+Baseline for the current branch: `main` at `d81253375d14876c05e4d4ca049d4bdc09b8be5d`. The original Phase 4/5 catalog remains unchanged. The original seven tracks keep their pinned Codex provenance. CRTP content is sourced from the owner-provided files preserved at `data/crtp/04-crtp-detailed-report.html` and `data/crtp/05-infra-and-accounts.html`, then modeled separately in `data/crtp/cards.json` as 26 native PwnRef cards. Existing reference cards remain unchanged; the CRTP playbook links each of its 20 steps to a source-backed CRTP card and retains matching existing-catalog references where useful.
 
 ## Metrics
 
@@ -15,7 +15,7 @@ Baseline for the current branch: `main` at `d81253375d14876c05e4d4ca049d4bdc09b8
 | api-testing | 5 | 15 | 28 | 1 |
 | host-network | 5 | 15 | 15 | 5 |
 | bug-bounty-web | 5 | 15 | 24 | 1 |
-| crtp-active-directory-lab | 8 | 20 | 24 | 13 |
+| crtp-active-directory-lab | 8 | 20 | 44 | 0 |
 
 Every step contains rationale, evidence and an advancement criterion, with a catalog reference or explicit coverage disclosure. Manual tasks do not pretend to require a command. Gates remain advisory.
 
@@ -79,4 +79,4 @@ The restrictions below describe the **original seven Phase 6 tracks** and are re
 
 ## Validation contract
 
-Eight exact playbook route IDs, minimum 15 steps per playbook, two source-backed CRTP context routes, nontrivial body and advancement text, canonical/card identity mapping, negative missing-coverage case, unchanged reference HTML except shared shell navigation and no disabled phase links. The branch preview build verifies exact inclusion of both CRTP source bodies. Native browser interaction acceptance remains separate; no production promotion or merge to `main` is authorized.
+Eight exact playbook route IDs, minimum 15 steps per playbook, two native-card CRTP context routes, nontrivial body and advancement text, canonical/card identity mapping, negative missing-coverage case, unchanged pre-existing reference cards except shared shell navigation and no disabled phase links. The CRTP tests additionally require 26 native cards, Copy/Star metadata, all four Technical details fields, global search/navigation registration and one-to-one CRTP playbook mapping. The preserved raw sources remain parity-verified. Native browser interaction acceptance remains separate; no production promotion or merge to `main` is authorized.
