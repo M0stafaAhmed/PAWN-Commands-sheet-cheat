@@ -972,15 +972,20 @@
               ]
             },
             {
-            "id": "acl",
-            "title": "Test AD ACL least-privilege policy",
-            "body": "Compare inherited and explicit ACL permissions on selected approved objects with the delegation policy. Classify excessive rights as configuration risk unless independently validated in a controlled fixture; do not abuse ACLs.",
-            "evidence": "Object/permission/principal matrix and authoritative policy comparison; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
-            "source": "SEC-AD-01 / inspect",
-            "optional": false,
-            "refs": [{"cardId": "PW-bloodhound-01", "canonicalId": "CANON-pw-bloodhound-01-bloodhound-python-linux"}],
-            "coverageGap": null
-          }
+              "id": "acl",
+              "title": "Test AD ACL least-privilege policy",
+              "body": "Compare inherited and explicit ACL permissions on selected approved objects with the delegation policy. Classify excessive rights as configuration risk unless independently validated in a controlled fixture; do not abuse ACLs.",
+              "evidence": "Object/permission/principal matrix and authoritative policy comparison; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / inspect",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-bloodhound-01",
+                  "canonicalId": "CANON-pw-bloodhound-01-bloodhound-python-linux"
+                }
+              ],
+              "coverageGap": null
+            }
           ]
         },
         {
@@ -1020,15 +1025,24 @@
               "coverageNote": "Kerberoasting/cracking cards exist; operational sequence is not linked."
             },
             {
-            "id": "delegation",
-            "title": "Test Kerberos delegation policy",
-            "body": "Compare delegation settings and privileged authentication policy with the owner-approved tiering design. Separate service authentication from effective resource permissions and classify only settings supported by evidence.",
-            "evidence": "Delegation-policy evidence and affected role inventory; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
-            "source": "SEC-AD-01 / inspect",
-            "optional": false,
-            "refs": [{"cardId": "PW-bloodhound-01", "canonicalId": "CANON-pw-bloodhound-01-bloodhound-python-linux"}, {"cardId": "PW-impacket-03", "canonicalId": "CANON-pw-impacket-03-kerberoasting"}],
-            "coverageGap": null
-          }
+              "id": "delegation",
+              "title": "Test Kerberos delegation policy",
+              "body": "Compare delegation settings and privileged authentication policy with the owner-approved tiering design. Separate service authentication from effective resource permissions and classify only settings supported by evidence.",
+              "evidence": "Delegation-policy evidence and affected role inventory; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
+              "source": "SEC-AD-01 / inspect",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-bloodhound-01",
+                  "canonicalId": "CANON-pw-bloodhound-01-bloodhound-python-linux"
+                },
+                {
+                  "cardId": "PW-impacket-03",
+                  "canonicalId": "CANON-pw-impacket-03-kerberoasting"
+                }
+              ],
+              "coverageGap": null
+            }
           ]
         },
         {
@@ -1246,7 +1260,12 @@
               "evidence": "Assignment/scope matrix and unresolved inheritance; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / inspect",
               "optional": false,
-              "refs": [{"cardId": "P08.E01", "canonicalId": "CANON-p08-e01-aws-profile-identity-example"}],
+              "refs": [
+                {
+                  "cardId": "P08.E01",
+                  "canonicalId": "CANON-p08-e01-aws-profile-identity-example"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1297,7 +1316,12 @@
               "evidence": "Storage policy and approved object-access evidence; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / verify",
               "optional": false,
-              "refs": [{"cardId": "P05.E01", "canonicalId": "CANON-p05-e01-bucket-variable"}],
+              "refs": [
+                {
+                  "cardId": "P05.E01",
+                  "canonicalId": "CANON-p05-e01-bucket-variable"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1348,7 +1372,16 @@
               "evidence": "Workload identity and isolation matrix with unknowns; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / inspect",
               "optional": false,
-              "refs": [{"cardId": "P08.E01", "canonicalId": "CANON-p08-e01-aws-profile-identity-example"}, {"cardId": "P07.E05", "canonicalId": "CANON-p07-e05-compound-write-receipt-cleanup-script"}],
+              "refs": [
+                {
+                  "cardId": "P08.E01",
+                  "canonicalId": "CANON-p08-e01-aws-profile-identity-example"
+                },
+                {
+                  "cardId": "P07.E05",
+                  "canonicalId": "CANON-p07-e05-compound-write-receipt-cleanup-script"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1382,7 +1415,16 @@
               "evidence": "Audit coverage table, retention and blind spots; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-CLOUD-01 / verify",
               "optional": false,
-              "refs": [{"cardId": "P08.E02", "canonicalId": "CANON-p08-e02-enumerate-iam-review-note"}, {"cardId": "P11.E01", "canonicalId": "CANON-p11-e01-exiftool-original"}],
+              "refs": [
+                {
+                  "cardId": "P08.E02",
+                  "canonicalId": "CANON-p08-e02-enumerate-iam-review-note"
+                },
+                {
+                  "cardId": "P11.E01",
+                  "canonicalId": "CANON-p11-e01-exiftool-original"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1836,14 +1878,31 @@
                 }
               ]
             },
-              {
+            {
               "id": "files",
               "title": "Test Linux filesystem and capability policy",
               "body": "Inspect supplied permission and capability inventories for sensitive paths and privileged executables. Distinguish ownership, write permission and actual privileged execution context before identifying a boundary weakness.",
               "evidence": "File/object/permission matrix and intended policy; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
               "optional": false,
-              "refs": [{"cardId": "PW-find-01", "canonicalId": "CANON-host-suid-inspection"}, {"cardId": "PW-find-02", "canonicalId": "CANON-pw-find-02-find-writable-dirs"}, {"cardId": "PW-find-04", "canonicalId": "CANON-host-suid-inspection"}, {"cardId": "PW-find-09", "canonicalId": "CANON-pw-find-09-check-sudo-rights"}],
+              "refs": [
+                {
+                  "cardId": "PW-find-01",
+                  "canonicalId": "CANON-host-suid-inspection"
+                },
+                {
+                  "cardId": "PW-find-02",
+                  "canonicalId": "CANON-pw-find-02-find-writable-dirs"
+                },
+                {
+                  "cardId": "PW-find-04",
+                  "canonicalId": "CANON-host-suid-inspection"
+                },
+                {
+                  "cardId": "PW-find-09",
+                  "canonicalId": "CANON-pw-find-09-check-sudo-rights"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -1853,7 +1912,16 @@
               "evidence": "Service-to-identity/path matrix and configuration exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
               "optional": false,
-              "refs": [{"cardId": "PW-find-08", "canonicalId": "CANON-pw-find-08-enumerate-cron-jobs"}, {"cardId": "PW-find-09", "canonicalId": "CANON-pw-find-09-check-sudo-rights"}],
+              "refs": [
+                {
+                  "cardId": "PW-find-08",
+                  "canonicalId": "CANON-pw-find-08-enumerate-cron-jobs"
+                },
+                {
+                  "cardId": "PW-find-09",
+                  "canonicalId": "CANON-pw-find-09-check-sudo-rights"
+                }
+              ],
               "coverageGap": null
             }
           ]
@@ -1899,7 +1967,16 @@
               "evidence": "Task and local-policy matrix with exceptions; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-OS-01 / control",
               "optional": false,
-              "refs": [{"cardId": "PW-crackmapexec-04", "canonicalId": "CANON-pw-crackmapexec-04-password-policy"}, {"cardId": "PW-bloodhound-02", "canonicalId": "CANON-pw-bloodhound-02-sharphound-windows-target"}],
+              "refs": [
+                {
+                  "cardId": "PW-crackmapexec-04",
+                  "canonicalId": "CANON-pw-crackmapexec-04-password-policy"
+                },
+                {
+                  "cardId": "PW-bloodhound-02",
+                  "canonicalId": "CANON-pw-bloodhound-02-sharphound-windows-target"
+                }
+              ],
               "coverageGap": null
             }
           ]
@@ -2166,7 +2243,16 @@
               "evidence": "Control-layer matrix and expected outcomes; advance only after the expected evidence is recorded or the limitation is explicitly documented.",
               "source": "SEC-WEB-01 / map",
               "optional": false,
-              "refs": [{"cardId": "PW-nikto-01", "canonicalId": "CANON-http-scanner-nikto"}, {"cardId": "PW-ffuf-04", "canonicalId": "CANON-pw-ffuf-04-lfi-parameter-fuzz"}],
+              "refs": [
+                {
+                  "cardId": "PW-nikto-01",
+                  "canonicalId": "CANON-http-scanner-nikto"
+                },
+                {
+                  "cardId": "PW-ffuf-04",
+                  "canonicalId": "CANON-pw-ffuf-04-lfi-parameter-fuzz"
+                }
+              ],
               "coverageGap": null
             },
             {
@@ -2317,6 +2403,414 @@
         }
       ],
       "revision": 1
+    },
+    {
+      "id": "crtp-active-directory-lab",
+      "revision": 1,
+      "title": "CRTP Active Directory Lab — Full Attack Path",
+      "summary": "Run the owner-provided isolated CRTP lab from a low-privileged foothold through Active Directory enumeration, privilege escalation, credential attacks, delegation abuse, domain dominance, forest traversal and SQL trust abuse while keeping the original walkthrough and lab map in context.",
+      "tags": [
+        "CRTP",
+        "Active Directory",
+        "Kerberos",
+        "Privilege Escalation",
+        "Lab"
+      ],
+      "contextPages": [
+        {
+          "id": "attack-report",
+          "title": "Full attack report",
+          "route": "crtp-active-directory-lab-report.html",
+          "sourceFile": "data/crtp/04-crtp-detailed-report.html",
+          "sourceBlob": "0bf45937743ba08f503fab35962967dec52b5e3c"
+        },
+        {
+          "id": "lab-environment",
+          "title": "Infrastructure & accounts",
+          "route": "crtp-active-directory-lab-environment.html",
+          "sourceFile": "data/crtp/05-infra-and-accounts.html",
+          "sourceBlob": "c62228bc2d134d7599b1ba79c6ed9018b7b6ec7b"
+        }
+      ],
+      "phases": [
+        {
+          "id": "prep-recon",
+          "title": "Foothold, tooling & reconnaissance",
+          "description": "Stage the CRTP toolchain, map the domain and establish local control on the foothold workstation before choosing the next AD attack path.",
+          "gate": "Tooling is available in the lab, the dollarcorp trust/identity map is recorded, and local escalation evidence for WS-01 is captured.",
+          "steps": [
+            {
+              "id": "prep-tooling",
+              "title": "Stage tooling and bypass PowerShell controls",
+              "body": "From the WS-01 foothold, stage the PowerView, PowerUp, Rubeus, Mimikatz/SafetyKatz, SharpHound, PowerUpSQL, SharpGPOAbuse and Powermad toolset exactly as the source walkthrough describes, including the process-scoped execution-policy change, AMSI bypass and in-memory download path from the Kali host.",
+              "evidence": "Record the successful in-memory load or equivalent tool availability on WS-01 without changing the source commands; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#prep",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-scp-01",
+                  "canonicalId": "CANON-pw-scp-01-python-http-server"
+                },
+                {
+                  "cardId": "PW-scp-06",
+                  "canonicalId": "CANON-pw-scp-06-powershell-in-memory"
+                }
+              ]
+            },
+            {
+              "id": "domain-enumeration",
+              "title": "Enumerate the dollarcorp domain and attack graph",
+              "body": "Use the walkthrough's PowerView and BloodHound enumeration from the low-privileged studentuser foothold to identify the domain SID, controllers, roastable accounts, delegation settings, interesting ACLs and forest/domain trusts, then correlate those edges into the shortest lab path toward Domain Admin.",
+              "evidence": "Save the lab enumeration showing the expected SPNs, AS-REP account, delegation hosts, ACL edges and trust relationships; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f1",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-bloodhound-01",
+                  "canonicalId": "CANON-pw-bloodhound-01-bloodhound-python-linux"
+                },
+                {
+                  "cardId": "PW-bloodhound-02",
+                  "canonicalId": "CANON-pw-bloodhound-02-sharphound-windows-target"
+                },
+                {
+                  "cardId": "PW-impacket-06",
+                  "canonicalId": "CANON-pw-impacket-06-sid-user-enumeration"
+                }
+              ]
+            },
+            {
+              "id": "local-privesc",
+              "title": "Exploit the unquoted service path on WS-01",
+              "body": "Follow the source finding for LabVulnSvc: confirm the writable unquoted path, place the lab payload where Windows resolves the first executable candidate, trigger the SYSTEM service and verify that studentuser becomes a local administrator on WS-01 before moving into credential and domain attack paths.",
+              "evidence": "Capture the vulnerable service-path observation and post-trigger local Administrators membership on WS-01; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f2",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-privesc-03",
+                  "canonicalId": "CANON-pw-privesc-03-run-winpeas"
+                },
+                {
+                  "cardId": "PW-privesc-04",
+                  "canonicalId": "CANON-pw-privesc-04-windows-manual-checks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "roasting",
+          "title": "Kerberos roasting",
+          "description": "Exploit deliberately weak Kerberos service and pre-authentication configurations in the isolated lab and recover the seeded credentials offline.",
+          "gate": "The svc-web and aspreuser lab credentials are recovered from the intended roasting paths and recorded for later reuse.",
+          "steps": [
+            {
+              "id": "kerberoast",
+              "title": "Kerberoast svc-web",
+              "body": "Request the svc-web service ticket with Rubeus or Impacket exactly as documented, extract the RC4 TGS material and crack it offline with the walkthrough's Hashcat mode and lab wordlist so the deliberately weak service-account password becomes available for the next attack stages.",
+              "evidence": "Record the svc-web TGS material and successful recovery of the seeded lab password; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f3",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-impacket-03",
+                  "canonicalId": "CANON-pw-impacket-03-kerberoasting"
+                },
+                {
+                  "cardId": "PW-hashcat-02",
+                  "canonicalId": "CANON-pw-hashcat-02-crack-kerberoast-hashes"
+                }
+              ]
+            },
+            {
+              "id": "asrep-roast",
+              "title": "AS-REP roast aspreuser",
+              "body": "Identify the pre-authentication-disabled aspreuser account and request its AS-REP material with Rubeus or Impacket, then crack the returned hash offline using the source walkthrough so the lab's seeded credential can be confirmed independently of the Kerberoast path.",
+              "evidence": "Record the aspreuser AS-REP material and successful recovery of the seeded lab password; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f4",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-impacket-04",
+                  "canonicalId": "CANON-pw-impacket-04-as-rep-roasting"
+                },
+                {
+                  "cardId": "PW-hashcat-03",
+                  "canonicalId": "CANON-pw-hashcat-03-crack-as-rep-hashes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "acl-attributes",
+          "title": "ACL & directory attribute abuse",
+          "description": "Exploit the intentionally planted directory permissions and managed-secret exposure that form the lab's direct routes to privileged identities.",
+          "gate": "At least one documented ACL/attribute route reaches the intended privileged context, and each tested edge is tied back to the lab topology.",
+          "steps": [
+            {
+              "id": "acl-appadmin",
+              "title": "Abuse GenericAll over appadmin",
+              "body": "Use studentuser's GenericAll control over the appadmin user object to take over that identity, authenticate as appadmin and exercise appadmin's replication rights as the source walkthrough describes, preserving the full chain from ACL discovery through the DCSync-capable context rather than reducing it to a defensive review.",
+              "evidence": "Capture the ACL edge, successful appadmin authentication context and the resulting replication-capable identity; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f5",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-impacket-05",
+                  "canonicalId": "CANON-pw-impacket-05-secretsdump-dcsync"
+                }
+              ],
+              "coverageNote": "PwnRef has a DCSync reference card but no dedicated PowerView GenericAll/password-reset card; the owner source page remains the authoritative command context."
+            },
+            {
+              "id": "laps-read",
+              "title": "Read the WS-01 LAPS password",
+              "body": "Follow the planted Workstations OU permission path to confirm studentuser can read the WS-01 LAPS-managed local Administrator secret, retrieve the ms-Mcs-AdmPwd value using the source PowerView or NetExec method and retain that credential as an alternate local-admin route in the lab.",
+              "evidence": "Record the delegated read permission and successful retrieval of the WS-01 lab LAPS value; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f6",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated LAPS read card exists in the current PwnRef catalog; use the preserved CRTP source page for the exact lab commands."
+            },
+            {
+              "id": "gmsa-read",
+              "title": "Retrieve the gMSA secret and reach Domain Admin",
+              "body": "Enumerate the gmsa-web$ managed service account, verify that studentuser is allowed to retrieve its managed password and then follow the source's working sealed-LDAP retrieval path so the lab can demonstrate how a mis-scoped gMSA reader becomes a Domain Admin credential path.",
+              "evidence": "Record the gMSA membership/reader evidence and the recovered lab credential material that proves the DA path; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f7",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated gMSA managed-password card exists in the current PwnRef catalog; the preserved source contains the tested lab procedure."
+            },
+            {
+              "id": "gpo-abuse",
+              "title": "Abuse the planted GPO edit right",
+              "body": "Use the GPO edit permission seeded for studentuser and the source walkthrough's SharpGPOAbuse workflow to modify the lab policy in the intended way, force or await policy application and verify the resulting privileged effect on the targeted systems before continuing.",
+              "evidence": "Capture the writable GPO relationship, applied change and resulting privilege effect in the isolated lab; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f8",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated GPO abuse card exists in the current PwnRef catalog; the exact lab procedure remains in the CRTP report page."
+            },
+            {
+              "id": "rbcd",
+              "title": "Exploit resource-based constrained delegation",
+              "body": "Follow the source RBCD chain from studentuser's GenericWrite over WS-01: create or control the lab machine principal, configure the resource-based delegation attribute and request the service ticket required to impersonate the intended privileged identity to WS-01.",
+              "evidence": "Record the GenericWrite edge, delegation attribute state and successful lab service access under the impersonated context; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f9",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated RBCD/Powermad/S4U card exists in the current PwnRef catalog; use the owner-provided report for the exact sequence."
+            }
+          ]
+        },
+        {
+          "id": "lateral-credentials",
+          "title": "Lateral movement & credential access",
+          "description": "Use the newly obtained local or domain credentials to move between lab hosts and extract the deliberately seeded privileged session material.",
+          "gate": "A remote execution path is demonstrated in scope and the privileged credential/session evidence needed for the next stage is captured.",
+          "steps": [
+            {
+              "id": "lateral-movement",
+              "title": "Move laterally with the recovered lab credentials",
+              "body": "Exercise the walkthrough's WinRM, SMB/WMI/PsExec or NetExec paths against the in-scope lab hosts using only credentials recovered from earlier CRTP steps, verify which identities administer which systems and establish the remote context needed for the delegation and credential-access stages.",
+              "evidence": "Record the remote host, credential/context used and command-execution proof for the successful lateral path; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f10",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-impacket-01",
+                  "canonicalId": "CANON-pw-impacket-01-psexec-shell"
+                },
+                {
+                  "cardId": "PW-impacket-02",
+                  "canonicalId": "CANON-pw-impacket-02-wmiexec-stealthier"
+                },
+                {
+                  "cardId": "PW-evil-winrm-01",
+                  "canonicalId": "CANON-pw-evil-winrm-01-connect-with-password"
+                },
+                {
+                  "cardId": "PW-evil-winrm-02",
+                  "canonicalId": "CANON-pw-evil-winrm-02-pass-the-hash"
+                },
+                {
+                  "cardId": "PW-crackmapexec-06",
+                  "canonicalId": "CANON-pw-crackmapexec-06-pass-the-hash-network"
+                },
+                {
+                  "cardId": "PW-crackmapexec-07",
+                  "canonicalId": "CANON-pw-crackmapexec-07-command-execution"
+                }
+              ]
+            },
+            {
+              "id": "credential-theft",
+              "title": "Extract the Domain Admin session material",
+              "body": "Use the source walkthrough's privileged-session credential-access technique on SRV-01 after obtaining local administrative control, target the planted srvadmin Domain Admin session and recover the lab credential material that enables direct DA-level authentication elsewhere in dollarcorp.",
+              "evidence": "Record the presence of the seeded privileged session and the lab-only credential material recovered from the intended host; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f11",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-crackmapexec-08",
+                  "canonicalId": "CANON-pw-crackmapexec-08-dump-sam-hashes"
+                },
+                {
+                  "cardId": "PW-crackmapexec-09",
+                  "canonicalId": "CANON-pw-crackmapexec-09-dump-ntds-domain-admin"
+                }
+              ],
+              "coverageNote": "Existing cards cover credential dumping primitives; the exact LSASS/Mimikatz DA-session path is preserved in the CRTP source report."
+            }
+          ]
+        },
+        {
+          "id": "delegation",
+          "title": "Kerberos delegation abuse",
+          "description": "Exploit the lab's unconstrained and constrained delegation configurations as separate Kerberos privilege paths.",
+          "gate": "Both delegation configurations are enumerated and at least one source-defined impersonation path is reproduced with the expected service access.",
+          "steps": [
+            {
+              "id": "unconstrained-delegation",
+              "title": "Abuse unconstrained delegation on SRV-01",
+              "body": "Use the source walkthrough to identify SRV-01 as the planted unconstrained-delegation host, obtain the privileged ticket material that reaches that machine in the lab and reuse the captured Kerberos context to advance toward domain-level privilege.",
+              "evidence": "Record the unconstrained-delegation setting, captured lab ticket context and successful privileged reuse; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f12",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated unconstrained-delegation/Rubeus capture card exists in the current catalog; the source report contains the complete lab procedure."
+            },
+            {
+              "id": "constrained-delegation",
+              "title": "Abuse constrained delegation through svc-sql",
+              "body": "Follow the source's svc-sql constrained-delegation configuration to request the S4U service tickets needed to impersonate the intended privileged user to CIFS on DC-CHILD, then verify the resulting service-level access in the isolated domain.",
+              "evidence": "Record the TrustedToAuth/delegation configuration and successful S4U-derived lab service access; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f13",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated constrained-delegation/S4U card exists in the current catalog; preserve and use the original CRTP commands."
+            }
+          ]
+        },
+        {
+          "id": "domain-dominance",
+          "title": "Domain dominance & persistence",
+          "description": "Exercise the intentionally exposed replication and Kerberos trust material to obtain durable domain-level control in the lab.",
+          "gate": "The krbtgt/domain material is recovered, the intended forged-ticket path is reproduced, and any persistence mechanism tested is documented as lab-only state.",
+          "steps": [
+            {
+              "id": "dcsync",
+              "title": "DCSync the domain secrets",
+              "body": "Use the replication rights reached earlier in the chain to perform the documented DCSync operation against dollarcorp, recover the lab krbtgt material and preserve the domain SID/key evidence required for the Golden Ticket and forest-escalation stages.",
+              "evidence": "Record successful domain replication output containing the lab krbtgt material and domain identity values; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f14",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-impacket-05",
+                  "canonicalId": "CANON-pw-impacket-05-secretsdump-dcsync"
+                },
+                {
+                  "cardId": "PW-crackmapexec-09",
+                  "canonicalId": "CANON-pw-crackmapexec-09-dump-ntds-domain-admin"
+                }
+              ]
+            },
+            {
+              "id": "ticket-forgery",
+              "title": "Forge Golden, Silver and Diamond tickets",
+              "body": "Reproduce the source walkthrough's Kerberos ticket-forgery variants with the recovered lab keys: Golden for domain-wide TGT control, Silver for service-specific access and Diamond for a modified real-TGT path, verifying the resulting access without replacing these offensive exercises with remediation-only notes.",
+              "evidence": "Capture the forged ticket state and the specific lab resource access that proves each tested ticket path; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f15",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "The current catalog has no dedicated Golden/Silver/Diamond Ticket card; the source report is retained intact as the operational reference."
+            },
+            {
+              "id": "domain-persistence",
+              "title": "Exercise domain persistence techniques",
+              "body": "Use the report's lab persistence section to test the documented Skeleton Key, DSRM, custom SSP, AdminSDHolder or replication-right persistence mechanisms as appropriate to the lab state, recording exactly which durable privileged access mechanism was applied and how it behaves.",
+              "evidence": "Record the persistence mechanism actually applied, the changed lab state and the subsequent privileged access proof; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f16",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated AD persistence cards currently map to these Mimikatz/AdminSDHolder techniques; use the preserved report commands."
+            }
+          ]
+        },
+        {
+          "id": "forest-trusts",
+          "title": "Parent-domain & cross-forest compromise",
+          "description": "Extend control from the child domain into the forest root and then exercise the deliberately vulnerable two-way forest trust into eurocorp.",
+          "gate": "The child-to-parent Enterprise Admin path and at least one eurocorp trust-abuse route are reproduced and tied to the lab trust map.",
+          "steps": [
+            {
+              "id": "child-parent",
+              "title": "Escalate from dollarcorp to moneycorp",
+              "body": "Use the dollarcorp krbtgt material and both child/root domain SIDs from the walkthrough to forge the SID-history-enhanced ticket that carries the moneycorp Enterprise Admins SID, then verify privileged access to the forest-root DC in the isolated lab.",
+              "evidence": "Record the child/root SID material, forged lab ticket and successful forest-root privileged access; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f17",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "No dedicated child-to-parent SID-history ticket card exists in the current catalog; the source walkthrough remains authoritative."
+            },
+            {
+              "id": "cross-forest",
+              "title": "Abuse the moneycorp ↔ eurocorp forest trust",
+              "body": "Follow the report's three eurocorp paths as applicable: trust-key ticket abuse, cross-forest Kerberoasting of svc-euro and the seeded foreign-principal/GenericAll relationship, verifying the resulting authenticated or controlled eurocorp identity within the lab trust boundary.",
+              "evidence": "Record the trust relationship and the successful eurocorp access/control path reproduced from the source; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f18",
+              "optional": false,
+              "refs": [
+                {
+                  "cardId": "PW-impacket-03",
+                  "canonicalId": "CANON-pw-impacket-03-kerberoasting"
+                },
+                {
+                  "cardId": "PW-hashcat-02",
+                  "canonicalId": "CANON-pw-hashcat-02-crack-kerberoast-hashes"
+                }
+              ],
+              "coverageNote": "The catalog covers Kerberoasting, while trust-key forgery and cross-forest ACL takeover remain source-page procedures."
+            }
+          ]
+        },
+        {
+          "id": "sql-trust",
+          "title": "SQL Server trust abuse",
+          "description": "Finish the CRTP scenario by exercising the planted SQL execution and linked-server trust path on SRV-01.",
+          "gate": "The SQL instance and link path are enumerated and the intended OS-command execution is demonstrated on the in-scope lab server.",
+          "steps": [
+            {
+              "id": "sql-trust-abuse",
+              "title": "Execute through xp_cmdshell and linked SQL servers",
+              "body": "Use PowerUpSQL or the source's Impacket mssqlclient workflow against SRV-01\\SQLEXPRESS, verify xp_cmdshell-backed OS command execution and follow the intentionally configured linked-server chain so the final CRTP trust-abuse path is reproduced in context.",
+              "evidence": "Capture the SQL instance/link enumeration and the resulting lab OS-command execution identity; advance only after the expected lab evidence is recorded or the limitation is explicitly documented.",
+              "source": "04-crtp-detailed-report.html#f19",
+              "optional": false,
+              "refs": [],
+              "coverageGap": "Existing SQLMap cards cover injection rather than trusted SQL administration/linked-server abuse, so no misleading reference is attached; use the preserved source report."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ownerSources": [
+    {
+      "id": "crtp-detailed-report",
+      "file": "data/crtp/04-crtp-detailed-report.html",
+      "blob": "0bf45937743ba08f503fab35962967dec52b5e3c",
+      "origin": "Owner-provided CRTP isolated-lab walkthrough"
+    },
+    {
+      "id": "crtp-infra-accounts",
+      "file": "data/crtp/05-infra-and-accounts.html",
+      "blob": "c62228bc2d134d7599b1ba79c6ed9018b7b6ec7b",
+      "origin": "Owner-provided CRTP isolated-lab infrastructure and account reference"
     }
   ]
 }
