@@ -800,3 +800,34 @@ body[data-mode=playbooks] .sidebar-rail a:nth-of-type(2)::after,
 .theme-celestial-preview{z-index:0}
 .theme-celestial-trace{z-index:110}
 .theme-celestial-preview path,.theme-celestial-trace path{pointer-events:none}
+
+
+/* CRTP lab context — renders owner-provided source inside the PwnRef shell without rewriting content. */
+.pb-context-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:18px 0 4px}
+.pb-context-links a{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--accent-border);border-radius:10px;background:var(--bg2);color:var(--text);text-decoration:none}
+.pb-context-links a:hover{border-color:var(--accent-bright);background:var(--accent-dim);text-decoration:none}
+.pb-context-links strong{display:block}.pb-context-links small{display:block;color:var(--text-muted);font-size:12px;margin-top:2px}
+.pb-sidebar-context{margin-bottom:10px}
+.crtp-context-page{max-width:1180px;margin:0 auto}
+.crtp-context{--crtp-crit:#ff8f9e;--crtp-high:#ffad82;--crtp-med:#ffd27a;--crtp-ok:#83dfae;--crtp-low:#9ddcf7;margin-top:24px}
+.crtp-context header.hero,.crtp-context .card,.crtp-context .finding,.crtp-context .svgbox{background:var(--panel);border:1px solid var(--border);border-radius:14px}
+.crtp-context header.hero{padding:24px;margin-bottom:20px}.crtp-context header.hero .tag{display:inline-block;border:1px solid var(--accent-border);border-radius:999px;padding:3px 10px;color:var(--accent-bright);font:600 11px 'JetBrains Mono',monospace;letter-spacing:.06em}
+.crtp-context header.hero h1{font:700 clamp(26px,3.5vw,40px) 'Syne',sans-serif;line-height:1.15;margin:10px 0 6px}.crtp-context header.hero p{color:var(--text-muted)}
+.crtp-context .card{padding:18px 20px;margin:14px 0}.crtp-context .finding{padding:6px 20px 20px;margin:24px 0;border-top-width:4px}
+.crtp-context .finding.crit{border-top-color:var(--danger)}.crtp-context .finding.high{border-top-color:#e77a52}.crtp-context .finding.med{border-top-color:var(--warning)}.crtp-context .finding.low{border-top-color:var(--info)}
+.crtp-context .fhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}.crtp-context .fhead h2{flex:1;min-width:220px;font:650 20px 'Syne',sans-serif}
+.crtp-context .fid{font-family:'JetBrains Mono',monospace;color:var(--text-muted);background:var(--code-bg);border:1px solid var(--border);border-radius:7px;padding:3px 9px}
+.crtp-context .sev{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;border:1px solid var(--border)}.crtp-context .sev.crit{color:var(--crtp-crit)}.crtp-context .sev.high{color:var(--crtp-high)}.crtp-context .sev.med{color:var(--crtp-med)}.crtp-context .sev.low{color:var(--crtp-low)}
+.crtp-context h2{font:650 22px 'Syne',sans-serif;margin:30px 0 12px}.crtp-context h3{font:650 13px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 7px;padding-left:9px;border-left:3px solid var(--accent)}
+.crtp-context h3.enum{border-left-color:var(--success)}.crtp-context h3.exp{border-left-color:#e77a52}
+.crtp-context p{margin:8px 0}.crtp-context .meta,.crtp-context .cmd-note{color:var(--text-muted);font-size:13px}.crtp-context .cmd-note{padding-left:10px;border-left:2px solid var(--border)}
+.crtp-context code{font-family:'JetBrains Mono',monospace;background:var(--code-bg);color:var(--code);padding:2px 6px;border-radius:5px;font-size:.9em}
+.crtp-context pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:13px 15px;overflow:auto;margin:8px 0}.crtp-context pre code{background:none;padding:0;white-space:pre;color:var(--code);font-size:13px;line-height:1.65}
+.crtp-context pre.out{border-color:color-mix(in srgb,var(--success) 45%,var(--border));background:color-mix(in srgb,var(--success) 8%,var(--code-bg))}.crtp-context pre.out code{color:var(--success)}
+.crtp-context table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px;display:block;overflow-x:auto}.crtp-context tbody,.crtp-context thead{display:table;width:100%;table-layout:auto}.crtp-context th,.crtp-context td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}.crtp-context th{color:var(--text-muted);font:600 11px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.crtp-context .toc{columns:2;gap:22px}.crtp-context .toc a{display:block;padding:3px 0;color:var(--text)}.crtp-context .toc .ph{display:block;color:var(--text-muted);font-weight:700;margin-top:10px;text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+.crtp-context .ii,.crtp-context .rr,.crtp-context .note{border-radius:8px;padding:10px 14px;margin:12px 0}.crtp-context .ii{background:color-mix(in srgb,var(--danger) 10%,var(--bg2));border:1px solid color-mix(in srgb,var(--danger) 45%,var(--border))}.crtp-context .rr{background:color-mix(in srgb,var(--success) 10%,var(--bg2));border:1px solid color-mix(in srgb,var(--success) 45%,var(--border))}.crtp-context .note{border-left:3px solid var(--warning);background:color-mix(in srgb,var(--warning) 9%,var(--bg2))}
+.crtp-context .ii b,.crtp-context .rr b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}.crtp-context .svgbox{padding:14px;overflow-x:auto;margin:12px 0;background:var(--code-bg)}.crtp-context svg{min-width:620px;max-width:100%;height:auto}
+.crtp-context .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;color:var(--text-muted);font-size:13px}.crtp-context .legend span{display:inline-flex;align-items:center;gap:7px}.crtp-context .sw{width:13px;height:13px;border-radius:4px;display:inline-block}.crtp-context .dom{font-weight:700;color:var(--accent-bright);margin:18px 0 2px}.crtp-context .pw{font-family:'JetBrains Mono',monospace;color:var(--warning)}
+.crtp-context footer{margin-top:40px;color:var(--text-muted);font-size:13px;text-align:center;border-top:1px solid var(--border);padding-top:18px}
+@media(max-width:700px){.crtp-context .toc{columns:1}.crtp-context .finding,.crtp-context .card{padding-left:14px;padding-right:14px}.crtp-context svg{min-width:760px}.pb-context-links{grid-template-columns:1fr}}
