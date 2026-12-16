@@ -1,8 +1,8 @@
 # Phase 6 — Methodology expansion and coverage report
 
-Status: candidate for owner content review, not accepted. Owner approved UI/UX and rejected pilot content sufficiency. No merge authorized. This is a bounded authorized-assessment and defensive-validation library, not an operational exploitation or credential-acquisition methodology.
+Status: the original seven methodology tracks remain the previously reviewed bounded assessment library. This branch adds an eighth owner-provided **CRTP isolated-lab operational track** without converting its offensive content into defensive material. No merge to `main` is authorized by this branch implementation alone.
 
-Baseline: f07ecdd8bcc660e546c1c2a7f14ff6cb8b62d2dd. Catalog blob: 1f2d6f4cd4ebac600f399d4785c3f3eb918109cd. Pinned Codex source repository/ref: M0stafaAhmed/Codex-Projects@54d10925901c5178587db828777393d3f2f88d83. Existing source files preserved; AD/cloud/host content is adapted from named Thinking procedures rather than claimed as a source-authored full offensive workflow. No new commands or payloads. Revised pilots use revision 2, intentionally resetting old checklist completion according to existing revision semantics; new playbooks use revision 1. Existing timeline, inspector, styles, starfield and storage logic remain unchanged; expanded route allowlist and coverage paragraphs use existing layout.
+Baseline for the current branch: `main` at `d81253375d14876c05e4d4ca049d4bdc09b8be5d`. Catalog remains unchanged. The original seven tracks keep their pinned Codex provenance. CRTP content is sourced from the owner-provided files preserved at `data/crtp/04-crtp-detailed-report.html` and `data/crtp/05-infra-and-accounts.html`, and rendered as source-backed companion pages. Existing reference cards remain unchanged; the CRTP playbook links only matching catalog cards and uses explicit coverage gaps where no matching card exists.
 
 ## Metrics
 
@@ -15,6 +15,7 @@ Baseline: f07ecdd8bcc660e546c1c2a7f14ff6cb8b62d2dd. Catalog blob: 1f2d6f4cd4ebac
 | api-testing | 5 | 15 | 28 | 1 |
 | host-network | 5 | 15 | 15 | 5 |
 | bug-bounty-web | 5 | 15 | 24 | 1 |
+| crtp-active-directory-lab | 8 | 20 | 24 | 13 |
 
 Every step contains rationale, evidence and an advancement criterion, with a catalog reference or explicit coverage disclosure. Manual tasks do not pretend to require a command. Gates remain advisory.
 
@@ -65,7 +66,7 @@ A gap means no dedicated matching card was identified for the named function, or
 
 ## Bounded topics and coverage notes
 
-Credential harvesting, ticket acquisition/cracking, ACL abuse, lateral movement, operational pivoting, WAF evasion and exploit payload construction are not included as operational procedures. Existing cards remain unchanged. Passive analysis, supplied directory graph evidence, policy review and defensive validation are included. Content sufficiency remains the owner's decision.
+The restrictions below describe the **original seven Phase 6 tracks** and are retained as historical design boundaries for those tracks. They do **not** describe the CRTP isolated-lab track added on `feat/crtp-lab-integration`. The CRTP track intentionally preserves the owner-provided offensive lab sequence, including credential access, roasting, ACL/attribute abuse, delegation, DCSync, ticket forgery, persistence and cross-forest/SQL trust abuse. Existing reference cards remain unchanged.
 
 - external-recon/public-code: Credential-search templates are not linked.
 - external-recon/vhost: Vhost fuzzing cards exist; operational discovery instructions are not linked.
@@ -78,4 +79,4 @@ Credential harvesting, ticket acquisition/cracking, ACL abuse, lateral movement,
 
 ## Validation contract
 
-Seven exact route IDs, minimum 15 steps per playbook, nontrivial body and advancement text, canonical/card identity mapping, negative missing-coverage case, unchanged reference HTML except existing shell navigation and no disabled phase links. Native browser acceptance and professional content review remain separate. Automatic branch preview build may run after push; no production promotion or manual deployment authorized.
+Eight exact playbook route IDs, minimum 15 steps per playbook, two source-backed CRTP context routes, nontrivial body and advancement text, canonical/card identity mapping, negative missing-coverage case, unchanged reference HTML except shared shell navigation and no disabled phase links. The branch preview build verifies exact inclusion of both CRTP source bodies. Native browser interaction acceptance remains separate; no production promotion or merge to `main` is authorized.
