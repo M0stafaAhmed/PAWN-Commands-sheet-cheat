@@ -42,3 +42,13 @@ Observed build checks include:
 - Generated output: 69 files.
 
 The preview deployment is READY. Generic web retrieval of the preview was unavailable, so native browser interaction/visual acceptance is not claimed here.
+
+
+## Current source-parity verification — 2026-12-16
+
+The two owner uploads were re-read in full and compared directly with the branch copies before delivery:
+
+- `04-crtp-detailed-report.html`: exact text equality; 708 rendered source lines, zero differing lines.
+- `05-infra-and-accounts.html`: exact text equality; 210 rendered source lines, zero differing lines.
+
+This verifies that the branch preserves the uploaded offensive walkthrough and lab-context text. The generated context pages still wrap only the source `<body>` content in the PwnRef shell; they do not substitute defensive commands or rewrite the attack sequence.
