@@ -62,3 +62,24 @@ Vercel preview deployment `dpl_xcfHgJhpCVhoSBnNELApbbVgWJzb` reached `READY` and
 - Generated output: 70 files; global search index now contains 978 entries.
 
 Production promotion and merge to `main` remain separate owner actions.
+
+
+## Visual explanation layer
+
+The native-card conversion preserves the original visual teaching material instead of flattening it into text:
+
+- The report attack-path SVG is rendered above the walkthrough cards.
+- The infrastructure forest/trust SVG and its legend are rendered from the preserved infrastructure source.
+- Account, credential, employee/ACL and privileged-group references use their original HTML tables inside the native cards while retaining copyable text bodies.
+- Report cards restore source headings, expected-output terminal panels, explanation callouts and notes as a visual walkthrough rail beneath the command block.
+- Existing source Impact and Remediation content remains visually separated in the card where present.
+- Visual fragments are extracted at build time from the preserved HTML snapshots. They are not independently rewritten copies.
+- Standard command `<pre>` blocks from the source are not duplicated inside the visual walkthrough; the native PwnRef command block remains the copyable command surface. Source expected-output blocks remain visible.
+- No integration-status labels are injected into the user-facing CRTP content.
+
+Verified visual implementation commit: `8bd3ca86435b4f0bdcebc253a27240c2d15b2200`.
+
+Vercel preview deployment `dpl_UQZ5bGgUtHNsSvF1RecCdmzvUayP` reached `READY` for that exact commit. The build explicitly reports:
+
+- `PASS CRTP native integration: 26 source-backed cards, restored SVG/table/callout visuals, Copy/Star metadata, Technical details, global search/navigation, 20-step playbook mapping and preserved raw sources`.
+- Existing Phase 2–6 regression checks remain green.
